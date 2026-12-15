@@ -52,3 +52,11 @@ Examples: `feat: add player 8-direction controller`, `fix: door gate checks item
 - Always read this file at the start of a session.
 - Never push directly to `main` or `staging` unless you are Bryce.
 - When uncertain about a design decision, stop and ask rather than inventing logic.
+
+## Commit Pacing and Humanized Activity
+
+- Batch related changes into fewer, larger commits rather than many small rapid-fire commits. Aim for at most one push per task or logical group of changes.
+- When multiple tasks are pending, space out separate push operations by at least a few minutes rather than pushing everything back-to-back.
+- Do not re-run device-flow or token re-authentication more than once per session unless the token has actually expired.
+- Prefer completing a full task (code + tests + docs) in one commit over splitting it across several.
+- If GitHub shows a CAPTCHA or rate-limit warning, stop all pushes immediately and wait for manual review before continuing.
