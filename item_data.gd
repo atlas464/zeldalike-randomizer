@@ -21,3 +21,13 @@ extends Resource
 @export var swing_animation: String = ""
 @export var swing_texture: Texture2D
 @export var swing_hframes: int = 3
+
+## Icon shown in the pause menu and the HUD slot.
+@export var icon: Texture2D
+## When true, use_item() fires a projectile instead of swinging.
+@export var ranged: bool = false
+@export var ranged_damage: int = 1
+@export var projectile_speed: float = 160.0
+@export var projectile_texture: Texture2D
+## Played when the item is used, if set. Melee swings keep their own swing sounds.
+@export var use_sound: AudioStream

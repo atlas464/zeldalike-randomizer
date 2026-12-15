@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Generate placeholder sword swing and enemy hit sound effects.
+"""Generate the bow-shot sound effect.
 
 Run from the repo root:  python tools/gen_sfx.py
-Uses only the standard library. Writes 16-bit mono WAVs into audio/.
+Uses only the standard library. Writes a 16-bit mono WAV into assets/audio/sfx/.
 Everything is deterministic, so re-running gives identical output.
 """
 import math
@@ -12,7 +12,7 @@ import struct
 import wave
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-AUDIO = os.path.join(ROOT, "audio")
+AUDIO = os.path.join(ROOT, "assets", "audio", "sfx")
 RATE = 22050
 
 
@@ -81,11 +81,32 @@ def _enemy_hit():
     return samples
 
 
+def _bow_shot():
+    """A short bowstring twang and the rush of an arrow leaving the string."""
+    rng = random.Random(3)
+    duration = 0.22
+    count = int(RATE * duration)
+    samples = []
+    lowpass = 0.0
+    phase = 0.0
+    phase2 = 0.0
+    for i in range(count):
+        t = i / float(RATE)
+        freq = 740.0 * math.exp(-t / 0.06) + 180.0
+        phase += 2.0 * math.pi * freq / RATE
+        phase2 += 2.0 * math.pi * (freq * 2.02) / RATE
+        twang = (math.sin(phase) * 0.7 + math.sin(phase2) * 0.3) * _attack_decay(t, 0.002, 0.05)
+        noise = rng.uniform(-1.0, 1.0)
+        lowpass += 0.35 * (noise - lowpass)
+        rush = lowpass * _attack_decay(t, 0.004, 0.03)
+        tick = math.sin(2.0 * math.pi * 1800.0 * t) * _attack_decay(t, 0.0003, 0.004)
+        samples.append((twang * 0.75 + rush * 0.35 + tick * 0.2) * 0.8)
+    return samples
+
+
 def main():
-    swing = _write_wav("sword_swing.wav", _sword_swing())
-    hit = _write_wav("enemy_hit.wav", _enemy_hit())
-    print(swing)
-    print(hit)
+    shot = _write_wav("sfx_bow_shot.wav", _bow_shot())
+    print(shot)
 
 
 if __name__ == "__main__":

@@ -478,6 +478,34 @@ def switch_sheet():
     return sheet([one(False), one(True)])
 
 
+def bow_sprite():
+    img = Image.new("RGBA", (T, T), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    d.arc([2, 1, 13, 14], 300, 60, fill=(92, 58, 32, 255), width=2)
+    d.line([(8, 1), (8, 14)], fill=(210, 206, 190, 255))
+    d.line([(8, 3), (12, 8)], fill=(210, 206, 190, 255))
+    return img
+
+
+def arrow_sprite():
+    img = Image.new("RGBA", (T, T), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    d.line([(2, 8), (12, 8)], fill=(196, 164, 96, 255))
+    d.polygon([(11, 8), (15, 8), (12, 5)], fill=(220, 220, 230, 255))
+    d.polygon([(11, 8), (15, 8), (12, 11)], fill=(180, 184, 196, 255))
+    d.line([(3, 6), (3, 10)], fill=(230, 230, 236, 255))
+    return img
+
+
+def hammer_icon_sprite():
+    img = Image.new("RGBA", (T, T), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    d.rectangle([7, 4, 9, 14], fill=(120, 78, 40, 255))
+    d.rectangle([2, 2, 13, 6], fill=(168, 172, 184, 255))
+    d.rectangle([2, 2, 13, 3], fill=(210, 214, 224, 255))
+    return img
+
+
 def boss_key_sprite():
     img = Image.new("RGBA", (T, T), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
@@ -544,6 +572,9 @@ def main():
     dungeon_floor().save(os.path.join(ART, "dungeon_floor.png"))
     castle_sprite().save(os.path.join(ART, "castle.png"))
     boss_key_sprite().save(os.path.join(ART, "boss_key.png"))
+    bow_sprite().save(os.path.join(ART, "bow.png"))
+    arrow_sprite().save(os.path.join(ART, "arrow.png"))
+    hammer_icon_sprite().save(os.path.join(ART, "hammer_icon.png"))
     door_sheet().save(os.path.join(ART, "door.png"))
     switch_sheet().save(os.path.join(ART, "switch.png"))
     beetle_frames().save(os.path.join(ART, "beetle.png"))

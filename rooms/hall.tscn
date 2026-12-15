@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3]
+[gd_scene load_steps=14 format=3]
 
 [ext_resource type="Script" path="res://room.gd" id="1_room"]
 [ext_resource type="Texture2D" path="res://art/dungeon_floor.png" id="2_floor"]
@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" path="res://door.tscn" id="4_door"]
 [ext_resource type="PackedScene" path="res://player.tscn" id="5_player"]
 [ext_resource type="PackedScene" path="res://beetle.tscn" id="8_beetle"]
+[ext_resource type="PackedScene" path="res://bow_pickup.tscn" id="9_bow"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_WallNorth"]
 size = Vector2(320, 16)
@@ -167,6 +168,9 @@ position = Vector2(284, 90)
 
 [node name="Beetle" parent="." instance=ExtResource("8_beetle")]
 position = Vector2(170, 90)
+
+[node name="Bow" parent="." instance=ExtResource("9_bow")]
+position = Vector2(160, 48)
 
 [node name="Player" parent="." instance=ExtResource("5_player")]
 position = Vector2(36, 90)

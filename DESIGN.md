@@ -18,6 +18,7 @@ Every key item is defined as data in a single table (Resource, JSON, or Godot Re
 | --- | --- | --- | --- |
 | Hammer | Opens the sealed dungeon door, smashes the boss-key switch, and is the only weapon that damages the boss. Also a melee swing. | Dungeon chest room | Found before the sealed door. The sword cannot smash the switch or harm the boss. |
 | Boss Key | Opens the door into the boss room. | Dungeon switch room, after the hammer switch is smashed | Requires the hammer. Collecting it does not replace the equipped hammer. |
+| Bow | Fires an arrow in the facing direction. | Dungeon hall | Does not open doors or harm the boss. The hammer is still required for the switch and the boss. |
 
 TODO: Fill in one row per key item once the item list is decided.
 

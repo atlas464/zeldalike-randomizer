@@ -6,6 +6,9 @@ extends Node
 const MUSIC_OVERWORLD := "res://assets/audio/music/music_overworld_dark.ogg"
 const MUSIC_DUNGEON := "res://assets/audio/music/music_dungeon.ogg"
 const MUSIC_BOSS := "res://assets/audio/music/music_boss.ogg"
+const MUSIC_TITLE := "res://assets/audio/music/music_title.ogg"
+
+signal equipment_changed(item: ItemData)
 
 var arrival_marker: String = ""
 var arrival_facing: Vector2 = Vector2.ZERO
@@ -38,7 +41,9 @@ func _process(_delta: float) -> void:
 
 func _play_music_for(scene_path: String) -> void:
 	var track := ""
-	if scene_path.ends_with("overworld.tscn"):
+	if scene_path.ends_with("title_screen.tscn"):
+		track = MUSIC_TITLE
+	elif scene_path.ends_with("overworld.tscn"):
 		track = MUSIC_OVERWORLD
 	elif scene_path.ends_with("boss_room.tscn"):
 		track = MUSIC_BOSS
@@ -91,9 +96,34 @@ func remember_equipment(player: Player) -> void:
 func equip(item: ItemData) -> void:
 	if item == null:
 		equipped_path = ""
+		_sync_player(null)
+		equipment_changed.emit(null)
 		return
 	equipped_path = item.resource_path
 	collect(item)
+	_sync_player(item)
+	equipment_changed.emit(item)
+
+
+func cycle_equipped(step: int) -> void:
+	if collected_paths.is_empty():
+		return
+	var current := collected_paths.find(equipped_path)
+	var index := 0
+	if current < 0:
+		index = 0 if step >= 0 else collected_paths.size() - 1
+	else:
+		index = posmod(current + step, collected_paths.size())
+	equip(load(collected_paths[index]) as ItemData)
+
+
+func _sync_player(item: ItemData) -> void:
+	var scene := get_tree().current_scene
+	if scene == null:
+		return
+	var player := scene.get_node_or_null("Player") as Player
+	if player != null:
+		player.item_slot = item
 
 
 func collect(item: ItemData) -> void:

@@ -47,6 +47,7 @@ const INTERACT_REACH: float = 28.0
 const SWING_LIGHT := preload("res://assets/audio/sfx/sfx_swing_light.ogg")
 const SWING_HEAVY := preload("res://assets/audio/sfx/sfx_swing_heavy.ogg")
 const USE_ITEM_SFX := preload("res://assets/audio/sfx/sfx_use_item.ogg")
+const ARROW_SCENE := preload("res://arrow.tscn")
 const STEP_GRASS: Array[AudioStream] = [
 	preload("res://assets/audio/sfx/sfx_footstep_grass_01.ogg"),
 	preload("res://assets/audio/sfx/sfx_footstep_grass_02.ogg"),
@@ -95,6 +96,10 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if Input.is_action_just_pressed("item_prev"):
+		Game.cycle_equipped(-1)
+	elif Input.is_action_just_pressed("item_next"):
+		Game.cycle_equipped(1)
 	if state == State.ATTACK:
 		_process_attack(delta)
 		move_and_slide()
@@ -273,9 +278,22 @@ func use_item() -> void:
 	if item != null and item.melee_swing:
 		_bind_item_swing(item)
 		_change_state(State.ATTACK)
+	elif item != null and item.ranged:
+		_fire_ranged(item)
 	else:
 		Game.play_sfx(USE_ITEM_SFX)
 	item_used.emit(item_slot)
+
+
+func _fire_ranged(item: ItemData) -> void:
+	var host := get_tree().current_scene
+	if host == null:
+		return
+	var arrow := ARROW_SCENE.instantiate() as Arrow
+	host.add_child(arrow)
+	arrow.global_position = global_position + facing_4 * 12.0
+	arrow.launch(facing_4, item)
+	Game.play_sfx(item.use_sound if item.use_sound != null else USE_ITEM_SFX)
 
 
 # --- Facing helpers --------------------------------------------------------

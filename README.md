@@ -8,7 +8,7 @@ A Godot 4 scaffold for a top-down, 2D action-adventure game. Play starts on an o
 
 1. Install [Godot 4.6+](https://godotengine.org/download) (standard build, not .NET).
 2. Open Godot, click **Import**, and select `project.godot` in this folder.
-3. Press **F5** (Play). `overworld.tscn` is the main scene. Walk up into the castle to enter the dungeon.
+3. Press **F5** (Play). `title_screen.tscn` is the main scene. Start loads the overworld. Walk up into the castle to enter the dungeon.
 
 The project is set up for pixel art: a 320x180 viewport, shown in a 1280x720 window with integer scaling, and nearest-neighbor texture filtering.
 
@@ -22,11 +22,14 @@ Godot has no standalone `input_map.tres`. The Input Map is stored in the `[input
 | `move_down` | S, Down arrow | D-pad down, left stick down |
 | `move_left` | A, Left arrow | D-pad left, left stick left |
 | `move_right` | D, Right arrow | D-pad right, left stick right |
-| `interact` | E, Space | A button (bottom face button) |
-| `attack` | Left mouse button | |
-| `use_item` | Right mouse button | |
+| `interact` | Space | A button (bottom face button) |
+| `attack` | Left mouse button | West face button |
+| `use_item` | Right mouse button | East face button |
+| `pause` | Escape | Start |
+| `item_prev` | Q | Left bumper |
+| `item_next` | E | Right bumper |
 
-Keyboard bindings use physical keycodes, so they follow key position on non-QWERTY layouts. `attack` and `use_item` are the mouse buttons. `interact` stays on E and Space.
+Keyboard bindings use physical keycodes, so they follow key position on non-QWERTY layouts. `attack` and `use_item` are the mouse buttons. `interact` is Space. Q and E swap the equipped item. On this project's gamepad map the left bumper is button 9 and the right bumper is button 10 (the d-pad is 11–14); buttons 4 and 5 are bound as well.
 
 ## Files
 
