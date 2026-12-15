@@ -36,7 +36,7 @@ Three branches with asymmetric rules:
 
 ## Commit Style
 
-Small, frequent commits.  
+Batch related changes into fewer, larger commits, ideally one commit per task or logical group of changes (see Commit Pacing and Humanized Activity below).  
 Message format: `type: short description`  
 Examples: `feat: add player 8-direction controller`, `fix: door gate checks item table`, `docs: update AGENTS.md`
 
