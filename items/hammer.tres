@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://item_data.gd" id="1_item"]
+[ext_resource type="Texture2D" path="res://art/hammer_swing.png" id="2_swing"]
+
+[resource]
+script = ExtResource("1_item")
+item_name = "Hammer"
+unlocks = "A melee swing from the item slot, same combat pattern as the sword."
+starting_location = "Test arena chest"
+dependency_notes = "No prerequisites. Does not unlock a dungeon yet."
+melee_swing = true
+melee_damage = 1
+swing_duration = 0.28
+swing_animation = "hammer"
+swing_hframes = 3
+swing_texture = ExtResource("2_swing")

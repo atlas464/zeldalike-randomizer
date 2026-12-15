@@ -4,8 +4,8 @@ extends CharacterBody2D
 ##
 ## States: IDLE, WALK and ATTACK. Movement is read from the Input Map actions
 ## move_up / move_down / move_left / move_right (see project.godot).
-## "attack" swings the sword, "use_item" uses whatever is in the item slot
-## (empty for now), and "interact" is still a stub that only emits a signal.
+## "attack" swings the sword, "use_item" uses whatever is in the item slot,
+## and "interact" uses whatever is in front of the player (a chest, for now).
 
 ## Emitted when the "interact" action is pressed. Hook up doors, signs, etc. later.
 signal interacted(facing: Vector2)
@@ -27,8 +27,8 @@ enum State { IDLE, WALK, ATTACK }
 ## How long one sword swing lasts, in seconds. The player stands still meanwhile.
 @export var swing_duration: float = 0.2
 
-## The single equipped-item slot. Empty (null) for now.
-## Items are data: this will hold an entry from the item data table (a Resource),
+## The single equipped-item slot. Empty until a chest (or similar) fills it.
+## Items are data: this holds an entry from the item data table (a Resource),
 ## never a hardcoded item type. See AGENTS.md, Core Architecture Rule.
 var item_slot: Resource = null
 
@@ -42,17 +42,35 @@ var facing_4: Vector2 = Vector2.DOWN
 var _attack_time_left: float = 0.0
 ## Instance ids already hit during the current swing, so each target is hit once per swing.
 var _swing_hits: Dictionary = {}
+## The swing in progress. Sword and melee items share this; only the bound data changes.
+var _swing_damage: int = 1
+var _swing_duration_now: float = 0.2
+var _swing_animation: String = "attack"
+var _swing_is_sword: bool = true
+var _swing_root: Node2D
+var _swing_sprite: Sprite2D
+var _swing_hitbox: Area2D
+var _swing_shape: CollisionShape2D
 
 @onready var _sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var _sword: Node2D = $Sword
 @onready var _slash: Sprite2D = $Sword/Slash
 @onready var _hitbox: Area2D = $Sword/Hitbox
 @onready var _hitbox_shape: CollisionShape2D = $Sword/Hitbox/CollisionShape2D
+@onready var _hammer: Node2D = $Hammer
+@onready var _hammer_sprite: Sprite2D = $Hammer/Swing
+@onready var _hammer_hitbox: Area2D = $Hammer/Hitbox
+@onready var _hammer_shape: CollisionShape2D = $Hammer/Hitbox/CollisionShape2D
+@onready var _interact_ray: RayCast2D = $InteractRay
+@onready var _swing_sfx: AudioStreamPlayer = $SwingSfx
 
 
 func _ready() -> void:
 	_sword.visible = false
+	_hammer.visible = false
 	_hitbox_shape.disabled = true
+	_hammer_shape.disabled = true
+	_bind_sword()
 	_enter_state(state)
 
 
@@ -121,43 +139,81 @@ func _exit_state(s: State) -> void:
 func attack() -> void:
 	if state == State.ATTACK:
 		return
+	_bind_sword()
 	_change_state(State.ATTACK)
 	attacked.emit(facing_4)
 
 
+func _bind_sword() -> void:
+	_swing_damage = sword_damage
+	_swing_duration_now = swing_duration
+	_swing_animation = "attack"
+	_swing_is_sword = true
+	_swing_root = _sword
+	_swing_sprite = _slash
+	_swing_hitbox = _hitbox
+	_swing_shape = _hitbox_shape
+
+
+## Points the shared swing at a melee item's own animation, timing, and damage.
+func _bind_item_swing(item: ItemData) -> void:
+	_hammer_sprite.texture = item.swing_texture
+	_hammer_sprite.hframes = maxi(item.swing_hframes, 1)
+	_swing_damage = item.melee_damage
+	_swing_duration_now = item.swing_duration
+	_swing_animation = item.swing_animation if item.swing_animation != "" else "attack"
+	_swing_is_sword = false
+	_swing_root = _hammer
+	_swing_sprite = _hammer_sprite
+	_swing_hitbox = _hammer_hitbox
+	_swing_shape = _hammer_shape
+
+
 func _start_swing() -> void:
 	velocity = Vector2.ZERO
-	_attack_time_left = swing_duration
+	_attack_time_left = _swing_duration_now
 	_swing_hits.clear()
-	_sword.rotation = facing_4.angle()
-	# Draw the sword behind the hero when facing up, in front otherwise.
-	_sword.z_index = -1 if facing_4 == Vector2.UP else 1
-	_slash.frame = 0
-	_sword.visible = true
-	_hitbox_shape.set_deferred("disabled", false)
-	_play_animation("attack")
+	_swing_root.rotation = facing_4.angle()
+	# Draw the swing behind the hero when facing up, in front otherwise.
+	_swing_root.z_index = -1 if facing_4 == Vector2.UP else 1
+	_swing_sprite.frame = 0
+	_swing_root.visible = true
+	_swing_shape.set_deferred("disabled", false)
+	_play_animation(_swing_animation)
+	_play_swing_sfx()
+
+
+func _play_swing_sfx() -> void:
+	if _swing_sfx.stream == null:
+		return
+	# Slight pitch variation so repeated swings are not identical.
+	_swing_sfx.pitch_scale = randf_range(0.96, 1.05)
+	_swing_sfx.play()
 
 
 func _end_swing() -> void:
 	_sword.visible = false
+	_hammer.visible = false
 	_hitbox_shape.set_deferred("disabled", true)
+	_hammer_shape.set_deferred("disabled", true)
 	_swing_hits.clear()
 
 
 func _process_attack(delta: float) -> void:
 	velocity = Vector2.ZERO
 	_attack_time_left -= delta
-	var progress: float = clampf(1.0 - _attack_time_left / swing_duration, 0.0, 1.0)
-	_slash.frame = mini(int(progress * _slash.hframes), _slash.hframes - 1)
-	_apply_sword_hits()
+	var duration: float = maxf(_swing_duration_now, 0.001)
+	var progress: float = clampf(1.0 - _attack_time_left / duration, 0.0, 1.0)
+	_swing_sprite.frame = mini(int(progress * _swing_sprite.hframes), _swing_sprite.hframes - 1)
+	_apply_swing_hits()
 	if _attack_time_left <= 0.0:
 		var input_dir: Vector2 = Input.get_vector("move_left", "move_right", "move_up", "move_down")
 		_change_state(State.WALK if input_dir != Vector2.ZERO else State.IDLE)
 
 
-## Damages every hurtbox overlapping the sword hitbox, at most once per swing.
-func _apply_sword_hits() -> void:
-	for area: Area2D in _hitbox.get_overlapping_areas():
+## Damages every hurtbox overlapping the active swing, at most once per swing.
+func _apply_swing_hits() -> void:
+	for area: Area2D in _swing_hitbox.get_overlapping_areas():
 		var target: Node = area.owner if area.owner != null else area.get_parent()
 		if target == null or target == self or not target.has_method("take_damage"):
 			continue
@@ -165,19 +221,22 @@ func _apply_sword_hits() -> void:
 		if _swing_hits.has(id):
 			continue
 		_swing_hits[id] = true
-		target.take_damage(sword_damage, facing_4)
-		sword_hit.emit(target, sword_damage)
+		target.take_damage(_swing_damage, facing_4)
+		if _swing_is_sword:
+			sword_hit.emit(target, _swing_damage)
 
 
 # --- Item slot ---------------------------------------------------------------
 
-## Uses the item in the slot. Does nothing yet: the slot is empty.
-## TODO: once the item data table exists, item_slot will hold an entry from it,
-## and this will run that entry's use behaviour (e.g. a "use_scene" or effect
-## defined in the data). Never branch on specific item names here.
+## Uses the item in the slot. Melee items run the sword's swing pattern with
+## the animation, damage, and timing stored on the item. Never branch on names.
 func use_item() -> void:
-	if item_slot == null:
+	if state == State.ATTACK or item_slot == null:
 		return
+	var item := item_slot as ItemData
+	if item != null and item.melee_swing:
+		_bind_item_swing(item)
+		_change_state(State.ATTACK)
 	item_used.emit(item_slot)
 
 
@@ -218,6 +277,10 @@ func _play_animation(base: String) -> void:
 # --- Action stubs ----------------------------------------------------------
 
 func _on_interact() -> void:
-	# TODO: check for an interactable in front of the player (RayCast2D/Area2D).
-	print("interact (stub) facing ", facing_4)
+	_interact_ray.target_position = facing_4 * 20.0
+	_interact_ray.force_raycast_update()
+	if _interact_ray.is_colliding():
+		var hit: Object = _interact_ray.get_collider()
+		if hit != null and hit.has_method("interact"):
+			hit.interact(self)
 	interacted.emit(facing_4)

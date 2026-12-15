@@ -26,6 +26,9 @@ PALETTE = {
     "W": (248, 248, 248, 255),   # white
     "E": (32, 32, 72, 255),      # eye
     "Y": (216, 176, 48, 255),    # belt gold
+    "N": (176, 176, 184, 255),   # metal
+    "n": (232, 232, 240, 255),   # metal highlight
+    "D": (48, 32, 24, 255),      # chest interior
     "R": (200, 48, 88, 255),     # slime body
     "r": (128, 24, 56, 255),     # slime shade
     "h": (248, 152, 184, 255),   # slime highlight
@@ -42,86 +45,126 @@ def from_rows(rows):
     return img
 
 
-def shifted(img, dx, dy):
-    out = Image.new("RGBA", img.size, (0, 0, 0, 0))
-    out.paste(img, (dx, dy))
-    return out
+# --- Player (squat rust-coated scout, 24x24) -------------------------------
+# Drawn with shapes, not the old 16x16 row font. Attack frames include the
+# weapon. The up-swing sits in the empty pixels above the head, so it stays
+# visible without relying on draw order.
+
+PW, PH = 24, 24
+INK = (32, 20, 28, 255)
+SKIN = (255, 214, 176, 255)
+HAIR = (48, 32, 40, 255)
+COAT = (196, 72, 56, 255)
+COAT_SHADE = (132, 40, 40, 255)
+BELT = (232, 184, 72, 255)
+PANTS = (52, 58, 104, 255)
+BOOT = (72, 48, 36, 255)
+BLADE = (248, 252, 255, 255)
+EDGE = (255, 220, 96, 255)
+WOOD = (148, 88, 48, 255)
+METAL = (176, 186, 204, 255)
 
 
-# --- Player (Link-like hero) ------------------------------------------------
+def _box(d, x0, y0, x1, y1, fill):
+    d.rectangle([x0, y0, x1, y1], fill=fill)
 
-BODY_DOWN = [
-    "......KKKK......",
-    ".....KGGGGK.....",
-    "....KGGGGGGK....",
-    "...KGGGGGGGgK...",
-    "...KHHHHHHHHK...",
-    "..KHSSSSSSSSHK..",
-    "..KSSESSSSESSK..",
-    "..KSSESSSSESSK..",
-    "...KSSSssSSSK...",
-    "..KGGKSSSSKGGK..",
-    ".KSGGGGGGGGGGSK.",
-    ".KSKgYYYYYYgKSK.",
-    "..K.KGGGGGGK.K..",
-    "....KGGggGGK....",
-]
-BODY_UP = [
-    "......KKKK......",
-    ".....KGGGGK.....",
-    "....KGGGGGGK....",
-    "...KgGGGGGGGK...",
-    "...KHHHHHHHHK...",
-    "..KHHHHHHHHHHK..",
-    "..KHHHHHHHHHHK..",
-    "..KHHHHHHHHHHK..",
-    "...KHHgggHHHK...",
-    "..KGGKggGGKGGK..",
-    ".KSGGGGGGGGGGSK.",
-    ".KSKgYYYYYYgKSK.",
-    "..K.KGGGGGGK.K..",
-    "....KGGggGGK....",
-]
-LEGS_FRONT = [
-    ["....KBBKKBBK....", "....KKK..KKK...."],  # standing
-    ["....KBBKKKK.....", "....KKK........."],  # step
-]
-BODY_RIGHT = [
-    ".....KKKK.......",
-    "....KGGGGK......",
-    "...KGGGGGGK.....",
-    "..KgGGGGGGGK....",
-    "..KgHHHHHHHK....",
-    "..KHHHSSSSSK....",
-    "..KHHSSSSESK....",
-    "..KHHSSSSESKK...",
-    "...KHSSSsSSSK...",
-    "....KGGSSSKK....",
-    "...KGGGGGSK.....",
-    "...KgYYYYSK.....",
-    "...KGGGGGK......",
-    "...KGGggGK......",
-]
-LEGS_SIDE = [
-    ["...KBBKBBK......", "...KKK.KKK......"],
-    ["..KBBK.KBBK.....", "..KKK...KKK....."],
-]
+
+def _panel(d, x0, y0, x1, y1, fill):
+    d.rectangle([x0, y0, x1, y1], fill=INK)
+    if x1 > x0 + 1 and y1 > y0 + 1:
+        d.rectangle([x0 + 1, y0 + 1, x1 - 1, y1 - 1], fill=fill)
+
+
+def _sword(d, x0, y0, x1, y1):
+    _panel(d, x0, y0, x1, y1, BLADE)
+    if y1 - y0 > x1 - x0:
+        mid = (x0 + x1) // 2
+        d.line([(mid, y0 + 1), (mid, y1 - 1)], fill=EDGE)
+    else:
+        mid = (y0 + y1) // 2
+        d.line([(x0 + 1, mid), (x1 - 1, mid)], fill=EDGE)
+
+
+def _hammer(d, hx0, hy0, hx1, hy1, handle):
+    x0, y0, x1, y1 = handle
+    _panel(d, x0, y0, x1, y1, WOOD)
+    _panel(d, hx0, hy0, hx1, hy1, METAL)
+
+
+def _legs(d, y, step, x0, x1):
+    gap = 2
+    w = (x1 - x0 - gap) // 2
+    lx1 = x0 + w
+    rx0 = lx1 + gap
+    if step:
+        _panel(d, x0, y, lx1, y + 3, PANTS)
+        _box(d, x0, y + 3, lx1, y + 4, BOOT)
+        _panel(d, rx0, y + 1, x1, y + 4, PANTS)
+        _box(d, rx0, y + 4, x1, y + 5, BOOT)
+    else:
+        _panel(d, x0, y, lx1, y + 4, PANTS)
+        _box(d, x0, y + 3, lx1, y + 4, BOOT)
+        _panel(d, rx0, y, x1, y + 4, PANTS)
+        _box(d, rx0, y + 3, x1, y + 4, BOOT)
+
+
+def _paint_front(d, y, pose, back):
+    _panel(d, 8, y, 15, y + 8, SKIN)
+    _box(d, 9, y + 1, 14, y + 3, HAIR)
+    if not back:
+        _box(d, 10, y + 5, 11, y + 6, INK)
+        _box(d, 13, y + 5, 14, y + 6, INK)
+    else:
+        _box(d, 9, y + 1, 14, y + 6, HAIR)
+    _panel(d, 6, y + 7, 17, y + 13, COAT)
+    _box(d, 7, y + 8, 8, y + 12, COAT_SHADE)
+    _box(d, 7, y + 11, 16, y + 12, BELT)
+    _legs(d, y + 12, pose == "walk", 7, 16)
+    if pose == "attack":
+        if back:
+            # Overhead blade, entirely above the hair.
+            _sword(d, 9, 0, 14, y + 1)
+            _box(d, 8, y, 15, y + 2, BELT)
+        else:
+            _sword(d, 17, y + 4, 22, y + 15)
+            _box(d, 16, y + 12, 22, y + 14, BELT)
+    elif pose == "hammer":
+        if back:
+            _hammer(d, 3, 0, 20, 4, (10, 3, 13, y + 2))
+        else:
+            _hammer(d, 15, y + 12, 23, 23, (18, y + 6, 21, y + 14))
+
+
+def _paint_side(d, y, pose):
+    _panel(d, 6, y, 13, y + 8, SKIN)
+    _box(d, 7, y + 1, 12, y + 3, HAIR)
+    _box(d, 11, y + 5, 12, y + 6, INK)
+    _panel(d, 5, y + 7, 14, y + 13, COAT)
+    _box(d, 6, y + 11, 13, y + 12, BELT)
+    _legs(d, y + 12, pose == "walk", 6, 13)
+    if pose == "attack":
+        _sword(d, 13, y + 6, 23, y + 10)
+        _box(d, 12, y + 8, 15, y + 10, BELT)
+    elif pose == "hammer":
+        _hammer(d, 18, y + 4, 23, y + 12, (13, y + 7, 19, y + 10))
+
+
+def paint_hero(facing, pose):
+    img = Image.new("RGBA", (PW, PH), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    y = 7 if pose == "walk" else 8
+    if facing == "right":
+        _paint_side(d, y, pose)
+    else:
+        _paint_front(d, y, pose, facing == "up")
+    return img
 
 
 def hero_frames():
-    """Returns {dir: [idle, walk, attack]} 16x16 images."""
+    """Returns {dir: [idle, walk, attack, hammer]} 24x24 images."""
     frames = {}
-    for name, body, legs in (
-        ("down", BODY_DOWN, LEGS_FRONT),
-        ("up", BODY_UP, LEGS_FRONT),
-        ("right", BODY_RIGHT, LEGS_SIDE),
-    ):
-        idle = from_rows(body + legs[0])
-        # Walk frame: body bobs down a pixel and the legs swap.
-        walk = from_rows(["." * T] + body[:-1] + legs[1])
-        frames[name] = [idle, walk]
-    for name, (dx, dy) in (("down", (0, 1)), ("up", (0, -1)), ("right", (1, 0))):
-        frames[name].append(shifted(frames[name][0], dx, dy))  # lunge for attack
+    for facing in ("down", "up", "right"):
+        frames[facing] = [paint_hero(facing, pose) for pose in ("idle", "walk", "attack", "hammer")]
     frames["left"] = [f.transpose(Image.FLIP_LEFT_RIGHT) for f in frames["right"]]
     return frames
 
@@ -200,6 +243,73 @@ def slash_frames():
     return frames
 
 
+def hammer_frames():
+    """Overhead smash, facing right. Steeper arc than the sword slash."""
+    import math
+    frames = []
+    pivot = (2.0, 12.0)
+    # Raised, mid-smash, and the impact. Not the sword's flat cut.
+    for end_deg in (-110, -35, 15):
+        img = Image.new("RGBA", (SLASH, SLASH), (0, 0, 0, 0))
+        d = ImageDraw.Draw(img)
+        a = math.radians(end_deg)
+        direction = (math.cos(a), math.sin(a))
+        perp = (-math.sin(a), math.cos(a))
+
+        def at(dist, side=0.0):
+            return (
+                pivot[0] + direction[0] * dist + perp[0] * side,
+                pivot[1] + direction[1] * dist + perp[1] * side,
+            )
+
+        d.line([at(3), at(11)], fill=(104, 64, 32, 255), width=3)
+        d.line([at(12, 5), at(12, -5)], fill=(176, 176, 184, 255), width=4)
+        d.line([at(12, 4), at(12, -4)], fill=(232, 232, 240, 255), width=1)
+        if end_deg == 15:
+            tip = at(16)
+            d.ellipse([tip[0] - 2, tip[1] - 2, tip[0] + 2, tip[1] + 2], fill=(255, 220, 96, 230))
+        frames.append(img)
+    return frames
+
+
+CHEST_CLOSED = [
+    "................",
+    "................",
+    "................",
+    ".....KKKKKK.....",
+    "....KYYYYYYK....",
+    "....KYYYYYYK....",
+    "....KKKKKKKK....",
+    "...KBBBBBBBBK...",
+    "...KBBNBBBNBK...",
+    "...KBBBBBBBBK...",
+    "...KBBNBBBNBK...",
+    "...KBBBBBBBBK...",
+    "...KKKKKKKKKK...",
+    "................",
+    "................",
+    "................",
+]
+CHEST_OPEN = [
+    "................",
+    "....KKKKKKKK....",
+    "...KYYYYYYYYK...",
+    "...KKKKKKKKKK...",
+    "................",
+    "...KKKKKKKKKK...",
+    "...KDDDDDDDDK...",
+    "...KDDBBBBDDK...",
+    "...KBBBBBBBBK...",
+    "...KBBNBBBNBK...",
+    "...KBBBBBBBBK...",
+    "...KKKKKKKKKK...",
+    "................",
+    "................",
+    "................",
+    "................",
+]
+
+
 # --- Arena tiles ------------------------------------------------------------
 
 def grass_tile():
@@ -256,15 +366,16 @@ def sheet(frames):
     return img
 
 
-def write_sprite_frames(path, png_res_path, animations):
+def write_sprite_frames(path, png_res_path, animations, frame_size=None):
     """animations: list of (name, [frame_index...], speed, loop). Frames are columns in a 1-row sheet."""
+    fw, fh = frame_size or (T, T)
     used = sorted({i for _, idx, _, _ in animations for i in idx})
     lines = ['[gd_resource type="SpriteFrames" load_steps=%d format=3]' % (len(used) + 2), ""]
     lines += ['[ext_resource type="Texture2D" path="%s" id="1_sheet"]' % png_res_path, ""]
     for i in used:
         lines += ['[sub_resource type="AtlasTexture" id="AtlasTexture_%d"]' % i,
                   'atlas = ExtResource("1_sheet")',
-                  "region = Rect2(%d, 0, %d, %d)" % (i * T, T, T), ""]
+                  "region = Rect2(%d, 0, %d, %d)" % (i * fw, fw, fh), ""]
     anims = []
     for name, idx, speed, loop in animations:
         frames = ", ".join('{\n"duration": 1.0,\n"texture": SubResource("AtlasTexture_%d")\n}' % i for i in idx)
@@ -279,19 +390,26 @@ def main():
     os.makedirs(ART, exist_ok=True)
     hero = hero_frames()
     order = ["down", "up", "left", "right"]
-    # player.png: one row, per direction [idle, walk, attack] -> 12 columns.
+    # player.png: one row, per direction [idle, walk, attack, hammer], each frame 24x24.
     sheet([f for d in order for f in hero[d]]).save(os.path.join(ART, "player.png"))
     anims = []
     for di, d in enumerate(order):
-        c = di * 3
+        c = di * 4
         anims += [("idle_" + d, [c], 5, True), ("walk_" + d, [c, c + 1], 6, True),
-                  ("attack_" + d, [c + 2], 5, False)]
-    write_sprite_frames(os.path.join(ART, "player_frames.tres"), "res://art/player.png", anims)
+                  ("attack_" + d, [c + 2], 5, False), ("hammer_" + d, [c + 3], 5, False)]
+    write_sprite_frames(
+        os.path.join(ART, "player_frames.tres"),
+        "res://art/player.png",
+        anims,
+        (PW, PH),
+    )
 
     sheet([from_rows(SLIME), from_rows(SLIME_SQUISH)]).save(os.path.join(ART, "slime.png"))
     write_sprite_frames(os.path.join(ART, "slime_frames.tres"), "res://art/slime.png", [("idle", [0, 1], 3, True)])
 
     sheet(slash_frames()).save(os.path.join(ART, "sword_slash.png"))
+    sheet(hammer_frames()).save(os.path.join(ART, "hammer_swing.png"))
+    sheet([from_rows(CHEST_CLOSED), from_rows(CHEST_OPEN)]).save(os.path.join(ART, "chest.png"))
     grass_tile().save(os.path.join(ART, "grass.png"))
     brick_tile().save(os.path.join(ART, "wall_brick.png"))
     block_tile().save(os.path.join(ART, "stone_block.png"))

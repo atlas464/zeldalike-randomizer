@@ -16,7 +16,7 @@ Every key item is defined as data in a single table (Resource, JSON, or Godot Re
 
 | Item | What it enables | Starting dungeon (fixed run) | Dependency notes |
 | --- | --- | --- | --- |
-| _EXAMPLE: Example Item_ | _TODO: what it unlocks_ | _TODO: dungeon number from Fixed Playthrough_ | _TODO: what must be true before it is useful; what it retroactively unlocks earlier_ |
+| Hammer | A melee swing from the item slot, same combat pattern as the sword | Test arena chest (no dungeon yet) | No prerequisites. Does not unlock a dungeon yet. |
 
 TODO: Fill in one row per key item once the item list is decided.
 

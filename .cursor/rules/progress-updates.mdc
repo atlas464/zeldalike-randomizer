@@ -1,0 +1,22 @@
+---
+description: Progress updates on the voice call and during project work are percentage-only, about once every 90 seconds
+alwaysApply: true
+---
+
+# Progress updates
+
+On this project's voice call and during future work, progress updates follow this rule:
+
+- Say only how complete the task is, as a percentage.
+- Send an update about once every 90 seconds, not more often.
+- Do not narrate the steps in between. No play-by-play of files, commands, or what is happening right now.
+
+A finished task still gets its actual result. This rule covers progress updates only.
+
+```
+# Bad
+Looking through the sword code, then I'll generate a wav and wire the player.
+
+# Good
+About 40% done.
+```

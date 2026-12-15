@@ -1,8 +1,10 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="Script" path="res://player.gd" id="1_player"]
 [ext_resource type="SpriteFrames" path="res://art/player_frames.tres" id="2_frames"]
 [ext_resource type="Texture2D" path="res://art/sword_slash.png" id="3_slash"]
+[ext_resource type="AudioStream" path="res://audio/sword_swing.wav" id="4_swing"]
+[ext_resource type="Texture2D" path="res://art/hammer_swing.png" id="5_hammer"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_feet"]
 size = Vector2(10, 6)
@@ -21,6 +23,7 @@ position = Vector2(0, 5)
 shape = SubResource("RectangleShape2D_feet")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+offset = Vector2(0, -4)
 sprite_frames = ExtResource("2_frames")
 animation = &"idle_down"
 
@@ -41,3 +44,29 @@ monitorable = false
 position = Vector2(11, 0)
 shape = SubResource("RectangleShape2D_sword")
 disabled = true
+
+[node name="Hammer" type="Node2D" parent="."]
+visible = false
+
+[node name="Swing" type="Sprite2D" parent="Hammer"]
+position = Vector2(14, 0)
+texture = ExtResource("5_hammer")
+hframes = 3
+
+[node name="Hitbox" type="Area2D" parent="Hammer"]
+collision_layer = 8
+collision_mask = 16
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hammer/Hitbox"]
+position = Vector2(11, 0)
+shape = SubResource("RectangleShape2D_sword")
+disabled = true
+
+[node name="InteractRay" type="RayCast2D" parent="."]
+target_position = Vector2(0, 20)
+collision_mask = 1
+
+[node name="SwingSfx" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_swing")
+volume_db = -3.0

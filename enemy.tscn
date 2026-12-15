@@ -1,8 +1,9 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://enemy.gd" id="1_enemy"]
 [ext_resource type="SpriteFrames" path="res://art/slime_frames.tres" id="2_frames"]
 [ext_resource type="Script" path="res://health_pips.gd" id="3_pips"]
+[ext_resource type="AudioStream" path="res://audio/enemy_hit.wav" id="4_hit"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
 size = Vector2(12, 6)
@@ -36,3 +37,6 @@ shape = SubResource("RectangleShape2D_hurt")
 [node name="HealthPips" type="Node2D" parent="."]
 position = Vector2(0, -9)
 script = ExtResource("3_pips")
+
+[node name="HitSfx" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_hit")

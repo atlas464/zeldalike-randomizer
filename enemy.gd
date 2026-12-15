@@ -23,6 +23,7 @@ var _flash_tween: Tween
 @onready var _pips: HealthPips = $HealthPips
 @onready var _body_shape: CollisionShape2D = $CollisionShape2D
 @onready var _hurtbox_shape: CollisionShape2D = $Hurtbox/CollisionShape2D
+@onready var _hit_sfx: AudioStreamPlayer = $HitSfx
 
 
 func _ready() -> void:
@@ -43,6 +44,7 @@ func _physics_process(delta: float) -> void:
 func take_damage(amount: int, from_dir: Vector2 = Vector2.ZERO) -> void:
 	if is_dead or amount <= 0:
 		return
+	_play_hit_sfx()
 	health = maxi(health - amount, 0)
 	_pips.value = health
 	health_changed.emit(health, max_health)
@@ -51,6 +53,13 @@ func take_damage(amount: int, from_dir: Vector2 = Vector2.ZERO) -> void:
 		return
 	velocity = from_dir.normalized() * knockback_speed
 	_hit_flash()
+
+
+func _play_hit_sfx() -> void:
+	if _hit_sfx.stream == null:
+		return
+	_hit_sfx.pitch_scale = randf_range(0.94, 1.08)
+	_hit_sfx.play()
 
 
 func _hit_flash() -> void:
