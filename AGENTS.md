@@ -45,6 +45,13 @@ Batch related changes into fewer, larger commits, ideally one commit per task or
 Message format: `type: short description`  
 Examples: `feat: add player 8-direction controller`, `fix: door gate checks item table`, `docs: update AGENTS.md`
 
+## Naming Conventions
+
+- Audio files use a category prefix plus a functional name: `sfx_` for sound effects, `music_` for music tracks (e.g. `sfx_swing_light.ogg`, `music_dungeon_01.ogg`).
+- No trademarked or franchise names in any filename.
+- Describe mood or function instead of referencing source material or inspiration.
+- Use version numbers (`_01`, `_02`) only for genuine variants of the same asset.
+
 ## Open Decisions
 
 - Seed validity: strict logic (guaranteed completable) vs allow unwinnable seeds.
