@@ -5,7 +5,7 @@ extends CharacterBody2D
 ## States: IDLE, WALK and ATTACK. Movement is read from the Input Map actions
 ## move_up / move_down / move_left / move_right (see project.godot).
 ## "attack" swings the sword, "use_item" uses whatever is in the item slot,
-## and "interact" uses whatever is in front of the player (a chest, for now).
+## and "interact" uses whatever is close to the player (a chest, for now).
 
 ## Emitted when the "interact" action is pressed. Hook up doors, signs, etc. later.
 signal interacted(facing: Vector2)
@@ -40,6 +40,24 @@ var facing: Vector2 = Vector2.DOWN
 var facing_4: Vector2 = Vector2.DOWN
 
 var _attack_time_left: float = 0.0
+## Latched from _unhandled_input so a short E or Space tap is not missed between physics ticks.
+var _interact_pressed: bool = false
+## How close the hero must be to open a chest, from any side.
+const INTERACT_REACH: float = 28.0
+const SWING_LIGHT := preload("res://assets/audio/sfx/sfx_swing_light.ogg")
+const SWING_HEAVY := preload("res://assets/audio/sfx/sfx_swing_heavy.ogg")
+const USE_ITEM_SFX := preload("res://assets/audio/sfx/sfx_use_item.ogg")
+const STEP_GRASS: Array[AudioStream] = [
+	preload("res://assets/audio/sfx/sfx_footstep_grass_01.ogg"),
+	preload("res://assets/audio/sfx/sfx_footstep_grass_02.ogg"),
+]
+const STEP_STONE: Array[AudioStream] = [
+	preload("res://assets/audio/sfx/sfx_footstep_stone_01.ogg"),
+	preload("res://assets/audio/sfx/sfx_footstep_stone_02.ogg"),
+]
+var _step_wait: float = 0.0
+var _step_index: int = 0
+var _step_sfx: AudioStreamPlayer
 ## Instance ids already hit during the current swing, so each target is hit once per swing.
 var _swing_hits: Dictionary = {}
 ## The swing in progress. Sword and melee items share this; only the bound data changes.
@@ -61,11 +79,13 @@ var _swing_shape: CollisionShape2D
 @onready var _hammer_sprite: Sprite2D = $Hammer/Swing
 @onready var _hammer_hitbox: Area2D = $Hammer/Hitbox
 @onready var _hammer_shape: CollisionShape2D = $Hammer/Hitbox/CollisionShape2D
-@onready var _interact_ray: RayCast2D = $InteractRay
 @onready var _swing_sfx: AudioStreamPlayer = $SwingSfx
 
 
 func _ready() -> void:
+	_step_sfx = AudioStreamPlayer.new()
+	_step_sfx.volume_db = -8.0
+	add_child(_step_sfx)
 	_sword.visible = false
 	_hammer.visible = false
 	_hitbox_shape.disabled = true
@@ -95,14 +115,20 @@ func _physics_process(delta: float) -> void:
 	match state:
 		State.IDLE:
 			velocity = Vector2.ZERO
+			_step_wait = 0.0
 			_play_animation("idle")
 		State.WALK:
 			velocity = input_dir * walk_speed  # get_vector already limits length to 1.0
 			_play_animation("walk")  # refresh in case facing changed mid-walk
+			_step_wait -= delta
+			if _step_wait <= 0.0:
+				_step_wait = 0.32
+				_play_footstep()
 
 	move_and_slide()
 
-	if Input.is_action_just_pressed("interact"):
+	if _interact_pressed:
+		_interact_pressed = false
 		_on_interact()
 	if Input.is_action_just_pressed("attack"):
 		attack()
@@ -184,11 +210,20 @@ func _start_swing() -> void:
 
 
 func _play_swing_sfx() -> void:
-	if _swing_sfx.stream == null:
-		return
+	_swing_sfx.stream = SWING_LIGHT if _swing_is_sword else SWING_HEAVY
 	# Slight pitch variation so repeated swings are not identical.
 	_swing_sfx.pitch_scale = randf_range(0.96, 1.05)
 	_swing_sfx.play()
+
+
+func _play_footstep() -> void:
+	var scene := get_tree().current_scene
+	var on_grass := scene != null and scene.scene_file_path.ends_with("overworld.tscn")
+	var bank: Array[AudioStream] = STEP_GRASS if on_grass else STEP_STONE
+	_step_sfx.stream = bank[_step_index]
+	_step_index = (_step_index + 1) % bank.size()
+	_step_sfx.pitch_scale = randf_range(0.94, 1.06)
+	_step_sfx.play()
 
 
 func _end_swing() -> void:
@@ -221,7 +256,8 @@ func _apply_swing_hits() -> void:
 		if _swing_hits.has(id):
 			continue
 		_swing_hits[id] = true
-		target.take_damage(_swing_damage, facing_4)
+		var source: ItemData = null if _swing_is_sword else item_slot as ItemData
+		target.take_damage(_swing_damage, facing_4, source)
 		if _swing_is_sword:
 			sword_hit.emit(target, _swing_damage)
 
@@ -237,6 +273,8 @@ func use_item() -> void:
 	if item != null and item.melee_swing:
 		_bind_item_swing(item)
 		_change_state(State.ATTACK)
+	else:
+		Game.play_sfx(USE_ITEM_SFX)
 	item_used.emit(item_slot)
 
 
@@ -276,11 +314,40 @@ func _play_animation(base: String) -> void:
 
 # --- Action stubs ----------------------------------------------------------
 
+## Places the hero on a doorway arrival and faces them into the room.
+func arrive(at: Vector2, face: Vector2) -> void:
+	position = at
+	if face != Vector2.ZERO:
+		facing = face
+		facing_4 = face
+	_play_animation("idle")
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("interact") and not event.is_echo():
+		_interact_pressed = true
+
+
 func _on_interact() -> void:
-	_interact_ray.target_position = facing_4 * 20.0
-	_interact_ray.force_raycast_update()
-	if _interact_ray.is_colliding():
-		var hit: Object = _interact_ray.get_collider()
-		if hit != null and hit.has_method("interact"):
-			hit.interact(self)
+	var space := get_world_2d().direct_space_state
+	var circle := CircleShape2D.new()
+	circle.radius = INTERACT_REACH
+	var query := PhysicsShapeQueryParameters2D.new()
+	query.shape = circle
+	query.transform = global_transform
+	query.collision_mask = 1
+	query.collide_with_bodies = true
+	query.collide_with_areas = false
+	var best: Object = null
+	var best_dist := INF
+	for hit in space.intersect_shape(query, 16):
+		var body: Object = hit.get("collider")
+		if body == null or body == self or not body.has_method("interact"):
+			continue
+		var dist := global_position.distance_to((body as Node2D).global_position)
+		if dist < best_dist:
+			best = body
+			best_dist = dist
+	if best != null:
+		best.interact(self)
 	interacted.emit(facing_4)

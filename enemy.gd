@@ -17,6 +17,8 @@ signal died
 var health: int = 0
 var is_dead: bool = false
 
+const DEATH_SFX := preload("res://assets/audio/sfx/sfx_enemy_death.ogg")
+
 var _flash_tween: Tween
 
 @onready var _sprite: AnimatedSprite2D = $AnimatedSprite2D
@@ -27,6 +29,14 @@ var _flash_tween: Tween
 
 
 func _ready() -> void:
+	if Game.is_defeated(self):
+		is_dead = true
+		visible = false
+		set_physics_process(false)
+		_body_shape.disabled = true
+		_hurtbox_shape.disabled = true
+		queue_free()
+		return
 	health = max_health
 	_pips.max_value = max_health
 	_pips.value = health
@@ -39,18 +49,18 @@ func _physics_process(delta: float) -> void:
 		move_and_slide()
 
 
-## Called by the player's sword (or anything else that deals damage).
-## from_dir is the direction the hit came from, used for knockback.
-func take_damage(amount: int, from_dir: Vector2 = Vector2.ZERO) -> void:
+## Called by the player's sword (source is null) or a melee item (source is that
+## item-table entry). from_dir is the direction the hit came from, used for knockback.
+func take_damage(amount: int, from_dir: Vector2 = Vector2.ZERO, _source: ItemData = null) -> void:
 	if is_dead or amount <= 0:
 		return
-	_play_hit_sfx()
 	health = maxi(health - amount, 0)
 	_pips.value = health
 	health_changed.emit(health, max_health)
 	if health == 0:
 		_die()
 		return
+	_play_hit_sfx()
 	velocity = from_dir.normalized() * knockback_speed
 	_hit_flash()
 
@@ -72,6 +82,8 @@ func _hit_flash() -> void:
 
 func _die() -> void:
 	is_dead = true
+	Game.mark_defeated(self)
+	Game.play_sfx(DEATH_SFX)
 	velocity = Vector2.ZERO
 	_body_shape.set_deferred("disabled", true)
 	_hurtbox_shape.set_deferred("disabled", true)

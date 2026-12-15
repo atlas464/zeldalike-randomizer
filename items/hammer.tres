@@ -6,9 +6,9 @@
 [resource]
 script = ExtResource("1_item")
 item_name = "Hammer"
-unlocks = "A melee swing from the item slot, same combat pattern as the sword."
-starting_location = "Test arena chest"
-dependency_notes = "No prerequisites. Does not unlock a dungeon yet."
+unlocks = "Opens the sealed dungeon door, smashes the boss-key switch, and damages the boss. Also a melee swing."
+starting_location = "Dungeon chest room"
+dependency_notes = "Found before the sealed door. The sword cannot smash the switch or harm the boss."
 melee_swing = true
 melee_damage = 1
 swing_duration = 0.28

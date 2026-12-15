@@ -2,13 +2,13 @@ See [AGENTS.md](AGENTS.md) for project rules and [DESIGN.md](DESIGN.md) for the 
 
 # zeldalike
 
-A Godot 4 scaffold for a top-down, 2D action-adventure game. It is a **combat sandbox**: a Link-like hero you can walk around a test arena, swing a sword, open a chest, and use the hammer inside it on one slime enemy. There are no dungeons or UI yet. The art is generated placeholder pixel art (see `tools/gen_sprites.py`).
+A Godot 4 scaffold for a top-down, 2D action-adventure game. Play starts on an overworld. A castle door leads into a six-room dungeon: find the hammer, open the sealed door, smash the switch for the boss key, and fight a boss that only the hammer can hurt. `main.tscn` is still the old combat sandbox. The art is generated placeholder pixel art (see `tools/gen_sprites.py`).
 
 ## Open and run
 
 1. Install [Godot 4.6+](https://godotengine.org/download) (standard build, not .NET).
 2. Open Godot, click **Import**, and select `project.godot` in this folder.
-3. Press **F5** (Play). `main.tscn` is the main scene. You can walk around immediately.
+3. Press **F5** (Play). `overworld.tscn` is the main scene. Walk up into the castle to enter the dungeon.
 
 The project is set up for pixel art: a 320x180 viewport, shown in a 1280x720 window with integer scaling, and nearest-neighbor texture filtering.
 
@@ -33,7 +33,8 @@ Keyboard bindings use physical keycodes, so they follow key position on non-QWER
 - `project.godot`: project settings, display and stretch setup, Input Map.
 - `player.gd`: player controller (`CharacterBody2D`).
 - `player.tscn`: player scene.
-- `main.tscn`: test arena (the main scene), with one enemy and one chest.
+- `overworld.tscn`: the starting scene. `main.tscn` is the old combat sandbox.
+- `rooms/`: the six dungeon rooms.
 - `item_data.gd` / `items/hammer.tres`: the item data table. The hammer is the first entry.
 - `chest.gd` / `chest.tscn`: a chest that gives its item to the player's item slot.
 - `enemy.gd` / `enemy.tscn`: slime test enemy with 3 health.

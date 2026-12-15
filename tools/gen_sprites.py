@@ -386,6 +386,134 @@ def write_sprite_frames(path, png_res_path, animations, frame_size=None):
         fh.write("\n".join(lines))
 
 
+def _critter_sheet(painter):
+    return sheet([painter(0), painter(1)])
+
+
+def beetle_frames():
+    def one(step):
+        img = Image.new("RGBA", (T, T), (0, 0, 0, 0))
+        d = ImageDraw.Draw(img)
+        ink, shell, belly, eye = (24, 28, 16, 255), (96, 128, 40, 255), (48, 64, 24, 255), (232, 224, 96, 255)
+        d.ellipse([2, 4, 13, 13], fill=ink)
+        d.ellipse([3, 5, 12, 12], fill=shell)
+        d.rectangle([5, 7, 10, 11], fill=belly)
+        d.point((6, 7), fill=eye)
+        d.point((9, 7), fill=eye)
+        leg_y = 13 if step else 14
+        d.line([(3, 10), (1, leg_y)], fill=ink)
+        d.line([(12, 10), (14, leg_y)], fill=ink)
+        d.line([(4, 12), (2, leg_y)], fill=ink)
+        d.line([(11, 12), (13, leg_y)], fill=ink)
+        return img
+    return _critter_sheet(one)
+
+
+def bat_frames():
+    def one(flap):
+        img = Image.new("RGBA", (T, T), (0, 0, 0, 0))
+        d = ImageDraw.Draw(img)
+        ink, wing, body, eye = (28, 16, 40, 255), (120, 72, 168, 255), (64, 32, 88, 255), (255, 220, 96, 255)
+        wy = 6 if flap else 3
+        d.polygon([(8, 8), (1, wy), (4, 9), (8, 7)], fill=wing)
+        d.polygon([(8, 8), (14, wy), (11, 9), (8, 7)], fill=wing)
+        d.ellipse([5, 6, 11, 13], fill=ink)
+        d.ellipse([6, 7, 10, 12], fill=body)
+        d.point((7, 8), fill=eye)
+        d.point((9, 8), fill=eye)
+        return img
+    return _critter_sheet(one)
+
+
+def boss_frames():
+    def one(bite):
+        img = Image.new("RGBA", (32, 32), (0, 0, 0, 0))
+        d = ImageDraw.Draw(img)
+        ink = (20, 16, 28, 255)
+        iron = (88, 92, 112, 255)
+        cape = (92, 28, 64, 255)
+        horn = (200, 184, 120, 255)
+        eye = (255, 64, 48, 255)
+        d.polygon([(6, 14), (2, 28), (12, 26)], fill=cape)
+        d.polygon([(26, 14), (30, 28), (20, 26)], fill=cape)
+        d.rectangle([8, 12, 24, 28], fill=ink)
+        d.rectangle([9, 13, 23, 27], fill=iron)
+        d.polygon([(10, 12), (8, 4), (14, 10)], fill=horn)
+        d.polygon([(22, 12), (24, 4), (18, 10)], fill=horn)
+        d.rectangle([11, 8, 21, 16], fill=ink)
+        d.rectangle([12, 9, 20, 15], fill=(140, 144, 160, 255))
+        d.point((14, 12), fill=eye)
+        d.point((18, 12), fill=eye)
+        mouth_h = 4 if bite else 2
+        d.rectangle([13, 18, 19, 18 + mouth_h], fill=(32, 8, 16, 255))
+        return img
+    return sheet([one(0), one(1)])
+
+
+def door_sheet():
+    def one(opened):
+        img = Image.new("RGBA", (32, 16), (0, 0, 0, 0))
+        d = ImageDraw.Draw(img)
+        d.rectangle([0, 0, 31, 15], fill=(36, 32, 44, 255))
+        d.rectangle([3, 0, 28, 15], fill=(104, 100, 120, 255))
+        if opened:
+            d.rectangle([7, 2, 24, 15], fill=(10, 8, 16, 255))
+        else:
+            d.rectangle([7, 2, 24, 15], fill=(64, 42, 32, 255))
+            for x in range(9, 24, 4):
+                d.line([(x, 2), (x, 15)], fill=(212, 176, 72, 255))
+        return img
+    return sheet([one(False), one(True)])
+
+
+def switch_sheet():
+    def one(pressed):
+        img = Image.new("RGBA", (T, T), (0, 0, 0, 0))
+        d = ImageDraw.Draw(img)
+        d.rectangle([1, 6, 14, 14], fill=(48, 44, 56, 255))
+        top = 8 if pressed else 4
+        d.rectangle([3, top, 12, 12], fill=(168, 72, 64, 255) if not pressed else (96, 40, 40, 255))
+        d.rectangle([5, top + 1, 10, top + 3], fill=(232, 180, 96, 255))
+        return img
+    return sheet([one(False), one(True)])
+
+
+def boss_key_sprite():
+    img = Image.new("RGBA", (T, T), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    d.ellipse([2, 2, 9, 9], outline=(96, 64, 16, 255), width=2)
+    d.rectangle([8, 5, 14, 7], fill=(232, 184, 64, 255))
+    d.rectangle([12, 7, 14, 10], fill=(232, 184, 64, 255))
+    d.rectangle([10, 9, 12, 11], fill=(232, 184, 64, 255))
+    return img
+
+
+def castle_sprite():
+    img = Image.new("RGBA", (48, 48), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    stone, dark, door, banner = (120, 116, 132, 255), (48, 44, 56, 255), (12, 10, 18, 255), (168, 40, 48, 255)
+    d.rectangle([4, 16, 43, 46], fill=dark)
+    d.rectangle([6, 18, 41, 44], fill=stone)
+    d.rectangle([4, 10, 14, 20], fill=stone)
+    d.rectangle([34, 10, 44, 20], fill=stone)
+    d.polygon([(9, 10), (9, 4), (13, 8)], fill=banner)
+    d.polygon([(39, 10), (39, 4), (43, 8)], fill=banner)
+    d.rectangle([18, 26, 30, 46], fill=door)
+    d.rectangle([16, 24, 32, 28], fill=dark)
+    return img
+
+
+def dungeon_floor():
+    rng = random.Random(7)
+    img = Image.new("RGBA", (T, T), (52, 56, 72, 255))
+    d = ImageDraw.Draw(img)
+    d.rectangle([0, 0, 15, 15], outline=(32, 34, 48, 255))
+    d.line([(0, 0), (15, 0)], fill=(88, 92, 112, 255))
+    for _ in range(3):
+        img.putpixel((rng.randrange(T), rng.randrange(T)), (40, 42, 56, 255))
+    return img
+
+
 def main():
     os.makedirs(ART, exist_ok=True)
     hero = hero_frames()
@@ -413,6 +541,17 @@ def main():
     grass_tile().save(os.path.join(ART, "grass.png"))
     brick_tile().save(os.path.join(ART, "wall_brick.png"))
     block_tile().save(os.path.join(ART, "stone_block.png"))
+    dungeon_floor().save(os.path.join(ART, "dungeon_floor.png"))
+    castle_sprite().save(os.path.join(ART, "castle.png"))
+    boss_key_sprite().save(os.path.join(ART, "boss_key.png"))
+    door_sheet().save(os.path.join(ART, "door.png"))
+    switch_sheet().save(os.path.join(ART, "switch.png"))
+    beetle_frames().save(os.path.join(ART, "beetle.png"))
+    write_sprite_frames(os.path.join(ART, "beetle_frames.tres"), "res://art/beetle.png", [("idle", [0, 1], 4, True)])
+    bat_frames().save(os.path.join(ART, "bat.png"))
+    write_sprite_frames(os.path.join(ART, "bat_frames.tres"), "res://art/bat.png", [("idle", [0, 1], 6, True)])
+    boss_frames().save(os.path.join(ART, "boss.png"))
+    write_sprite_frames(os.path.join(ART, "boss_frames.tres"), "res://art/boss.png", [("idle", [0, 1], 3, True)], (32, 32))
     print("wrote art to", ART)
 
 
