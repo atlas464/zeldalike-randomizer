@@ -65,3 +65,7 @@ Examples: `feat: add player 8-direction controller`, `fix: door gate checks item
 - Do not re-run device-flow or token re-authentication more than once per session unless the token has actually expired.
 - Prefer completing a full task (code + tests + docs) in one commit over splitting it across several.
 - If GitHub shows a CAPTCHA or rate-limit warning, stop all pushes immediately and wait for manual review before continuing.
+
+## Pull Before Work
+
+- Before starting any new task or commit, always pull the latest changes from the remote branch you are working on (`git pull`) so your local copy is current and you avoid conflicts with other agents' work.
