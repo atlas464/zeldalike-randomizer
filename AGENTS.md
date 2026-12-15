@@ -34,6 +34,11 @@ Three branches with asymmetric rules:
 - Small internal fixes (typos, numbers, crashes already reproduced) may go feature → main with Bryce’s approval.
 - Anything touching progression, the item table, dungeon gates, or the randomizer logic must go through staging → main.
 
+### Bypass Policy
+
+- **atlas464 (Bryce, repo admin)** bypasses the pull request, approval, required status check and conversation-resolution requirements on both `main` and `staging`. This works through admin bypass (`enforce_admins` is off). GitHub did not accept an explicit per-user pull request bypass allowance on this personal repo, so admin status is the only bypass mechanism.
+- **All other collaborators, including bot accounts**, must follow the rules. Bot pull requests into `staging` need Bryce’s approval, and bots never push to `main` or `staging` directly.
+
 ## Commit Style
 
 Batch related changes into fewer, larger commits, ideally one commit per task or logical group of changes (see Commit Pacing and Humanized Activity below).  
