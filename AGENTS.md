@@ -23,16 +23,16 @@ Never hardcode “if player has bow, open this door” inside room scripts. The 
 
 ## Branch & Review Workflow
 
-Three branches with asymmetric rules:
+**Current phase: main-only.** All work happens directly on `main`.
 
+- Commit and push straight to `main` (pull first; see Pull Before Work below).
+- Feature branches and the `staging` branch are optional and unused during this phase.
+- The `require-staging-source` check workflow has been removed, so it no longer blocks merges into `main`.
+
+**TODO (later):** Once a stable first product exists, restore the full three-branch protection model:
 - **Feature branches** (`bot-*` or descriptive names): unrestricted. Bot may push freely.
 - **staging**: Pull requests required. Bryce (repo admin) may push directly. Bot pull requests require Bryce’s approval.
-- **main**: Pull requests required. Bryce’s approval required. Admin bypass enabled for Bryce only.  
-  Main only accepts merges that originate from the `staging` branch (enforced via required status check / GitHub Actions).
-
-**Rule of thumb**:
-- Small internal fixes (typos, numbers, crashes already reproduced) may go feature → main with Bryce’s approval.
-- Anything touching progression, the item table, dungeon gates, or the randomizer logic must go through staging → main.
+- **main**: Pull requests required. Bryce’s approval required. Admin bypass for Bryce only. Main only accepts merges from `staging`, enforced by the `require-staging-source` required status check (GitHub Actions workflow to be re-added).
 
 ### Bypass Policy
 
@@ -55,7 +55,7 @@ Examples: `feat: add player 8-direction controller`, `fix: door gate checks item
 - Prefer Grok models for routine scaffolding and GDScript.
 - Escalate to Claude Sonnet (via prepaid credits) for dependency-graph or seed-validator reasoning.
 - Always read this file at the start of a session.
-- Never push directly to `main` or `staging` unless you are Bryce.
+- During the main-only phase, commit directly to `main`. Once the three-branch model is restored, never push directly to `main` or `staging` unless you are Bryce.
 - When uncertain about a design decision, stop and ask rather than inventing logic.
 
 ## Commit Pacing and Humanized Activity
