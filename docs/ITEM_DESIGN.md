@@ -85,7 +85,7 @@ Movement includes Vine Whip, Tide Pearl, Leaf Glider, and Mossback Mount. Transf
 
 | Item | Dungeon | Category | What it does | Teaching | C2 hooks | Combat use | Randomizer logic |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Emberseed | Dungeon 1 | Range | Throws an arcing seed that lights braziers, burns vines and thaws ice. | An unlit brazier in view; then a vine curtain; then ice. | Burns vines and melts ice in optional rooms of other dungeons. | Burns foes. | Logic key. Teach the arc on the first throw. |
+| Emberseed | Dungeon 1 | Range | Fires a seed of flame in a straight line that lights braziers, burns vines and thaws ice. | An unlit brazier in view; then a vine curtain; then ice. | Burns vines and melts ice in optional rooms of other dungeons. | Burns foes. | Logic key. Teach the straight shot and its range on the first use. |
 | Vine Whip | Dungeon 2 | Movement | Swings from branches and posts, pulls items, and lashes enemies. | One post over a short gap; then a chain of posts. | Swings to optional ledges in other dungeons. | Mid-range lash; pulls shields away. | Logic key. Check swing arcs cannot drop the player into pits. |
 | Galeleaf Fan | Dungeon 3 | Range | Blows wind to spin wheels, clear fog, push objects, and deflect projectiles. | A wheel in view; then fog; then a light block. | Spins wheels and clears fog over optional caches. | Pushes enemies and reflects light shots. | Logic key. Wind direction should be visible. |
 | Tide Pearl | Dungeon 4 | Movement, travel | Lets the player swim and dive in deep water. | A shallow pool leading to a short underwater passage. | Dives to optional underwater rooms in other dungeons. | None. | Logic key and travel option. Every dive needs a way back (I8). |

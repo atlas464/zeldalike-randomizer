@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://item_data.gd" id="1_item"]
+[ext_resource type="Texture2D" path="res://art/currency_shard.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_item")
+item_name = "Currency Shard"
+unlocks = "Adds 1 currency."
+starting_location = "Random drop from breakable pods"
+dependency_notes = "Consumable drop. Never placed in a check."
+equippable = false
+grants_currency = 1
+icon = ExtResource("2_icon")

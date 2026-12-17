@@ -1,0 +1,28 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://c2_hook.gd" id="1_hook"]
+[ext_resource type="Texture2D" path="res://art/c2_burrow_soil.png" id="2_tex"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(14, 12)
+
+[node name="C2BurrowSoil" type="StaticBody2D"]
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("1_hook")
+flag_id = "d1_c2_burrow"
+design_note = "Soft soil patch. A later burrowing item digs through to the bonus check. Optional (C2)."
+
+[node name="Art" type="Sprite2D" parent="."]
+texture = ExtResource("2_tex")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_body")
+
+[node name="Hurtbox" type="Area2D" parent="."]
+collision_layer = 16
+collision_mask = 0
+monitoring = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+shape = SubResource("RectangleShape2D_body")

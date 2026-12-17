@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://item_data.gd" id="1_item"]
+[ext_resource type="Texture2D" path="res://art/wayfinder.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_item")
+item_name = "Wayfinder"
+unlocks = "Marks unopened chests and the boss room on the dungeon map."
+starting_location = "Dungeon 1 Wayfinder Grove (3,1), chest d1_wayfinder_wayfinder"
+dependency_notes = "Never required for logic."
+equippable = false
+is_wayfinder = true
+icon = ExtResource("2_icon")
+dungeon_id = "dungeon_1"

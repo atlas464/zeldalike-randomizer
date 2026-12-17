@@ -17,6 +17,10 @@ signal sword_hit(target: Node, damage: int)
 signal item_used(item: Resource)
 ## Emitted whenever the state machine changes state.
 signal state_changed(old_state: State, new_state: State)
+## Emitted after the hero takes damage. amount is in half-heart units.
+signal damaged(amount: int)
+## Emitted when a ledge hop finishes.
+signal hop_finished
 
 enum State { IDLE, WALK, ATTACK }
 
@@ -26,6 +30,12 @@ enum State { IDLE, WALK, ATTACK }
 @export var sword_damage: int = 1
 ## How long one sword swing lasts, in seconds. The player stands still meanwhile.
 @export var swing_duration: float = 0.2
+## Seconds of invulnerability (with blinking) after taking a hit.
+@export var invulnerable_time: float = 0.8
+## Initial knockback speed when hit, in pixels per second.
+@export var hurt_knockback_speed: float = 150.0
+## How long knockback overrides movement, in seconds.
+@export var hurt_knockback_time: float = 0.15
 
 ## The single equipped-item slot. Empty until a chest (or similar) fills it.
 ## Items are data: this holds an entry from the item data table (a Resource),
@@ -48,6 +58,8 @@ const SWING_LIGHT := preload("res://assets/audio/sfx/sfx_swing_light.ogg")
 const SWING_HEAVY := preload("res://assets/audio/sfx/sfx_swing_heavy.ogg")
 const USE_ITEM_SFX := preload("res://assets/audio/sfx/sfx_use_item.ogg")
 const ARROW_SCENE := preload("res://arrow.tscn")
+const FIRE_SHOT_SCENE := preload("res://emberseed_projectile.tscn")
+const HURT_SFX := preload("res://assets/audio/sfx/sfx_player_hurt.wav")
 const STEP_GRASS: Array[AudioStream] = [
 	preload("res://assets/audio/sfx/sfx_footstep_grass_01.ogg"),
 	preload("res://assets/audio/sfx/sfx_footstep_grass_02.ogg"),
@@ -70,6 +82,15 @@ var _swing_root: Node2D
 var _swing_sprite: Sprite2D
 var _swing_hitbox: Area2D
 var _swing_shape: CollisionShape2D
+## Raw movement input from the last physics tick. Read by ledges.
+var move_input: Vector2 = Vector2.ZERO
+var _invulnerable_left: float = 0.0
+var _knockback_left: float = 0.0
+var _knockback_velocity: Vector2 = Vector2.ZERO
+var _item_cooldown_left: float = 0.0
+## True while hopping a ledge or after defeat; input and physics are ignored.
+var _locked: bool = false
+var _defeated: bool = false
 
 @onready var _sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var _sword: Node2D = $Sword
@@ -96,6 +117,18 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	_update_hurt_timers(delta)
+	_item_cooldown_left = maxf(_item_cooldown_left - delta, 0.0)
+	if _locked or _defeated:
+		velocity = Vector2.ZERO
+		move_input = Vector2.ZERO
+		return
+	if _knockback_left > 0.0:
+		_knockback_left -= delta
+		velocity = _knockback_velocity
+		_knockback_velocity = _knockback_velocity.move_toward(Vector2.ZERO, hurt_knockback_speed * 6.0 * delta)
+		move_and_slide()
+		return
 	if Input.is_action_just_pressed("item_prev"):
 		Game.cycle_equipped(-1)
 	elif Input.is_action_just_pressed("item_next"):
@@ -106,6 +139,7 @@ func _physics_process(delta: float) -> void:
 		return
 
 	var input_dir: Vector2 = Input.get_vector("move_left", "move_right", "move_up", "move_down")
+	move_input = input_dir
 
 	if input_dir != Vector2.ZERO:
 		facing = input_dir.normalized()
@@ -272,12 +306,16 @@ func _apply_swing_hits() -> void:
 ## Uses the item in the slot. Melee items run the sword's swing pattern with
 ## the animation, damage, and timing stored on the item. Never branch on names.
 func use_item() -> void:
-	if state == State.ATTACK or item_slot == null:
+	if state == State.ATTACK or item_slot == null or _item_cooldown_left > 0.0:
 		return
 	var item := item_slot as ItemData
+	if item != null:
+		_item_cooldown_left = item.use_cooldown
 	if item != null and item.melee_swing:
 		_bind_item_swing(item)
 		_change_state(State.ATTACK)
+	elif item != null and item.fire_projectile:
+		_fire_shot(item)
 	elif item != null and item.ranged:
 		_fire_ranged(item)
 	else:
@@ -294,6 +332,100 @@ func _fire_ranged(item: ItemData) -> void:
 	arrow.global_position = global_position + facing_4 * 12.0
 	arrow.launch(facing_4, item)
 	Game.play_sfx(item.use_sound if item.use_sound != null else USE_ITEM_SFX)
+
+
+## Fires a straight fire shot (data from the item row) in the facing direction.
+func _fire_shot(item: ItemData) -> void:
+	var host := get_tree().current_scene
+	if host == null:
+		return
+	var shot := FIRE_SHOT_SCENE.instantiate() as EmberseedProjectile
+	host.add_child(shot)
+	shot.global_position = global_position + facing_4 * 10.0
+	shot.launch(facing_4, item)
+	Game.play_sfx(item.use_sound if item.use_sound != null else USE_ITEM_SFX)
+
+
+# --- Damage ------------------------------------------------------------------
+
+func is_invulnerable() -> bool:
+	return _invulnerable_left > 0.0 or _locked or _defeated
+
+
+## Takes damage in half-heart units from a hit centred at from_pos. Starts a
+## short knockback and blinking invulnerability. At 0 health the hero restarts
+## through Game.respawn_after_defeat().
+func take_damage(amount: int, from_pos: Vector2 = Vector2.INF) -> void:
+	if amount <= 0 or is_invulnerable():
+		return
+	var left := Game.damage_player(amount)
+	Game.play_sfx(HURT_SFX)
+	damaged.emit(amount)
+	if state == State.ATTACK:
+		_change_state(State.IDLE)
+	var away := -facing_4
+	if from_pos != Vector2.INF and from_pos != global_position:
+		away = (global_position - from_pos).normalized()
+	_knockback_velocity = away * hurt_knockback_speed
+	_knockback_left = hurt_knockback_time
+	_invulnerable_left = invulnerable_time
+	if left <= 0:
+		_on_defeated()
+
+
+func _update_hurt_timers(delta: float) -> void:
+	if _invulnerable_left <= 0.0:
+		return
+	_invulnerable_left = maxf(_invulnerable_left - delta, 0.0)
+	if _sprite != null:
+		# Blink about 15 times a second, then end fully visible.
+		_sprite.visible = _invulnerable_left <= 0.0 or int(_invulnerable_left * 15.0) % 2 == 0
+
+
+func _on_defeated() -> void:
+	if _defeated:
+		return
+	_defeated = true
+	_knockback_left = 0.0
+	velocity = Vector2.ZERO
+	if _sprite != null:
+		_sprite.visible = true
+		_sprite.stop()
+		var t := create_tween()
+		t.tween_property(_sprite, "modulate", Color(1.0, 0.3, 0.3, 0.0), 0.6)
+		t.tween_callback(Game.respawn_after_defeat.bind(self))
+	else:
+		Game.respawn_after_defeat(self)
+
+
+# --- Ledge hop ---------------------------------------------------------------
+
+## Moves the hero to target in a short hop that ignores collision. Input is
+## ignored until the hop ends. Emits hop_finished.
+func hop_to(target: Vector2, duration: float = 0.3, height: float = 8.0) -> void:
+	if _locked or _defeated:
+		return
+	_locked = true
+	if state == State.ATTACK:
+		_change_state(State.IDLE)
+	velocity = Vector2.ZERO
+	var t := create_tween()
+	t.tween_property(self, "global_position", target, duration)
+	if _sprite != null:
+		var base_y := _sprite.position.y
+		var up := create_tween()
+		up.tween_property(_sprite, "position:y", base_y - height, duration * 0.4).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
+		up.tween_property(_sprite, "position:y", base_y, duration * 0.6).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
+	t.tween_callback(_end_hop)
+
+
+func is_hopping() -> bool:
+	return _locked
+
+
+func _end_hop() -> void:
+	_locked = false
+	hop_finished.emit()
 
 
 # --- Facing helpers --------------------------------------------------------

@@ -2,6 +2,8 @@ class_name Enemy
 extends CharacterBody2D
 ## Simple test enemy (slime). Sits still, takes damage from the sword via its
 ## Hurtbox, gets knocked back and flashes on hit, and dies at 0 health.
+## Touching the hero deals contact_damage (half-heart units). Subclasses keep
+## this because it runs in _process, which they do not override.
 
 ## Emitted after taking damage.
 signal health_changed(current: int, maximum: int)
@@ -13,6 +15,8 @@ signal died
 @export var knockback_speed: float = 140.0
 ## How fast knockback slows down, in pixels per second squared.
 @export var knockback_friction: float = 900.0
+## Damage dealt to the hero on touch, in half-heart units. 0 disables it.
+@export var contact_damage: int = 1
 
 var health: int = 0
 var is_dead: bool = false
@@ -20,6 +24,7 @@ var is_dead: bool = false
 const DEATH_SFX := preload("res://assets/audio/sfx/sfx_enemy_death.ogg")
 
 var _flash_tween: Tween
+var _contact: Area2D
 
 @onready var _sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var _pips: HealthPips = $HealthPips
@@ -38,9 +43,40 @@ func _ready() -> void:
 		queue_free()
 		return
 	health = max_health
+	_build_contact_area()
 	_pips.max_value = max_health
 	_pips.value = health
 	_sprite.play(&"idle")
+
+
+func _process(_delta: float) -> void:
+	if is_dead or contact_damage <= 0 or _contact == null:
+		return
+	for body in _contact.get_overlapping_bodies():
+		var player := body as Player
+		if player != null and not player.is_invulnerable():
+			player.take_damage(contact_damage, global_position)
+
+
+## Builds a player-sensing area from the hurtbox shape, a little larger so the
+## hero's body (which the enemy body blocks) still overlaps it on touch.
+func _build_contact_area() -> void:
+	_contact = Area2D.new()
+	_contact.name = "ContactDamage"
+	_contact.collision_layer = 0
+	_contact.collision_mask = 2
+	_contact.monitorable = false
+	var shape := CollisionShape2D.new()
+	shape.position = (_hurtbox_shape.get_parent() as Node2D).position + _hurtbox_shape.position
+	var src := _hurtbox_shape.shape as RectangleShape2D
+	if src != null:
+		var rect := RectangleShape2D.new()
+		rect.size = src.size + Vector2(4.0, 4.0)
+		shape.shape = rect
+	else:
+		shape.shape = _hurtbox_shape.shape
+	_contact.add_child(shape)
+	add_child(_contact)
 
 
 func _physics_process(delta: float) -> void:
@@ -87,6 +123,8 @@ func _die() -> void:
 	velocity = Vector2.ZERO
 	_body_shape.set_deferred("disabled", true)
 	_hurtbox_shape.set_deferred("disabled", true)
+	if _contact != null:
+		_contact.set_deferred("monitoring", false)
 	_pips.hide()
 	died.emit()
 	if _flash_tween != null:

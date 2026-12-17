@@ -542,6 +542,269 @@ def dungeon_floor():
     return img
 
 
+
+# --- Dungeon 1 systems: fire item, fire obstacles, pods, drops, ledges -----
+
+EMBER = (240, 112, 40, 255)
+EMBER_HOT = (255, 214, 96, 255)
+EMBER_DARK = (152, 48, 24, 255)
+VINE = (56, 132, 56, 255)
+VINE_DARK = (28, 76, 36, 255)
+VINE_LIGHT = (120, 184, 72, 255)
+STONE = (120, 116, 132, 255)
+STONE_DARK = (64, 60, 76, 255)
+GOLD = (232, 184, 64, 255)
+GOLD_DARK = (148, 104, 24, 255)
+HEART = (224, 48, 64, 255)
+HEART_DARK = (128, 20, 40, 255)
+GEM = (72, 200, 216, 255)
+GEM_DARK = (24, 104, 136, 255)
+PAPER = (232, 216, 168, 255)
+PAPER_DARK = (168, 140, 88, 255)
+
+
+def _img(w=T, h=T):
+    img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    return img, ImageDraw.Draw(img)
+
+
+def emberseed_icon():
+    img, d = _img()
+    d.ellipse([4, 5, 11, 13], fill=EMBER_DARK)
+    d.ellipse([5, 5, 11, 12], fill=EMBER)
+    d.ellipse([6, 6, 8, 8], fill=EMBER_HOT)
+    d.line([(8, 2), (8, 5)], fill=VINE_DARK)
+    d.line([(8, 3), (10, 2)], fill=VINE)
+    return img
+
+
+def ember_burst_sheet():
+    frames = []
+    for r in (3, 5, 7):
+        img, d = _img()
+        d.ellipse([8 - r, 8 - r, 7 + r, 7 + r], fill=EMBER)
+        d.ellipse([8 - r + 2, 8 - r + 2, 7 + r - 2, 7 + r - 2], fill=EMBER_HOT)
+        if r == 7:
+            d.ellipse([5, 5, 10, 10], fill=(0, 0, 0, 0))
+        frames.append(img)
+    return sheet(frames)
+
+
+def vine_curtain_tile():
+    img, d = _img()
+    for x in (1, 5, 9, 13):
+        d.line([(x, 0), (x + 1, 7), (x, 15)], fill=VINE_DARK, width=2)
+        d.line([(x + 1, 0), (x + 2, 8), (x + 1, 15)], fill=VINE)
+    for x, y in ((3, 3), (11, 6), (7, 10), (14, 13), (2, 12)):
+        d.rectangle([x, y, x + 1, y + 1], fill=VINE_LIGHT)
+    d.point((6, 5), fill=(200, 72, 120, 255))
+    d.point((12, 11), fill=(200, 72, 120, 255))
+    return img
+
+
+def brazier_sheet():
+    def one(lit, flick):
+        img, d = _img()
+        d.rectangle([3, 9, 12, 14], fill=STONE_DARK)
+        d.rectangle([4, 9, 11, 13], fill=STONE)
+        d.rectangle([2, 8, 13, 9], fill=STONE_DARK)
+        d.rectangle([5, 14, 10, 15], fill=STONE_DARK)
+        if lit:
+            top = 1 if flick else 2
+            d.polygon([(4, 8), (8, top), (11, 8)], fill=EMBER)
+            d.polygon([(6, 8), (8 if flick else 7, top + 3), (10, 8)], fill=EMBER_HOT)
+        else:
+            d.rectangle([5, 7, 10, 8], fill=(40, 36, 40, 255))
+        return img
+    return sheet([one(False, False), one(True, False), one(True, True)])
+
+
+def pod_sheet():
+    def one(broken):
+        img, d = _img()
+        if broken:
+            for x, y in ((3, 12), (7, 13), (11, 12), (5, 14), (10, 14)):
+                d.rectangle([x, y, x + 1, y + 1], fill=(140, 92, 60, 255))
+            return img
+        d.ellipse([3, 4, 12, 15], fill=(96, 56, 36, 255))
+        d.ellipse([4, 5, 11, 14], fill=(168, 108, 68, 255))
+        d.rectangle([5, 2, 10, 5], fill=(96, 56, 36, 255))
+        d.rectangle([6, 3, 9, 4], fill=(40, 24, 20, 255))
+        d.line([(5, 8), (10, 8)], fill=(120, 72, 44, 255))
+        d.point((6, 7), fill=(216, 160, 112, 255))
+        return img
+    return sheet([one(False), one(True)])
+
+
+def heart_drop_icon():
+    img, d = _img()
+    d.ellipse([2, 3, 8, 9], fill=HEART)
+    d.ellipse([7, 3, 13, 9], fill=HEART)
+    d.polygon([(2, 7), (13, 7), (8, 13)], fill=HEART)
+    d.rectangle([4, 5, 5, 6], fill=(255, 168, 176, 255))
+    return img
+
+
+def currency_shard_icon():
+    img, d = _img()
+    d.polygon([(8, 2), (12, 7), (8, 14), (4, 7)], fill=GEM_DARK)
+    d.polygon([(8, 3), (11, 7), (8, 12), (5, 7)], fill=GEM)
+    d.line([(7, 5), (6, 7)], fill=(220, 252, 255, 255))
+    return img
+
+
+def small_key_icon():
+    img, d = _img()
+    d.ellipse([3, 1, 9, 7], fill=(196, 200, 212, 255))
+    d.ellipse([5, 3, 7, 5], fill=(0, 0, 0, 0))
+    d.rectangle([5, 7, 7, 14], fill=(196, 200, 212, 255))
+    d.rectangle([8, 10, 10, 11], fill=(196, 200, 212, 255))
+    d.rectangle([8, 13, 10, 14], fill=(196, 200, 212, 255))
+    return img
+
+
+def dungeon_map_icon():
+    img, d = _img()
+    d.rectangle([2, 3, 13, 13], fill=PAPER_DARK)
+    d.rectangle([3, 3, 12, 12], fill=PAPER)
+    for x0, y0 in ((4, 5), (8, 5), (8, 9)):
+        d.rectangle([x0, y0, x0 + 2, y0 + 2], outline=(96, 72, 40, 255))
+    d.line([(7, 6), (7, 6)], fill=(96, 72, 40, 255))
+    d.point((10, 8), fill=HEART)
+    return img
+
+
+def wayfinder_icon():
+    img, d = _img()
+    d.ellipse([2, 2, 13, 13], fill=GOLD_DARK)
+    d.ellipse([3, 3, 12, 12], fill=(248, 240, 216, 255))
+    d.polygon([(8, 3), (9, 8), (7, 8)], fill=HEART)
+    d.polygon([(7, 8), (9, 8), (8, 12)], fill=(72, 72, 88, 255))
+    d.point((8, 8), fill=GOLD)
+    return img
+
+
+def keyhole_lock():
+    img, d = _img()
+    d.rectangle([3, 3, 12, 13], fill=GOLD_DARK)
+    d.rectangle([4, 4, 11, 12], fill=GOLD)
+    d.ellipse([6, 5, 9, 8], fill=(24, 16, 16, 255))
+    d.rectangle([7, 8, 8, 11], fill=(24, 16, 16, 255))
+    return img
+
+
+def ledge_tile():
+    # Drawn for a drop that faces down: the lip is on top, the cliff face below.
+    img, d = _img()
+    d.rectangle([0, 0, 15, 15], fill=(44, 46, 60, 255))
+    d.rectangle([0, 0, 15, 4], fill=(96, 100, 120, 255))
+    d.line([(0, 5), (15, 5)], fill=(24, 24, 32, 255))
+    for x in (2, 7, 12):
+        d.line([(x, 7), (x + 1, 14)], fill=(32, 34, 44, 255))
+    return img
+
+
+def c2_burrow_soil():
+    rng = random.Random(11)
+    img, d = _img()
+    d.ellipse([1, 3, 14, 14], fill=(88, 60, 36, 255))
+    d.ellipse([3, 5, 12, 12], fill=(120, 84, 52, 255))
+    for _ in range(9):
+        x, y = rng.randrange(4, 12), rng.randrange(6, 12)
+        img.putpixel((x, y), (72, 48, 28, 255))
+    d.line([(6, 7), (9, 9)], fill=(64, 40, 24, 255))
+    return img
+
+
+def c2_fog():
+    rng = random.Random(5)
+    img, d = _img()
+    d.rectangle([0, 0, 15, 15], fill=(168, 176, 196, 200))
+    for _ in range(6):
+        x, y, r = rng.randrange(0, 14), rng.randrange(0, 14), rng.randrange(2, 5)
+        d.ellipse([x - r, y - r, x + r, y + r], fill=(216, 222, 236, 220))
+    return img
+
+
+def c2_vine_post_sheet():
+    gap, dg = _img()
+    dg.rectangle([0, 0, 15, 15], fill=(8, 8, 14, 255))
+    dg.line([(0, 0), (15, 0)], fill=(72, 72, 88, 255))
+    dg.line([(0, 15), (15, 15)], fill=(72, 72, 88, 255))
+    post, dp = _img()
+    dp.rectangle([6, 3, 9, 14], fill=(104, 64, 36, 255))
+    dp.rectangle([7, 3, 8, 14], fill=(148, 96, 52, 255))
+    dp.ellipse([4, 1, 11, 6], fill=VINE_DARK)
+    dp.ellipse([5, 2, 10, 5], fill=VINE)
+    dp.rectangle([5, 14, 10, 15], fill=STONE_DARK)
+    return sheet([gap, post])
+
+
+# UI icons for the top bar and pause map (8x8).
+
+def ui_hearts_sheet():
+    def one(fill):
+        img, d = _img(8, 8)
+        d.polygon([(0, 2), (2, 0), (4, 2), (6, 0), (8, 2), (8, 3), (4, 7), (0, 3)], fill=HEART_DARK)
+        inner = HEART if fill > 0 else (64, 40, 48, 255)
+        d.polygon([(1, 2), (2, 1), (4, 3), (6, 1), (7, 2), (7, 3), (4, 6), (1, 3)], fill=inner)
+        if fill == 1:
+            d.polygon([(4, 3), (6, 1), (7, 2), (7, 3), (4, 6)], fill=(64, 40, 48, 255))
+        if fill > 0:
+            img.putpixel((2, 2), (255, 176, 184, 255))
+        return img
+    return sheet([one(2), one(1), one(0)])
+
+
+def ui_icon(kind):
+    img, d = _img(8, 8)
+    if kind == "key":
+        d.ellipse([1, 0, 5, 4], fill=(196, 200, 212, 255))
+        img.putpixel((3, 2), (0, 0, 0, 0))
+        d.rectangle([3, 4, 4, 7], fill=(196, 200, 212, 255))
+        d.rectangle([5, 6, 6, 6], fill=(196, 200, 212, 255))
+    elif kind == "boss_key":
+        d.ellipse([0, 0, 4, 4], fill=GOLD)
+        img.putpixel((2, 2), (0, 0, 0, 0))
+        d.rectangle([3, 3, 7, 4], fill=GOLD)
+        d.rectangle([6, 5, 7, 6], fill=GOLD)
+    elif kind == "currency":
+        d.polygon([(3, 0), (6, 3), (3, 7), (0, 3)], fill=GEM)
+        img.putpixel((2, 2), (220, 252, 255, 255))
+    elif kind == "chest":
+        d.rectangle([0, 2, 7, 7], fill=(112, 64, 32, 255))
+        d.rectangle([1, 3, 6, 6], fill=GOLD)
+        d.line([(0, 4), (7, 4)], fill=(112, 64, 32, 255))
+    elif kind == "skull":
+        d.ellipse([1, 0, 6, 5], fill=(236, 232, 220, 255))
+        d.rectangle([2, 5, 5, 7], fill=(236, 232, 220, 255))
+        img.putpixel((2, 3), (24, 16, 16, 255))
+        img.putpixel((5, 3), (24, 16, 16, 255))
+        img.putpixel((3, 6), (24, 16, 16, 255))
+    return img
+
+
+def write_dungeon_one_art():
+    emberseed_icon().save(os.path.join(ART, "emberseed.png"))
+    ember_burst_sheet().save(os.path.join(ART, "ember_burst.png"))
+    vine_curtain_tile().save(os.path.join(ART, "vine_curtain.png"))
+    brazier_sheet().save(os.path.join(ART, "brazier.png"))
+    pod_sheet().save(os.path.join(ART, "breakable_pod.png"))
+    heart_drop_icon().save(os.path.join(ART, "heart_drop.png"))
+    currency_shard_icon().save(os.path.join(ART, "currency_shard.png"))
+    small_key_icon().save(os.path.join(ART, "small_key.png"))
+    dungeon_map_icon().save(os.path.join(ART, "dungeon_map.png"))
+    wayfinder_icon().save(os.path.join(ART, "wayfinder.png"))
+    keyhole_lock().save(os.path.join(ART, "keyhole_lock.png"))
+    ledge_tile().save(os.path.join(ART, "ledge.png"))
+    c2_burrow_soil().save(os.path.join(ART, "c2_burrow_soil.png"))
+    c2_fog().save(os.path.join(ART, "c2_fog.png"))
+    c2_vine_post_sheet().save(os.path.join(ART, "c2_vine_post.png"))
+    ui_hearts_sheet().save(os.path.join(ART, "ui_hearts.png"))
+    for kind in ("key", "boss_key", "currency", "chest", "skull"):
+        ui_icon(kind).save(os.path.join(ART, "ui_%s.png" % kind))
+
+
 def main():
     os.makedirs(ART, exist_ok=True)
     hero = hero_frames()
@@ -583,6 +846,7 @@ def main():
     write_sprite_frames(os.path.join(ART, "bat_frames.tres"), "res://art/bat.png", [("idle", [0, 1], 6, True)])
     boss_frames().save(os.path.join(ART, "boss.png"))
     write_sprite_frames(os.path.join(ART, "boss_frames.tres"), "res://art/boss.png", [("idle", [0, 1], 3, True)], (32, 32))
+    write_dungeon_one_art()
     print("wrote art to", ART)
 
 

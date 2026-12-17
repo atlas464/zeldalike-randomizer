@@ -5,7 +5,7 @@ Purpose: the build spec for Dungeon 1 of the Wildroot set. Read before building 
 ## Overview
 
 - **Dungeon:** Dungeon 1, Wildroot set. 13 rooms on a grid. Coordinates `(x,y)`: `x` grows east, `y` grows north.
-- **Own item: Emberseed.** An arcing fire seed. It lights braziers, burns vine curtains, thaws ice, and burns foes. (I1, I2)
+- **Own item: Emberseed.** A fire seed shot in a straight line. It lights braziers, burns vine curtains, thaws ice, and burns foes. (I1, I2)
 - **Dungeon Map:** reveals the full 13-room grid on the pause screen.
 - **Wayfinder:** the compass-equivalent. It marks unopened chests and the boss room on the Dungeon Map.
 - **Small keys:** Key 1 opens Lock 1, Key 2 opens Lock 2. Small keys are interchangeable and dungeon-local.
@@ -208,7 +208,7 @@ Build these before the 13 room scenes. Each is a separate change for review.
 1. **Small keys and persistent doors.** Add a small-key count and a saved set of opened doors. Lock 1 and Lock 2 spend a key and stay open.
 2. **Chest ID persistence and multi-item pickup.** Give each chest a unique ID and save opened state by ID, not by item. Let chests give keys, currency, maps, and duplicate items, and open even when the item slot is full.
 3. **Player health, damage, currency, and breakable pods.** Track hearts and currency, handle damage and defeat, and add pods that drop from a random money/health pool.
-4. **Emberseed, vine curtains, and braziers.** Add the arcing seed projectile, burnable vine curtains, and braziers, including timed braziers.
+4. **Emberseed, vine curtains, and braziers.** Add the straight-line fire projectile, burnable vine curtains, and braziers, including timed braziers.
 5. **One-way ledge drop.** Add a drop that moves the player from `(2,2)` to `(1,2)` and cannot be climbed back.
 6. **HUD, pause map and Wayfinder UI, and C2 hook placeholders.** Rebuild the HUD and pause screen to the rules above, and add placeholder props for the Burrow Form soil, Galeleaf Fan fog, and Vine Whip gap and post.
 

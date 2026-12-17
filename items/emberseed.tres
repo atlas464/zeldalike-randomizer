@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://item_data.gd" id="1_item"]
+[ext_resource type="Texture2D" path="res://art/emberseed.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_item")
+item_name = "Emberseed"
+unlocks = "Straight fire shot. Burns vine curtains, lights braziers, breaks pods, and burns foes. Dungeon 1 exam item."
+starting_location = "Dungeon 1 mini-boss room (0,2), chest d1_miniboss_emberseed"
+dependency_notes = "Behind Lock 1 (one small key). Required for every Emberseed gate in Dungeon 1 and for the Dungeon 1 boss. Later dungeons may reuse braziers and vines as optional hooks."
+projectile_speed = 170.0
+projectile_texture = ExtResource("2_icon")
+fire_projectile = true
+ignites_fire = true
+fire_damage = 1
+fire_range = 96.0
+burst_radius = 12.0
+use_cooldown = 0.35
+icon = ExtResource("2_icon")

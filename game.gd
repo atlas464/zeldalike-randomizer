@@ -1,20 +1,72 @@
 extends Node
-## Run state that survives room changes: equipped item, collected keys,
-## the smashed switch, and where the next doorway should place the hero.
-## Items are compared by their table resource path, never by name.
+## Run state that survives room changes: equipped item, collected items, small
+## keys, opened doors and chests, room flags, health, currency, and where the
+## next doorway should place the hero. Items are compared by their table
+## resource path and handled by their data flags, never by name.
 
 const MUSIC_OVERWORLD := "res://assets/audio/music/music_overworld_dark.ogg"
 const MUSIC_DUNGEON := "res://assets/audio/music/music_dungeon.ogg"
 const MUSIC_BOSS := "res://assets/audio/music/music_boss.ogg"
 const MUSIC_TITLE := "res://assets/audio/music/music_title.ogg"
 
+## Where the hero restarts after losing all health inside a dungeon room.
+const DUNGEON_RESPAWN_SCENE := "res://rooms/entrance.tscn"
+const DUNGEON_RESPAWN_MARKER := "FromSouth"
+## Upper limit for the currency counter.
+const MAX_CURRENCY := 999
+## Upper limit for max health, in half-heart units (20 full hearts).
+const MAX_HEALTH_CAP := 40
+
 signal equipment_changed(item: ItemData)
+## Emitted when the small-key count changes.
+signal keys_changed(count: int)
+## Emitted when the dungeon map, wayfinder, boss key, or key count changes.
+signal dungeon_items_changed
+## Emitted when health or max health changes. Values are half-heart units.
+signal health_changed(current: int, maximum: int)
+signal currency_changed(amount: int)
+## Emitted after collect_item() has applied an entry.
+signal item_collected(item: ItemData)
+## Emitted when health reaches 0, before the respawn.
+signal player_defeated
 
 var arrival_marker: String = ""
 var arrival_facing: Vector2 = Vector2.ZERO
 var equipped_path: String = ""
+## Equippable entries the player owns, in pickup order. Drives the item grid.
 var collected_paths: PackedStringArray = PackedStringArray()
+## Non-equippable entries the player owns (boss key, map, wayfinder). path -> true.
+var owned_paths: Dictionary = {}
 var switch_smashed: bool = false
+
+## Dungeon the hero is in now. Rooms set it through their dungeon_id (room.gd).
+var current_dungeon_id: String = "dungeon_1"
+## Dungeon items are kept per dungeon, keyed by dungeon id.
+## dungeon id -> small keys held for that dungeon.
+var small_keys_by_dungeon: Dictionary = {}
+## dungeon id -> true when that dungeon's map is owned.
+var dungeon_maps: Dictionary = {}
+## dungeon id -> true when that dungeon's wayfinder is owned.
+var wayfinders: Dictionary = {}
+## dungeon id -> true when that dungeon's boss key is owned.
+var boss_keys: Dictionary = {}
+## owned_paths values: entries that are dungeon items are stored as
+## "path@dungeon_id" so the same entry can be owned for one dungeon only.
+## door id -> true for small-key doors that have been opened.
+var unlocked_doors: Dictionary = {}
+## chest id -> true for chests that have been opened.
+var opened_chests: Dictionary = {}
+## flag id -> value for burned vines, lit braziers, cleared hooks, and so on.
+var room_flags: Dictionary = {}
+## room id -> true for every room the hero has entered.
+var visited_rooms: Dictionary = {}
+## Room id of the room the hero is in now (see room.gd).
+var current_room_id: String = ""
+
+var player_max_health: int = 6
+var player_health: int = 6
+var currency: int = 0
+
 ## "room scene path#node name" for enemies that have already been killed.
 var _defeated: Dictionary = {}
 var _music_track: String = ""
@@ -66,27 +118,35 @@ func play_sfx(stream: AudioStream) -> void:
 	player.play()
 
 
+# --- Enemies ---------------------------------------------------------------
+
 func mark_defeated(enemy: Node) -> void:
-	var key := _enemy_key(enemy)
+	var key := node_key(enemy)
 	if key != "":
 		_defeated[key] = true
 
 
 func is_defeated(enemy: Node) -> bool:
-	var key := _enemy_key(enemy)
+	var key := node_key(enemy)
 	return key != "" and _defeated.has(key)
 
 
-func _enemy_key(enemy: Node) -> String:
-	var room := enemy.get_parent()
-	var path := room.scene_file_path if room != null else ""
-	if path == "":
-		var scene := enemy.get_tree().current_scene
-		path = scene.scene_file_path if scene != null else ""
-	if path == "" or enemy.name == "":
+## Stable "room scene path#node name" id for a node placed in a room scene.
+## Used as the fallback id for enemies, chests, doors, and flags.
+func node_key(node: Node) -> String:
+	if node == null:
 		return ""
-	return "%s#%s" % [path, String(enemy.name)]
+	var room := node.get_parent()
+	var path := room.scene_file_path if room != null else ""
+	if path == "" and node.is_inside_tree():
+		var scene := node.get_tree().current_scene
+		path = scene.scene_file_path if scene != null else ""
+	if path == "" or node.name == "":
+		return ""
+	return "%s#%s" % [path, String(node.name)]
 
+
+# --- Equipment -------------------------------------------------------------
 
 func remember_equipment(player: Player) -> void:
 	var item := player.item_slot as ItemData
@@ -98,6 +158,8 @@ func equip(item: ItemData) -> void:
 		equipped_path = ""
 		_sync_player(null)
 		equipment_changed.emit(null)
+		return
+	if not item.equippable:
 		return
 	equipped_path = item.resource_path
 	collect(item)
@@ -126,20 +188,76 @@ func _sync_player(item: ItemData) -> void:
 		player.item_slot = item
 
 
+## Records ownership of an entry without applying its pickup effects.
+## Equippable entries join the item grid; others are only marked as owned.
 func collect(item: ItemData) -> void:
 	if item == null:
 		return
 	var path := item.resource_path
-	if path == "" or collected_paths.has(path):
+	if path == "":
+		return
+	if not item.equippable:
+		owned_paths[path] = true
+		return
+	if collected_paths.has(path):
 		return
 	collected_paths.append(path)
+
+
+## Applies everything an entry grants when it is picked up from a chest, a
+## pickup, or a drop. Reads only data flags. Auto-equips an equippable entry
+## when the hero's slot is empty.
+func collect_item(item: ItemData, player: Player = null) -> void:
+	if item == null:
+		return
+	var dungeon_changed := false
+	if item.is_small_key:
+		add_small_key(item.dungeon_id, 1)
+	if item.is_boss_key and not has_boss_key(item.dungeon_id):
+		grant_boss_key(item.dungeon_id)
+		dungeon_changed = true
+	if item.is_dungeon_map and not has_dungeon_map(item.dungeon_id):
+		grant_dungeon_map(item.dungeon_id)
+		dungeon_changed = true
+	if item.is_wayfinder and not has_wayfinder(item.dungeon_id):
+		grant_wayfinder(item.dungeon_id)
+		dungeon_changed = true
+	if item.grants_max_health > 0:
+		add_max_health(item.grants_max_health)
+	if item.grants_health > 0:
+		heal_player(item.grants_health)
+	if item.grants_currency != 0:
+		add_currency(item.grants_currency)
+	if item.equippable:
+		collect(item)
+		if player != null and player.item_slot == null:
+			player.item_slot = item
+			equip(item)
+		elif player == null and equipped_path == "":
+			equip(item)
+		else:
+			equipment_changed.emit(equipped_item())
+	elif item.is_boss_key or item.is_dungeon_map or item.is_wayfinder:
+		owned_paths[_owned_key(item)] = true
+	if dungeon_changed:
+		dungeon_items_changed.emit()
+	item_collected.emit(item)
 
 
 func has_item(item: ItemData) -> bool:
 	if item == null:
 		return true
 	var path := item.resource_path
-	return path != "" and (path == equipped_path or collected_paths.has(path))
+	if path == "":
+		return false
+	return path == equipped_path or collected_paths.has(path) or owned_paths.has(_owned_key(item))
+
+
+## Ownership key for an entry: dungeon items are keyed by their dungeon.
+func _owned_key(item: ItemData) -> String:
+	if item.is_boss_key or item.is_dungeon_map or item.is_wayfinder:
+		return "%s@%s" % [item.resource_path, resolve_dungeon_id(item.dungeon_id)]
+	return item.resource_path
 
 
 func same_item(a: ItemData, b: ItemData) -> bool:
@@ -152,3 +270,193 @@ func equipped_item() -> ItemData:
 	if equipped_path == "":
 		return null
 	return load(equipped_path) as ItemData
+
+
+# --- Dungeon items (per dungeon) ---------------------------------------------
+
+## Empty dungeon ids mean the dungeon the hero is in now.
+func resolve_dungeon_id(dungeon_id: String = "") -> String:
+	return current_dungeon_id if dungeon_id == "" else dungeon_id
+
+
+func get_small_keys(dungeon_id: String = "") -> int:
+	return int(small_keys_by_dungeon.get(resolve_dungeon_id(dungeon_id), 0))
+
+
+func add_small_key(dungeon_id: String = "", amount: int = 1) -> void:
+	if amount <= 0:
+		return
+	var id := resolve_dungeon_id(dungeon_id)
+	small_keys_by_dungeon[id] = get_small_keys(id) + amount
+	keys_changed.emit(get_small_keys())
+	dungeon_items_changed.emit()
+
+
+## Spends one small key of a dungeon. Returns false, and changes nothing,
+## when none are held for that dungeon.
+func spend_small_key(dungeon_id: String = "") -> bool:
+	var id := resolve_dungeon_id(dungeon_id)
+	if get_small_keys(id) <= 0:
+		return false
+	small_keys_by_dungeon[id] = get_small_keys(id) - 1
+	keys_changed.emit(get_small_keys())
+	dungeon_items_changed.emit()
+	return true
+
+
+func has_dungeon_map(dungeon_id: String = "") -> bool:
+	return dungeon_maps.has(resolve_dungeon_id(dungeon_id))
+
+
+func grant_dungeon_map(dungeon_id: String = "") -> void:
+	dungeon_maps[resolve_dungeon_id(dungeon_id)] = true
+	dungeon_items_changed.emit()
+
+
+func has_wayfinder(dungeon_id: String = "") -> bool:
+	return wayfinders.has(resolve_dungeon_id(dungeon_id))
+
+
+func grant_wayfinder(dungeon_id: String = "") -> void:
+	wayfinders[resolve_dungeon_id(dungeon_id)] = true
+	dungeon_items_changed.emit()
+
+
+func has_boss_key(dungeon_id: String = "") -> bool:
+	return boss_keys.has(resolve_dungeon_id(dungeon_id))
+
+
+func grant_boss_key(dungeon_id: String = "") -> void:
+	boss_keys[resolve_dungeon_id(dungeon_id)] = true
+	dungeon_items_changed.emit()
+
+
+## True when the hero may pass a door that requires this entry. Boss-key
+## entries are checked per dungeon; every other entry by ownership.
+func meets_requirement(item: ItemData, dungeon_id: String = "") -> bool:
+	if item == null:
+		return true
+	if item.is_boss_key:
+		return has_boss_key(dungeon_id if dungeon_id != "" else item.dungeon_id)
+	return has_item(item)
+
+
+# --- Doors -------------------------------------------------------------------
+
+
+func is_door_unlocked(door_id: String) -> bool:
+	return door_id != "" and unlocked_doors.has(door_id)
+
+
+func unlock_door(door_id: String) -> void:
+	if door_id != "":
+		unlocked_doors[door_id] = true
+
+
+# --- Chests, flags, rooms ----------------------------------------------------
+
+func is_chest_opened(chest_id: String) -> bool:
+	return chest_id != "" and opened_chests.has(chest_id)
+
+
+func mark_chest_opened(chest_id: String) -> void:
+	if chest_id != "":
+		opened_chests[chest_id] = true
+
+
+func set_flag(flag_id: String, value: bool = true) -> void:
+	if flag_id == "":
+		return
+	if value:
+		room_flags[flag_id] = true
+	else:
+		room_flags.erase(flag_id)
+
+
+func has_flag(flag_id: String) -> bool:
+	return flag_id != "" and room_flags.has(flag_id)
+
+
+func mark_room_visited(room_id: String) -> void:
+	if room_id == "":
+		return
+	current_room_id = room_id
+	if not visited_rooms.has(room_id):
+		visited_rooms[room_id] = true
+		dungeon_items_changed.emit()
+
+
+func is_room_visited(room_id: String) -> bool:
+	return visited_rooms.has(room_id)
+
+
+# --- Health and currency -----------------------------------------------------
+
+## Removes health in half-heart units. Returns the health left.
+func damage_player(amount: int) -> int:
+	if amount <= 0 or player_health <= 0:
+		return player_health
+	player_health = maxi(player_health - amount, 0)
+	health_changed.emit(player_health, player_max_health)
+	return player_health
+
+
+func heal_player(amount: int) -> void:
+	if amount <= 0:
+		return
+	var before := player_health
+	player_health = mini(player_health + amount, player_max_health)
+	if player_health != before:
+		health_changed.emit(player_health, player_max_health)
+
+
+func restore_full_health() -> void:
+	player_health = player_max_health
+	health_changed.emit(player_health, player_max_health)
+
+
+## Raises max health (half-heart units) and fills the new space.
+func add_max_health(amount: int) -> void:
+	if amount <= 0:
+		return
+	var grown := mini(player_max_health + amount, MAX_HEALTH_CAP) - player_max_health
+	player_max_health += grown
+	player_health = mini(player_health + amount, player_max_health)
+	health_changed.emit(player_health, player_max_health)
+
+
+func add_currency(amount: int) -> void:
+	var before := currency
+	currency = clampi(currency + amount, 0, MAX_CURRENCY)
+	if currency != before:
+		currency_changed.emit(currency)
+
+
+## Spends currency. Returns false, and changes nothing, when there is not enough.
+func spend_currency(amount: int) -> bool:
+	if amount < 0 or currency < amount:
+		return false
+	add_currency(-amount)
+	return true
+
+
+## Restarts the hero after health reaches 0: full health, equipment kept.
+## Inside a dungeon room the hero returns to the dungeon entrance; elsewhere
+## the current scene reloads with its default start point.
+func respawn_after_defeat(player: Player) -> void:
+	player_defeated.emit()
+	if player != null:
+		remember_equipment(player)
+	restore_full_health()
+	var scene := get_tree().current_scene
+	var path := scene.scene_file_path if scene != null else ""
+	if path.contains("/rooms/") and ResourceLoader.exists(DUNGEON_RESPAWN_SCENE):
+		arrival_marker = DUNGEON_RESPAWN_MARKER
+		arrival_facing = Vector2.UP
+		path = DUNGEON_RESPAWN_SCENE
+	else:
+		arrival_marker = ""
+		arrival_facing = Vector2.ZERO
+	if path == "":
+		path = "res://overworld.tscn"
+	get_tree().call_deferred("change_scene_to_file", path)

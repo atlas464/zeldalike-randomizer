@@ -1,0 +1,26 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://emberseed_projectile.gd" id="1_shot"]
+[ext_resource type="Texture2D" path="res://art/emberseed.png" id="2_seed"]
+[ext_resource type="Texture2D" path="res://art/ember_burst.png" id="3_burst"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hit"]
+radius = 4.0
+
+[node name="EmberseedProjectile" type="Area2D"]
+collision_layer = 8
+collision_mask = 17
+monitoring = false
+monitorable = false
+script = ExtResource("1_shot")
+
+[node name="Seed" type="Sprite2D" parent="."]
+texture = ExtResource("2_seed")
+
+[node name="Burst" type="Sprite2D" parent="."]
+visible = false
+texture = ExtResource("3_burst")
+hframes = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_hit")

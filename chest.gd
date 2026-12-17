@@ -1,8 +1,9 @@
 class_name Chest
 extends StaticBody2D
 ## A chest that holds one item-table entry. Interact from any side, while close,
-## to move that entry into the player's item slot. The chest does not know which
-## item it holds beyond the resource it was given.
+## to collect it. Opened state is saved by chest_id, not by item, so chests can
+## hold duplicates (small keys, currency) and open while the slot is full.
+## What the entry does on pickup is decided by its data in Game.collect_item().
 
 const INTERACT_SFX := preload("res://assets/audio/sfx/sfx_interact.ogg")
 const PICKUP_SFX := preload("res://assets/audio/sfx/sfx_item_pickup.ogg")
@@ -10,6 +11,8 @@ const PICKUP_SFX := preload("res://assets/audio/sfx/sfx_item_pickup.ogg")
 signal opened(item: ItemData)
 
 @export var item: ItemData
+## Saved check id, such as "d1_guard_key1". Empty uses "room scene path#node name".
+@export var chest_id: String = ""
 
 var is_open: bool = false
 
@@ -17,22 +20,29 @@ var is_open: bool = false
 
 
 func _ready() -> void:
-	if item != null and Game.has_item(item):
-		item = null
-		is_open = true
-		_sprite.frame = 1
+	if Game.is_chest_opened(get_chest_id()):
+		_show_open()
+
+
+## The id this chest saves its opened state under.
+func get_chest_id() -> String:
+	return chest_id if chest_id != "" else Game.node_key(self)
 
 
 ## Called by the player when they interact with this body.
 func interact(player: Player) -> void:
-	if is_open or item == null or player.item_slot != null:
+	if is_open or item == null:
 		return
 	var given: ItemData = item
-	player.item_slot = given
-	Game.equip(given)
+	Game.mark_chest_opened(get_chest_id())
+	_show_open()
 	Game.play_sfx(INTERACT_SFX)
 	Game.play_sfx(PICKUP_SFX)
+	Game.collect_item(given, player)
+	opened.emit(given)
+
+
+func _show_open() -> void:
 	item = null
 	is_open = true
 	_sprite.frame = 1
-	opened.emit(given)

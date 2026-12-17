@@ -1,6 +1,7 @@
 class_name ItemPickup
 extends Area2D
-## Adds an item-table entry to the collected set without replacing the equipped slot.
+## Collects an item-table entry on touch. Its data decides what happens (see
+## Game.collect_item); an equipped item is never replaced.
 
 const PICKUP_SFX := preload("res://assets/audio/sfx/sfx_item_pickup.ogg")
 
@@ -34,6 +35,6 @@ func _set_available(on: bool) -> void:
 func _on_body_entered(body: Node) -> void:
 	if not visible or item == null or not body is Player:
 		return
-	Game.collect(item)
+	Game.collect_item(item, body as Player)
 	Game.play_sfx(PICKUP_SFX)
 	queue_free()

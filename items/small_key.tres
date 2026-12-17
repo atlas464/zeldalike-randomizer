@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://item_data.gd" id="1_item"]
+[ext_resource type="Texture2D" path="res://art/small_key.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_item")
+item_name = "Small Key"
+unlocks = "Opens one small-key door. Spent on use; the door stays open."
+starting_location = "Dungeon 1: d1_guard_key1 (Key 1) and d1_itemkey_key2 (Key 2)"
+dependency_notes = "Dungeon-local in local key shuffle. Key 1 must sit in a sword-only check."
+equippable = false
+is_small_key = true
+icon = ExtResource("2_icon")
+dungeon_id = "dungeon_1"

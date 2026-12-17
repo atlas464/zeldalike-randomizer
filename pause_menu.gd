@@ -1,13 +1,65 @@
 extends CanvasLayer
-## Inventory pause. Escape or Start toggles it. Choosing a row equips that item.
+## Two-panel pause screen in the classic 16-bit layout (docs/DUNGEON_1.md).
+## Left: grid of collected equippable items (select to equip) and the Dungeon
+## Items row (Dungeon Map, Wayfinder, Boss Key, small keys).
+## Right: the dungeon map from DungeonMapData. Before the Dungeon Map only
+## visited rooms show; with it every room shows and the current room blinks;
+## with the Wayfinder, unopened chests and the boss room are marked.
+## Escape or Start toggles it instantly (U3). Keyboard and pad both work (U2).
+
+const GRID_COLUMNS := 4
+const SLOT := 18
+const LEFT_PANEL := Rect2(8, 20, 148, 140)
+const RIGHT_PANEL := Rect2(164, 20, 148, 140)
+const ROOM_SIZE := Vector2(22, 14)
+const ROOM_PITCH := Vector2(28, 22)
+const PANEL_COLOR := Color(0.1, 0.09, 0.15, 0.96)
+const BORDER_COLOR := Color(0.85, 0.72, 0.38)
+const TEXT_COLOR := Color(0.96, 0.94, 0.88)
+const DIM_TEXT := Color(0.55, 0.52, 0.6)
+const SELECT_COLOR := Color(1.0, 0.86, 0.35)
+const EQUIPPED_COLOR := Color(0.45, 0.85, 0.55)
+const ROOM_SEEN := Color(0.36, 0.42, 0.62)
+const ROOM_VISITED := Color(0.62, 0.7, 0.9)
+const ROOM_CURRENT := Color(1.0, 0.86, 0.35)
+const LINK_COLORS := {
+	"open": Color(0.62, 0.7, 0.9),
+	"lock": Color(0.95, 0.8, 0.3),
+	"fire": Color(0.95, 0.5, 0.2),
+	"boss": Color(0.9, 0.25, 0.3),
+	"drop": Color(0.7, 0.7, 0.75),
+}
+const MAP_ICON := preload("res://art/dungeon_map.png")
+const WAYFINDER_ICON := preload("res://art/wayfinder.png")
+const BOSS_KEY_ICON := preload("res://art/boss_key.png")
+const KEY_ICON := preload("res://art/small_key.png")
+const CHEST_MARK := preload("res://art/ui_chest.png")
+const SKULL_MARK := preload("res://art/ui_skull.png")
+const SELECT_SFX := preload("res://assets/audio/sfx/sfx_ui_select.ogg")
+const CONFIRM_SFX := preload("res://assets/audio/sfx/sfx_ui_confirm.ogg")
 
 var _open: bool = false
 var _index: int = 0
+var _time: float = 0.0
+
+@onready var _canvas: Control = $Root/Canvas
 
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	visible = false
+	_canvas.draw.connect(_draw_screen)
+
+
+func _process(delta: float) -> void:
+	if not _open:
+		return
+	_time += delta
+	_canvas.queue_redraw()
+
+
+func is_open() -> bool:
+	return _open
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -19,11 +71,17 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if not _open:
 		return
-	if event.is_action_pressed("move_up") or event.is_action_pressed("item_prev"):
-		_move(-1)
-		get_viewport().set_input_as_handled()
-	elif event.is_action_pressed("move_down") or event.is_action_pressed("item_next"):
-		_move(1)
+	var step := Vector2i.ZERO
+	if event.is_action_pressed("move_left") or event.is_action_pressed("item_prev"):
+		step = Vector2i.LEFT
+	elif event.is_action_pressed("move_right") or event.is_action_pressed("item_next"):
+		step = Vector2i.RIGHT
+	elif event.is_action_pressed("move_up"):
+		step = Vector2i.UP
+	elif event.is_action_pressed("move_down"):
+		step = Vector2i.DOWN
+	if step != Vector2i.ZERO:
+		_move(step)
 		get_viewport().set_input_as_handled()
 	elif event.is_action_pressed("interact") or event.is_action_pressed("ui_accept"):
 		_equip_selected()
@@ -35,46 +93,22 @@ func _set_open(open: bool) -> void:
 	visible = open
 	get_tree().paused = open
 	if open:
-		_rebuild()
+		var equipped := Game.collected_paths.find(Game.equipped_path)
+		_index = equipped if equipped >= 0 else 0
+		_time = 0.0
+		_canvas.queue_redraw()
 
 
-func _rebuild() -> void:
-	var list := $Root/List
-	for child in list.get_children():
-		list.remove_child(child)
-		child.free()
-	var count := Game.collected_paths.size()
-	if count == 0:
-		var empty := Label.new()
-		empty.text = "No items"
-		list.add_child(empty)
-		_index = 0
-		return
-	var equipped := Game.collected_paths.find(Game.equipped_path)
-	_index = equipped if equipped >= 0 else 0
-	for path in Game.collected_paths:
-		var item := load(path) as ItemData
-		var row := Label.new()
-		row.text = item.item_name if item != null else path
-		list.add_child(row)
-	_paint()
-
-
-func _move(step: int) -> void:
+func _move(step: Vector2i) -> void:
 	var count := Game.collected_paths.size()
 	if count == 0:
 		return
-	_index = posmod(_index + step, count)
-	_paint()
-
-
-func _paint() -> void:
-	var rows := $Root/List.get_children()
-	for i in rows.size():
-		var row := rows[i] as CanvasItem
-		if row == null:
-			continue
-		row.modulate = Color(1.0, 0.86, 0.35) if i == _index else Color.WHITE
+	var next := _index + step.x + step.y * GRID_COLUMNS
+	if step.y != 0 and (next < 0 or next >= count):
+		return
+	_index = posmod(next, count)
+	Game.play_sfx(SELECT_SFX)
+	_canvas.queue_redraw()
 
 
 func _equip_selected() -> void:
@@ -84,4 +118,119 @@ func _equip_selected() -> void:
 	if item == null:
 		return
 	Game.equip(item)
-	_paint()
+	Game.play_sfx(CONFIRM_SFX)
+	_canvas.queue_redraw()
+
+
+# --- Drawing -----------------------------------------------------------------
+
+func _draw_screen() -> void:
+	_canvas.draw_rect(Rect2(Vector2.ZERO, _canvas.size), Color(0, 0, 0, 0.55))
+	_draw_panel(LEFT_PANEL, "ITEMS")
+	_draw_panel(RIGHT_PANEL, DungeonMapData.DUNGEON_NAME)
+	_draw_items()
+	_draw_dungeon_items()
+	_draw_map()
+	var hint := "ARROWS SELECT  A EQUIP  START CLOSE"
+	PixelFont.draw_text(_canvas, Vector2((320 - PixelFont.text_width(hint)) / 2.0, 168), hint, DIM_TEXT)
+
+
+func _draw_panel(rect: Rect2, title: String) -> void:
+	_canvas.draw_rect(rect, PANEL_COLOR)
+	_canvas.draw_rect(rect, BORDER_COLOR, false, 1.0)
+	var x := rect.position.x + (rect.size.x - PixelFont.text_width(title)) / 2.0
+	PixelFont.draw_text(_canvas, Vector2(x, rect.position.y + 4), title, BORDER_COLOR)
+
+
+func _draw_items() -> void:
+	var origin := LEFT_PANEL.position + Vector2(38, 16)
+	var count := Game.collected_paths.size()
+	if count == 0:
+		PixelFont.draw_text(_canvas, origin + Vector2(0, 4), "NO ITEMS", DIM_TEXT)
+	for i in maxi(count, GRID_COLUMNS * 2):
+		var cell := origin + Vector2((i % GRID_COLUMNS) * SLOT, floori(i / float(GRID_COLUMNS)) * SLOT)
+		_canvas.draw_rect(Rect2(cell, Vector2(16, 16)), Color(0, 0, 0, 0.35))
+		if i >= count:
+			continue
+		var item := load(Game.collected_paths[i]) as ItemData
+		if item != null and item.icon != null:
+			_canvas.draw_texture_rect(item.icon, Rect2(cell, Vector2(16, 16)), false)
+		if Game.collected_paths[i] == Game.equipped_path:
+			_canvas.draw_rect(Rect2(cell - Vector2.ONE, Vector2(18, 18)), EQUIPPED_COLOR, false, 1.0)
+		if i == _index:
+			_canvas.draw_rect(Rect2(cell - Vector2(2, 2), Vector2(20, 20)), SELECT_COLOR, false, 1.0)
+	if count > 0:
+		var selected := load(Game.collected_paths[clampi(_index, 0, count - 1)]) as ItemData
+		if selected != null:
+			var item_label := selected.item_name
+			var y := LEFT_PANEL.position.y + 16 + ceili(maxi(count, GRID_COLUMNS * 2) / float(GRID_COLUMNS)) * SLOT + 4
+			PixelFont.draw_text(_canvas, Vector2(LEFT_PANEL.position.x + (LEFT_PANEL.size.x - PixelFont.text_width(item_label)) / 2.0, y), item_label, TEXT_COLOR)
+
+
+func _draw_dungeon_items() -> void:
+	var y := LEFT_PANEL.end.y - 34
+	PixelFont.draw_text(_canvas, Vector2(LEFT_PANEL.position.x + 8, y), "DUNGEON ITEMS", BORDER_COLOR)
+	var x := LEFT_PANEL.position.x + 12
+	y += 10
+	for slot in [[MAP_ICON, Game.has_dungeon_map()], [WAYFINDER_ICON, Game.has_wayfinder()], [BOSS_KEY_ICON, Game.has_boss_key()]]:
+		var cell := Rect2(Vector2(x, y), Vector2(16, 16))
+		_canvas.draw_rect(cell, Color(0, 0, 0, 0.35))
+		if slot[1]:
+			_canvas.draw_texture_rect(slot[0], cell, false)
+		else:
+			_canvas.draw_rect(cell.grow(-0.5), Color(1, 1, 1, 0.15), false, 1.0)
+		x += 22
+	_canvas.draw_texture_rect(KEY_ICON, Rect2(Vector2(x + 4, y), Vector2(16, 16)), false)
+	PixelFont.draw_text(_canvas, Vector2(x + 22, y + 6), "X%d" % Game.get_small_keys(), TEXT_COLOR)
+
+
+## Top-left pixel of a room cell. North (higher y) is drawn higher up.
+func _room_pos(coord: Vector2i, bounds: Rect2i, origin: Vector2) -> Vector2:
+	var col := coord.x - bounds.position.x
+	var row := (bounds.end.y - 1) - coord.y
+	return origin + Vector2(col * ROOM_PITCH.x, row * ROOM_PITCH.y)
+
+
+func _room_shown(room: Dictionary) -> bool:
+	return Game.has_dungeon_map() or Game.is_room_visited(room["id"])
+
+
+func _draw_map() -> void:
+	var bounds := DungeonMapData.bounds()
+	var grid_size := Vector2(bounds.size.x * ROOM_PITCH.x - (ROOM_PITCH.x - ROOM_SIZE.x), bounds.size.y * ROOM_PITCH.y - (ROOM_PITCH.y - ROOM_SIZE.y))
+	var origin := Vector2(RIGHT_PANEL.position.x + floorf((RIGHT_PANEL.size.x - grid_size.x) / 2.0), RIGHT_PANEL.position.y + 16)
+	var half := ROOM_SIZE / 2.0
+	for link in DungeonMapData.LINKS:
+		var a := DungeonMapData.room_at(link["a"])
+		var b := DungeonMapData.room_at(link["b"])
+		if a.is_empty() or b.is_empty() or not _room_shown(a) or not _room_shown(b):
+			continue
+		var pa := _room_pos(link["a"], bounds, origin) + half
+		var pb := _room_pos(link["b"], bounds, origin) + half
+		var color: Color = LINK_COLORS.get(link["kind"], Color.WHITE)
+		_canvas.draw_line(pa, pb, color, 2.0)
+		if link["kind"] != "open":
+			_canvas.draw_rect(Rect2((pa + pb) / 2.0 - Vector2(2, 2), Vector2(4, 4)), color)
+	var any_shown := false
+	for room in DungeonMapData.ROOMS:
+		if not _room_shown(room):
+			continue
+		any_shown = true
+		var pos := _room_pos(room["coord"], bounds, origin)
+		var is_current: bool = room["id"] == Game.current_room_id
+		var color := ROOM_VISITED if Game.is_room_visited(room["id"]) else ROOM_SEEN
+		if is_current and int(_time * 3.0) % 2 == 0:
+			color = ROOM_CURRENT
+		_canvas.draw_rect(Rect2(pos, ROOM_SIZE), Color(0.05, 0.05, 0.08))
+		_canvas.draw_rect(Rect2(pos + Vector2.ONE, ROOM_SIZE - Vector2(2, 2)), color)
+		if Game.has_wayfinder():
+			if not DungeonMapData.unopened_chests(room).is_empty():
+				_canvas.draw_texture(CHEST_MARK, pos + Vector2(2, 3))
+			if room.get("boss", false):
+				_canvas.draw_texture(SKULL_MARK, pos + Vector2(ROOM_SIZE.x - 10, 3))
+	if not any_shown:
+		PixelFont.draw_text(_canvas, origin + Vector2(0, 30), "NO MAP YET", DIM_TEXT)
+	var here := DungeonMapData.find_room(Game.current_room_id)
+	var label: String = here.get("name", "") if not here.is_empty() else ""
+	if label != "":
+		PixelFont.draw_text(_canvas, Vector2(RIGHT_PANEL.position.x + (RIGHT_PANEL.size.x - PixelFont.text_width(label)) / 2.0, RIGHT_PANEL.end.y - 12), label, TEXT_COLOR)

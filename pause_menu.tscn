@@ -17,7 +17,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="Dim" type="ColorRect" parent="Root"]
+[node name="Canvas" type="Control" parent="Root"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -25,37 +25,3 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-color = Color(0, 0, 0, 0.55)
-
-[node name="Panel" type="ColorRect" parent="Root"]
-layout_mode = 0
-offset_left = 70.0
-offset_top = 28.0
-offset_right = 250.0
-offset_bottom = 148.0
-color = Color(0.12, 0.11, 0.16, 0.95)
-
-[node name="Title" type="Label" parent="Root"]
-layout_mode = 0
-offset_left = 78.0
-offset_top = 32.0
-offset_right = 242.0
-offset_bottom = 50.0
-text = "Inventory"
-horizontal_alignment = 1
-
-[node name="List" type="VBoxContainer" parent="Root"]
-layout_mode = 0
-offset_left = 86.0
-offset_top = 54.0
-offset_right = 236.0
-offset_bottom = 130.0
-
-[node name="Hint" type="Label" parent="Root"]
-layout_mode = 0
-offset_left = 16.0
-offset_top = 154.0
-offset_right = 304.0
-offset_bottom = 176.0
-text = "Up/Down select   Space or A equips   Esc or Start closes"
-horizontal_alignment = 1

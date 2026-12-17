@@ -1,6 +1,7 @@
-[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+[gd_resource type="Resource" script_class="ItemData" load_steps=3 format=3]
 
 [ext_resource type="Script" path="res://item_data.gd" id="1_item"]
+[ext_resource type="Texture2D" path="res://art/boss_key.png" id="2_icon"]
 
 [resource]
 script = ExtResource("1_item")
@@ -9,3 +10,7 @@ unlocks = "Opens the door into the boss room."
 starting_location = "Dungeon switch room, after the hammer switch is smashed"
 dependency_notes = "The hammer must smash the switch before this appears. Collecting it does not replace the equipped hammer."
 melee_swing = false
+icon = ExtResource("2_icon")
+equippable = false
+is_boss_key = true
+dungeon_id = "dungeon_1"

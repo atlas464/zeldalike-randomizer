@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://item_data.gd" id="1_item"]
+[ext_resource type="Texture2D" path="res://art/dungeon_map.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_item")
+item_name = "Dungeon Map"
+unlocks = "Reveals every room of the dungeon map on the pause screen."
+starting_location = "Dungeon 1 Map Alcove (-1,0), chest d1_map_dungeon_map"
+dependency_notes = "Never required for logic."
+equippable = false
+is_dungeon_map = true
+icon = ExtResource("2_icon")
+dungeon_id = "dungeon_1"
