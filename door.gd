@@ -29,6 +29,7 @@ const UNLOCK_DELAY := 0.25
 
 var _open: bool = true
 var _busy: bool = false
+var _sealed: bool = false
 var _denied_cooldown: float = 0.0
 
 @onready var _block: CollisionShape2D = $Block
@@ -45,11 +46,11 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	_denied_cooldown = maxf(_denied_cooldown - delta, 0.0)
-	if _busy or (required_item == null and not requires_small_key):
+	if _busy or (required_item == null and not requires_small_key and not _sealed):
 		return
-	var open_now := _is_open_now()
-	if open_now != _open:
-		_apply_lock(open_now)
+	var passable := _is_open_now() and not _sealed
+	if passable != _open:
+		_apply_lock(_is_open_now())
 
 
 ## The id this door saves its unlock under.
@@ -65,17 +66,25 @@ func _is_open_now() -> bool:
 	return not is_key_locked() and Game.meets_requirement(required_item, dungeon_id)
 
 
+## Fight rooms close a door without spending a key. A sealed door stays shut
+## until set_sealed(false), even if its key or item requirement is already met.
+func set_sealed(sealed: bool) -> void:
+	_sealed = sealed
+	_apply_lock(_is_open_now())
+
+
 func _apply_lock(open_now: bool) -> void:
-	_open = open_now
-	_block.set_deferred("disabled", open_now)
+	var passable := open_now and not _sealed
+	_open = passable
+	_block.set_deferred("disabled", passable)
 	if _sprite != null and _sprite.visible:
-		_sprite.frame = 1 if open_now else 0
+		_sprite.frame = 1 if passable else 0
 	if _lock != null:
-		_lock.visible = show_sprite and is_key_locked()
+		_lock.visible = show_sprite and is_key_locked() and not _sealed
 
 
 func _on_sense_body_entered(body: Node) -> void:
-	if _busy or not body is Player:
+	if _busy or _sealed or not body is Player:
 		return
 	if is_key_locked():
 		_try_unlock(body as Player)

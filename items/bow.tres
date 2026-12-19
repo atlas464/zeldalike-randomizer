@@ -9,8 +9,8 @@
 script = ExtResource("1_item")
 item_name = "Bow"
 unlocks = "Fires an arrow in the facing direction. Does not open doors or harm the boss."
-starting_location = "Dungeon hall"
-dependency_notes = "Found in the hall after the hammer chest. The sword and hammer are still required for the switch and the boss."
+starting_location = "Not placed. The prototype rooms that held it were replaced by Dungeon 1."
+dependency_notes = "Fires an arrow if this entry is collected. Dungeon 1 does not require it."
 melee_swing = false
 icon = ExtResource("2_icon")
 ranged = true

@@ -7,8 +7,8 @@
 script = ExtResource("1_item")
 item_name = "Boss Key"
 unlocks = "Opens the door into the boss room."
-starting_location = "Dungeon switch room, after the hammer switch is smashed"
-dependency_notes = "The hammer must smash the switch before this appears. Collecting it does not replace the equipped hammer."
+starting_location = "Dungeon 1 Boss Key Room (2,2), chest d1_bosskey_boss_key"
+dependency_notes = "Behind Lock 2. Opens the Dungeon 1 boss door and stays open. Collecting it does not replace the equipped Emberseed."
 melee_swing = false
 icon = ExtResource("2_icon")
 equippable = false

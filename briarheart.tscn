@@ -1,0 +1,46 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://briarheart.gd" id="1_boss"]
+[ext_resource type="SpriteFrames" path="res://art/boss_frames.tres" id="2_frames"]
+[ext_resource type="Script" path="res://health_pips.gd" id="3_pips"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/sfx_hit_heavy.ogg" id="4_hit"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
+size = Vector2(22, 14)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hurt"]
+size = Vector2(28, 24)
+
+[node name="Briarheart" type="CharacterBody2D" groups=["enemies"]]
+collision_layer = 4
+collision_mask = 3
+motion_mode = 1
+script = ExtResource("1_boss")
+max_health = 12
+knockback_speed = 24.0
+contact_damage = 1
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+modulate = Color(0.32, 0.48, 0.22, 1)
+sprite_frames = ExtResource("2_frames")
+animation = &"idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 6)
+shape = SubResource("RectangleShape2D_body")
+
+[node name="Hurtbox" type="Area2D" parent="."]
+collision_layer = 16
+collision_mask = 0
+monitoring = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+position = Vector2(0, 2)
+shape = SubResource("RectangleShape2D_hurt")
+
+[node name="HealthPips" type="Node2D" parent="."]
+position = Vector2(0, -20)
+script = ExtResource("3_pips")
+
+[node name="HitSfx" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_hit")

@@ -1,0 +1,168 @@
+[gd_scene load_steps=16 format=3]
+
+[ext_resource type="Script" path="res://room.gd" id="ext_1"]
+[ext_resource type="Texture2D" path="res://art/dungeon_floor.png" id="ext_2"]
+[ext_resource type="Texture2D" path="res://art/wall_brick.png" id="ext_3"]
+[ext_resource type="PackedScene" path="res://door.tscn" id="ext_4"]
+[ext_resource type="PackedScene" path="res://player.tscn" id="ext_5"]
+[ext_resource type="PackedScene" path="res://breakable_pod.tscn" id="ext_6"]
+[ext_resource type="Resource" path="res://items/emberseed.tres" id="ext_7"]
+[ext_resource type="PackedScene" path="res://chest.tscn" id="ext_8"]
+[ext_resource type="PackedScene" path="res://bramble_stalker.tscn" id="ext_9"]
+[ext_resource type="Script" path="res://fight_room.gd" id="ext_10"]
+
+[sub_resource type="RectangleShape2D" id="shape_WallNorth"]
+size = Vector2(320, 16)
+
+[sub_resource type="RectangleShape2D" id="shape_WallSouthL"]
+size = Vector2(144, 16)
+
+[sub_resource type="RectangleShape2D" id="shape_WallSouthR"]
+size = Vector2(144, 16)
+
+[sub_resource type="RectangleShape2D" id="shape_WallWest"]
+size = Vector2(16, 148)
+
+[sub_resource type="RectangleShape2D" id="shape_WallEast"]
+size = Vector2(16, 148)
+
+[node name="Room" type="Node2D"]
+script = ExtResource("ext_1")
+room_id = "d1_miniboss"
+
+[node name="Floor" type="TextureRect" parent="."]
+texture_repeat = 2
+offset_right = 320.0
+offset_bottom = 180.0
+mouse_filter = 2
+texture = ExtResource("ext_2")
+stretch_mode = 1
+
+[node name="WallNorth" type="StaticBody2D" parent="."]
+position = Vector2(160, 8)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WallNorth"]
+shape = SubResource("shape_WallNorth")
+
+[node name="Sprite" type="TextureRect" parent="WallNorth"]
+texture_repeat = 2
+offset_left = -160
+offset_top = -8
+offset_right = 160
+offset_bottom = 8
+mouse_filter = 2
+texture = ExtResource("ext_3")
+stretch_mode = 1
+
+[node name="WallSouthL" type="StaticBody2D" parent="."]
+position = Vector2(72, 172)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WallSouthL"]
+shape = SubResource("shape_WallSouthL")
+
+[node name="Sprite" type="TextureRect" parent="WallSouthL"]
+texture_repeat = 2
+offset_left = -72
+offset_top = -8
+offset_right = 72
+offset_bottom = 8
+mouse_filter = 2
+texture = ExtResource("ext_3")
+stretch_mode = 1
+
+[node name="WallSouthR" type="StaticBody2D" parent="."]
+position = Vector2(248, 172)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WallSouthR"]
+shape = SubResource("shape_WallSouthR")
+
+[node name="Sprite" type="TextureRect" parent="WallSouthR"]
+texture_repeat = 2
+offset_left = -72
+offset_top = -8
+offset_right = 72
+offset_bottom = 8
+mouse_filter = 2
+texture = ExtResource("ext_3")
+stretch_mode = 1
+
+[node name="WallWest" type="StaticBody2D" parent="."]
+position = Vector2(8, 90)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WallWest"]
+shape = SubResource("shape_WallWest")
+
+[node name="Sprite" type="TextureRect" parent="WallWest"]
+texture_repeat = 2
+offset_left = -8
+offset_top = -74
+offset_right = 8
+offset_bottom = 74
+mouse_filter = 2
+texture = ExtResource("ext_3")
+stretch_mode = 1
+
+[node name="WallEast" type="StaticBody2D" parent="."]
+position = Vector2(312, 90)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WallEast"]
+shape = SubResource("shape_WallEast")
+
+[node name="Sprite" type="TextureRect" parent="WallEast"]
+texture_repeat = 2
+offset_left = -8
+offset_top = -74
+offset_right = 8
+offset_bottom = 74
+mouse_filter = 2
+texture = ExtResource("ext_3")
+stretch_mode = 1
+
+[node name="DoorSouth" parent="." instance=ExtResource("ext_4")]
+position = Vector2(160, 172)
+rotation = 3.141593
+target_scene_path = "res://rooms/d1_west_hall.tscn"
+arrival_marker = "FromNorth"
+arrival_facing = Vector2(0, 1)
+requires_small_key = true
+door_id = "d1_lock_1"
+
+[node name="FromSouth" type="Marker2D" parent="."]
+position = Vector2(160, 128)
+
+[node name="PodA" parent="." instance=ExtResource("ext_6")]
+position = Vector2(48, 130)
+
+[node name="PodB" parent="." instance=ExtResource("ext_6")]
+position = Vector2(272, 130)
+
+[node name="ChestEmber" parent="." instance=ExtResource("ext_8")]
+position = Vector2(160, 112)
+item = ExtResource("ext_7")
+chest_id = "d1_miniboss_emberseed"
+visible = false
+
+[node name="CollisionShape2D" parent="ChestEmber" index="0"]
+disabled = true
+
+[node name="Stalker" parent="." instance=ExtResource("ext_9")]
+position = Vector2(160, 72)
+
+[node name="FightControl" type="Node" parent="."]
+script = ExtResource("ext_10")
+fighter_path = NodePath("../Stalker")
+door_paths = Array[NodePath]([NodePath("../DoorSouth")])
+reward_path = NodePath("../ChestEmber")
+
+[node name="Player" parent="." instance=ExtResource("ext_5")]
+position = Vector2(160, 128)

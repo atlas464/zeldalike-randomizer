@@ -91,6 +91,10 @@ var _item_cooldown_left: float = 0.0
 ## True while hopping a ledge or after defeat; input and physics are ignored.
 var _locked: bool = false
 var _defeated: bool = false
+## Unscaled sword hitbox, used by debug hitbox scale.
+var _base_sword_size: Vector2 = Vector2(14, 20)
+var _base_sword_offset: Vector2 = Vector2(11, 0)
+var _hitbox_scale: float = 1.0
 
 @onready var _sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var _sword: Node2D = $Sword
@@ -113,6 +117,7 @@ func _ready() -> void:
 	_hitbox_shape.disabled = true
 	_hammer_shape.disabled = true
 	_bind_sword()
+	_store_sword_hitbox()
 	_enter_state(state)
 
 
@@ -296,9 +301,12 @@ func _apply_swing_hits() -> void:
 			continue
 		_swing_hits[id] = true
 		var source: ItemData = null if _swing_is_sword else item_slot as ItemData
-		target.take_damage(_swing_damage, facing_4, source)
+		var damage := _swing_damage
+		if DebugMode.infinite_damage:
+			damage = DebugMode.INFINITE_DAMAGE
+		target.take_damage(damage, facing_4, source)
 		if _swing_is_sword:
-			sword_hit.emit(target, _swing_damage)
+			sword_hit.emit(target, damage)
 
 
 # --- Item slot ---------------------------------------------------------------
@@ -356,7 +364,7 @@ func is_invulnerable() -> bool:
 ## short knockback and blinking invulnerability. At 0 health the hero restarts
 ## through Game.respawn_after_defeat().
 func take_damage(amount: int, from_pos: Vector2 = Vector2.INF) -> void:
-	if amount <= 0 or is_invulnerable():
+	if amount <= 0 or is_invulnerable() or DebugMode.infinite_health:
 		return
 	var left := Game.damage_player(amount)
 	Game.play_sfx(HURT_SFX)
@@ -463,6 +471,34 @@ func _play_animation(base: String) -> void:
 
 
 # --- Action stubs ----------------------------------------------------------
+
+## Live debug: resize the sword hitbox without changing the rest of the swing.
+func apply_hitbox_scale(scale: float) -> void:
+	var next := clampf(scale, 0.25, 3.0)
+	if is_equal_approx(next, _hitbox_scale):
+		return
+	_hitbox_scale = next
+	if _hitbox_shape == null:
+		return
+	var rect := _hitbox_shape.shape as RectangleShape2D
+	if rect == null:
+		return
+	if not rect.resource_local_to_scene:
+		rect = rect.duplicate() as RectangleShape2D
+		rect.resource_local_to_scene = true
+		_hitbox_shape.shape = rect
+	rect.size = _base_sword_size * next
+	_hitbox_shape.position = _base_sword_offset * next
+
+
+func _store_sword_hitbox() -> void:
+	if _hitbox_shape == null:
+		return
+	var rect := _hitbox_shape.shape as RectangleShape2D
+	if rect != null:
+		_base_sword_size = rect.size
+	_base_sword_offset = _hitbox_shape.position
+
 
 ## Places the hero on a doorway arrival and faces them into the room.
 func arrive(at: Vector2, face: Vector2) -> void:

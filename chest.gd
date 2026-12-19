@@ -39,7 +39,16 @@ func interact(player: Player) -> void:
 	Game.play_sfx(INTERACT_SFX)
 	Game.play_sfx(PICKUP_SFX)
 	Game.collect_item(given, player)
+	_show_received(given)
 	opened.emit(given)
+
+
+## Names the pickup in the overlay text box. Already-open chests skip this
+## because interact() returns before collect.
+func _show_received(given: ItemData) -> void:
+	var overlay := get_node_or_null("/root/HeldItemOverlay")
+	if overlay != null and overlay.has_method("show_received"):
+		overlay.show_received(given)
 
 
 func _show_open() -> void:

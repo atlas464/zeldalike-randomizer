@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" path="res://art/c2_burrow_soil.png" id="2_tex"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
-size = Vector2(14, 12)
+size = Vector2(16, 16)
 
 [node name="C2BurrowSoil" type="StaticBody2D"]
 collision_layer = 1

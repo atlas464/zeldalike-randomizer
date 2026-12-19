@@ -69,12 +69,14 @@ func _physics_process(delta: float) -> void:
 func _touching_something() -> bool:
 	for hit in _query(HIT_RADIUS, 8):
 		var collider := hit.get("collider") as Node
-		if collider == null:
+		if collider == null or collider == self:
 			continue
+		# Walls and other solid bodies stop the shot. Areas count only when
+		# they belong to something the fire can burn or damage.
 		if not collider is Area2D:
 			return true
 		var target := _target_of(collider)
-		if target != null and target.has_method("take_damage"):
+		if target != null and (target.has_method("ignite") or target.has_method("take_damage")):
 			return true
 	return false
 
@@ -128,10 +130,14 @@ func _apply_burst() -> void:
 			target.take_damage(_damage, _direction, _source)
 
 
-## Hurtbox areas belong to their owner; bodies are their own target.
+## Walk up from a hurtbox or a drop to the node that can burn or take a hit.
+## A drop added at runtime has no owner, so the area itself must count.
 func _target_of(node: Node) -> Node:
-	if node == null:
-		return null
-	if node is Area2D:
-		return node.owner if node.owner != null else node.get_parent()
-	return node
+	var current := node
+	while current != null and current != self:
+		if current is Player:
+			return null
+		if current.has_method("ignite") or current.has_method("take_damage"):
+			return current
+		current = current.get_parent()
+	return null

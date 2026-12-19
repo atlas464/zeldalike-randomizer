@@ -10,7 +10,7 @@ const MUSIC_BOSS := "res://assets/audio/music/music_boss.ogg"
 const MUSIC_TITLE := "res://assets/audio/music/music_title.ogg"
 
 ## Where the hero restarts after losing all health inside a dungeon room.
-const DUNGEON_RESPAWN_SCENE := "res://rooms/entrance.tscn"
+const DUNGEON_RESPAWN_SCENE := "res://rooms/d1_entrance.tscn"
 const DUNGEON_RESPAWN_MARKER := "FromSouth"
 ## Upper limit for the currency counter.
 const MAX_CURRENCY := 999
@@ -394,6 +394,8 @@ func is_room_visited(room_id: String) -> bool:
 
 ## Removes health in half-heart units. Returns the health left.
 func damage_player(amount: int) -> int:
+	if DebugMode.infinite_health:
+		return player_health
 	if amount <= 0 or player_health <= 0:
 		return player_health
 	player_health = maxi(player_health - amount, 0)

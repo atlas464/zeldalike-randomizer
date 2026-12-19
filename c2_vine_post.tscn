@@ -33,10 +33,12 @@ frame = 1
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("RectangleShape2D_gap")
+disabled = true
 
 [node name="PostBody" type="CollisionShape2D" parent="."]
 position = Vector2(28, 4)
 shape = SubResource("RectangleShape2D_post")
+disabled = true
 
 [node name="Hurtbox" type="Area2D" parent="."]
 position = Vector2(28, 0)

@@ -8,8 +8,8 @@
 script = ExtResource("1_item")
 item_name = "Hammer"
 unlocks = "Opens the sealed dungeon door, smashes the boss-key switch, and damages the boss. Also a melee swing."
-starting_location = "Dungeon chest room"
-dependency_notes = "Found before the sealed door. The sword cannot smash the switch or harm the boss."
+starting_location = "Not placed. The prototype rooms that held it were replaced by Dungeon 1."
+dependency_notes = "Melee swing still works if this entry is collected. Dungeon 1 does not require it."
 melee_swing = true
 melee_damage = 1
 swing_duration = 0.28

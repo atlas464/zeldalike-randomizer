@@ -108,7 +108,7 @@ texture = ExtResource("7_castle")
 
 [node name="DoorCave" parent="." instance=ExtResource("4_door")]
 position = Vector2(160, 68)
-target_scene_path = "res://rooms/entrance.tscn"
+target_scene_path = "res://rooms/d1_entrance.tscn"
 arrival_marker = "FromSouth"
 arrival_facing = Vector2(0, -1)
 show_sprite = false

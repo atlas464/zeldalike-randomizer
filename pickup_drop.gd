@@ -34,9 +34,23 @@ func _process(delta: float) -> void:
 
 
 func _on_body_entered(body: Node) -> void:
-	if _taken or item == null or not body is Player:
+	if body is Player:
+		_collect(body as Player)
+
+
+## A fire shot thaws the crystal and grants whatever it was holding.
+func ignite() -> void:
+	_collect(null)
+
+
+func take_damage(_amount: int, _from_dir: Vector2 = Vector2.ZERO, _source: ItemData = null) -> void:
+	_collect(null)
+
+
+func _collect(player: Player) -> void:
+	if _taken or item == null:
 		return
 	_taken = true
-	Game.collect_item(item, body as Player)
+	Game.collect_item(item, player)
 	Game.play_sfx(PICKUP_SFX)
 	queue_free()
