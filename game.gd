@@ -43,6 +43,12 @@ var collected_paths: PackedStringArray = PackedStringArray()
 ## Non-equippable entries the player owns (boss key, map, wayfinder). path -> true.
 var owned_paths: Dictionary = {}
 var switch_smashed: bool = false
+## Dungeon 2 Canopy Switch. Saved with room_flags under d2_canopy_switch.
+var canopy_switch_pulled: bool:
+	get:
+		return has_flag("d2_canopy_switch")
+	set(value):
+		set_flag("d2_canopy_switch", value)
 
 ## Dungeon the hero is in now. Rooms set it through their dungeon_id (room.gd).
 var current_dungeon_id: String = "dungeon_1"
@@ -109,6 +115,8 @@ func _ready() -> void:
 	load_vanilla_placements()
 	if OS.get_cmdline_user_args().has("--verify-placements"):
 		call_deferred("_run_headless_placement_verify")
+	if OS.get_cmdline_user_args().has("--dungeon2"):
+		call_deferred("_start_dungeon2_debug")
 
 
 func _process(_delta: float) -> void:
@@ -391,6 +399,16 @@ func load_vanilla_placements() -> void:
 	placement_table = load(VANILLA_PLACEMENT_PATH) as PlacementTable
 
 
+## Debug/test entry. Dungeon 2 is not linked to the overworld yet.
+## godot --path . -- --dungeon2
+func _start_dungeon2_debug() -> void:
+	reset_run()
+	current_dungeon_id = "dungeon_2"
+	arrival_marker = "FromSouth"
+	arrival_facing = Vector2.UP
+	get_tree().change_scene_to_file("res://rooms/d2_entrance.tscn")
+
+
 ## Headless/debug: godot --headless --path . -- --verify-placements
 func _run_headless_placement_verify() -> void:
 	var problems := PlacementVerify.vanilla_mismatches(placement_table)
@@ -511,10 +529,14 @@ func respawn_after_defeat(player: Player) -> void:
 	restore_full_health()
 	var scene := get_tree().current_scene
 	var path := scene.scene_file_path if scene != null else ""
-	if path.contains("/rooms/") and ResourceLoader.exists(DUNGEON_RESPAWN_SCENE):
-		arrival_marker = DUNGEON_RESPAWN_MARKER
-		arrival_facing = Vector2.UP
-		path = DUNGEON_RESPAWN_SCENE
+	if path.contains("/rooms/"):
+		var respawn := DUNGEON_RESPAWN_SCENE
+		if current_dungeon_id == "dungeon_2":
+			respawn = "res://rooms/d2_entrance.tscn"
+		if ResourceLoader.exists(respawn):
+			arrival_marker = DUNGEON_RESPAWN_MARKER
+			arrival_facing = Vector2.UP
+			path = respawn
 	else:
 		arrival_marker = ""
 		arrival_facing = Vector2.ZERO

@@ -1,0 +1,12 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://canopy_switch.gd" id="1_switch"]
+[ext_resource type="Texture2D" path="res://art/dungeon2/hanging_canopy_props.png" id="2_props"]
+
+[node name="CanopySwitch" type="Node2D"]
+script = ExtResource("1_switch")
+
+[node name="Art" type="Sprite2D" parent="."]
+texture = ExtResource("2_props")
+region_enabled = true
+region_rect = Rect2(80, 32, 16, 16)

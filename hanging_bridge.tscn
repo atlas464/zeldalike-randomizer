@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://hanging_bridge.gd" id="1_bridge"]
+[ext_resource type="Texture2D" path="res://art/dungeon2/hanging_canopy_tileset.png" id="2_tiles"]
+
+[node name="HangingBridge" type="Node2D"]
+script = ExtResource("1_bridge")
+
+[node name="Art" type="Sprite2D" parent="."]
+visible = false
+texture = ExtResource("2_tiles")
+region_enabled = true
+region_rect = Rect2(48, 64, 16, 16)

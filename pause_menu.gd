@@ -28,6 +28,7 @@ const LINK_COLORS := {
 	"fire": Color(0.95, 0.5, 0.2),
 	"boss": Color(0.9, 0.25, 0.3),
 	"drop": Color(0.7, 0.7, 0.75),
+	"whip": Color(0.55, 0.82, 0.48),
 }
 const MAP_ICON := preload("res://art/dungeon_map.png")
 const WAYFINDER_ICON := preload("res://art/wayfinder.png")
@@ -187,7 +188,7 @@ func _on_title() -> bool:
 func _draw_screen() -> void:
 	_canvas.draw_rect(Rect2(Vector2.ZERO, _canvas.size), Color(0, 0, 0, 0.55))
 	_draw_panel(LEFT_PANEL, "ITEMS")
-	_draw_panel(RIGHT_PANEL, DungeonMapData.DUNGEON_NAME)
+	_draw_panel(RIGHT_PANEL, _map_name())
 	_draw_items()
 	_draw_dungeon_items()
 	_draw_map()
@@ -259,13 +260,13 @@ func _room_shown(room: Dictionary) -> bool:
 
 
 func _draw_map() -> void:
-	var bounds := DungeonMapData.bounds()
+	var bounds: Rect2i = _map_bounds()
 	var grid_size := Vector2(bounds.size.x * ROOM_PITCH.x - (ROOM_PITCH.x - ROOM_SIZE.x), bounds.size.y * ROOM_PITCH.y - (ROOM_PITCH.y - ROOM_SIZE.y))
 	var origin := Vector2(RIGHT_PANEL.position.x + floorf((RIGHT_PANEL.size.x - grid_size.x) / 2.0), RIGHT_PANEL.position.y + 16)
 	var half := ROOM_SIZE / 2.0
-	for link in DungeonMapData.LINKS:
-		var a := DungeonMapData.room_at(link["a"])
-		var b := DungeonMapData.room_at(link["b"])
+	for link in _map_links():
+		var a: Dictionary = _map_room_at(link["a"])
+		var b: Dictionary = _map_room_at(link["b"])
 		if a.is_empty() or b.is_empty() or not _room_shown(a) or not _room_shown(b):
 			continue
 		var pa := _room_pos(link["a"], bounds, origin) + half
@@ -275,11 +276,13 @@ func _draw_map() -> void:
 		if link["kind"] != "open":
 			_canvas.draw_rect(Rect2((pa + pb) / 2.0 - Vector2(2, 2), Vector2(4, 4)), color)
 	var any_shown := false
-	for room in DungeonMapData.ROOMS:
+	for room in _map_rooms():
 		if not _room_shown(room):
 			continue
 		any_shown = true
 		var pos := _room_pos(room["coord"], bounds, origin)
+		if room.get("upper", false):
+			pos += Vector2(3, -3)
 		var is_current: bool = room["id"] == Game.current_room_id
 		var color := ROOM_VISITED if Game.is_room_visited(room["id"]) else ROOM_SEEN
 		if is_current and int(_time * 3.0) % 2 == 0:
@@ -287,16 +290,48 @@ func _draw_map() -> void:
 		_canvas.draw_rect(Rect2(pos, ROOM_SIZE), Color(0.05, 0.05, 0.08))
 		_canvas.draw_rect(Rect2(pos + Vector2.ONE, ROOM_SIZE - Vector2(2, 2)), color)
 		if Game.has_wayfinder():
-			if not DungeonMapData.unopened_chests(room).is_empty():
+			if not _map_unopened(room).is_empty():
 				_canvas.draw_texture(CHEST_MARK, pos + Vector2(2, 3))
 			if room.get("boss", false):
 				_canvas.draw_texture(SKULL_MARK, pos + Vector2(ROOM_SIZE.x - 10, 3))
 	if not any_shown:
 		PixelFont.draw_text(_canvas, origin + Vector2(0, 30), "NO MAP YET", DIM_TEXT)
-	var here := DungeonMapData.find_room(Game.current_room_id)
+	var here: Dictionary = _map_find(Game.current_room_id)
 	var label: String = here.get("name", "") if not here.is_empty() else ""
 	if label != "":
 		PixelFont.draw_text(_canvas, Vector2(RIGHT_PANEL.position.x + (RIGHT_PANEL.size.x - PixelFont.text_width(label)) / 2.0, RIGHT_PANEL.end.y - 12), label, TEXT_COLOR)
+
+
+func _in_dungeon2() -> bool:
+	return Game.current_dungeon_id == "dungeon_2" or str(Game.current_room_id).begins_with("d2_")
+
+
+func _map_name() -> String:
+	return Dungeon2MapData.DUNGEON_NAME if _in_dungeon2() else DungeonMapData.DUNGEON_NAME
+
+
+func _map_bounds() -> Rect2i:
+	return Dungeon2MapData.bounds() if _in_dungeon2() else DungeonMapData.bounds()
+
+
+func _map_links() -> Array:
+	return Dungeon2MapData.LINKS if _in_dungeon2() else DungeonMapData.LINKS
+
+
+func _map_rooms() -> Array:
+	return Dungeon2MapData.ROOMS if _in_dungeon2() else DungeonMapData.ROOMS
+
+
+func _map_room_at(coord: Vector2i) -> Dictionary:
+	return Dungeon2MapData.room_at(coord) if _in_dungeon2() else DungeonMapData.room_at(coord)
+
+
+func _map_find(room_id: String) -> Dictionary:
+	return Dungeon2MapData.find_room(room_id) if _in_dungeon2() else DungeonMapData.find_room(room_id)
+
+
+func _map_unopened(room: Dictionary) -> PackedStringArray:
+	return Dungeon2MapData.unopened_chests(room) if _in_dungeon2() else DungeonMapData.unopened_chests(room)
 
 
 func _draw_commands() -> void:

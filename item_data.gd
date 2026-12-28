@@ -55,6 +55,15 @@ extends Resource
 ## Health restored on pickup, in half-heart units.
 @export var grants_health: int = 0
 
+@export_group("Vine Whip")
+## When true, use_item() swings from a nearby branch, pulls a pullable, or
+## lashes. Callers read this flag and must not branch on item_name.
+@export var vine_whip: bool = false
+## Mid-range lash damage.
+@export var whip_damage: int = 1
+## How far the lash reaches, in pixels.
+@export var whip_range: float = 48.0
+
 @export_group("Fire")
 ## When true, use_item() fires a straight fire shot that ignites what it hits.
 ## The shot uses projectile_speed and projectile_texture from above.

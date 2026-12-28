@@ -328,6 +328,8 @@ func use_item() -> void:
 		_fire_shot(item)
 	elif item != null and item.ranged:
 		_fire_ranged(item)
+	elif item != null and item.vine_whip:
+		VineWhip.use(self, item)
 	else:
 		Game.play_sfx(USE_ITEM_SFX)
 	item_used.emit(item_slot)

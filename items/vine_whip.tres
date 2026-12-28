@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://item_data.gd" id="1_item"]
+[ext_resource type="Texture2D" path="res://art/dungeon2/hanging_canopy_props.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_item")
+item_name = "Vine Whip"
+unlocks = "Swings from branches and posts, pulls rings, ladders, and shields, and lashes at mid range."
+starting_location = "Dungeon 2 mini-boss room (0,2), chest d2_miniboss_vine_whip"
+dependency_notes = "Behind Lock 1. Required for every Vine Whip gate in Dungeon 2 and for the Dungeon 2 boss. Opens the optional Dungeon 1 Vine Whip check."
+equippable = true
+dungeon_id = "dungeon_2"
+vine_whip = true
+whip_damage = 1
+whip_range = 48.0
+use_cooldown = 0.35
+icon = ExtResource("2_icon")

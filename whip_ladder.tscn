@@ -1,0 +1,23 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://whip_ladder.gd" id="1_ladder"]
+[ext_resource type="Texture2D" path="res://art/dungeon2/hanging_canopy_tileset.png" id="2_tiles"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sense"]
+size = Vector2(16, 20)
+
+[node name="WhipLadder" type="Node2D"]
+script = ExtResource("1_ladder")
+
+[node name="Art" type="Sprite2D" parent="."]
+visible = false
+texture = ExtResource("2_tiles")
+region_enabled = true
+region_rect = Rect2(112, 16, 16, 16)
+
+[node name="Sense" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sense"]
+shape = SubResource("RectangleShape2D_sense")
