@@ -79,7 +79,7 @@ Examples: `feat: add player 8-direction controller`, `fix: door gate checks item
 - Seed validity: strict logic (guaranteed completable) vs allow unwinnable seeds.
 - Whether dungeon layouts themselves ever randomize, or only item placement.
 - **Decided (Dec 27, 2026):** seed-zero / vanilla placement is keyed check → item. Each check has a unique stable name, holds its vanilla item, and carries its own access logic. Items do not store where they live. See Checks and chest placement.
-- **Open decision:** whether Continue should restore the saved player position (`player_x` / `player_y`). Continue currently uses the scene's default spawn.
+- **Decided (Dec 27, 2026):** Continue after save-and-quit does not restore the saved position. For now it always starts the player at the default spawn in the center of the overworld grid. Later, Bryce will define a set of predetermined continue points so players can save-warp, for example save and quit inside a dungeon and continue outside it. Not built yet.
 
 ## Agent Behavior
 
@@ -111,7 +111,7 @@ Save format is defined in `save_data.gd`. Files live under `user://saves/` as JS
 - `defeated`: defeated enemies, keyed by room scene and node name.
 - Per-dungeon keys, maps, wayfinders, and boss keys: `small_keys_by_dungeon`, `dungeon_maps`, `wayfinders`, `boss_keys`.
 - `seed` and `shuffle_mode`: reserved for the randomizer (`seed` defaults to `0`, `shuffle_mode` defaults to `"fixed"`).
-- Reserved overworld fields: `overworld_screen`, `player_x`, `player_y`. `overworld_screen` is the planned grid id (for example `"D4"`). `player_x` / `player_y` store the hero position; a negative value means use the scene default.
+- Reserved overworld fields: `overworld_screen`, `player_x`, `player_y`. `overworld_screen` is the planned grid id (for example `"D4"`). `player_x` / `player_y` may store the hero position, but Continue does not restore that position (see the Dec 27, 2026 Continue decision).
 - `extras`: unknown keys from a newer build, kept so later overworld or randomizer fields can land without a format break.
 
 Other version-1 fields include `version`, `saved_at`, `scene_path`, `current_room_id`, `current_dungeon_id`, `equipped_path`, `collected_paths`, `owned_paths`, `switch_smashed`, `visited_rooms`, `player_max_health`, `player_health`, and `currency`.
@@ -120,6 +120,7 @@ Rules:
 
 - Any new persistent state (for example Dungeon 2's Canopy Switch) must be a `Game` field captured by the save, with a save/load test.
 - Every room in a new dungeon must set its own `dungeon_id`. `room.gd` defaults to `"dungeon_1"`.
+- Continue after save-and-quit does not restore the saved scene or pixel position. It starts the player at the default spawn in the center of the overworld grid. Predetermined continue points / save-warp are not built yet.
 
 ## Testing
 
