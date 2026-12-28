@@ -16,16 +16,22 @@ All key items live in a single data table (Resource, JSON, or Godot Resource).
 Each entry contains:
 - Name
 - What it enables / unlocks
-- Starting location in the fixed (seed-zero) playthrough
 - Dependency notes (what must be true before this item is useful, and what this item retroactively unlocks in earlier areas)
+
+Items do not store where they live. Vanilla placement is keyed check → item (see Checks and chest placement).
 
 Never hardcode “if player has bow, open this door” inside room scripts. The door checks the item table.
 
 ## Checks and chest placement
 
-Every chest gets a unique `chest_id` that matches its dungeon doc's check pool (for example `d1_guard_key1` in [docs/DUNGEON_1.md](docs/DUNGEON_1.md)), plus an entry in `placements/vanilla.tres`.
+**Decided by Bryce, Dec 27, 2026.** This is the canonical randomizer data model. The same convention is in [DESIGN.md](DESIGN.md).
 
-`placements/vanilla.tres` is a `PlacementTable` that maps check IDs to item-table entries. Chests look up contents by check ID through `Game.placed_item()`; the exported scene `item` is the fallback when the table has no entry. Which of `ItemData.starting_location`, `placements/vanilla.tres`, or the chest's exported `item` is the single source of truth is still an open decision.
+- Every check (item location) in the world has its own unique, stable name, for example a Dungeon 1 chest named `d1_emberseed_chest`. A chest's `chest_id` is that check name and must match its dungeon or overworld doc's check pool.
+- The data is keyed location → item: each check entry holds the vanilla item mapped to it. Items do not store where they live.
+- Each check also carries its access logic: the requirements (progression items, keys, and so on) needed to reach it. Sphere-zero checks have no requirements. Collecting progression items unlocks further checks.
+- The randomizer shuffles items across checks using that per-check logic.
+
+`placements/vanilla.tres` is the seed-zero table: check name → item-table entry. Access logic lives on the check, not on the item. Chests look up contents by check name through `Game.placed_item()`. The exported scene `item` is a fallback only when the table has no entry; it is not the source of truth.
 
 Before pushing, run the placement verifier and make sure it passes:
 
@@ -72,7 +78,7 @@ Examples: `feat: add player 8-direction controller`, `fix: door gate checks item
 
 - Seed validity: strict logic (guaranteed completable) vs allow unwinnable seeds.
 - Whether dungeon layouts themselves ever randomize, or only item placement.
-- **Open decision:** which of `ItemData.starting_location`, `placements/vanilla.tres`, or the chest's exported `item` is the single source of truth for seed-zero chest contents. Bryce has not decided.
+- **Decided (Dec 27, 2026):** seed-zero / vanilla placement is keyed check → item. Each check has a unique stable name, holds its vanilla item, and carries its own access logic. Items do not store where they live. See Checks and chest placement.
 - **Open decision:** whether Continue should restore the saved player position (`player_x` / `player_y`). Continue currently uses the scene's default spawn.
 
 ## Agent Behavior
@@ -85,7 +91,7 @@ Examples: `feat: add player 8-direction controller`, `fix: door gate checks item
 
 ## Docs map
 
-- [DESIGN.md](DESIGN.md): read for the high-level randomizer concept, item-table fields, and open design questions. Current code and [docs/DUNGEON_1.md](docs/DUNGEON_1.md) are authoritative where this file is stale.
+- [DESIGN.md](DESIGN.md): read for the high-level randomizer concept, the check → item placement convention, item-table fields, and open design questions. Current code and [docs/DUNGEON_1.md](docs/DUNGEON_1.md) are authoritative where this file is stale.
 - [docs/LEVEL_DESIGN.md](docs/LEVEL_DESIGN.md): read before any level, room, or dungeon work. Rule IDs `R1`–`R14` and constraints `C1`/`C2` live here. Current code and [docs/DUNGEON_1.md](docs/DUNGEON_1.md) are authoritative where the Repo conventions section is stale.
 - [docs/ITEM_DESIGN.md](docs/ITEM_DESIGN.md): read before designing, adding, or changing items. Rule IDs `I1`–`I12` and the Wildroot item set live here. Current code and [docs/DUNGEON_1.md](docs/DUNGEON_1.md) are authoritative where the Repo conventions section is stale.
 - [docs/DUNGEON_1.md](docs/DUNGEON_1.md): read before building or changing any Dungeon 1 room, gate, chest, or check. This spec is authoritative for Dungeon 1.
