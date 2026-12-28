@@ -37,10 +37,11 @@ The verifier scans every `rooms/*.tscn`. The same check also runs with `godot --
 
 ## Branch & Review Workflow
 
-**Current phase: main-only.** All work happens directly on `main`.
+**Current phase: pull requests into `main`.** Branch protection on `main` requires pull requests for everyone except Bryce’s admin account.
 
-- Commit and push straight to `main` (pull first; see Pull Before Work below).
-- Feature branches and the `staging` branch are optional and unused during this phase.
+- **Cloud agents** (Grok Build cloud agents, which push as the Cursor app/bot identity) must not push to `main`. They push a branch and open a pull request. Bryce or Efficiency Bot (his assistant) merges it.
+- **Bryce’s own account (`atlas464`)**, and tools running under it (his desktop Grok Build and Coding Bot), can still push directly to `main` through admin bypass (`enforce_admins` is off).
+- Pull first (see Pull Before Work below). Feature branches are how cloud-agent work lands; `staging` is unused in this phase.
 - The `require-staging-source` check workflow has been removed, so it no longer blocks merges into `main`.
 
 **TODO (later):** Once a stable first product exists, restore the full three-branch protection model:
@@ -50,8 +51,9 @@ The verifier scans every `rooms/*.tscn`. The same check also runs with `godot --
 
 ### Bypass Policy
 
-- **atlas464 (Bryce, repo admin)** bypasses the pull request, approval, required status check and conversation-resolution requirements on both `main` and `staging`. This works through admin bypass (`enforce_admins` is off). GitHub did not accept an explicit per-user pull request bypass allowance on this personal repo, so admin status is the only bypass mechanism.
-- **All other collaborators, including bot accounts**, must follow the rules. Bot pull requests into `staging` need Bryce’s approval, and bots never push to `main` or `staging` directly.
+- **atlas464 (Bryce, repo admin)** bypasses the pull request, approval, required status check and conversation-resolution requirements on `main`. This works through admin bypass (`enforce_admins` is off). GitHub did not accept an explicit per-user pull request bypass allowance on this personal repo, so admin status is the only bypass mechanism. Tools running under `atlas464` (desktop Grok Build and Coding Bot) use that same bypass and can push directly to `main`.
+- **Cloud agents** push as the Cursor app/bot identity. They must not push to `main`. They push a branch and open a pull request. Bryce or Efficiency Bot merges it.
+- **Everyone else** must follow branch protection on `main`, which requires pull requests.
 
 ## Commit Style
 
@@ -78,7 +80,7 @@ Examples: `feat: add player 8-direction controller`, `fix: door gate checks item
 - Grok agents handle all work on the repo, including dependency-graph and seed-validator reasoning. Confirm seed logic with headless tests. Bryce's own playtesting backs this up.
 - Always read this file at the start of a session. Also read `README.md`, `DESIGN.md`, and every file under `docs/` before starting work.
 - Do not edit spec or design docs (`DESIGN.md`, `docs/*`) unless Bryce asks. List proposed doc changes for him instead.
-- During the main-only phase, commit directly to `main`. Once the three-branch model is restored, never push directly to `main` or `staging` unless you are Bryce.
+- Cloud agents must not push to `main`. Push a branch and open a pull request; Bryce or Efficiency Bot merges it. Bryce’s account (`atlas464`) and tools running under it may still push directly to `main`. Once the three-branch model is restored, follow that model.
 - When uncertain about a design decision, stop and ask rather than inventing logic.
 
 ## Docs map
