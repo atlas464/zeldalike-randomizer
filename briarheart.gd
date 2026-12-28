@@ -27,7 +27,7 @@ func _ready() -> void:
 	super._ready()
 	if is_dead:
 		return
-	_sprite_node.scale = Vector2(1.35, 1.35)
+	_sprite_node.scale = Vector2.ONE
 	for path in [brazier_a, brazier_b]:
 		var brazier := get_node_or_null(path) as Brazier
 		if brazier != null and not brazier.lit_changed.is_connected(_on_brazier_lit):
@@ -167,10 +167,11 @@ func _aim() -> Vector2:
 func _paint() -> void:
 	if _sprite_node == null:
 		return
-	if _exposed:
-		_sprite_node.modulate = Color(1.15, 0.82, 0.45)
+	_sprite_node.modulate = Color.WHITE
+	if _sprite_node.sprite_frames != null and _sprite_node.sprite_frames.has_animation("exposed"):
+		_sprite_node.play("exposed" if _exposed else "idle")
 	else:
-		_sprite_node.modulate = Color(0.32, 0.48, 0.22)
+		_sprite_node.play("idle")
 
 
 func _reject() -> void:
@@ -178,4 +179,4 @@ func _reject() -> void:
 		return
 	_sprite_node.modulate = Color(0.55, 0.55, 0.7)
 	var tween := create_tween()
-	tween.tween_property(_sprite_node, "modulate", Color(0.32, 0.48, 0.22) if not _exposed else Color(1.15, 0.82, 0.45), 0.12)
+	tween.tween_property(_sprite_node, "modulate", Color.WHITE, 0.12)

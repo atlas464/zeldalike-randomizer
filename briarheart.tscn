@@ -1,7 +1,7 @@
 [gd_scene load_steps=8 format=3]
 
 [ext_resource type="Script" path="res://briarheart.gd" id="1_boss"]
-[ext_resource type="SpriteFrames" path="res://art/boss_frames.tres" id="2_frames"]
+[ext_resource type="SpriteFrames" path="res://art/dungeon1/briarheart_frames.tres" id="2_frames"]
 [ext_resource type="Script" path="res://health_pips.gd" id="3_pips"]
 [ext_resource type="AudioStream" path="res://assets/audio/sfx/sfx_hit_heavy.ogg" id="4_hit"]
 
@@ -21,7 +21,6 @@ knockback_speed = 24.0
 contact_damage = 1
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
-modulate = Color(0.32, 0.48, 0.22, 1)
 sprite_frames = ExtResource("2_frames")
 animation = &"idle"
 

@@ -1,7 +1,7 @@
 [gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://bat.gd" id="1_bat"]
-[ext_resource type="SpriteFrames" path="res://art/bat_frames.tres" id="2_frames"]
+[ext_resource type="SpriteFrames" path="res://art/dungeon1/cinder_moth_frames.tres" id="2_frames"]
 [ext_resource type="Script" path="res://health_pips.gd" id="3_pips"]
 [ext_resource type="AudioStream" path="res://assets/audio/sfx/sfx_hit_light.ogg" id="4_hit"]
 

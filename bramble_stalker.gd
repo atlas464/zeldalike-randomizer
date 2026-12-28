@@ -18,7 +18,7 @@ const SPIN_WINDUP := 1.2
 const THORN_RADIUS := 14.0
 const CONTACT_SIZE := Vector2(20, 16)
 const CONTACT_OFFSET := Vector2(0, 3)
-const SPRITE_SCALE := Vector2(1.7, 1.7)
+const SPRITE_SCALE := Vector2(1, 1)
 
 var windup_time: float = WINDUP_TIME
 var spin_windup: float = SPIN_WINDUP
@@ -235,7 +235,8 @@ func _apply_facing_visual() -> void:
 		return
 	_sprite_node.flip_h = false
 	_sprite_node.flip_v = false
-	_sprite_node.rotation = _facing.angle() - Vector2.DOWN.angle()
+	# The idle art faces left, so rotate from that heading.
+	_sprite_node.rotation = _facing.angle() - Vector2.LEFT.angle()
 
 
 func _enraged() -> bool:
@@ -313,4 +314,4 @@ func _deflect() -> void:
 		return
 	_sprite_node.modulate = Color(0.55, 0.55, 0.7)
 	var tween := create_tween()
-	tween.tween_property(_sprite_node, "modulate", Color(0.55, 0.7, 0.35), 0.12)
+	tween.tween_property(_sprite_node, "modulate", Color.WHITE, 0.12)
