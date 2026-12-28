@@ -108,6 +108,19 @@ class Room:
     def player(self, x, y):
         self.instance("Player", "res://player.tscn", x, y)
 
+    def enemy(self, name, path, x, y):
+        self.instance(name, path, x, y)
+
+    def fight(self, fighter, doors):
+        script = self.res("Script", "res://fight_room.gd")
+        door_list = ", ".join('NodePath("../%s")' % d for d in doors)
+        self.nodes.append(
+            '[node name="FightControl" type="Node" parent="."]\n'
+            'script = ExtResource("%s")\n'
+            'fighter_path = NodePath("../%s")\n'
+            "door_paths = Array[NodePath]([%s])\n" % (script, fighter, door_list)
+        )
+
     def write(self, filename):
         room_script = self.res("Script", "res://room.gd")
         floor = self.res("Texture2D", FLOOR)
@@ -221,6 +234,9 @@ def build():
     r.marker("FromWest", 60, 90)
     r.marker("FromNorth", 160, 56)
     pods(r, [(48, 48), (272, 48), (48, 132), (272, 132)])
+    r.enemy("BeetleA", "res://beetle.tscn", 120, 70)
+    r.enemy("BeetleB", "res://beetle.tscn", 200, 110)
+    r.enemy("Bat", "res://bat.tscn", 160, 50)
     r.player(160, 90)
     r.write("d2_root_guard.tscn")
 
@@ -241,6 +257,7 @@ def build():
         90,
         ['flag_id = "d2_c2_emberseed_vines"', "width_tiles = 1", "height_tiles = 2"],
     )
+    r.enemy("Beetle", "res://beetle.tscn", 190, 110)
     r.player(230, 90)
     r.write("d2_map_alcove.tscn")
 
@@ -255,6 +272,7 @@ def build():
     gap(r, "Gap", 176, 90, 48, 148)
     swing(r, "Swing", 176, 90, (-40, 0), (40, 0))
     pods(r, [(48, 48)])
+    r.enemy("Lashvine", "res://lashvine.tscn", 250, 90)
     r.player(48, 90)
     r.write("d2_branch_ledge.tscn")
 
@@ -275,6 +293,8 @@ def build():
     gap(r, "EastGap", 248, 90, 32, 148)
     swing(r, "EastSwing", 248, 90, (-32, 0), (28, 0))
     pods(r, [(48, 132)])
+    r.enemy("Barkguard", "res://barkguard.tscn", 140, 70)
+    r.enemy("Beetle", "res://beetle.tscn", 180, 120)
     r.player(160, 90)
     r.write("d2_canopy_hub.tscn")
 
@@ -306,6 +326,8 @@ def build():
     gap(r, "WestGap", 72, 90, 32, 148)
     swing(r, "WestSwing", 72, 90, (32, 0), (-28, 0))
     r.instance("FogAlcove", "res://c2_canopy_fog.tscn", 248, 32)
+    r.enemy("Bat", "res://bat.tscn", 200, 60)
+    r.enemy("Beetle", "res://beetle.tscn", 220, 120)
     r.player(200, 100)
     r.write("d2_west_walkway.tscn")
 
@@ -327,6 +349,8 @@ def build():
     )
     r.marker("FromSouth", 160, 128)
     pods(r, [(48, 130), (272, 130)])
+    r.enemy("Snapper", "res://canopy_snapper.tscn", 160, 72)
+    r.fight("Snapper", ["DoorSouth"])
     r.player(160, 128)
     r.write("d2_miniboss.tscn")
 
@@ -355,6 +379,7 @@ def build():
     r.marker("FromSouth", 160, 128)
     r.marker("FromNorth", 160, 56)
     pods(r, [(48, 48)])
+    r.enemy("Barkguard", "res://barkguard.tscn", 160, 80)
     r.player(160, 90)
     r.write("d2_upper_hall.tscn")
 
@@ -376,6 +401,8 @@ def build():
     swing(r, "SwingA", 88, 90, (-28, 0), (28, 0))
     swing(r, "SwingB", 168, 90, (-28, 0), (32, 0))
     pods(r, [(260, 132)])
+    r.enemy("Barkguard", "res://barkguard.tscn", 128, 70)
+    r.enemy("Lashvine", "res://lashvine.tscn", 128, 120)
     r.player(44, 90)
     r.write("d2_bridge_walk.tscn")
 
@@ -387,6 +414,7 @@ def build():
     split_v(r, "E", False)
     r.door("DoorWest", 8, 90, -1.570796, "res://rooms/d2_bridge_walk.tscn", "FromEast", (-1, 0))
     r.marker("FromWest", 60, 90)
+    r.enemy("Lashvine", "res://lashvine.tscn", 200, 90)
     r.player(60, 90)
     r.write("d2_wayfinder_perch.tscn")
 
@@ -421,6 +449,8 @@ def build():
     r.marker("FromNorth", 160, 56)
     r.marker("FromEast", 260, 90)
     pods(r, [(48, 132)])
+    r.enemy("Barkguard", "res://barkguard.tscn", 140, 80)
+    r.enemy("Bat", "res://bat.tscn", 200, 60)
     r.player(160, 90)
     r.write("d2_split_landing.tscn")
 
@@ -456,6 +486,8 @@ def build():
         ],
     )
     pods(r, [(48, 132)])
+    r.enemy("Barkguard", "res://barkguard.tscn", 200, 128)
+    r.enemy("Lashvine", "res://lashvine.tscn", 220, 40)
     r.player(160, 128)
     r.write("d2_boss_key_loft.tscn")
 
@@ -492,6 +524,9 @@ def build():
         ],
     )
     pods(r, [(48, 132)])
+    r.enemy("BeetleA", "res://beetle.tscn", 80, 70)
+    r.enemy("BeetleB", "res://beetle.tscn", 100, 120)
+    r.enemy("Lashvine", "res://lashvine.tscn", 230, 70)
     r.player(48, 90)
     r.write("d2_switch_bough.tscn")
 
@@ -521,6 +556,7 @@ def build():
     r.wall("PoolCorkN", 248, 48, 16, 48)
     r.wall("PoolCorkS", 248, 112, 16, 48)
     r.instance("DeepPool", "res://c2_deep_pool.tscn", 272, 80)
+    r.enemy("Barkguard", "res://barkguard.tscn", 180, 80)
     r.player(160, 128)
     r.write("d2_crown_perch.tscn")
 
@@ -537,6 +573,7 @@ def build():
     r.wall("ShutterCorkN", 80, 48, 16, 48)
     r.wall("ShutterCorkS", 80, 112, 16, 48)
     r.instance("WoodShutter", "res://c2_wood_shutter.tscn", 80, 80)
+    r.enemy("Lashvine", "res://lashvine.tscn", 160, 90)
     r.player(276, 90)
     r.write("d2_high_bough.tscn")
 
@@ -593,6 +630,10 @@ def build():
     gap(r, "GapEast", 220, 78, 32, 100)
     swing(r, "SwingWest", 100, 70, (32, 0), (-32, 0))
     swing(r, "SwingEast", 220, 70, (-32, 0), (32, 0))
+    r.instance("SeedPodWest", "res://seed_pod.tscn", 48, 70, ['boss_path = NodePath("../Boughmother")'])
+    r.instance("SeedPodEast", "res://seed_pod.tscn", 272, 70, ['boss_path = NodePath("../Boughmother")'])
+    r.enemy("Boughmother", "res://boughmother.tscn", 160, 78)
+    r.fight("Boughmother", ["DoorSouth"])
     r.player(160, 128)
     r.write("d2_boss_room.tscn")
 

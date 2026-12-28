@@ -1,9 +1,10 @@
-[gd_scene load_steps=11 format=3]
-[ext_resource type="Script" path="res://room.gd" id="ext_4"]
-[ext_resource type="Texture2D" path="res://art/dungeon_floor.png" id="ext_5"]
+[gd_scene load_steps=12 format=3]
+[ext_resource type="Script" path="res://room.gd" id="ext_5"]
+[ext_resource type="Texture2D" path="res://art/dungeon_floor.png" id="ext_6"]
 [ext_resource type="Texture2D" path="res://art/wall_brick.png" id="ext_1"]
 [ext_resource type="PackedScene" path="res://door.tscn" id="ext_2"]
-[ext_resource type="PackedScene" path="res://player.tscn" id="ext_3"]
+[ext_resource type="PackedScene" path="res://lashvine.tscn" id="ext_3"]
+[ext_resource type="PackedScene" path="res://player.tscn" id="ext_4"]
 
 [sub_resource type="RectangleShape2D" id="shape_WallNorth"]
 size = Vector2(320, 16)
@@ -21,7 +22,7 @@ size = Vector2(16, 58)
 size = Vector2(16, 148)
 
 [node name="Room" type="Node2D"]
-script = ExtResource("ext_4")
+script = ExtResource("ext_5")
 room_id = "d2_wayfinder_perch"
 dungeon_id = "dungeon_2"
 
@@ -30,7 +31,7 @@ texture_repeat = 2
 offset_right = 320.0
 offset_bottom = 180.0
 mouse_filter = 2
-texture = ExtResource("ext_5")
+texture = ExtResource("ext_6")
 stretch_mode = 1
 
 [node name="WallNorth" type="StaticBody2D" parent="."]
@@ -134,6 +135,9 @@ show_sprite = false
 [node name="FromWest" type="Marker2D" parent="."]
 position = Vector2(60, 90)
 
-[node name="Player" parent="." instance=ExtResource("ext_3")]
+[node name="Lashvine" parent="." instance=ExtResource("ext_3")]
+position = Vector2(200, 90)
+
+[node name="Player" parent="." instance=ExtResource("ext_4")]
 position = Vector2(60, 90)
 
