@@ -1,5 +1,5 @@
 extends Node
-## Headless check that the vanilla placement table matches Dungeon 1 chests.
+## Headless check that the vanilla placement table matches room chests.
 ## Run:
 ##   godot --headless --path . res://tools/verify_vanilla_placements.tscn
 

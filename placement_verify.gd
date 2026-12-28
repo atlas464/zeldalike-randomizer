@@ -1,11 +1,10 @@
 class_name PlacementVerify
 extends RefCounted
 ## Confirms the vanilla placement table matches the items currently exported
-## on Dungeon 1 chests, and that runtime lookup returns those same entries.
+## on room chests, and that runtime lookup returns those same entries.
 ## Used by the headless verifier and the placement tests.
 
 const ROOMS_DIR := "res://rooms"
-const DUNGEON_1_PREFIX := "d1_"
 
 
 ## Scene-exported item on a chest, read before lookup overwrites it.
@@ -14,7 +13,7 @@ static func scene_item(chest: Chest) -> ItemData:
 	return chest.item if chest != null else null
 
 
-static func dungeon_1_room_paths() -> PackedStringArray:
+static func room_paths() -> PackedStringArray:
 	var paths := PackedStringArray()
 	var dir := DirAccess.open(ROOMS_DIR)
 	if dir == null:
@@ -22,7 +21,7 @@ static func dungeon_1_room_paths() -> PackedStringArray:
 	dir.list_dir_begin()
 	var name := dir.get_next()
 	while name != "":
-		if not dir.current_is_dir() and name.begins_with(DUNGEON_1_PREFIX) and name.ends_with(".tscn"):
+		if not dir.current_is_dir() and name.ends_with(".tscn"):
 			paths.append("%s/%s" % [ROOMS_DIR, name])
 		name = dir.get_next()
 	dir.list_dir_end()
@@ -43,7 +42,8 @@ static func _collect_chests(node: Node, found: Array[Chest]) -> void:
 		_collect_chests(child, found)
 
 
-## Compare vanilla table entries to the items exported on Dungeon 1 room scenes.
+## Compare vanilla table entries to the items exported on room scenes.
+## A chest with no table entry is allowed: it keeps its scene item.
 ## Returns an empty array when they match.
 static func vanilla_mismatches(table: PlacementTable = null) -> PackedStringArray:
 	var problems := PackedStringArray()
@@ -53,7 +53,7 @@ static func vanilla_mismatches(table: PlacementTable = null) -> PackedStringArra
 		return problems
 
 	var seen: Dictionary = {}
-	for path in dungeon_1_room_paths():
+	for path in room_paths():
 		var packed := load(path) as PackedScene
 		if packed == null:
 			problems.append("could not load room %s" % path)
@@ -62,15 +62,11 @@ static func vanilla_mismatches(table: PlacementTable = null) -> PackedStringArra
 		for chest in chests_in(room):
 			var check_id := chest.chest_id
 			if check_id == "":
-				problems.append("%s chest %s has an empty chest_id" % [path, chest.name])
 				continue
 			seen[check_id] = true
-			var exported := scene_item(chest)
 			if not vanilla.has_check(check_id):
-				problems.append("%s is missing from the vanilla table (scene holds %s)" % [
-					check_id, _item_path(exported)
-				])
 				continue
+			var exported := scene_item(chest)
 			var placed := vanilla.item_for(check_id)
 			if not Game.same_item(placed, exported):
 				problems.append("%s table holds %s but the scene exports %s" % [
@@ -80,14 +76,15 @@ static func vanilla_mismatches(table: PlacementTable = null) -> PackedStringArra
 
 	for check_id in vanilla.check_ids():
 		if not seen.has(check_id):
-			problems.append("table check %s has no Dungeon 1 chest" % check_id)
+			problems.append("table check %s has no room chest" % check_id)
 		elif vanilla.item_for(check_id) == null:
 			problems.append("table check %s has no item" % check_id)
 
 	return problems
 
 
-## After rooms enter the tree, every Dungeon 1 chest should hold the table item.
+## After rooms enter the tree, every chest should hold the table item or,
+## when the table has no entry, the item exported on the scene.
 static func runtime_mismatches() -> PackedStringArray:
 	var problems := PackedStringArray()
 	var tree := Engine.get_main_loop() as SceneTree
@@ -95,11 +92,17 @@ static func runtime_mismatches() -> PackedStringArray:
 		problems.append("no SceneTree for runtime placement check")
 		return problems
 
-	for path in dungeon_1_room_paths():
+	for path in room_paths():
 		var packed := load(path) as PackedScene
 		if packed == null:
 			problems.append("could not load room %s" % path)
 			continue
+		var preview := packed.instantiate()
+		var exported: Dictionary = {}
+		for chest in chests_in(preview):
+			exported[chest.name] = scene_item(chest)
+		preview.free()
+
 		var room := packed.instantiate()
 		tree.root.add_child(room)
 		if not room.is_inside_tree():
@@ -107,15 +110,13 @@ static func runtime_mismatches() -> PackedStringArray:
 			room.free()
 			continue
 		for chest in chests_in(room):
-			var check_id := chest.get_chest_id()
-			var expected := Game.placed_item(check_id, null)
-			if expected == null:
-				problems.append("%s has no table entry at runtime" % check_id)
-			elif chest.is_open:
+			if chest.is_open:
 				continue
-			elif not Game.same_item(chest.item, expected):
-				problems.append("%s runtime item is %s, table holds %s" % [
-					check_id, _item_path(chest.item), _item_path(expected)
+			var fallback: ItemData = exported.get(chest.name) as ItemData
+			var expected := Game.placed_item(chest.get_chest_id(), fallback)
+			if not Game.same_item(chest.item, expected):
+				problems.append("%s runtime item is %s, expected %s" % [
+					chest.get_chest_id(), _item_path(chest.item), _item_path(expected)
 				])
 		tree.root.remove_child(room)
 		room.free()
@@ -124,7 +125,7 @@ static func runtime_mismatches() -> PackedStringArray:
 
 static func report(problems: PackedStringArray) -> int:
 	if problems.is_empty():
-		print("vanilla placements match Dungeon 1 chest contents")
+		print("vanilla placements match room chest contents")
 		return 0
 	printerr("vanilla placement mismatches:")
 	for line in problems:

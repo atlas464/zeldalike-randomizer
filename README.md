@@ -12,14 +12,6 @@ A Godot 4 scaffold for a top-down, 2D action-adventure game. Play starts on an o
 
 The project is set up for pixel art: a 320x180 viewport, shown in a 1280x720 window with integer scaling, and nearest-neighbor texture filtering.
 
-Seed zero reads chest contents from `placements/vanilla.tres`. Confirm that table still matches the Dungeon 1 scenes with:
-
-```
-godot --headless --path . res://tools/verify_vanilla_placements.tscn
-godot --headless --path . res://tests/placement_tests.tscn
-godot --headless --path . -- --verify-placements
-```
-
 ## Input map
 
 Godot has no standalone `input_map.tres`. The Input Map is stored in the `[input]` section of `project.godot`, so that is where it is defined. You can also edit it in the editor under **Project > Project Settings > Input Map**.
@@ -47,10 +39,7 @@ Keyboard bindings use physical keycodes, so they follow key position on non-QWER
 - `overworld.tscn`: the starting scene. `main.tscn` is the old combat sandbox.
 - `rooms/`: the six dungeon rooms.
 - `item_data.gd` / `items/hammer.tres`: the item data table. The hammer is the first entry.
-- `placement_table.gd` / `placements/vanilla.tres`: seed-zero check contents. Each Dungeon 1 check ID maps to an item-table entry.
-- `chest.gd` / `chest.tscn`: a chest that looks up its contents by check ID, then gives that item to the player.
-- `tools/verify_vanilla_placements.gd`: headless check that the vanilla table matches the items exported on Dungeon 1 chests.
-- `tests/run_placement_tests.gd`: headless tests for table lookup, scene fallback, and shuffled overrides.
+- `chest.gd` / `chest.tscn`: a chest that gives its item to the player's item slot.
 - `enemy.gd` / `enemy.tscn`: slime test enemy with 3 health.
 - `health_pips.gd`: small health pip row drawn above the enemy.
 - `art/`: placeholder pixel art (PNGs, their `.import` files, and `SpriteFrames` `.tres` files).
