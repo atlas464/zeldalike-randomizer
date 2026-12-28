@@ -4,6 +4,17 @@ Purpose: visual theme samples for Dungeon 1 and Dungeon 2, for review. Design on
 
 All samples are top-down, classic 16-bit pixel art in one shared style: dark outlines, detailed pixel shading, and a small hero in a green tunic for scale. They are mood and direction references, not final in-game sprites.
 
+## Chosen directions
+
+Bryce picked **take C for Dungeon 1 (Ember Crypt)** and **take B for Dungeon 2 (Hanging Canopy)**, for every aspect of each dungeon.
+
+| Dungeon | Pick | Art bible | Starter assets |
+| --- | --- | --- | --- |
+| Dungeon 1: Ember Crypt | Take C (entrance, brazier hall, mini-boss room, boss chamber) | [dungeon1/ART_DIRECTION.md](dungeon1/ART_DIRECTION.md) | [art/dungeon1/README.md](../../art/dungeon1/README.md) |
+| Dungeon 2: Hanging Canopy | Take B (entrance, bridge walk, mini-boss room, boss chamber) | [dungeon2/ART_DIRECTION.md](dungeon2/ART_DIRECTION.md) | [art/dungeon2/README.md](../../art/dungeon2/README.md) |
+
+The art bibles give the palette, grid, lighting, props, enemy looks, and rules for building rooms. The starter assets are native 16x16 pixel art drawn to those bibles.
+
 ## Shared style and difficulty step-up
 
 - **Shared style:** the same top-down view, pixel density, outline weight, and hero sprite carry across both dungeons, so they read as one game.
@@ -102,6 +113,6 @@ Compared with Dungeon 1, these samples add thorn-bed gaps, layered walkways, spl
 
 ## Notes for review
 
-- The samples show direction, not final sprites. Tiles and characters would be redrawn on the game's sprite grid.
+- The samples show direction, not final sprites. The starter assets linked above are redrawn on the game's 16x16 sprite grid.
 - Thornling, Sporepod, Cinder Moth, Barkguard, and Lashvine are proposed names from the enemy roster draft and may change after review.
 - Dungeon 1 is **Ember Crypt** and Dungeon 2 is **Hanging Canopy** (accepted by Bryce, Dec 27, 2026).
