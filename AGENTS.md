@@ -16,17 +16,47 @@ All key items live in a single data table (Resource, JSON, or Godot Resource).
 Each entry contains:
 - Name
 - What it enables / unlocks
-- Starting location in the fixed (seed-zero) playthrough
 - Dependency notes (what must be true before this item is useful, and what this item retroactively unlocks in earlier areas)
+
+Items do not store where they live. Vanilla placement is keyed check → item (see Checks and chest placement).
 
 Never hardcode “if player has bow, open this door” inside room scripts. The door checks the item table.
 
+## Checks and chest placement
+
+**Decided by Bryce, Dec 27, 2026.** This is the canonical randomizer data model. The same convention is in [DESIGN.md](DESIGN.md).
+
+- Every check (item location) in the world has its own unique, stable name, for example a Dungeon 1 chest named `d1_emberseed_chest`. A chest's `chest_id` is that check name and must match its dungeon or overworld doc's check pool.
+- The data is keyed location → item: each check entry holds the vanilla item mapped to it. Items do not store where they live.
+- Each check also carries its access logic: the requirements (progression items, keys, and so on) needed to reach it. Sphere-zero checks have no requirements. Collecting progression items unlocks further checks.
+- The randomizer shuffles items across checks using that per-check logic.
+- **Every item check is shuffleable by default** (decided Dec 27, 2026). This is a game-wide standard for current and future dungeons and the overworld. Nothing is pinned to its vanilla check unless Bryce explicitly calls out an exception. If he does not say otherwise, the check is shuffleable. Under shuffle, a progression item such as the Emberseed can land in any check that is reachable without that item.
+- **Reachability assumes worst-case small-key use** (decided Dec 27, 2026), the way the Palace of Darkness does. A player can spend keys on any door they can reach, in any order. Logic cannot depend on the vanilla layout or route. A check pool's required-logic column lists only that check's direct gate.
+
+`placements/vanilla.tres` is the seed-zero table: check name → item-table entry. Access logic lives on the check, not on the item. Chests look up contents by check name through `Game.placed_item()`. The exported scene `item` is a fallback only when the table has no entry; it is not the source of truth.
+
+### Known code gaps
+
+These are deviations to fix during alignment work. They are not exceptions to the rules above.
+
+- The Dungeon 1 validator leaves the Emberseed and the boss reward in place, and it does not model worst-case small-key use. Both need updating so every check is shuffleable and reachability assumes worst-case key use.
+- Continue currently reopens the saved scene instead of starting at the overworld center.
+
+Before pushing, run the placement verifier and make sure it passes:
+
+```
+godot --headless --path . res://tools/verify_vanilla_placements.tscn
+```
+
+The verifier scans every `rooms/*.tscn`. The same check also runs with `godot --headless --path . -- --verify-placements`. Placement tests live in `tests/test_placement.gd` and run through `godot --headless --path . --script res://tests/run_tests.gd`.
+
 ## Branch & Review Workflow
 
-**Current phase: main-only.** All work happens directly on `main`.
+**Current phase: pull requests into `main`.** Branch protection on `main` requires pull requests for everyone except Bryce’s admin account.
 
-- Commit and push straight to `main` (pull first; see Pull Before Work below).
-- Feature branches and the `staging` branch are optional and unused during this phase.
+- **Cloud agents** (Grok Build cloud agents, which push as the Cursor app/bot identity) must not push to `main`. They push a branch and open a pull request. Bryce or Efficiency Bot (his assistant) merges it.
+- **Bryce’s own account (`atlas464`)**, and tools running under it (his desktop Grok Build and Coding Bot), can still push directly to `main` through admin bypass (`enforce_admins` is off).
+- Pull first (see Pull Before Work below). Feature branches are how cloud-agent work lands; `staging` is unused in this phase.
 - The `require-staging-source` check workflow has been removed, so it no longer blocks merges into `main`.
 
 **TODO (later):** Once a stable first product exists, restore the full three-branch protection model:
@@ -36,8 +66,9 @@ Never hardcode “if player has bow, open this door” inside room scripts. The 
 
 ### Bypass Policy
 
-- **atlas464 (Bryce, repo admin)** bypasses the pull request, approval, required status check and conversation-resolution requirements on both `main` and `staging`. This works through admin bypass (`enforce_admins` is off). GitHub did not accept an explicit per-user pull request bypass allowance on this personal repo, so admin status is the only bypass mechanism.
-- **All other collaborators, including bot accounts**, must follow the rules. Bot pull requests into `staging` need Bryce’s approval, and bots never push to `main` or `staging` directly.
+- **atlas464 (Bryce, repo admin)** bypasses the pull request, approval, required status check and conversation-resolution requirements on `main`. This works through admin bypass (`enforce_admins` is off). GitHub did not accept an explicit per-user pull request bypass allowance on this personal repo, so admin status is the only bypass mechanism. Tools running under `atlas464` (desktop Grok Build and Coding Bot) use that same bypass and can push directly to `main`.
+- **Cloud agents** push as the Cursor app/bot identity. They must not push to `main`. They push a branch and open a pull request. Bryce or Efficiency Bot merges it.
+- **Everyone else** must follow branch protection on `main`, which requires pull requests.
 
 ## Commit Style
 
@@ -56,13 +87,65 @@ Examples: `feat: add player 8-direction controller`, `fix: door gate checks item
 
 - Seed validity: strict logic (guaranteed completable) vs allow unwinnable seeds.
 - Whether dungeon layouts themselves ever randomize, or only item placement.
+- **Decided (Dec 27, 2026):** seed-zero / vanilla placement is keyed check → item. Each check has a unique stable name, holds its vanilla item, and carries its own access logic. Items do not store where they live. See Checks and chest placement.
+- **Decided (Dec 27, 2026):** every item check is shuffleable by default, in current and future dungeons and the overworld. An exception exists only if Bryce explicitly calls one out.
+- **Decided (Dec 27, 2026):** reachability assumes worst-case small-key use. Required logic lists only each check's direct gate.
+- **Decided (Dec 27, 2026):** Continue after save-and-quit does not restore the saved position. For now it always starts the player at the default spawn in the center of the overworld grid. Later, Bryce will define a set of predetermined continue points so players can save-warp, for example save and quit inside a dungeon and continue outside it. Not built yet.
+- **Decided (Dec 27, 2026):** Dungeon 1 is **Ember Crypt** and Dungeon 2 is **Hanging Canopy**. Emberseed is the Dungeon 1 item, not the dungeon name.
+- **Decided (Dec 27, 2026):** the Dungeon 1 progression reward is the Heart Container, a max-life increase. That reward is final unless Bryce changes it.
 
 ## Agent Behavior
 
 - Grok agents handle all work on the repo, including dependency-graph and seed-validator reasoning. Confirm seed logic with headless tests. Bryce's own playtesting backs this up.
-- Always read this file at the start of a session.
-- During the main-only phase, commit directly to `main`. Once the three-branch model is restored, never push directly to `main` or `staging` unless you are Bryce.
+- Always read this file at the start of a session. Also read `README.md`, `DESIGN.md`, and every file under `docs/` before starting work.
+- Do not edit spec or design docs (`DESIGN.md`, `docs/*`) unless Bryce asks. List proposed doc changes for him instead.
+- Cloud agents must not push to `main`. Push a branch and open a pull request; Bryce or Efficiency Bot merges it. Bryce’s account (`atlas464`) and tools running under it may still push directly to `main`. Once the three-branch model is restored, follow that model.
 - When uncertain about a design decision, stop and ask rather than inventing logic.
+
+## Docs map
+
+- [DESIGN.md](DESIGN.md): read for the high-level randomizer concept, the check → item placement convention, item-table fields, and open design questions. Current code and [docs/DUNGEON_1.md](docs/DUNGEON_1.md) are authoritative where this file is stale.
+- [docs/LEVEL_DESIGN.md](docs/LEVEL_DESIGN.md): read before any level, room, or dungeon work. Rule IDs `R1`–`R14` and constraints `C1`/`C2` live here. Current code and [docs/DUNGEON_1.md](docs/DUNGEON_1.md) are authoritative where the Repo conventions section is stale.
+- [docs/ITEM_DESIGN.md](docs/ITEM_DESIGN.md): read before designing, adding, or changing items. Rule IDs `I1`–`I12` and the Wildroot item set live here. Current code and [docs/DUNGEON_1.md](docs/DUNGEON_1.md) are authoritative where the Repo conventions section is stale.
+- [docs/DUNGEON_1.md](docs/DUNGEON_1.md): read before building or changing any Dungeon 1 room, gate, chest, or check. This spec is authoritative for Dungeon 1.
+- [docs/DUNGEON_2.md](docs/DUNGEON_2.md): read before building or changing any Dungeon 2 room, gate, chest, or check.
+- [docs/OVERWORLD.md](docs/OVERWORLD.md): read before planning or building overworld screens, dungeon entrances, or overworld checks.
+- [docs/ENEMY_DESIGN.md](docs/ENEMY_DESIGN.md): read before adding or changing enemies or placing them in rooms.
+- [docs/art/THEMES.md](docs/art/THEMES.md): read when reviewing Dungeon 1 or Dungeon 2 visual direction.
+- [assets/audio/README.md](assets/audio/README.md): read before adding or replacing sound effects or music.
+
+## Save data
+
+Save format is defined in `save_data.gd`. Files live under `user://saves/` as JSON slots (`slot_0.json` …). Version 1 stores every run field `Game` keeps in memory.
+
+- `room_flags`: per-room flag dictionary.
+- `opened_chests`: opened chest IDs.
+- `unlocked_doors`: unlocked door IDs.
+- `defeated`: defeated enemies, keyed by room scene and node name.
+- Per-dungeon keys, maps, wayfinders, and boss keys: `small_keys_by_dungeon`, `dungeon_maps`, `wayfinders`, `boss_keys`.
+- `seed` and `shuffle_mode`: reserved for the randomizer (`seed` defaults to `0`, `shuffle_mode` defaults to `"fixed"`).
+- Reserved overworld fields: `overworld_screen`, `player_x`, `player_y`. `overworld_screen` is the planned grid id (for example `"D4"`). `player_x` / `player_y` may store the hero position, but Continue does not restore that position (see the Dec 27, 2026 Continue decision).
+- `extras`: unknown keys from a newer build, kept so later overworld or randomizer fields can land without a format break.
+
+Other version-1 fields include `version`, `saved_at`, `scene_path`, `current_room_id`, `current_dungeon_id`, `equipped_path`, `collected_paths`, `owned_paths`, `switch_smashed`, `visited_rooms`, `player_max_health`, `player_health`, and `currency`.
+
+Rules:
+
+- Any new persistent state (for example Dungeon 2's Canopy Switch) must be a `Game` field captured by the save, with a save/load test.
+- Every room in a new dungeon must set its own `dungeon_id`. `room.gd` defaults to `"dungeon_1"`.
+- Continue after save-and-quit does not restore the saved scene or pixel position. It starts the player at the default spawn in the center of the overworld grid. Predetermined continue points / save-warp are not built yet.
+
+## Testing
+
+Before pushing, run:
+
+```
+godot --headless --path . --script res://tests/run_tests.gd
+```
+
+and make sure it passes. CI (`.github/workflows/tests.yml`) runs the same command on every push and pull request, after installing Godot 4.6.3 and importing the project.
+
+New systems and dungeons add suites as `tests/test_<name>.gd`. The runner only discovers files in `tests/` whose names begin with `test_` and end with `.gd`. Methods on those suites must also begin with `test_`.
 
 ## Commit Pacing and Humanized Activity
 

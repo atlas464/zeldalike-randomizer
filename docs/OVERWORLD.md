@@ -12,7 +12,7 @@ Purpose: a plan for turning the single-screen `overworld.tscn` into a multi-scre
 | 4 | All regular enemies deal 1 damage for now. | [Overworld enemies](#overworld-enemies) |
 | 5 | Names for Dungeons 3 to 10 are deferred. | [Dungeon placement](#dungeon-placement) |
 | 6 | Shop items will be in the randomizer pool eventually. The first goal is a working vanilla playthrough, so shop randomization comes after that. | [Shops and healing spots](#shops-and-healing-spots) |
-| 7 | Dungeon 2 is named **Hanging Canopy** (working name accepted). | [Dungeon placement](#dungeon-placement) |
+| 7 | Dungeon 1 is named **Ember Crypt** and Dungeon 2 is named **Hanging Canopy** (accepted Dec 27, 2026). | [Dungeon placement](#dungeon-placement) |
 
 ## The current overworld
 
@@ -158,7 +158,7 @@ Legend: `D1`–`D10` dungeon entrance. `^` high ground with a glider launch or l
 
 ### Dungeon placement
 
-**Default** placements. Only Dungeon 1's location exists in the game today. Dungeon 2 is **Hanging Canopy** (working name accepted by Bryce, Dec 27). Names for Dungeons 3 to 10 are deferred by Bryce (Dec 27), so they are listed by number and own item.
+**Default** placements. Only Dungeon 1's location exists in the game today. Dungeon 1 is **Ember Crypt** and Dungeon 2 is **Hanging Canopy** (accepted by Bryce, Dec 27, 2026). Names for Dungeons 3 to 10 are deferred by Bryce (Dec 27), so they are listed by number and own item.
 
 | Dungeon | Own item | Screen | Region | Reachable on foot from the start |
 | --- | --- | --- | --- | --- |
@@ -173,7 +173,7 @@ Legend: `D1`–`D10` dungeon entrance. `^` high ground with a glider launch or l
 | 9 | Beastcall Whistle | A6 | Southwest | Yes |
 | 10 | Mosslight Spores | D1 | North highlands | Yes |
 
-**Dungeon 2.** LEVEL_DESIGN.md describes its second layout concept, L-B, as a flooded vault, but that concept belongs to an older item set (Grapple Hook). ITEM_DESIGN.md makes Vine Whip the Dungeon 2 item: it swings from branches and posts. The Dungeon 2 spec (`docs/DUNGEON_2.md`, on branch `design/dungeon2`) names it Hanging Canopy, a ruined walkway strung between giant trees, and does not place its overworld entrance. **Default:** Hanging Canopy sits at **C2, North Woods**, a forest screen two screens north and one west of the start, which suits a vine and branch theme and puts the second seed-zero dungeon close to the first. Its entrance location is an open question.
+**Dungeon 2.** LEVEL_DESIGN.md describes its second layout concept, L-B, as a flooded vault, but that concept belongs to an older item set (Grapple Hook). ITEM_DESIGN.md makes Vine Whip the Dungeon 2 item: it swings from branches and posts. The Dungeon 2 spec ([DUNGEON_2.md](DUNGEON_2.md)) names it Hanging Canopy, a ruined walkway strung between giant trees, and does not place its overworld entrance. **Default:** Hanging Canopy sits at **C2, North Woods**, a forest screen two screens north and one west of the start, which suits a vine and branch theme and puts the second seed-zero dungeon close to the first. Its entrance location is an open question.
 
 The seed-zero order runs outward from the center: D1 in the center, D2 and D3 to the north, D4 and D5 to the south, D6 in the northeast, D7 to D9 in the west and southwest, and D10 at the northern summit. Because every entrance is open from the start, the order is only a suggestion for seed zero.
 
@@ -185,7 +185,7 @@ The seed-zero order runs outward from the center: D1 in the center, D2 and D3 to
 
 ## Overworld enemies
 
-The current overworld has no enemies. The enemy roster (`docs/ENEMY_DESIGN.md`, on its own branch) proposes overworld enemies.
+The current overworld has no enemies. The enemy roster ([ENEMY_DESIGN.md](ENEMY_DESIGN.md)) proposes overworld enemies.
 
 - **Decided by Bryce (Dec 27):** a killed overworld enemy stays gone while the player remains on the overworld. It respawns after the player enters a cave or dungeon and comes back out to the overworld.
 - **Decided by Bryce (Dec 27):** all regular enemies deal 1 damage for now. Damage tuning comes later.
@@ -219,7 +219,7 @@ All six overworld items open optional content only (C2, I10, I12).
 
 ## Overworld checks for the randomizer
 
-Check IDs follow the Dungeon 1 pattern: `ow_<screen>_<what>`. Logic is written as the items needed. "Sword" means no item is needed. Dungeon-local keys never appear in overworld logic.
+Check IDs follow the Dungeon 1 pattern: `ow_<screen>_<what>`. Required logic lists only each check's direct gate. "Sword" means no item is needed. Dungeon-local keys never appear in overworld logic. Every overworld item check is shuffleable by default (decided Dec 27, 2026).
 
 | Check ID | Screen | Default seed-zero contents | Required logic |
 | --- | --- | --- | --- |
@@ -229,7 +229,7 @@ Check IDs follow the Dungeon 1 pattern: `ow_<screen>_<what>`. Logic is written a
 | `ow_pasture_mount` | B3 | Mossback Mount | Sword |
 | `ow_lake_shore_raft` | F3 | River Raft | Sword |
 | `ow_hamlet_chime` | B4 | Waystone Chime | Sword |
-| `ow_west_peak_glider` | A1 | Leaf Glider | Sword (walking path up the peak) |
+| `ow_west_peak_glider` | A1 | Leaf Glider | Sword |
 | `ow_west_woods_mask` | A3 | Wildspeak Mask | Sword |
 | `ow_north_woods_cache` | C2 | Currency | Sword |
 | `ow_south_clearing_cache` | C8 | Heart piece | Sword |
