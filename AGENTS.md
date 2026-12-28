@@ -59,8 +59,7 @@ Examples: `feat: add player 8-direction controller`, `fix: door gate checks item
 
 ## Agent Behavior
 
-- Prefer Grok models for routine scaffolding and GDScript.
-- Escalate to Claude Sonnet (via prepaid credits) for dependency-graph or seed-validator reasoning.
+- Grok agents handle all work on the repo, including dependency-graph and seed-validator reasoning. Confirm seed logic with headless tests. Bryce's own playtesting backs this up.
 - Always read this file at the start of a session.
 - During the main-only phase, commit directly to `main`. Once the three-branch model is restored, never push directly to `main` or `staging` unless you are Bryce.
 - When uncertain about a design decision, stop and ask rather than inventing logic.
