@@ -16,6 +16,8 @@ const DUNGEON_RESPAWN_MARKER := "FromSouth"
 const MAX_CURRENCY := 999
 ## Upper limit for max health, in half-heart units (20 full hearts).
 const MAX_HEALTH_CAP := 40
+## Seed-zero check contents. Later shuffles replace placement_table.
+const VANILLA_PLACEMENT_PATH := "res://placements/vanilla.tres"
 
 signal equipment_changed(item: ItemData)
 ## Emitted when the small-key count changes.
@@ -66,6 +68,8 @@ var current_room_id: String = ""
 var player_max_health: int = 6
 var player_health: int = 6
 var currency: int = 0
+## Active check-id -> item map. Seed zero uses the vanilla table.
+var placement_table: PlacementTable
 
 ## "room scene path#node name" for enemies that have already been killed.
 var _defeated: Dictionary = {}
@@ -78,6 +82,9 @@ func _ready() -> void:
 	_music = AudioStreamPlayer.new()
 	_music.volume_db = -10.0
 	add_child(_music)
+	load_vanilla_placements()
+	if OS.get_cmdline_user_args().has("--verify-placements"):
+		call_deferred("_run_headless_placement_verify")
 
 
 func _process(_delta: float) -> void:
@@ -351,6 +358,33 @@ func is_door_unlocked(door_id: String) -> bool:
 func unlock_door(door_id: String) -> void:
 	if door_id != "":
 		unlocked_doors[door_id] = true
+
+
+# --- Placements --------------------------------------------------------------
+
+func load_vanilla_placements() -> void:
+	placement_table = load(VANILLA_PLACEMENT_PATH) as PlacementTable
+
+
+## Headless/debug: godot --headless --path . -- --verify-placements
+func _run_headless_placement_verify() -> void:
+	var problems := PlacementVerify.vanilla_mismatches(placement_table)
+	problems.append_array(PlacementVerify.runtime_mismatches())
+	get_tree().quit(PlacementVerify.report(problems))
+
+
+func set_placement_table(table: PlacementTable) -> void:
+	placement_table = table
+
+
+## Item this check holds. The placement table wins; otherwise the scene fallback.
+## Lookup is by check ID. Callers must not branch on item names.
+func placed_item(check_id: String, fallback: ItemData = null) -> ItemData:
+	if placement_table != null:
+		var placed := placement_table.item_for(check_id)
+		if placed != null:
+			return placed
+	return fallback
 
 
 # --- Chests, flags, rooms ----------------------------------------------------

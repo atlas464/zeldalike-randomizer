@@ -2,6 +2,7 @@ extends Node
 ## Seals doors while a fighter is alive, then opens them and reveals the
 ## reward chest when it dies. Reloading a cleared fight reveals the chest
 ## immediately. The chest stays hidden, and its body disabled, until then.
+## The chest looks up its contents by check ID (see chest.gd).
 
 @export var fighter_path: NodePath
 @export var door_paths: Array[NodePath] = []

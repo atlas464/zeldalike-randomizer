@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="PlacementTable" load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://placement_table.gd" id="1_table"]
+[ext_resource type="Resource" path="res://items/small_key.tres" id="2_key"]
+[ext_resource type="Resource" path="res://items/dungeon_map.tres" id="3_map"]
+[ext_resource type="Resource" path="res://items/currency_shard.tres" id="4_currency"]
+[ext_resource type="Resource" path="res://items/emberseed.tres" id="5_ember"]
+[ext_resource type="Resource" path="res://items/wayfinder.tres" id="6_wayfinder"]
+[ext_resource type="Resource" path="res://items/boss_key.tres" id="7_boss_key"]
+[ext_resource type="Resource" path="res://items/heart_container.tres" id="8_heart"]
+
+[resource]
+script = ExtResource("1_table")
+placements = {
+"d1_boss_heart": ExtResource("8_heart"),
+"d1_bosskey_boss_key": ExtResource("7_boss_key"),
+"d1_c2_burrow": ExtResource("4_currency"),
+"d1_c2_galeleaf": ExtResource("4_currency"),
+"d1_c2_vinewhip": ExtResource("4_currency"),
+"d1_guard_key1": ExtResource("2_key"),
+"d1_hub_optional": ExtResource("4_currency"),
+"d1_itemkey_key2": ExtResource("2_key"),
+"d1_map_dungeon_map": ExtResource("3_map"),
+"d1_miniboss_emberseed": ExtResource("5_ember"),
+"d1_wayfinder_wayfinder": ExtResource("6_wayfinder")
+}

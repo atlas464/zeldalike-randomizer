@@ -102,7 +102,7 @@ Totals: 13 rooms. Enemies are 0–3 per room plus the mini-boss and boss.
 
 ## Randomizer logic and check pool
 
-10 checks plus the boss reward.
+10 checks plus the boss reward. Seed-zero contents live in `placements/vanilla.tres`, keyed by these check IDs. The boss reward chest uses `d1_boss_heart` and currently holds the Heart Container; the progression reward is not a separate item yet.
 
 | Check ID | Room | Vanilla contents | Required logic |
 | --- | --- | --- | --- |
