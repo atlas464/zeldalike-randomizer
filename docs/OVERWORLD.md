@@ -219,7 +219,7 @@ All six overworld items open optional content only (C2, I10, I12).
 
 ## Overworld checks for the randomizer
 
-Check IDs follow the Dungeon 1 pattern: `ow_<screen>_<what>`. Logic is written as the items needed. "Sword" means no item is needed. Dungeon-local keys never appear in overworld logic.
+Check IDs follow the Dungeon 1 pattern: `ow_<screen>_<what>`. Required logic lists only each check's direct gate. "Sword" means no item is needed. Dungeon-local keys never appear in overworld logic. Every overworld item check is shuffleable by default (decided Dec 27, 2026).
 
 | Check ID | Screen | Default seed-zero contents | Required logic |
 | --- | --- | --- | --- |
@@ -229,7 +229,7 @@ Check IDs follow the Dungeon 1 pattern: `ow_<screen>_<what>`. Logic is written a
 | `ow_pasture_mount` | B3 | Mossback Mount | Sword |
 | `ow_lake_shore_raft` | F3 | River Raft | Sword |
 | `ow_hamlet_chime` | B4 | Waystone Chime | Sword |
-| `ow_west_peak_glider` | A1 | Leaf Glider | Sword (walking path up the peak) |
+| `ow_west_peak_glider` | A1 | Leaf Glider | Sword |
 | `ow_west_woods_mask` | A3 | Wildspeak Mask | Sword |
 | `ow_north_woods_cache` | C2 | Currency | Sword |
 | `ow_south_clearing_cache` | C8 | Heart piece | Sword |

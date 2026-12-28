@@ -30,8 +30,17 @@ Never hardcode “if player has bow, open this door” inside room scripts. The 
 - The data is keyed location → item: each check entry holds the vanilla item mapped to it. Items do not store where they live.
 - Each check also carries its access logic: the requirements (progression items, keys, and so on) needed to reach it. Sphere-zero checks have no requirements. Collecting progression items unlocks further checks.
 - The randomizer shuffles items across checks using that per-check logic.
+- **Every item check is shuffleable by default** (decided Dec 27, 2026). This is a game-wide standard for current and future dungeons and the overworld. Nothing is pinned to its vanilla check unless Bryce explicitly calls out an exception. If he does not say otherwise, the check is shuffleable. Under shuffle, a progression item such as the Emberseed can land in any check that is reachable without that item.
+- **Reachability assumes worst-case small-key use** (decided Dec 27, 2026), the way the Palace of Darkness does. A player can spend keys on any door they can reach, in any order. Logic cannot depend on the vanilla layout or route. A check pool's required-logic column lists only that check's direct gate.
 
 `placements/vanilla.tres` is the seed-zero table: check name → item-table entry. Access logic lives on the check, not on the item. Chests look up contents by check name through `Game.placed_item()`. The exported scene `item` is a fallback only when the table has no entry; it is not the source of truth.
+
+### Known code gaps
+
+These are deviations to fix during alignment work. They are not exceptions to the rules above.
+
+- The Dungeon 1 validator leaves the Emberseed and the boss reward in place, and it does not model worst-case small-key use. Both need updating so every check is shuffleable and reachability assumes worst-case key use.
+- Continue currently reopens the saved scene instead of starting at the overworld center.
 
 Before pushing, run the placement verifier and make sure it passes:
 
@@ -79,6 +88,8 @@ Examples: `feat: add player 8-direction controller`, `fix: door gate checks item
 - Seed validity: strict logic (guaranteed completable) vs allow unwinnable seeds.
 - Whether dungeon layouts themselves ever randomize, or only item placement.
 - **Decided (Dec 27, 2026):** seed-zero / vanilla placement is keyed check → item. Each check has a unique stable name, holds its vanilla item, and carries its own access logic. Items do not store where they live. See Checks and chest placement.
+- **Decided (Dec 27, 2026):** every item check is shuffleable by default, in current and future dungeons and the overworld. An exception exists only if Bryce explicitly calls one out.
+- **Decided (Dec 27, 2026):** reachability assumes worst-case small-key use. Required logic lists only each check's direct gate.
 - **Decided (Dec 27, 2026):** Continue after save-and-quit does not restore the saved position. For now it always starts the player at the default spawn in the center of the overworld grid. Later, Bryce will define a set of predetermined continue points so players can save-warp, for example save and quit inside a dungeon and continue outside it. Not built yet.
 
 ## Agent Behavior

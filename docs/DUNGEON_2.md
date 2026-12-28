@@ -156,17 +156,19 @@ Totals: 18 rooms. Enemies are 0–3 per room plus the mini-boss and boss.
 | `d2_hub_optional` | `(1,1)` | Optional check | Sword only |
 | `d2_branch_optional` | `(2,0)` | Optional check | Sword only |
 | `d2_miniboss_vine_whip` | `(0,2)` | Vine Whip | Lock 1 (small key) |
-| `d2_swingnook_key2` | `(-1,1)` | Key 2 | Lock 1 + Vine Whip |
-| `d2_bridge_key3` | `(2,1)` | Key 3 | Lock 1 + Vine Whip |
-| `d2_wayfinder_wayfinder` | `(3,1)` | Wayfinder | Lock 1 + Vine Whip |
-| `d2_branch_far_ledge` | `(2,0)` | Optional bonus | Sword + Vine Whip |
-| `d2_bosskey_boss_key` | `(2,3)` | Boss Key | Lock 1 + Vine Whip + Lock 2 (small key) |
-| `d2_highbough_bonus` | `(2,3) U` | Optional bonus | Lock 1 + Vine Whip + Lock 3 (small key) |
-| `d2_c2_emberseed` | `(-1,0)` | Optional bonus | Sword + Emberseed |
-| `d2_c2_galeleaf` | `(0,1)` | Optional bonus | Sword + Galeleaf Fan |
-| `d2_c2_tidepearl` | `(3,3)` | Optional bonus | Lock 1 + Vine Whip + Lock 3 + Tide Pearl |
-| `d2_c2_thornbloom` | `(2,3) U` | Optional bonus | Lock 1 + Vine Whip + Lock 3 + Thornbloom Bow |
-| Boss reward | `(1,4)` | Heart Container + progression reward | Lock 1 + Vine Whip + Lock 2 + Lock 3 + Boss Key + Canopy Switch |
+| `d2_swingnook_key2` | `(-1,1)` | Key 2 | Vine Whip |
+| `d2_bridge_key3` | `(2,1)` | Key 3 | Vine Whip |
+| `d2_wayfinder_wayfinder` | `(3,1)` | Wayfinder | Vine Whip |
+| `d2_branch_far_ledge` | `(2,0)` | Optional bonus | Vine Whip |
+| `d2_bosskey_boss_key` | `(2,3)` | Boss Key | Vine Whip + Lock 2 (small key) |
+| `d2_highbough_bonus` | `(2,3) U` | Optional bonus | Vine Whip + Lock 3 (small key) |
+| `d2_c2_emberseed` | `(-1,0)` | Optional bonus | Emberseed |
+| `d2_c2_galeleaf` | `(0,1)` | Optional bonus | Galeleaf Fan |
+| `d2_c2_tidepearl` | `(3,3)` | Optional bonus | Vine Whip + Lock 3 + Tide Pearl |
+| `d2_c2_thornbloom` | `(2,3) U` | Optional bonus | Vine Whip + Lock 3 + Thornbloom Bow |
+| Boss reward | `(1,4)` | Heart Container + progression reward | Vine Whip + Canopy Switch + Boss Key |
+
+Required logic lists only each check's direct gate (decided Dec 27, 2026). Reachability assumes worst-case small-key use. Every item check in this pool is shuffleable, including the mini-boss chest and the boss reward. The Canopy Switch is not an item and does not shuffle.
 
 The sword-only C2 checks sit in rooms reachable with the sword, so a player who returns with the other item can take them at any time. The upper-floor C2 checks need Lock 3 and the Vine Whip as well. None is ever required (C2).
 
@@ -178,20 +180,17 @@ The sword-only C2 checks sit in rooms reachable with the sword, so a player who 
 
 ### Local key shuffle
 
-- Small keys and the Boss Key stay inside Dungeon 2. Dungeon items such as the Vine Whip may still move if the mode allows it; the rules below assume keys move among Dungeon 2 checks.
-- **Key 1** may be placed only in the 4 sword-only checks: `d2_guard_key1`, `d2_map_dungeon_map`, `d2_hub_optional`, `d2_branch_optional`. Placing it behind Lock 1 would strand the player.
-- **Key 2 and Key 3** may each be placed in any of the 9 checks reachable before Lock 2 and Lock 3: the 4 sword-only checks, `d2_miniboss_vine_whip`, `d2_swingnook_key2`, `d2_bridge_key3`, `d2_wayfinder_wayfinder`, `d2_branch_far_ledge`.
-- No small key may be placed in `d2_bosskey_boss_key` or `d2_highbough_bonus` (behind Lock 2 or Lock 3) or in a C2 check.
-- **Boss Key** may be placed in any check except the Boss Room, and never behind the Boss Door. With the Boss Key moved, it must still be reachable with Lock 1, Vine Whip, Lock 2, and Lock 3.
-- **No soft-lock:** Lock 1 needs one key, and Lock 2 and Lock 3 need one key each. Because Key 1 is always in a sword-only check, the player can always open Lock 1, reach the Vine Whip, and then reach all 9 checks that can hold Key 2 and Key 3. Two keys are always available for the two locks, whichever order the player opens them in. (I8)
+- Small keys and the Boss Key stay inside Dungeon 2. Every Dungeon 2 item check is still shuffleable, including the Vine Whip, the mini-boss chest, and the boss reward.
+- Placement must stay completable under worst-case small-key use. The player can spend keys on any reachable lock, in any order.
+- **No soft-lock:** the seed must remain beatable under that worst-case key use. (I8)
 - Lock 2 and Lock 3 are both visible from `(2,2)` and can be opened in either order, so the player chooses between locked doors (R2).
 
 ### Global shuffle
 
-- Any check may hold any item, subject to the full seed logic across all dungeons.
-- The 4 sword-only checks are early checks that can hold items for anywhere in the seed.
-- A check behind Lock 1 is reachable only when a small key for Lock 1 is reachable. Checks behind Lock 2 or Lock 3 need two reachable small keys in total for Dungeon 2, and the Boss Door needs all three plus the Boss Key. If small keys shuffle globally, the logic must count reachable small keys across the seed.
-- The Canopy Switch is not an item, so it never moves. The boss reward also requires Lock 3, because the switch is behind it.
+- Any check may hold any item, subject to the full seed logic across all dungeons. Every item check is shuffleable, including the boss reward.
+- Sphere-zero checks are early checks that can hold items for anywhere in the seed.
+- A check behind a small-key lock is reachable only when a small key for that lock is reachable. If small keys shuffle globally, the logic must count reachable small keys across the seed, under worst-case key use.
+- The Canopy Switch is not an item, so it never moves. The boss reward's direct gates are the Vine Whip, the Canopy Switch, and the Boss Key.
 - C2 checks count in logic only once their other item is reachable.
 - Dungeon Map and Wayfinder are never required for logic; they only help the player.
 

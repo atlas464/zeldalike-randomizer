@@ -110,33 +110,40 @@ Totals: 13 rooms. Enemies are 0–3 per room plus the mini-boss and boss.
 | `d1_map_dungeon_map` | `(-1,0)` | Dungeon Map | Sword only |
 | `d1_hub_optional` | `(1,1)` | Optional check | Sword only |
 | `d1_miniboss_emberseed` | `(0,2)` | Emberseed | Lock 1 (small key) |
-| `d1_itemkey_key2` | `(-1,1)` | Key 2 | Lock 1 + Emberseed |
-| `d1_wayfinder_wayfinder` | `(3,1)` | Wayfinder | Lock 1 + Emberseed |
-| `d1_bosskey_boss_key` | `(2,2)` | Boss Key | Lock 1 + Emberseed + Lock 2 (small key) |
-| `d1_c2_burrow` | `(-1,0)` | Optional bonus | Sword + Burrow Form |
-| `d1_c2_galeleaf` | `(0,1)` | Optional bonus | Sword + Galeleaf Fan |
-| `d1_c2_vinewhip` | `(1,2)` | Optional bonus | Sword + Vine Whip |
-| Boss reward | `(1,3)` | Heart Container + progression reward | Lock 1 + Emberseed + Lock 2 + Boss Key |
+| `d1_itemkey_key2` | `(-1,1)` | Key 2 | Emberseed |
+| `d1_wayfinder_wayfinder` | `(3,1)` | Wayfinder | Emberseed |
+| `d1_bosskey_boss_key` | `(2,2)` | Boss Key | Emberseed + Lock 2 (small key) |
+| `d1_c2_burrow` | `(-1,0)` | Optional bonus | Burrow Form |
+| `d1_c2_galeleaf` | `(0,1)` | Optional bonus | Galeleaf Fan |
+| `d1_c2_vinewhip` | `(1,2)` | Optional bonus | Vine Whip |
+| Boss reward | `(1,3)` | Heart Container + progression reward | Boss Key + Emberseed |
+
+Required logic lists only each check's direct gate (decided Dec 27, 2026). The Item Key Room and Wayfinder Grove need the Emberseed, not Lock 1. Reachability assumes worst-case small-key use: the player can spend keys on any reachable door, in any order.
 
 The three C2 checks sit in rooms reachable with the sword, so a player who returns with the later item can take them at any time. They are never required (C2).
 
+Every item check in this pool is shuffleable, including the mini-boss chest and the boss reward (decided Dec 27, 2026). Nothing is pinned to its vanilla check. Under shuffle, the Emberseed can land in any check that is reachable without the Emberseed. That settles where the Emberseed goes if Key 2 takes the mini-boss check: the Emberseed may leave that chest.
+
 ### Local key shuffle
 
-- Small keys and the Boss Key stay inside Dungeon 1. Dungeon items such as the Emberseed may still move if the mode allows it; the rules below assume keys move among Dungeon 1 checks.
-- **Key 1** may be placed only in the 3 sword-only checks: `d1_guard_key1`, `d1_map_dungeon_map`, `d1_hub_optional`. Placing it behind Lock 1 would strand the player.
-- **Key 2** may be placed in any of the 6 checks reachable before Lock 2: the 3 sword-only checks, `d1_miniboss_emberseed`, `d1_itemkey_key2`, `d1_wayfinder_wayfinder`.
-- Neither small key may be placed in `d1_bosskey_boss_key` (behind Lock 2) or in a C2 check.
-- **Boss Key** may be placed in any check except the Boss Room, and never behind the Boss Door. With the Boss Key moved, it must still be reachable with Lock 1, Emberseed, and Lock 2.
-- **No soft-lock:** Lock 1 needs one key and Lock 2 needs one key. Because Key 1 is always in a sword-only check, the player can always open Lock 1, reach the Emberseed, and then reach all 6 checks that can hold Key 2. (I8)
-- The two locks are in a fixed order, so the player does not choose between locked doors (R2). This is an accepted simplification for Dungeon 1.
+- Small keys and the Boss Key stay inside Dungeon 1. Every Dungeon 1 item check is still shuffleable, including the Emberseed, the mini-boss chest, and the boss reward.
+- Placement must stay completable under worst-case small-key use. A key or the Boss Key may sit in any Dungeon 1 check whose direct gate can be met without that item already being required to open the door that holds it.
+- **No soft-lock:** the seed must remain beatable if the player spends keys on any reachable lock, in any order. (I8)
+- The two locks are in a fixed order in the vanilla layout, so the player does not choose between locked doors (R2). This is an accepted simplification for Dungeon 1. Logic still cannot assume the player opens Lock 1 before any other reachable door.
 
 ### Global shuffle
 
-- Any check may hold any item, subject to the full seed logic across all dungeons.
-- The 3 sword-only checks are early checks that can hold items for anywhere in the seed.
-- A check behind Lock 1 is reachable only when a small key for Lock 1 is reachable. If small keys shuffle globally, the logic must count reachable small keys across the seed.
+- Any check may hold any item, subject to the full seed logic across all dungeons. Every item check is shuffleable, including the boss reward.
+- Sphere-zero checks are early checks that can hold items for anywhere in the seed.
+- A check behind a small-key lock is reachable only when a small key for that lock is reachable. If small keys shuffle globally, the logic must count reachable small keys across the seed, under worst-case key use.
+- The Emberseed can land in any check that is reachable without the Emberseed.
 - C2 checks count in logic only once their later item is reachable.
 - Dungeon Map and Wayfinder are never required for logic; they only help the player.
+
+### Known code gaps
+
+- The Dungeon 1 validator leaves the Emberseed and the boss reward in place, and it does not model worst-case small-key use. Both need updating to match these rules.
+- Continue currently reopens the saved scene instead of the overworld center.
 
 ## First-pass mini-boss behavior [Draft — for review]
 

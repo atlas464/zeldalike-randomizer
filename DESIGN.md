@@ -18,6 +18,8 @@ A top-down, Zelda-style (A Link to the Past) action-adventure game.
 - The data is keyed location → item: each check entry holds the vanilla item mapped to it. Items do not store where they live.
 - Each check also carries its access logic: the requirements (progression items, keys, and so on) needed to reach it. Sphere-zero checks have no requirements. Collecting progression items unlocks further checks.
 - The randomizer shuffles items across checks using that per-check logic.
+- **Every item check is shuffleable by default** (decided Dec 27, 2026). This is a game-wide standard for current and future dungeons and the overworld. Nothing is pinned to its vanilla check unless Bryce explicitly calls out an exception. If he does not say otherwise, the check is shuffleable. Under shuffle, a progression item such as the Emberseed can land in any check that is reachable without that item.
+- **Reachability assumes worst-case small-key use** (decided Dec 27, 2026). A player can spend keys on any door they can reach, in any order. Logic cannot depend on the vanilla layout or route. Required logic lists only each check's direct gate.
 
 Seed-zero contents live on the check table (`placements/vanilla.tres`), not on the item row and not on the chest's exported item.
 
@@ -78,3 +80,5 @@ TODO: Define how filler chests are tagged in map data.
 
 - **Dec 27, 2026:** placement is keyed check → item. Each check has a unique stable name, holds its vanilla item, and carries its access logic. Items do not store where they live.
 - **Dec 27, 2026:** Continue after save-and-quit does not restore the saved position. For now it always starts the player at the default spawn in the center of the overworld grid. Later, Bryce will define predetermined continue points so players can save-warp, for example save and quit inside a dungeon and continue outside it. Not built yet.
+- **Dec 27, 2026:** every item check is shuffleable by default, in current and future dungeons and the overworld. An exception exists only if Bryce explicitly calls one out.
+- **Dec 27, 2026:** reachability assumes worst-case small-key use. Required logic lists only each check's direct gate.
