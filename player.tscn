@@ -23,7 +23,7 @@ position = Vector2(0, 5)
 shape = SubResource("RectangleShape2D_feet")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
-offset = Vector2(0, -4)
+offset = Vector2(0, -8)
 sprite_frames = ExtResource("2_frames")
 animation = &"idle_down"
 
@@ -31,6 +31,7 @@ animation = &"idle_down"
 visible = false
 
 [node name="Slash" type="Sprite2D" parent="Sword"]
+visible = false
 position = Vector2(14, 0)
 texture = ExtResource("3_slash")
 hframes = 3

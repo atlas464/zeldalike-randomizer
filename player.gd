@@ -247,7 +247,9 @@ func _start_swing() -> void:
 	# Draw the swing behind the hero when facing up, in front otherwise.
 	_swing_root.z_index = -1 if facing_4 == Vector2.UP else 1
 	_swing_sprite.frame = 0
-	_swing_root.visible = true
+	# The sword is drawn in the hero frames. Keep the old slash strip hidden.
+	_swing_root.visible = not _swing_is_sword
+	_slash.visible = false
 	_swing_shape.set_deferred("disabled", false)
 	_play_animation(_swing_animation)
 	_play_swing_sfx()
