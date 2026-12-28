@@ -16,6 +16,9 @@ const DUNGEON_RESPAWN_MARKER := "FromSouth"
 const MAX_CURRENCY := 999
 ## Upper limit for max health, in half-heart units (20 full hearts).
 const MAX_HEALTH_CAP := 40
+## First scene of a new run.
+const START_SCENE := "res://overworld.tscn"
+const TITLE_SCENE := "res://title_screen.tscn"
 
 signal equipment_changed(item: ItemData)
 ## Emitted when the small-key count changes.
@@ -73,6 +76,27 @@ var _music_track: String = ""
 var _music_scene: String = ""
 var _music: AudioStreamPlayer
 
+## Active save slot, or -1 when no run is in progress.
+var current_slot: int = -1
+## Randomizer seed for this run. Seed zero is the fixed first playthrough.
+var save_seed: int = SaveData.DEFAULT_SEED
+## Shuffle mode for this run. "fixed" is the seed-zero layout.
+var shuffle_mode: String = SaveData.DEFAULT_SHUFFLE_MODE
+## Scene the hero should resume in. Updated when a play scene loads.
+var current_scene_path: String = START_SCENE
+## Overworld grid id such as "D4" (docs/OVERWORLD.md). Empty on the current
+## single-screen overworld; later screens can set it without a format break.
+var overworld_screen: String = ""
+## Last saved hero position. Negative means the scene default spawn.
+var player_x: float = -1.0
+var player_y: float = -1.0
+## Unknown save keys kept across load and save for later systems.
+var save_extras: Dictionary = {}
+## When false, room changes do not write the current slot (used by tests).
+var autosave_enabled: bool = true
+var _saves: SaveData = SaveData.new()
+var _skip_next_autosave: bool = false
+
 
 func _ready() -> void:
 	_music = AudioStreamPlayer.new()
@@ -89,6 +113,7 @@ func _process(_delta: float) -> void:
 		return
 	_music_scene = path
 	_play_music_for(path)
+	_on_scene_changed(path)
 
 
 func _play_music_for(scene_path: String) -> void:
@@ -462,3 +487,216 @@ func respawn_after_defeat(player: Player) -> void:
 	if path == "":
 		path = "res://overworld.tscn"
 	get_tree().call_deferred("change_scene_to_file", path)
+
+
+# --- Save and load -----------------------------------------------------------
+
+func saves() -> SaveData:
+	return _saves
+
+
+## Point saves at another folder. Tests use this so they never touch real slots.
+func use_save_dir(dir: String) -> void:
+	_saves = SaveData.new(dir)
+
+
+func reset_run() -> void:
+	arrival_marker = ""
+	arrival_facing = Vector2.ZERO
+	equipped_path = ""
+	collected_paths = PackedStringArray()
+	owned_paths = {}
+	switch_smashed = false
+	current_dungeon_id = "dungeon_1"
+	small_keys_by_dungeon = {}
+	dungeon_maps = {}
+	wayfinders = {}
+	boss_keys = {}
+	unlocked_doors = {}
+	opened_chests = {}
+	room_flags = {}
+	visited_rooms = {}
+	current_room_id = ""
+	player_max_health = 6
+	player_health = 6
+	currency = 0
+	_defeated = {}
+	save_seed = SaveData.DEFAULT_SEED
+	shuffle_mode = SaveData.DEFAULT_SHUFFLE_MODE
+	current_scene_path = START_SCENE
+	overworld_screen = ""
+	player_x = -1.0
+	player_y = -1.0
+	save_extras = {}
+	_emit_state_signals()
+
+
+func capture_save() -> Dictionary:
+	_remember_live_player()
+	return _saves.make_record({
+		"seed": save_seed,
+		"shuffle_mode": shuffle_mode,
+		"saved_at": int(Time.get_unix_time_from_system()),
+		"scene_path": current_scene_path,
+		"current_room_id": current_room_id,
+		"overworld_screen": overworld_screen,
+		"player_x": player_x,
+		"player_y": player_y,
+		"current_dungeon_id": current_dungeon_id,
+		"equipped_path": equipped_path,
+		"collected_paths": Array(collected_paths),
+		"owned_paths": owned_paths.duplicate(),
+		"switch_smashed": switch_smashed,
+		"small_keys_by_dungeon": small_keys_by_dungeon.duplicate(),
+		"dungeon_maps": dungeon_maps.duplicate(),
+		"wayfinders": wayfinders.duplicate(),
+		"boss_keys": boss_keys.duplicate(),
+		"unlocked_doors": unlocked_doors.duplicate(),
+		"opened_chests": opened_chests.duplicate(),
+		"room_flags": room_flags.duplicate(),
+		"visited_rooms": visited_rooms.duplicate(),
+		"player_max_health": player_max_health,
+		"player_health": player_health,
+		"currency": currency,
+		"defeated": _defeated.duplicate(),
+		"extras": save_extras.duplicate(true),
+	})
+
+
+## Restores run state from a validated save record. Returns false when the
+## record cannot be applied. Does not change scenes.
+func apply_save(record: Dictionary) -> bool:
+	var checked := _saves.validate(record)
+	if not checked["ok"]:
+		return false
+	var data: Dictionary = checked["data"]
+	save_seed = int(data["seed"])
+	shuffle_mode = str(data["shuffle_mode"])
+	current_scene_path = str(data["scene_path"])
+	current_room_id = str(data["current_room_id"])
+	overworld_screen = str(data.get("overworld_screen", ""))
+	player_x = float(data.get("player_x", -1.0))
+	player_y = float(data.get("player_y", -1.0))
+	save_extras = (data.get("extras", {}) as Dictionary).duplicate(true)
+	current_dungeon_id = str(data["current_dungeon_id"])
+	equipped_path = str(data["equipped_path"])
+	collected_paths = PackedStringArray(data["collected_paths"])
+	owned_paths = (data["owned_paths"] as Dictionary).duplicate()
+	switch_smashed = bool(data["switch_smashed"])
+	small_keys_by_dungeon = (data["small_keys_by_dungeon"] as Dictionary).duplicate()
+	dungeon_maps = (data["dungeon_maps"] as Dictionary).duplicate()
+	wayfinders = (data["wayfinders"] as Dictionary).duplicate()
+	boss_keys = (data["boss_keys"] as Dictionary).duplicate()
+	unlocked_doors = (data["unlocked_doors"] as Dictionary).duplicate()
+	opened_chests = (data["opened_chests"] as Dictionary).duplicate()
+	room_flags = (data["room_flags"] as Dictionary).duplicate()
+	visited_rooms = (data["visited_rooms"] as Dictionary).duplicate()
+	player_max_health = int(data["player_max_health"])
+	player_health = int(data["player_health"])
+	currency = int(data["currency"])
+	_defeated = (data["defeated"] as Dictionary).duplicate()
+	arrival_marker = ""
+	arrival_facing = Vector2.ZERO
+	_emit_state_signals()
+	return true
+
+
+func save_slot(slot: int) -> bool:
+	if not _saves.is_valid_slot(slot):
+		return false
+	if not _saves.write_slot(slot, capture_save()):
+		return false
+	current_slot = slot
+	_saves.remember_last_slot(slot)
+	return true
+
+
+func save_current_slot() -> bool:
+	if current_slot < 0:
+		return false
+	return save_slot(current_slot)
+
+
+## Loads a slot into memory. Does not change scenes. Missing or corrupt files
+## leave the current run untouched and return false.
+func load_slot(slot: int) -> bool:
+	var result := _saves.read_slot(slot)
+	if int(result["status"]) != SaveData.Status.OK:
+		return false
+	if not apply_save(result["data"] as Dictionary):
+		return false
+	current_slot = slot
+	_saves.remember_last_slot(slot)
+	return true
+
+
+func continue_slot() -> int:
+	return _saves.last_slot()
+
+
+func has_continue() -> bool:
+	return continue_slot() >= 0
+
+
+## Starts a fresh run in a slot and writes the opening save.
+func begin_new_game(slot: int) -> bool:
+	if not _saves.is_valid_slot(slot):
+		return false
+	reset_run()
+	current_slot = slot
+	current_scene_path = START_SCENE
+	_skip_next_autosave = true
+	return save_slot(slot)
+
+
+## Loads a slot and returns the scene path to resume, or "" on failure.
+func begin_load_game(slot: int) -> String:
+	if not load_slot(slot):
+		return ""
+	_skip_next_autosave = true
+	if current_scene_path == "" or not ResourceLoader.exists(current_scene_path):
+		current_scene_path = START_SCENE
+	return current_scene_path
+
+
+func quit_to_title() -> void:
+	save_current_slot()
+	current_slot = -1
+	reset_run()
+	if get_tree() != null:
+		get_tree().paused = false
+		get_tree().call_deferred("change_scene_to_file", TITLE_SCENE)
+
+
+func _on_scene_changed(path: String) -> void:
+	if path.ends_with("title_screen.tscn"):
+		return
+	if path == "":
+		return
+	current_scene_path = path
+	if _skip_next_autosave:
+		_skip_next_autosave = false
+		return
+	if autosave_enabled and current_slot >= 0:
+		save_current_slot()
+
+
+func _remember_live_player() -> void:
+	if not is_inside_tree():
+		return
+	var scene := get_tree().current_scene
+	if scene == null:
+		return
+	var player := scene.get_node_or_null("Player") as Player
+	if player != null:
+		remember_equipment(player)
+		player_x = player.global_position.x
+		player_y = player.global_position.y
+
+
+func _emit_state_signals() -> void:
+	equipment_changed.emit(equipped_item())
+	keys_changed.emit(get_small_keys())
+	dungeon_items_changed.emit()
+	health_changed.emit(player_health, player_max_health)
+	currency_changed.emit(currency)

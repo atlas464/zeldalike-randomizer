@@ -8,7 +8,17 @@ A Godot 4 scaffold for a top-down, 2D action-adventure game. Play starts on an o
 
 1. Install [Godot 4.6+](https://godotengine.org/download) (standard build, not .NET).
 2. Open Godot, click **Import**, and select `project.godot` in this folder.
-3. Press **F5** (Play). `title_screen.tscn` is the main scene. Start loads the overworld. Walk up into the castle to enter the dungeon.
+3. Press **F5** (Play). `title_screen.tscn` is the main scene. Continue, New Game, and Load Game pick one of three save slots. A new run starts on the overworld. Walk up into the castle to enter the dungeon.
+
+Saves live under `user://saves/` as `slot_0.json` … `slot_2.json`. The pause menu can save the current slot or return to the title. Room changes also write the current slot. Each file stores run state plus `seed` and `shuffle_mode` (seed zero, `"fixed"` until the randomizer fills them in), and reserved overworld fields `overworld_screen`, `player_x`, and `player_y` for the multi-screen overworld in `docs/OVERWORLD.md`. Unknown keys are kept in `extras`. Missing or corrupt files are treated as empty or bad slots and never crash the title screen.
+
+**Defaults that the design docs do not settle:** three save slots; autosave on every play-scene change plus a manual Save on the pause menu; Continue loads the last slot that was saved or loaded.
+
+Headless save tests live in `tests/test_save.gd` and run with the suite runner from the headless-tests change:
+
+```
+godot --headless --path . --script res://tests/run_tests.gd
+```
 
 The project is set up for pixel art: a 320x180 viewport, shown in a 1280x720 window with integer scaling, and nearest-neighbor texture filtering.
 
