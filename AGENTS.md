@@ -25,7 +25,7 @@ Never hardcode “if player has bow, open this door” inside room scripts. The 
 
 Every chest gets a unique `chest_id` that matches its dungeon doc's check pool (for example `d1_guard_key1` in [docs/DUNGEON_1.md](docs/DUNGEON_1.md)), plus an entry in `placements/vanilla.tres`.
 
-The placement table and verifier live on open PR #3 (`cursor/item-placement-table-7c23`). That PR adds a `PlacementTable` at `placements/vanilla.tres` that maps check IDs to item-table entries. Chests on that branch look up contents by check ID through `Game.placed_item()`; the exported scene `item` is the fallback when the table has no entry. Which of `ItemData.starting_location`, `placements/vanilla.tres`, or the chest's exported `item` is the single source of truth is still an open decision.
+`placements/vanilla.tres` is a `PlacementTable` that maps check IDs to item-table entries. Chests look up contents by check ID through `Game.placed_item()`; the exported scene `item` is the fallback when the table has no entry. Which of `ItemData.starting_location`, `placements/vanilla.tres`, or the chest's exported `item` is the single source of truth is still an open decision.
 
 Before pushing, run the placement verifier and make sure it passes:
 
@@ -33,7 +33,7 @@ Before pushing, run the placement verifier and make sure it passes:
 godot --headless --path . res://tools/verify_vanilla_placements.tscn
 ```
 
-The same check also runs with `godot --headless --path . -- --verify-placements`. Placement tests: `godot --headless --path . res://tests/placement_tests.tscn`.
+The verifier scans every `rooms/*.tscn`. The same check also runs with `godot --headless --path . -- --verify-placements`. Placement tests live in `tests/test_placement.gd` and run through `godot --headless --path . --script res://tests/run_tests.gd`.
 
 ## Branch & Review Workflow
 
@@ -95,7 +95,7 @@ Examples: `feat: add player 8-direction controller`, `fix: door gate checks item
 
 ## Save data
 
-Save format from open PR #4 (`cursor/save-load-slots-8dc9`), defined in `save_data.gd`. Files live under `user://saves/` as JSON slots (`slot_0.json` …). Version 1 stores every run field `Game` keeps in memory.
+Save format is defined in `save_data.gd`. Files live under `user://saves/` as JSON slots (`slot_0.json` …). Version 1 stores every run field `Game` keeps in memory.
 
 - `room_flags`: per-room flag dictionary.
 - `opened_chests`: opened chest IDs.
@@ -114,8 +114,6 @@ Rules:
 - Every room in a new dungeon must set its own `dungeon_id`. `room.gd` defaults to `"dungeon_1"`.
 
 ## Testing
-
-The headless runner and CI workflow live on open PR #5 (`cursor/headless-tests-cd4d`).
 
 Before pushing, run:
 
