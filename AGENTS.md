@@ -113,6 +113,20 @@ Rules:
 - Any new persistent state (for example Dungeon 2's Canopy Switch) must be a `Game` field captured by the save, with a save/load test.
 - Every room in a new dungeon must set its own `dungeon_id`. `room.gd` defaults to `"dungeon_1"`.
 
+## Testing
+
+The headless runner and CI workflow live on open PR #5 (`cursor/headless-tests-cd4d`).
+
+Before pushing, run:
+
+```
+godot --headless --path . --script res://tests/run_tests.gd
+```
+
+and make sure it passes. CI (`.github/workflows/tests.yml`) runs the same command on every push and pull request, after installing Godot 4.6.3 and importing the project.
+
+New systems and dungeons add suites as `tests/test_<name>.gd`. The runner only discovers files in `tests/` whose names begin with `test_` and end with `.gd`. Methods on those suites must also begin with `test_`.
+
 ## Commit Pacing and Humanized Activity
 
 - Batch related changes into fewer, larger commits rather than many small rapid-fire commits. Aim for at most one push per task or logical group of changes.
