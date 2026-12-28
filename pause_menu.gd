@@ -40,6 +40,10 @@ const CONFIRM_SFX := preload("res://assets/audio/sfx/sfx_ui_confirm.ogg")
 
 var _open: bool = false
 var _index: int = 0
+## 0 = SAVE, 1 = TITLE. Used when focus is on the command row.
+var _command: int = 0
+var _on_commands: bool = false
+var _save_flash: float = 0.0
 var _time: float = 0.0
 
 @onready var _canvas: Control = $Root/Canvas
@@ -55,6 +59,8 @@ func _process(delta: float) -> void:
 	if not _open:
 		return
 	_time += delta
+	if _save_flash > 0.0:
+		_save_flash = maxf(_save_flash - delta, 0.0)
 	_canvas.queue_redraw()
 
 
@@ -66,6 +72,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_echo():
 		return
 	if event.is_action_pressed("pause"):
+		if _on_title():
+			return
 		_set_open(not _open)
 		get_viewport().set_input_as_handled()
 		return
@@ -84,7 +92,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		_move(step)
 		get_viewport().set_input_as_handled()
 	elif event.is_action_pressed("interact") or event.is_action_pressed("ui_accept"):
-		_equip_selected()
+		_activate_selected()
 		get_viewport().set_input_as_handled()
 
 
@@ -95,20 +103,52 @@ func _set_open(open: bool) -> void:
 	if open:
 		var equipped := Game.collected_paths.find(Game.equipped_path)
 		_index = equipped if equipped >= 0 else 0
+		_on_commands = Game.collected_paths.is_empty()
+		_command = 0
+		_save_flash = 0.0
 		_time = 0.0
 		_canvas.queue_redraw()
 
 
 func _move(step: Vector2i) -> void:
+	if _on_commands:
+		if step.y < 0 and not Game.collected_paths.is_empty():
+			_on_commands = false
+			Game.play_sfx(SELECT_SFX)
+			_canvas.queue_redraw()
+			return
+		if step.x != 0:
+			_command = posmod(_command + step.x, 2)
+			Game.play_sfx(SELECT_SFX)
+			_canvas.queue_redraw()
+		return
 	var count := Game.collected_paths.size()
 	if count == 0:
+		_on_commands = true
 		return
+	if step.y > 0:
+		var next_row := _index + GRID_COLUMNS
+		if next_row >= count:
+			_on_commands = true
+			Game.play_sfx(SELECT_SFX)
+			_canvas.queue_redraw()
+			return
 	var next := _index + step.x + step.y * GRID_COLUMNS
 	if step.y != 0 and (next < 0 or next >= count):
 		return
 	_index = posmod(next, count)
 	Game.play_sfx(SELECT_SFX)
 	_canvas.queue_redraw()
+
+
+func _activate_selected() -> void:
+	if _on_commands:
+		if _command == 0:
+			_save_game()
+		else:
+			_quit_to_title()
+		return
+	_equip_selected()
 
 
 func _equip_selected() -> void:
@@ -122,6 +162,26 @@ func _equip_selected() -> void:
 	_canvas.queue_redraw()
 
 
+func _save_game() -> void:
+	if Game.save_current_slot():
+		_save_flash = 1.2
+		Game.play_sfx(CONFIRM_SFX)
+	else:
+		Game.play_sfx(preload("res://assets/audio/sfx/sfx_ui_cancel.ogg"))
+	_canvas.queue_redraw()
+
+
+func _quit_to_title() -> void:
+	Game.play_sfx(CONFIRM_SFX)
+	_set_open(false)
+	Game.quit_to_title()
+
+
+func _on_title() -> bool:
+	var scene := get_tree().current_scene
+	return scene != null and scene.scene_file_path.ends_with("title_screen.tscn")
+
+
 # --- Drawing -----------------------------------------------------------------
 
 func _draw_screen() -> void:
@@ -131,8 +191,11 @@ func _draw_screen() -> void:
 	_draw_items()
 	_draw_dungeon_items()
 	_draw_map()
-	var hint := "ARROWS SELECT  A EQUIP  START CLOSE"
-	PixelFont.draw_text(_canvas, Vector2((320 - PixelFont.text_width(hint)) / 2.0, 168), hint, DIM_TEXT)
+	_draw_commands()
+	var hint := "START CLOSE"
+	if _save_flash > 0.0:
+		hint = "SAVED"
+	PixelFont.draw_text(_canvas, Vector2(320 - 8 - PixelFont.text_width(hint), 168), hint, SELECT_COLOR if _save_flash > 0.0 else DIM_TEXT)
 
 
 func _draw_panel(rect: Rect2, title: String) -> void:
@@ -157,7 +220,7 @@ func _draw_items() -> void:
 			_canvas.draw_texture_rect(item.icon, Rect2(cell, Vector2(16, 16)), false)
 		if Game.collected_paths[i] == Game.equipped_path:
 			_canvas.draw_rect(Rect2(cell - Vector2.ONE, Vector2(18, 18)), EQUIPPED_COLOR, false, 1.0)
-		if i == _index:
+		if i == _index and not _on_commands:
 			_canvas.draw_rect(Rect2(cell - Vector2(2, 2), Vector2(20, 20)), SELECT_COLOR, false, 1.0)
 	if count > 0:
 		var selected := load(Game.collected_paths[clampi(_index, 0, count - 1)]) as ItemData
@@ -234,3 +297,14 @@ func _draw_map() -> void:
 	var label: String = here.get("name", "") if not here.is_empty() else ""
 	if label != "":
 		PixelFont.draw_text(_canvas, Vector2(RIGHT_PANEL.position.x + (RIGHT_PANEL.size.x - PixelFont.text_width(label)) / 2.0, RIGHT_PANEL.end.y - 12), label, TEXT_COLOR)
+
+
+func _draw_commands() -> void:
+	var labels := ["SAVE", "TITLE"]
+	var x := 8.0
+	var y := 168.0
+	for i in labels.size():
+		var color := SELECT_COLOR if _on_commands and i == _command else TEXT_COLOR
+		var prefix := ">" if _on_commands and i == _command else " "
+		PixelFont.draw_text(_canvas, Vector2(x, y), prefix + labels[i], color)
+		x += 48.0
