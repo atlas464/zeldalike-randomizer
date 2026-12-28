@@ -34,6 +34,7 @@ static func reset_run() -> void:
 	g.player_health = 6
 	g.currency = 0
 	g._defeated = {}
+	g.load_vanilla_placements()
 	debug_mode().infinite_health = false
 	debug_mode().infinite_damage = false
 	dismiss_overlay()

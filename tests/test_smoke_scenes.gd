@@ -24,7 +24,8 @@ func test_every_room_and_hub_scene_loads() -> void:
 		assert_eq(scene.scene_file_path, path)
 		await Helpers.wait_frames(tree, 2)
 		if path.ends_with("title_screen.tscn"):
-			assert_not_null(scene.get_node_or_null("Start"), "title screen has a Start button")
+			assert_not_null(scene.get_node_or_null("Canvas"), "title screen has a Canvas")
+			assert_not_null(scene.get_script(), "title screen script failed to load")
 		else:
 			var player := scene.get_node_or_null("Player")
 			assert_not_null(player, "%s is missing Player" % path)
