@@ -111,15 +111,37 @@ class Room:
     def enemy(self, name, path, x, y):
         self.instance(name, path, x, y)
 
-    def fight(self, fighter, doors):
+    def fight(self, fighter, doors, reward=""):
         script = self.res("Script", "res://fight_room.gd")
         door_list = ", ".join('NodePath("../%s")' % d for d in doors)
-        self.nodes.append(
-            '[node name="FightControl" type="Node" parent="."]\n'
-            'script = ExtResource("%s")\n'
-            'fighter_path = NodePath("../%s")\n'
-            "door_paths = Array[NodePath]([%s])\n" % (script, fighter, door_list)
+        lines = [
+            '[node name="FightControl" type="Node" parent="."]',
+            'script = ExtResource("%s")' % script,
+            'fighter_path = NodePath("../%s")' % fighter,
+            "door_paths = Array[NodePath]([%s])" % door_list,
+        ]
+        if reward:
+            lines.append('reward_path = NodePath("../%s")' % reward)
+        self.nodes.append("\n".join(lines) + "\n")
+
+    def chest(self, name, x, y, item_path, check_id, hidden=False):
+        item = self.res("Resource", item_path)
+        self.instance(
+            name,
+            "res://chest.tscn",
+            x,
+            y,
+            [
+                'item = ExtResource("%s")' % item,
+                'chest_id = "%s"' % check_id,
+            ]
+            + (["visible = false"] if hidden else []),
         )
+        if hidden:
+            self.nodes.append(
+                '[node name="CollisionShape2D" parent="%s" index="0"]\n'
+                "disabled = true\n" % name
+            )
 
     def write(self, filename):
         room_script = self.res("Script", "res://room.gd")
@@ -234,6 +256,7 @@ def build():
     r.marker("FromWest", 60, 90)
     r.marker("FromNorth", 160, 56)
     pods(r, [(48, 48), (272, 48), (48, 132), (272, 132)])
+    r.chest("ChestKey", 160, 110, "res://items/d2_small_key.tres", "d2_guard_key1")
     r.enemy("BeetleA", "res://beetle.tscn", 120, 70)
     r.enemy("BeetleB", "res://beetle.tscn", 200, 110)
     r.enemy("Bat", "res://bat.tscn", 160, 50)
@@ -257,6 +280,8 @@ def build():
         90,
         ['flag_id = "d2_c2_emberseed_vines"', "width_tiles = 1", "height_tiles = 2"],
     )
+    r.chest("ChestMap", 160, 70, "res://items/d2_dungeon_map.tres", "d2_map_dungeon_map")
+    r.chest("ChestEmber", 48, 90, "res://items/currency_shard.tres", "d2_c2_emberseed")
     r.enemy("Beetle", "res://beetle.tscn", 190, 110)
     r.player(230, 90)
     r.write("d2_map_alcove.tscn")
@@ -272,6 +297,8 @@ def build():
     gap(r, "Gap", 176, 90, 48, 148)
     swing(r, "Swing", 176, 90, (-40, 0), (40, 0))
     pods(r, [(48, 48)])
+    r.chest("ChestNear", 56, 56, "res://items/currency_shard.tres", "d2_branch_optional")
+    r.chest("ChestFar", 250, 56, "res://items/currency_shard.tres", "d2_branch_far_ledge")
     r.enemy("Lashvine", "res://lashvine.tscn", 250, 90)
     r.player(48, 90)
     r.write("d2_branch_ledge.tscn")
@@ -293,6 +320,7 @@ def build():
     gap(r, "EastGap", 248, 90, 32, 148)
     swing(r, "EastSwing", 248, 90, (-32, 0), (28, 0))
     pods(r, [(48, 132)])
+    r.chest("ChestHub", 80, 70, "res://items/currency_shard.tres", "d2_hub_optional")
     r.enemy("Barkguard", "res://barkguard.tscn", 140, 70)
     r.enemy("Beetle", "res://beetle.tscn", 180, 120)
     r.player(160, 90)
@@ -325,6 +353,7 @@ def build():
     r.marker("FromNorth", 160, 56)
     gap(r, "WestGap", 72, 90, 32, 148)
     swing(r, "WestSwing", 72, 90, (32, 0), (-28, 0))
+    r.chest("ChestFog", 260, 28, "res://items/currency_shard.tres", "d2_c2_galeleaf")
     r.instance("FogAlcove", "res://c2_canopy_fog.tscn", 248, 32)
     r.enemy("Bat", "res://bat.tscn", 200, 60)
     r.enemy("Beetle", "res://beetle.tscn", 220, 120)
@@ -349,8 +378,9 @@ def build():
     )
     r.marker("FromSouth", 160, 128)
     pods(r, [(48, 130), (272, 130)])
+    r.chest("ChestWhip", 160, 112, "res://items/vine_whip.tres", "d2_miniboss_vine_whip", hidden=True)
     r.enemy("Snapper", "res://canopy_snapper.tscn", 160, 72)
-    r.fight("Snapper", ["DoorSouth"])
+    r.fight("Snapper", ["DoorSouth"], "ChestWhip")
     r.player(160, 128)
     r.write("d2_miniboss.tscn")
 
@@ -365,6 +395,7 @@ def build():
     gap(r, "Gap", 248, 90, 32, 148)
     swing(r, "Swing", 248, 90, (-32, 0), (28, 0))
     pods(r, [(48, 48), (48, 132)])
+    r.chest("ChestKey", 80, 90, "res://items/d2_small_key.tres", "d2_swingnook_key2")
     r.player(276, 90)
     r.write("d2_swing_nook.tscn")
 
@@ -401,6 +432,7 @@ def build():
     swing(r, "SwingA", 88, 90, (-28, 0), (28, 0))
     swing(r, "SwingB", 168, 90, (-28, 0), (32, 0))
     pods(r, [(260, 132)])
+    r.chest("ChestKey", 250, 90, "res://items/d2_small_key.tres", "d2_bridge_key3")
     r.enemy("Barkguard", "res://barkguard.tscn", 128, 70)
     r.enemy("Lashvine", "res://lashvine.tscn", 128, 120)
     r.player(44, 90)
@@ -414,6 +446,7 @@ def build():
     split_v(r, "E", False)
     r.door("DoorWest", 8, 90, -1.570796, "res://rooms/d2_bridge_walk.tscn", "FromEast", (-1, 0))
     r.marker("FromWest", 60, 90)
+    r.chest("ChestWayfinder", 200, 56, "res://items/d2_wayfinder.tres", "d2_wayfinder_wayfinder")
     r.enemy("Lashvine", "res://lashvine.tscn", 200, 90)
     r.player(60, 90)
     r.write("d2_wayfinder_perch.tscn")
@@ -486,6 +519,7 @@ def build():
         ],
     )
     pods(r, [(48, 132)])
+    r.chest("ChestBossKey", 160, 40, "res://items/d2_boss_key.tres", "d2_bosskey_boss_key")
     r.enemy("Barkguard", "res://barkguard.tscn", 200, 128)
     r.enemy("Lashvine", "res://lashvine.tscn", 220, 40)
     r.player(160, 128)
@@ -555,6 +589,7 @@ def build():
     swing(r, "Swing", 72, 90, (32, 0), (-28, 0))
     r.wall("PoolCorkN", 248, 48, 16, 48)
     r.wall("PoolCorkS", 248, 112, 16, 48)
+    r.chest("ChestPool", 272, 110, "res://items/currency_shard.tres", "d2_c2_tidepearl")
     r.instance("DeepPool", "res://c2_deep_pool.tscn", 272, 80)
     r.enemy("Barkguard", "res://barkguard.tscn", 180, 80)
     r.player(160, 128)
@@ -572,6 +607,8 @@ def build():
     swing(r, "Swing", 232, 90, (-32, 0), (28, 0))
     r.wall("ShutterCorkN", 80, 48, 16, 48)
     r.wall("ShutterCorkS", 80, 112, 16, 48)
+    r.chest("ChestBonus", 160, 56, "res://items/currency_shard.tres", "d2_highbough_bonus")
+    r.chest("ChestShutter", 40, 80, "res://items/currency_shard.tres", "d2_c2_thornbloom")
     r.instance("WoodShutter", "res://c2_wood_shutter.tscn", 80, 80)
     r.enemy("Lashvine", "res://lashvine.tscn", 160, 90)
     r.player(276, 90)
@@ -632,8 +669,9 @@ def build():
     swing(r, "SwingEast", 220, 70, (-32, 0), (32, 0))
     r.instance("SeedPodWest", "res://seed_pod.tscn", 48, 70, ['boss_path = NodePath("../Boughmother")'])
     r.instance("SeedPodEast", "res://seed_pod.tscn", 272, 70, ['boss_path = NodePath("../Boughmother")'])
+    r.chest("ChestHeart", 160, 118, "res://items/heart_container.tres", "d2_boss_heart", hidden=True)
     r.enemy("Boughmother", "res://boughmother.tscn", 160, 78)
-    r.fight("Boughmother", ["DoorSouth"])
+    r.fight("Boughmother", ["DoorSouth"], "ChestHeart")
     r.player(160, 128)
     r.write("d2_boss_room.tscn")
 

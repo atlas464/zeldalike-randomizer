@@ -1,12 +1,14 @@
-[gd_scene load_steps=16 format=3]
-[ext_resource type="Script" path="res://room.gd" id="ext_7"]
-[ext_resource type="Texture2D" path="res://art/dungeon_floor.png" id="ext_8"]
+[gd_scene load_steps=18 format=3]
+[ext_resource type="Script" path="res://room.gd" id="ext_9"]
+[ext_resource type="Texture2D" path="res://art/dungeon_floor.png" id="ext_10"]
 [ext_resource type="Texture2D" path="res://art/wall_brick.png" id="ext_1"]
 [ext_resource type="PackedScene" path="res://door.tscn" id="ext_2"]
 [ext_resource type="PackedScene" path="res://breakable_pod.tscn" id="ext_3"]
-[ext_resource type="PackedScene" path="res://beetle.tscn" id="ext_4"]
-[ext_resource type="PackedScene" path="res://bat.tscn" id="ext_5"]
-[ext_resource type="PackedScene" path="res://player.tscn" id="ext_6"]
+[ext_resource type="Resource" path="res://items/d2_small_key.tres" id="ext_4"]
+[ext_resource type="PackedScene" path="res://chest.tscn" id="ext_5"]
+[ext_resource type="PackedScene" path="res://beetle.tscn" id="ext_6"]
+[ext_resource type="PackedScene" path="res://bat.tscn" id="ext_7"]
+[ext_resource type="PackedScene" path="res://player.tscn" id="ext_8"]
 
 [sub_resource type="RectangleShape2D" id="shape_WallNorthL"]
 size = Vector2(144, 16)
@@ -30,7 +32,7 @@ size = Vector2(16, 58)
 size = Vector2(16, 58)
 
 [node name="Room" type="Node2D"]
-script = ExtResource("ext_7")
+script = ExtResource("ext_9")
 room_id = "d2_root_guard"
 dungeon_id = "dungeon_2"
 
@@ -39,7 +41,7 @@ texture_repeat = 2
 offset_right = 320.0
 offset_bottom = 180.0
 mouse_filter = 2
-texture = ExtResource("ext_8")
+texture = ExtResource("ext_10")
 stretch_mode = 1
 
 [node name="WallNorthL" type="StaticBody2D" parent="."]
@@ -212,15 +214,20 @@ position = Vector2(48, 132)
 [node name="PodD" parent="." instance=ExtResource("ext_3")]
 position = Vector2(272, 132)
 
-[node name="BeetleA" parent="." instance=ExtResource("ext_4")]
+[node name="ChestKey" parent="." instance=ExtResource("ext_5")]
+position = Vector2(160, 110)
+item = ExtResource("ext_4")
+chest_id = "d2_guard_key1"
+
+[node name="BeetleA" parent="." instance=ExtResource("ext_6")]
 position = Vector2(120, 70)
 
-[node name="BeetleB" parent="." instance=ExtResource("ext_4")]
+[node name="BeetleB" parent="." instance=ExtResource("ext_6")]
 position = Vector2(200, 110)
 
-[node name="Bat" parent="." instance=ExtResource("ext_5")]
+[node name="Bat" parent="." instance=ExtResource("ext_7")]
 position = Vector2(160, 50)
 
-[node name="Player" parent="." instance=ExtResource("ext_6")]
+[node name="Player" parent="." instance=ExtResource("ext_8")]
 position = Vector2(160, 90)
 

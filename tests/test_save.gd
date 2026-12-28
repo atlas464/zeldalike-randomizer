@@ -178,6 +178,17 @@ func test_slots_are_independent() -> void:
 	_cleanup()
 
 
+func test_canopy_switch_saves_and_restores() -> void:
+	_prepare()
+	Game.canopy_switch_pulled = true
+	assert_true(Game.save_slot(0), "canopy switch save writes")
+	Game.reset_run()
+	assert_false(Game.canopy_switch_pulled, "reset clears the Canopy Switch")
+	assert_true(Game.load_slot(0), "canopy switch save loads")
+	assert_true(Game.canopy_switch_pulled, "Canopy Switch stays pulled after load")
+	_cleanup()
+
+
 func _prepare() -> void:
 	_wipe_test_dir()
 	Game.autosave_enabled = false

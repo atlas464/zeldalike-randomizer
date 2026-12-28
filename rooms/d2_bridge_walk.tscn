@@ -1,14 +1,16 @@
-[gd_scene load_steps=18 format=3]
-[ext_resource type="Script" path="res://room.gd" id="ext_9"]
-[ext_resource type="Texture2D" path="res://art/dungeon_floor.png" id="ext_10"]
+[gd_scene load_steps=20 format=3]
+[ext_resource type="Script" path="res://room.gd" id="ext_11"]
+[ext_resource type="Texture2D" path="res://art/dungeon_floor.png" id="ext_12"]
 [ext_resource type="Texture2D" path="res://art/wall_brick.png" id="ext_1"]
 [ext_resource type="PackedScene" path="res://door.tscn" id="ext_2"]
 [ext_resource type="PackedScene" path="res://thorn_gap.tscn" id="ext_3"]
 [ext_resource type="PackedScene" path="res://swing_anchor.tscn" id="ext_4"]
 [ext_resource type="PackedScene" path="res://breakable_pod.tscn" id="ext_5"]
-[ext_resource type="PackedScene" path="res://barkguard.tscn" id="ext_6"]
-[ext_resource type="PackedScene" path="res://lashvine.tscn" id="ext_7"]
-[ext_resource type="PackedScene" path="res://player.tscn" id="ext_8"]
+[ext_resource type="Resource" path="res://items/d2_small_key.tres" id="ext_6"]
+[ext_resource type="PackedScene" path="res://chest.tscn" id="ext_7"]
+[ext_resource type="PackedScene" path="res://barkguard.tscn" id="ext_8"]
+[ext_resource type="PackedScene" path="res://lashvine.tscn" id="ext_9"]
+[ext_resource type="PackedScene" path="res://player.tscn" id="ext_10"]
 
 [sub_resource type="RectangleShape2D" id="shape_WallNorthL"]
 size = Vector2(200, 16)
@@ -32,7 +34,7 @@ size = Vector2(16, 58)
 size = Vector2(16, 58)
 
 [node name="Room" type="Node2D"]
-script = ExtResource("ext_9")
+script = ExtResource("ext_11")
 room_id = "d2_bridge_walk"
 dungeon_id = "dungeon_2"
 
@@ -41,7 +43,7 @@ texture_repeat = 2
 offset_right = 320.0
 offset_bottom = 180.0
 mouse_filter = 2
-texture = ExtResource("ext_10")
+texture = ExtResource("ext_12")
 stretch_mode = 1
 
 [node name="WallNorthL" type="StaticBody2D" parent="."]
@@ -223,12 +225,17 @@ far_landing = Vector2(32, 0)
 [node name="PodA" parent="." instance=ExtResource("ext_5")]
 position = Vector2(260, 132)
 
-[node name="Barkguard" parent="." instance=ExtResource("ext_6")]
+[node name="ChestKey" parent="." instance=ExtResource("ext_7")]
+position = Vector2(250, 90)
+item = ExtResource("ext_6")
+chest_id = "d2_bridge_key3"
+
+[node name="Barkguard" parent="." instance=ExtResource("ext_8")]
 position = Vector2(128, 70)
 
-[node name="Lashvine" parent="." instance=ExtResource("ext_7")]
+[node name="Lashvine" parent="." instance=ExtResource("ext_9")]
 position = Vector2(128, 120)
 
-[node name="Player" parent="." instance=ExtResource("ext_8")]
+[node name="Player" parent="." instance=ExtResource("ext_10")]
 position = Vector2(44, 90)
 
