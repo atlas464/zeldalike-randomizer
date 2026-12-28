@@ -8,7 +8,7 @@ All samples are top-down, classic 16-bit pixel art in one shared style: dark out
 
 - **Shared style:** the same top-down view, pixel density, outline weight, and hero sprite carry across both dungeons, so they read as one game.
 - **Each dungeon is harder than the last.** Dungeon 1 is a closed crypt: flat stone floors, walls on every side, and a few hazards (braziers, bramble curtains) with sparse enemies. Dungeon 2 opens into a ruined canopy: floors break into deep gaps with thorn beds, paths stack in layers and split into islands, and tougher enemies (Barkguard with its bark shield, Lashvine with its long lash) appear in mixed pairs. The Dungeon 2 samples are meant to look busier and more dangerous than the Dungeon 1 samples while keeping the same art style.
-- Sources: [DUNGEON_1.md](../DUNGEON_1.md), the Dungeon 2 spec (docs/DUNGEON_2.md, drafted on a parallel branch; difficulty step-up table), [LEVEL_DESIGN.md](../LEVEL_DESIGN.md), [ITEM_DESIGN.md](../ITEM_DESIGN.md). Enemy names follow the enemy roster draft.
+- Sources: [DUNGEON_1.md](../DUNGEON_1.md), the Dungeon 2 spec ([DUNGEON_2.md](../DUNGEON_2.md); difficulty step-up table), [LEVEL_DESIGN.md](../LEVEL_DESIGN.md), [ITEM_DESIGN.md](../ITEM_DESIGN.md). Enemy names follow the enemy roster draft.
 
 ## Dungeon 1: Ember Crypt
 

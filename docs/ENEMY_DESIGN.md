@@ -88,10 +88,10 @@ Design rules for the roster:
 | 1 | Thornling | Dungeon 1 | Short hop-lunge skirmisher | 2 | 1 | Lunge 1 |
 | 2 | Sporepod | Dungeon 1 | Stationary ranged turret | 3 | 1 | Spore shot 1 |
 | 3 | Cinder Moth | Dungeon 1 (after the Emberseed) | Brazier thief, flier | 2 | 1 | Snuffs braziers; dive 1 |
-| 4 | Bristleback | Overworld | Line charger | 4 | 1 | Charge 2 |
+| 4 | Bristleback | Overworld | Line charger | 4 | 1 | Charge 1 |
 | 5 | Mire Lurker | Overworld (water edges, bogs) | Ambush from cover | 3 | 1 | Tongue snap 1 |
 | 6 | Barkguard | Dungeon 2 | Front-shield blocker | 4 | 1 | Shield bash 1 |
-| 7 | Lashvine | Dungeon 2 | Mid-range reach attacker | 5 | 1 | Vine lash 2 |
+| 7 | Lashvine | Dungeon 2 | Mid-range reach attacker | 5 | 1 | Vine lash 1 |
 | 8 | Rootbound Husk | Later dungeons (3+) | Heavy bruiser | 6 | 1 | Slam 1 |
 
 The existing beetle and bat stay in the game as low-threat filler and combo partners.

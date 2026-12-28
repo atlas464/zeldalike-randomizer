@@ -21,6 +21,20 @@ Each entry contains:
 
 Never hardcode “if player has bow, open this door” inside room scripts. The door checks the item table.
 
+## Checks and chest placement
+
+Every chest gets a unique `chest_id` that matches its dungeon doc's check pool (for example `d1_guard_key1` in [docs/DUNGEON_1.md](docs/DUNGEON_1.md)), plus an entry in `placements/vanilla.tres`.
+
+The placement table and verifier live on open PR #3 (`cursor/item-placement-table-7c23`). That PR adds a `PlacementTable` at `placements/vanilla.tres` that maps check IDs to item-table entries. Chests on that branch look up contents by check ID through `Game.placed_item()`; the exported scene `item` is the fallback when the table has no entry. Which of `ItemData.starting_location`, `placements/vanilla.tres`, or the chest's exported `item` is the single source of truth is still an open decision.
+
+Before pushing, run the placement verifier and make sure it passes:
+
+```
+godot --headless --path . res://tools/verify_vanilla_placements.tscn
+```
+
+The same check also runs with `godot --headless --path . -- --verify-placements`. Placement tests: `godot --headless --path . res://tests/placement_tests.tscn`.
+
 ## Branch & Review Workflow
 
 **Current phase: main-only.** All work happens directly on `main`.
@@ -56,13 +70,48 @@ Examples: `feat: add player 8-direction controller`, `fix: door gate checks item
 
 - Seed validity: strict logic (guaranteed completable) vs allow unwinnable seeds.
 - Whether dungeon layouts themselves ever randomize, or only item placement.
+- **Open decision:** which of `ItemData.starting_location`, `placements/vanilla.tres`, or the chest's exported `item` is the single source of truth for seed-zero chest contents. Bryce has not decided.
+- **Open decision:** whether Continue should restore the saved player position (`player_x` / `player_y`). Continue currently uses the scene's default spawn.
 
 ## Agent Behavior
 
 - Grok agents handle all work on the repo, including dependency-graph and seed-validator reasoning. Confirm seed logic with headless tests. Bryce's own playtesting backs this up.
-- Always read this file at the start of a session.
+- Always read this file at the start of a session. Also read `README.md`, `DESIGN.md`, and every file under `docs/` before starting work.
+- Do not edit spec or design docs (`DESIGN.md`, `docs/*`) unless Bryce asks. List proposed doc changes for him instead.
 - During the main-only phase, commit directly to `main`. Once the three-branch model is restored, never push directly to `main` or `staging` unless you are Bryce.
 - When uncertain about a design decision, stop and ask rather than inventing logic.
+
+## Docs map
+
+- [DESIGN.md](DESIGN.md): read for the high-level randomizer concept, item-table fields, and open design questions. Current code and [docs/DUNGEON_1.md](docs/DUNGEON_1.md) are authoritative where this file is stale.
+- [docs/LEVEL_DESIGN.md](docs/LEVEL_DESIGN.md): read before any level, room, or dungeon work. Rule IDs `R1`–`R14` and constraints `C1`/`C2` live here. Current code and [docs/DUNGEON_1.md](docs/DUNGEON_1.md) are authoritative where the Repo conventions section is stale.
+- [docs/ITEM_DESIGN.md](docs/ITEM_DESIGN.md): read before designing, adding, or changing items. Rule IDs `I1`–`I12` and the Wildroot item set live here. Current code and [docs/DUNGEON_1.md](docs/DUNGEON_1.md) are authoritative where the Repo conventions section is stale.
+- [docs/DUNGEON_1.md](docs/DUNGEON_1.md): read before building or changing any Dungeon 1 room, gate, chest, or check. This spec is authoritative for Dungeon 1.
+- [docs/DUNGEON_2.md](docs/DUNGEON_2.md): read before building or changing any Dungeon 2 room, gate, chest, or check.
+- [docs/OVERWORLD.md](docs/OVERWORLD.md): read before planning or building overworld screens, dungeon entrances, or overworld checks.
+- [docs/ENEMY_DESIGN.md](docs/ENEMY_DESIGN.md): read before adding or changing enemies or placing them in rooms.
+- [docs/art/THEMES.md](docs/art/THEMES.md): read when reviewing Dungeon 1 or Dungeon 2 visual direction.
+- [assets/audio/README.md](assets/audio/README.md): read before adding or replacing sound effects or music.
+
+## Save data
+
+Save format from open PR #4 (`cursor/save-load-slots-8dc9`), defined in `save_data.gd`. Files live under `user://saves/` as JSON slots (`slot_0.json` …). Version 1 stores every run field `Game` keeps in memory.
+
+- `room_flags`: per-room flag dictionary.
+- `opened_chests`: opened chest IDs.
+- `unlocked_doors`: unlocked door IDs.
+- `defeated`: defeated enemies, keyed by room scene and node name.
+- Per-dungeon keys, maps, wayfinders, and boss keys: `small_keys_by_dungeon`, `dungeon_maps`, `wayfinders`, `boss_keys`.
+- `seed` and `shuffle_mode`: reserved for the randomizer (`seed` defaults to `0`, `shuffle_mode` defaults to `"fixed"`).
+- Reserved overworld fields: `overworld_screen`, `player_x`, `player_y`. `overworld_screen` is the planned grid id (for example `"D4"`). `player_x` / `player_y` store the hero position; a negative value means use the scene default.
+- `extras`: unknown keys from a newer build, kept so later overworld or randomizer fields can land without a format break.
+
+Other version-1 fields include `version`, `saved_at`, `scene_path`, `current_room_id`, `current_dungeon_id`, `equipped_path`, `collected_paths`, `owned_paths`, `switch_smashed`, `visited_rooms`, `player_max_health`, `player_health`, and `currency`.
+
+Rules:
+
+- Any new persistent state (for example Dungeon 2's Canopy Switch) must be a `Game` field captured by the save, with a save/load test.
+- Every room in a new dungeon must set its own `dungeon_id`. `room.gd` defaults to `"dungeon_1"`.
 
 ## Commit Pacing and Humanized Activity
 
