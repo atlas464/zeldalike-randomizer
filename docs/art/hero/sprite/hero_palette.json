@@ -1,0 +1,275 @@
+{
+  "note": "Palette indices used by hero_sheet_indexed.png. Index 0 is transparent. A cosmetic skin swaps the hex of any index, or remaps a whole group. Item and effect colors (group item/fx) are shared across skins.",
+  "colors": [
+    {
+      "index": 0,
+      "name": "transparent",
+      "hex": null,
+      "group": "none"
+    },
+    {
+      "index": 1,
+      "name": "outline",
+      "hex": "#20141c",
+      "group": "fixed"
+    },
+    {
+      "index": 2,
+      "name": "skin",
+      "hex": "#f2c9a0",
+      "group": "skin"
+    },
+    {
+      "index": 3,
+      "name": "skin_shadow",
+      "hex": "#d29b72",
+      "group": "skin"
+    },
+    {
+      "index": 4,
+      "name": "hair",
+      "hex": "#3b2a1e",
+      "group": "hair"
+    },
+    {
+      "index": 5,
+      "name": "hair_light",
+      "hex": "#5a4030",
+      "group": "hair"
+    },
+    {
+      "index": 6,
+      "name": "coat",
+      "hex": "#af8c66",
+      "group": "coat"
+    },
+    {
+      "index": 7,
+      "name": "coat_light",
+      "hex": "#c9a882",
+      "group": "coat"
+    },
+    {
+      "index": 8,
+      "name": "coat_shadow",
+      "hex": "#8a6a48",
+      "group": "coat"
+    },
+    {
+      "index": 9,
+      "name": "teal",
+      "hex": "#1f4f4d",
+      "group": "accent"
+    },
+    {
+      "index": 10,
+      "name": "teal_light",
+      "hex": "#2f6e6a",
+      "group": "accent"
+    },
+    {
+      "index": 11,
+      "name": "shirt",
+      "hex": "#e2d8c8",
+      "group": "shirt"
+    },
+    {
+      "index": 12,
+      "name": "shirt_shadow",
+      "hex": "#c7bbaf",
+      "group": "shirt"
+    },
+    {
+      "index": 13,
+      "name": "leather",
+      "hex": "#4e443a",
+      "group": "leather"
+    },
+    {
+      "index": 14,
+      "name": "leather_light",
+      "hex": "#6e5a48",
+      "group": "leather"
+    },
+    {
+      "index": 15,
+      "name": "trousers",
+      "hex": "#443933",
+      "group": "trousers"
+    },
+    {
+      "index": 16,
+      "name": "boots",
+      "hex": "#3a2c22",
+      "group": "boots"
+    },
+    {
+      "index": 17,
+      "name": "brass",
+      "hex": "#b08a3a",
+      "group": "metal"
+    },
+    {
+      "index": 18,
+      "name": "brass_light",
+      "hex": "#e0bc62",
+      "group": "metal"
+    },
+    {
+      "index": 19,
+      "name": "steel",
+      "hex": "#c8ced8",
+      "group": "metal"
+    },
+    {
+      "index": 20,
+      "name": "steel_light",
+      "hex": "#f2f5f8",
+      "group": "metal"
+    },
+    {
+      "index": 21,
+      "name": "glow",
+      "hex": "#f0c060",
+      "group": "glow"
+    },
+    {
+      "index": 22,
+      "name": "glow_light",
+      "hex": "#fff0b8",
+      "group": "glow"
+    },
+    {
+      "index": 23,
+      "name": "white",
+      "hex": "#f8f4ea",
+      "group": "fx"
+    },
+    {
+      "index": 24,
+      "name": "wood",
+      "hex": "#8a6234",
+      "group": "item"
+    },
+    {
+      "index": 25,
+      "name": "wood_dark",
+      "hex": "#5e4020",
+      "group": "item"
+    },
+    {
+      "index": 26,
+      "name": "leaf",
+      "hex": "#7a9a3a",
+      "group": "item"
+    },
+    {
+      "index": 27,
+      "name": "leaf_light",
+      "hex": "#a8c85a",
+      "group": "item"
+    },
+    {
+      "index": 28,
+      "name": "vine",
+      "hex": "#5a8a32",
+      "group": "item"
+    },
+    {
+      "index": 29,
+      "name": "ember",
+      "hex": "#f08a2a",
+      "group": "item"
+    },
+    {
+      "index": 30,
+      "name": "ember_light",
+      "hex": "#ffd060",
+      "group": "item"
+    },
+    {
+      "index": 31,
+      "name": "water",
+      "hex": "#4aa0d8",
+      "group": "item"
+    },
+    {
+      "index": 32,
+      "name": "water_light",
+      "hex": "#9ad8f0",
+      "group": "item"
+    },
+    {
+      "index": 33,
+      "name": "frost",
+      "hex": "#a8e0f0",
+      "group": "item"
+    },
+    {
+      "index": 34,
+      "name": "frost_light",
+      "hex": "#e8fbff",
+      "group": "item"
+    },
+    {
+      "index": 35,
+      "name": "spore",
+      "hex": "#9af0c8",
+      "group": "item"
+    },
+    {
+      "index": 36,
+      "name": "hurt",
+      "hex": "#e04848",
+      "group": "fx"
+    },
+    {
+      "index": 37,
+      "name": "dust",
+      "hex": "#d8c8a8",
+      "group": "fx"
+    },
+    {
+      "index": 38,
+      "name": "time",
+      "hex": "#6fe0f0",
+      "group": "fx"
+    },
+    {
+      "index": 39,
+      "name": "time_light",
+      "hex": "#d0fbff",
+      "group": "fx"
+    },
+    {
+      "index": 40,
+      "name": "shadow",
+      "hex": "#000000",
+      "group": "fx"
+    },
+    {
+      "index": 41,
+      "name": "bark",
+      "hex": "#7a5a38",
+      "group": "item"
+    },
+    {
+      "index": 42,
+      "name": "bark_light",
+      "hex": "#a08058",
+      "group": "item"
+    },
+    {
+      "index": 43,
+      "name": "pink",
+      "hex": "#e88aa0",
+      "group": "item"
+    },
+    {
+      "index": 44,
+      "name": "dark",
+      "hex": "#2a2230",
+      "group": "fx"
+    }
+  ]
+}

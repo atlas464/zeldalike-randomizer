@@ -1,0 +1,2971 @@
+{
+  "frame_size": [
+    32,
+    32
+  ],
+  "columns": 8,
+  "rows": 145,
+  "anchor": "bottom-center, feet at y=28",
+  "directions": [
+    "down",
+    "up",
+    "left",
+    "right"
+  ],
+  "animations": [
+    {
+      "name": "idle",
+      "group": "movement",
+      "frames": 2,
+      "fps": 3,
+      "loop": true,
+      "directional": true,
+      "mirroring": "right = mirror of left",
+      "notes": "breathing bob; sword held low at the side",
+      "rows": {
+        "down": {
+          "row": 0,
+          "cells": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "godot_name": "idle_down"
+        },
+        "up": {
+          "row": 1,
+          "cells": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "godot_name": "idle_up"
+        },
+        "left": {
+          "row": 2,
+          "cells": [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "godot_name": "idle_left"
+        },
+        "right": {
+          "row": 3,
+          "cells": [
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              3
+            ]
+          ],
+          "godot_name": "idle_right"
+        }
+      }
+    },
+    {
+      "name": "walk",
+      "group": "movement",
+      "frames": 4,
+      "fps": 8,
+      "loop": true,
+      "directional": true,
+      "mirroring": "right = mirror of left",
+      "notes": "contact, pass, contact, pass; 1 px bob on pass frames",
+      "rows": {
+        "down": {
+          "row": 4,
+          "cells": [
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              4
+            ]
+          ],
+          "godot_name": "walk_down"
+        },
+        "up": {
+          "row": 5,
+          "cells": [
+            [
+              0,
+              5
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              3,
+              5
+            ]
+          ],
+          "godot_name": "walk_up"
+        },
+        "left": {
+          "row": 6,
+          "cells": [
+            [
+              0,
+              6
+            ],
+            [
+              1,
+              6
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              3,
+              6
+            ]
+          ],
+          "godot_name": "walk_left"
+        },
+        "right": {
+          "row": 7,
+          "cells": [
+            [
+              0,
+              7
+            ],
+            [
+              1,
+              7
+            ],
+            [
+              2,
+              7
+            ],
+            [
+              3,
+              7
+            ]
+          ],
+          "godot_name": "walk_right"
+        }
+      }
+    },
+    {
+      "name": "sword_slash",
+      "group": "combat",
+      "frames": 4,
+      "fps": 12,
+      "loop": false,
+      "directional": true,
+      "mirroring": "right = mirror of left",
+      "notes": "wind-up, swing, strike with arc, recover",
+      "rows": {
+        "down": {
+          "row": 8,
+          "cells": [
+            [
+              0,
+              8
+            ],
+            [
+              1,
+              8
+            ],
+            [
+              2,
+              8
+            ],
+            [
+              3,
+              8
+            ]
+          ],
+          "godot_name": "sword_slash_down"
+        },
+        "up": {
+          "row": 9,
+          "cells": [
+            [
+              0,
+              9
+            ],
+            [
+              1,
+              9
+            ],
+            [
+              2,
+              9
+            ],
+            [
+              3,
+              9
+            ]
+          ],
+          "godot_name": "sword_slash_up"
+        },
+        "left": {
+          "row": 10,
+          "cells": [
+            [
+              0,
+              10
+            ],
+            [
+              1,
+              10
+            ],
+            [
+              2,
+              10
+            ],
+            [
+              3,
+              10
+            ]
+          ],
+          "godot_name": "sword_slash_left"
+        },
+        "right": {
+          "row": 11,
+          "cells": [
+            [
+              0,
+              11
+            ],
+            [
+              1,
+              11
+            ],
+            [
+              2,
+              11
+            ],
+            [
+              3,
+              11
+            ]
+          ],
+          "godot_name": "sword_slash_right"
+        }
+      }
+    },
+    {
+      "name": "sword_charge",
+      "group": "combat",
+      "frames": 2,
+      "fps": 6,
+      "loop": true,
+      "directional": true,
+      "mirroring": "right = mirror of left",
+      "notes": "sword held back and glowing; loops while charging",
+      "rows": {
+        "down": {
+          "row": 12,
+          "cells": [
+            [
+              0,
+              12
+            ],
+            [
+              1,
+              12
+            ]
+          ],
+          "godot_name": "sword_charge_down"
+        },
+        "up": {
+          "row": 13,
+          "cells": [
+            [
+              0,
+              13
+            ],
+            [
+              1,
+              13
+            ]
+          ],
+          "godot_name": "sword_charge_up"
+        },
+        "left": {
+          "row": 14,
+          "cells": [
+            [
+              0,
+              14
+            ],
+            [
+              1,
+              14
+            ]
+          ],
+          "godot_name": "sword_charge_left"
+        },
+        "right": {
+          "row": 15,
+          "cells": [
+            [
+              0,
+              15
+            ],
+            [
+              1,
+              15
+            ]
+          ],
+          "godot_name": "sword_charge_right"
+        }
+      }
+    },
+    {
+      "name": "spin_attack",
+      "group": "combat",
+      "frames": 8,
+      "fps": 16,
+      "loop": false,
+      "directional": false,
+      "mirroring": "none (single row)",
+      "notes": "full turn; sword sweeps a circle",
+      "rows": {
+        "all": {
+          "row": 16,
+          "cells": [
+            [
+              0,
+              16
+            ],
+            [
+              1,
+              16
+            ],
+            [
+              2,
+              16
+            ],
+            [
+              3,
+              16
+            ],
+            [
+              4,
+              16
+            ],
+            [
+              5,
+              16
+            ],
+            [
+              6,
+              16
+            ],
+            [
+              7,
+              16
+            ]
+          ],
+          "godot_name": "spin_attack"
+        }
+      }
+    },
+    {
+      "name": "guard",
+      "group": "combat",
+      "frames": 2,
+      "fps": 4,
+      "loop": true,
+      "directional": true,
+      "mirroring": "right = mirror of left",
+      "notes": "Barkhide Shell raised in front; frame 2 braces 1 px lower",
+      "rows": {
+        "down": {
+          "row": 17,
+          "cells": [
+            [
+              0,
+              17
+            ],
+            [
+              1,
+              17
+            ]
+          ],
+          "godot_name": "guard_down"
+        },
+        "up": {
+          "row": 18,
+          "cells": [
+            [
+              0,
+              18
+            ],
+            [
+              1,
+              18
+            ]
+          ],
+          "godot_name": "guard_up"
+        },
+        "left": {
+          "row": 19,
+          "cells": [
+            [
+              0,
+              19
+            ],
+            [
+              1,
+              19
+            ]
+          ],
+          "godot_name": "guard_left"
+        },
+        "right": {
+          "row": 20,
+          "cells": [
+            [
+              0,
+              20
+            ],
+            [
+              1,
+              20
+            ]
+          ],
+          "godot_name": "guard_right"
+        }
+      }
+    },
+    {
+      "name": "use_emberseed",
+      "group": "items",
+      "frames": 3,
+      "fps": 10,
+      "loop": false,
+      "directional": true,
+      "mirroring": "right = mirror of left",
+      "notes": "wind-up, throw, follow-through; seed leaves on frame 2",
+      "rows": {
+        "down": {
+          "row": 21,
+          "cells": [
+            [
+              0,
+              21
+            ],
+            [
+              1,
+              21
+            ],
+            [
+              2,
+              21
+            ]
+          ],
+          "godot_name": "use_emberseed_down"
+        },
+        "up": {
+          "row": 22,
+          "cells": [
+            [
+              0,
+              22
+            ],
+            [
+              1,
+              22
+            ],
+            [
+              2,
+              22
+            ]
+          ],
+          "godot_name": "use_emberseed_up"
+        },
+        "left": {
+          "row": 23,
+          "cells": [
+            [
+              0,
+              23
+            ],
+            [
+              1,
+              23
+            ],
+            [
+              2,
+              23
+            ]
+          ],
+          "godot_name": "use_emberseed_left"
+        },
+        "right": {
+          "row": 24,
+          "cells": [
+            [
+              0,
+              24
+            ],
+            [
+              1,
+              24
+            ],
+            [
+              2,
+              24
+            ]
+          ],
+          "godot_name": "use_emberseed_right"
+        }
+      }
+    },
+    {
+      "name": "use_vine_whip",
+      "group": "items",
+      "frames": 3,
+      "fps": 10,
+      "loop": false,
+      "directional": true,
+      "mirroring": "right = mirror of left",
+      "notes": "coil, lash, curl/pull back",
+      "rows": {
+        "down": {
+          "row": 25,
+          "cells": [
+            [
+              0,
+              25
+            ],
+            [
+              1,
+              25
+            ],
+            [
+              2,
+              25
+            ]
+          ],
+          "godot_name": "use_vine_whip_down"
+        },
+        "up": {
+          "row": 26,
+          "cells": [
+            [
+              0,
+              26
+            ],
+            [
+              1,
+              26
+            ],
+            [
+              2,
+              26
+            ]
+          ],
+          "godot_name": "use_vine_whip_up"
+        },
+        "left": {
+          "row": 27,
+          "cells": [
+            [
+              0,
+              27
+            ],
+            [
+              1,
+              27
+            ],
+            [
+              2,
+              27
+            ]
+          ],
+          "godot_name": "use_vine_whip_left"
+        },
+        "right": {
+          "row": 28,
+          "cells": [
+            [
+              0,
+              28
+            ],
+            [
+              1,
+              28
+            ],
+            [
+              2,
+              28
+            ]
+          ],
+          "godot_name": "use_vine_whip_right"
+        }
+      }
+    },
+    {
+      "name": "use_galeleaf_fan",
+      "group": "items",
+      "frames": 2,
+      "fps": 8,
+      "loop": false,
+      "directional": true,
+      "mirroring": "right = mirror of left",
+      "notes": "fan raised, sweep with wind streaks",
+      "rows": {
+        "down": {
+          "row": 29,
+          "cells": [
+            [
+              0,
+              29
+            ],
+            [
+              1,
+              29
+            ]
+          ],
+          "godot_name": "use_galeleaf_fan_down"
+        },
+        "up": {
+          "row": 30,
+          "cells": [
+            [
+              0,
+              30
+            ],
+            [
+              1,
+              30
+            ]
+          ],
+          "godot_name": "use_galeleaf_fan_up"
+        },
+        "left": {
+          "row": 31,
+          "cells": [
+            [
+              0,
+              31
+            ],
+            [
+              1,
+              31
+            ]
+          ],
+          "godot_name": "use_galeleaf_fan_left"
+        },
+        "right": {
+          "row": 32,
+          "cells": [
+            [
+              0,
+              32
+            ],
+            [
+              1,
+              32
+            ]
+          ],
+          "godot_name": "use_galeleaf_fan_right"
+        }
+      }
+    },
+    {
+      "name": "use_tide_pearl",
+      "group": "items",
+      "frames": 2,
+      "fps": 6,
+      "loop": false,
+      "directional": true,
+      "mirroring": "right = mirror of left",
+      "notes": "pearl held at chest, water shimmer",
+      "rows": {
+        "down": {
+          "row": 33,
+          "cells": [
+            [
+              0,
+              33
+            ],
+            [
+              1,
+              33
+            ]
+          ],
+          "godot_name": "use_tide_pearl_down"
+        },
+        "up": {
+          "row": 34,
+          "cells": [
+            [
+              0,
+              34
+            ],
+            [
+              1,
+              34
+            ]
+          ],
+          "godot_name": "use_tide_pearl_up"
+        },
+        "left": {
+          "row": 35,
+          "cells": [
+            [
+              0,
+              35
+            ],
+            [
+              1,
+              35
+            ]
+          ],
+          "godot_name": "use_tide_pearl_left"
+        },
+        "right": {
+          "row": 36,
+          "cells": [
+            [
+              0,
+              36
+            ],
+            [
+              1,
+              36
+            ]
+          ],
+          "godot_name": "use_tide_pearl_right"
+        }
+      }
+    },
+    {
+      "name": "use_frostbloom_lantern",
+      "group": "items",
+      "frames": 2,
+      "fps": 6,
+      "loop": false,
+      "directional": true,
+      "mirroring": "right = mirror of left",
+      "notes": "lantern held out, raised with frost motes",
+      "rows": {
+        "down": {
+          "row": 37,
+          "cells": [
+            [
+              0,
+              37
+            ],
+            [
+              1,
+              37
+            ]
+          ],
+          "godot_name": "use_frostbloom_lantern_down"
+        },
+        "up": {
+          "row": 38,
+          "cells": [
+            [
+              0,
+              38
+            ],
+            [
+              1,
+              38
+            ]
+          ],
+          "godot_name": "use_frostbloom_lantern_up"
+        },
+        "left": {
+          "row": 39,
+          "cells": [
+            [
+              0,
+              39
+            ],
+            [
+              1,
+              39
+            ]
+          ],
+          "godot_name": "use_frostbloom_lantern_left"
+        },
+        "right": {
+          "row": 40,
+          "cells": [
+            [
+              0,
+              40
+            ],
+            [
+              1,
+              40
+            ]
+          ],
+          "godot_name": "use_frostbloom_lantern_right"
+        }
+      }
+    },
+    {
+      "name": "use_thornbloom_bow",
+      "group": "items",
+      "frames": 3,
+      "fps": 10,
+      "loop": false,
+      "directional": true,
+      "mirroring": "right = mirror of left",
+      "notes": "nock, draw, release",
+      "rows": {
+        "down": {
+          "row": 41,
+          "cells": [
+            [
+              0,
+              41
+            ],
+            [
+              1,
+              41
+            ],
+            [
+              2,
+              41
+            ]
+          ],
+          "godot_name": "use_thornbloom_bow_down"
+        },
+        "up": {
+          "row": 42,
+          "cells": [
+            [
+              0,
+              42
+            ],
+            [
+              1,
+              42
+            ],
+            [
+              2,
+              42
+            ]
+          ],
+          "godot_name": "use_thornbloom_bow_up"
+        },
+        "left": {
+          "row": 43,
+          "cells": [
+            [
+              0,
+              43
+            ],
+            [
+              1,
+              43
+            ],
+            [
+              2,
+              43
+            ]
+          ],
+          "godot_name": "use_thornbloom_bow_left"
+        },
+        "right": {
+          "row": 44,
+          "cells": [
+            [
+              0,
+              44
+            ],
+            [
+              1,
+              44
+            ],
+            [
+              2,
+              44
+            ]
+          ],
+          "godot_name": "use_thornbloom_bow_right"
+        }
+      }
+    },
+    {
+      "name": "use_burrow_form",
+      "group": "items",
+      "frames": 3,
+      "fps": 8,
+      "loop": false,
+      "directional": true,
+      "mirroring": "right = mirror of left",
+      "notes": "crouch, dive, soil mound",
+      "rows": {
+        "down": {
+          "row": 45,
+          "cells": [
+            [
+              0,
+              45
+            ],
+            [
+              1,
+              45
+            ],
+            [
+              2,
+              45
+            ]
+          ],
+          "godot_name": "use_burrow_form_down"
+        },
+        "up": {
+          "row": 46,
+          "cells": [
+            [
+              0,
+              46
+            ],
+            [
+              1,
+              46
+            ],
+            [
+              2,
+              46
+            ]
+          ],
+          "godot_name": "use_burrow_form_up"
+        },
+        "left": {
+          "row": 47,
+          "cells": [
+            [
+              0,
+              47
+            ],
+            [
+              1,
+              47
+            ],
+            [
+              2,
+              47
+            ]
+          ],
+          "godot_name": "use_burrow_form_left"
+        },
+        "right": {
+          "row": 48,
+          "cells": [
+            [
+              0,
+              48
+            ],
+            [
+              1,
+              48
+            ],
+            [
+              2,
+              48
+            ]
+          ],
+          "godot_name": "use_burrow_form_right"
+        }
+      }
+    },
+    {
+      "name": "use_beastcall_whistle",
+      "group": "items",
+      "frames": 2,
+      "fps": 6,
+      "loop": false,
+      "directional": true,
+      "mirroring": "right = mirror of left",
+      "notes": "whistle to mouth, notes",
+      "rows": {
+        "down": {
+          "row": 49,
+          "cells": [
+            [
+              0,
+              49
+            ],
+            [
+              1,
+              49
+            ]
+          ],
+          "godot_name": "use_beastcall_whistle_down"
+        },
+        "up": {
+          "row": 50,
+          "cells": [
+            [
+              0,
+              50
+            ],
+            [
+              1,
+              50
+            ]
+          ],
+          "godot_name": "use_beastcall_whistle_up"
+        },
+        "left": {
+          "row": 51,
+          "cells": [
+            [
+              0,
+              51
+            ],
+            [
+              1,
+              51
+            ]
+          ],
+          "godot_name": "use_beastcall_whistle_left"
+        },
+        "right": {
+          "row": 52,
+          "cells": [
+            [
+              0,
+              52
+            ],
+            [
+              1,
+              52
+            ]
+          ],
+          "godot_name": "use_beastcall_whistle_right"
+        }
+      }
+    },
+    {
+      "name": "use_mosslight_spores",
+      "group": "items",
+      "frames": 2,
+      "fps": 8,
+      "loop": false,
+      "directional": true,
+      "mirroring": "right = mirror of left",
+      "notes": "spores cupped, released in a puff",
+      "rows": {
+        "down": {
+          "row": 53,
+          "cells": [
+            [
+              0,
+              53
+            ],
+            [
+              1,
+              53
+            ]
+          ],
+          "godot_name": "use_mosslight_spores_down"
+        },
+        "up": {
+          "row": 54,
+          "cells": [
+            [
+              0,
+              54
+            ],
+            [
+              1,
+              54
+            ]
+          ],
+          "godot_name": "use_mosslight_spores_up"
+        },
+        "left": {
+          "row": 55,
+          "cells": [
+            [
+              0,
+              55
+            ],
+            [
+              1,
+              55
+            ]
+          ],
+          "godot_name": "use_mosslight_spores_left"
+        },
+        "right": {
+          "row": 56,
+          "cells": [
+            [
+              0,
+              56
+            ],
+            [
+              1,
+              56
+            ]
+          ],
+          "godot_name": "use_mosslight_spores_right"
+        }
+      }
+    },
+    {
+      "name": "use_leaf_glider",
+      "group": "items",
+      "frames": 2,
+      "fps": 4,
+      "loop": false,
+      "directional": true,
+      "mirroring": "right = mirror of left",
+      "notes": "hanging from leaf, sway",
+      "rows": {
+        "down": {
+          "row": 57,
+          "cells": [
+            [
+              0,
+              57
+            ],
+            [
+              1,
+              57
+            ]
+          ],
+          "godot_name": "use_leaf_glider_down"
+        },
+        "up": {
+          "row": 58,
+          "cells": [
+            [
+              0,
+              58
+            ],
+            [
+              1,
+              58
+            ]
+          ],
+          "godot_name": "use_leaf_glider_up"
+        },
+        "left": {
+          "row": 59,
+          "cells": [
+            [
+              0,
+              59
+            ],
+            [
+              1,
+              59
+            ]
+          ],
+          "godot_name": "use_leaf_glider_left"
+        },
+        "right": {
+          "row": 60,
+          "cells": [
+            [
+              0,
+              60
+            ],
+            [
+              1,
+              60
+            ]
+          ],
+          "godot_name": "use_leaf_glider_right"
+        }
+      }
+    },
+    {
+      "name": "use_river_raft",
+      "group": "items",
+      "frames": 2,
+      "fps": 4,
+      "loop": false,
+      "directional": true,
+      "mirroring": "right = mirror of left",
+      "notes": "standing on raft with pole",
+      "rows": {
+        "down": {
+          "row": 61,
+          "cells": [
+            [
+              0,
+              61
+            ],
+            [
+              1,
+              61
+            ]
+          ],
+          "godot_name": "use_river_raft_down"
+        },
+        "up": {
+          "row": 62,
+          "cells": [
+            [
+              0,
+              62
+            ],
+            [
+              1,
+              62
+            ]
+          ],
+          "godot_name": "use_river_raft_up"
+        },
+        "left": {
+          "row": 63,
+          "cells": [
+            [
+              0,
+              63
+            ],
+            [
+              1,
+              63
+            ]
+          ],
+          "godot_name": "use_river_raft_left"
+        },
+        "right": {
+          "row": 64,
+          "cells": [
+            [
+              0,
+              64
+            ],
+            [
+              1,
+              64
+            ]
+          ],
+          "godot_name": "use_river_raft_right"
+        }
+      }
+    },
+    {
+      "name": "use_mossback_mount",
+      "group": "items",
+      "frames": 2,
+      "fps": 6,
+      "loop": false,
+      "directional": true,
+      "mirroring": "right = mirror of left",
+      "notes": "riding; legs alternate",
+      "rows": {
+        "down": {
+          "row": 65,
+          "cells": [
+            [
+              0,
+              65
+            ],
+            [
+              1,
+              65
+            ]
+          ],
+          "godot_name": "use_mossback_mount_down"
+        },
+        "up": {
+          "row": 66,
+          "cells": [
+            [
+              0,
+              66
+            ],
+            [
+              1,
+              66
+            ]
+          ],
+          "godot_name": "use_mossback_mount_up"
+        },
+        "left": {
+          "row": 67,
+          "cells": [
+            [
+              0,
+              67
+            ],
+            [
+              1,
+              67
+            ]
+          ],
+          "godot_name": "use_mossback_mount_left"
+        },
+        "right": {
+          "row": 68,
+          "cells": [
+            [
+              0,
+              68
+            ],
+            [
+              1,
+              68
+            ]
+          ],
+          "godot_name": "use_mossback_mount_right"
+        }
+      }
+    },
+    {
+      "name": "use_waystone_chime",
+      "group": "items",
+      "frames": 2,
+      "fps": 6,
+      "loop": false,
+      "directional": true,
+      "mirroring": "right = mirror of left",
+      "notes": "chime raised, rung with sparkles",
+      "rows": {
+        "down": {
+          "row": 69,
+          "cells": [
+            [
+              0,
+              69
+            ],
+            [
+              1,
+              69
+            ]
+          ],
+          "godot_name": "use_waystone_chime_down"
+        },
+        "up": {
+          "row": 70,
+          "cells": [
+            [
+              0,
+              70
+            ],
+            [
+              1,
+              70
+            ]
+          ],
+          "godot_name": "use_waystone_chime_up"
+        },
+        "left": {
+          "row": 71,
+          "cells": [
+            [
+              0,
+              71
+            ],
+            [
+              1,
+              71
+            ]
+          ],
+          "godot_name": "use_waystone_chime_left"
+        },
+        "right": {
+          "row": 72,
+          "cells": [
+            [
+              0,
+              72
+            ],
+            [
+              1,
+              72
+            ]
+          ],
+          "godot_name": "use_waystone_chime_right"
+        }
+      }
+    },
+    {
+      "name": "use_heartseed_relic",
+      "group": "items",
+      "frames": 2,
+      "fps": 6,
+      "loop": false,
+      "directional": true,
+      "mirroring": "right = mirror of left",
+      "notes": "relic held at chest, raised with bloom burst",
+      "rows": {
+        "down": {
+          "row": 73,
+          "cells": [
+            [
+              0,
+              73
+            ],
+            [
+              1,
+              73
+            ]
+          ],
+          "godot_name": "use_heartseed_relic_down"
+        },
+        "up": {
+          "row": 74,
+          "cells": [
+            [
+              0,
+              74
+            ],
+            [
+              1,
+              74
+            ]
+          ],
+          "godot_name": "use_heartseed_relic_up"
+        },
+        "left": {
+          "row": 75,
+          "cells": [
+            [
+              0,
+              75
+            ],
+            [
+              1,
+              75
+            ]
+          ],
+          "godot_name": "use_heartseed_relic_left"
+        },
+        "right": {
+          "row": 76,
+          "cells": [
+            [
+              0,
+              76
+            ],
+            [
+              1,
+              76
+            ]
+          ],
+          "godot_name": "use_heartseed_relic_right"
+        }
+      }
+    },
+    {
+      "name": "use_wildspeak_mask",
+      "group": "items",
+      "frames": 2,
+      "fps": 6,
+      "loop": false,
+      "directional": true,
+      "mirroring": "right = mirror of left",
+      "notes": "mask held up, mask worn",
+      "rows": {
+        "down": {
+          "row": 77,
+          "cells": [
+            [
+              0,
+              77
+            ],
+            [
+              1,
+              77
+            ]
+          ],
+          "godot_name": "use_wildspeak_mask_down"
+        },
+        "up": {
+          "row": 78,
+          "cells": [
+            [
+              0,
+              78
+            ],
+            [
+              1,
+              78
+            ]
+          ],
+          "godot_name": "use_wildspeak_mask_up"
+        },
+        "left": {
+          "row": 79,
+          "cells": [
+            [
+              0,
+              79
+            ],
+            [
+              1,
+              79
+            ]
+          ],
+          "godot_name": "use_wildspeak_mask_left"
+        },
+        "right": {
+          "row": 80,
+          "cells": [
+            [
+              0,
+              80
+            ],
+            [
+              1,
+              80
+            ]
+          ],
+          "godot_name": "use_wildspeak_mask_right"
+        }
+      }
+    },
+    {
+      "name": "chest_hold_one_hand",
+      "group": "pickups",
+      "frames": 2,
+      "fps": 4,
+      "loop": true,
+      "directional": true,
+      "mirroring": "right = mirror of left",
+      "notes": "small chest item (key) held overhead in one hand",
+      "rows": {
+        "down": {
+          "row": 81,
+          "cells": [
+            [
+              0,
+              81
+            ],
+            [
+              1,
+              81
+            ]
+          ],
+          "godot_name": "chest_hold_one_hand_down"
+        },
+        "up": {
+          "row": 82,
+          "cells": [
+            [
+              0,
+              82
+            ],
+            [
+              1,
+              82
+            ]
+          ],
+          "godot_name": "chest_hold_one_hand_up"
+        },
+        "left": {
+          "row": 83,
+          "cells": [
+            [
+              0,
+              83
+            ],
+            [
+              1,
+              83
+            ]
+          ],
+          "godot_name": "chest_hold_one_hand_left"
+        },
+        "right": {
+          "row": 84,
+          "cells": [
+            [
+              0,
+              84
+            ],
+            [
+              1,
+              84
+            ]
+          ],
+          "godot_name": "chest_hold_one_hand_right"
+        }
+      }
+    },
+    {
+      "name": "chest_hold_two_hand",
+      "group": "pickups",
+      "frames": 2,
+      "fps": 4,
+      "loop": true,
+      "directional": true,
+      "mirroring": "right = mirror of left",
+      "notes": "large chest item held overhead in both hands",
+      "rows": {
+        "down": {
+          "row": 85,
+          "cells": [
+            [
+              0,
+              85
+            ],
+            [
+              1,
+              85
+            ]
+          ],
+          "godot_name": "chest_hold_two_hand_down"
+        },
+        "up": {
+          "row": 86,
+          "cells": [
+            [
+              0,
+              86
+            ],
+            [
+              1,
+              86
+            ]
+          ],
+          "godot_name": "chest_hold_two_hand_up"
+        },
+        "left": {
+          "row": 87,
+          "cells": [
+            [
+              0,
+              87
+            ],
+            [
+              1,
+              87
+            ]
+          ],
+          "godot_name": "chest_hold_two_hand_left"
+        },
+        "right": {
+          "row": 88,
+          "cells": [
+            [
+              0,
+              88
+            ],
+            [
+              1,
+              88
+            ]
+          ],
+          "godot_name": "chest_hold_two_hand_right"
+        }
+      }
+    },
+    {
+      "name": "receive_small_item",
+      "group": "pickups",
+      "frames": 2,
+      "fps": 4,
+      "loop": true,
+      "directional": true,
+      "mirroring": "right = mirror of left",
+      "notes": "small pickup held at chest height",
+      "rows": {
+        "down": {
+          "row": 89,
+          "cells": [
+            [
+              0,
+              89
+            ],
+            [
+              1,
+              89
+            ]
+          ],
+          "godot_name": "receive_small_item_down"
+        },
+        "up": {
+          "row": 90,
+          "cells": [
+            [
+              0,
+              90
+            ],
+            [
+              1,
+              90
+            ]
+          ],
+          "godot_name": "receive_small_item_up"
+        },
+        "left": {
+          "row": 91,
+          "cells": [
+            [
+              0,
+              91
+            ],
+            [
+              1,
+              91
+            ]
+          ],
+          "godot_name": "receive_small_item_left"
+        },
+        "right": {
+          "row": 92,
+          "cells": [
+            [
+              0,
+              92
+            ],
+            [
+              1,
+              92
+            ]
+          ],
+          "godot_name": "receive_small_item_right"
+        }
+      }
+    },
+    {
+      "name": "hurt",
+      "group": "reactions",
+      "frames": 2,
+      "fps": 10,
+      "loop": false,
+      "directional": true,
+      "mirroring": "right = mirror of left",
+      "notes": "knockback pose, arms flung; red hit sparks on frame 1",
+      "rows": {
+        "down": {
+          "row": 93,
+          "cells": [
+            [
+              0,
+              93
+            ],
+            [
+              1,
+              93
+            ]
+          ],
+          "godot_name": "hurt_down"
+        },
+        "up": {
+          "row": 94,
+          "cells": [
+            [
+              0,
+              94
+            ],
+            [
+              1,
+              94
+            ]
+          ],
+          "godot_name": "hurt_up"
+        },
+        "left": {
+          "row": 95,
+          "cells": [
+            [
+              0,
+              95
+            ],
+            [
+              1,
+              95
+            ]
+          ],
+          "godot_name": "hurt_left"
+        },
+        "right": {
+          "row": 96,
+          "cells": [
+            [
+              0,
+              96
+            ],
+            [
+              1,
+              96
+            ]
+          ],
+          "godot_name": "hurt_right"
+        }
+      }
+    },
+    {
+      "name": "bonk",
+      "group": "reactions",
+      "frames": 3,
+      "fps": 8,
+      "loop": false,
+      "directional": true,
+      "mirroring": "right = mirror of left",
+      "notes": "impact, recoil with stars, stars fade",
+      "rows": {
+        "down": {
+          "row": 97,
+          "cells": [
+            [
+              0,
+              97
+            ],
+            [
+              1,
+              97
+            ],
+            [
+              2,
+              97
+            ]
+          ],
+          "godot_name": "bonk_down"
+        },
+        "up": {
+          "row": 98,
+          "cells": [
+            [
+              0,
+              98
+            ],
+            [
+              1,
+              98
+            ],
+            [
+              2,
+              98
+            ]
+          ],
+          "godot_name": "bonk_up"
+        },
+        "left": {
+          "row": 99,
+          "cells": [
+            [
+              0,
+              99
+            ],
+            [
+              1,
+              99
+            ],
+            [
+              2,
+              99
+            ]
+          ],
+          "godot_name": "bonk_left"
+        },
+        "right": {
+          "row": 100,
+          "cells": [
+            [
+              0,
+              100
+            ],
+            [
+              1,
+              100
+            ],
+            [
+              2,
+              100
+            ]
+          ],
+          "godot_name": "bonk_right"
+        }
+      }
+    },
+    {
+      "name": "pit_fall",
+      "group": "reactions",
+      "frames": 4,
+      "fps": 8,
+      "loop": false,
+      "directional": false,
+      "mirroring": "none (single row)",
+      "notes": "facing camera; arms up, sink, gone, dust",
+      "rows": {
+        "all": {
+          "row": 101,
+          "cells": [
+            [
+              0,
+              101
+            ],
+            [
+              1,
+              101
+            ],
+            [
+              2,
+              101
+            ],
+            [
+              3,
+              101
+            ]
+          ],
+          "godot_name": "pit_fall"
+        }
+      }
+    },
+    {
+      "name": "death",
+      "group": "reactions",
+      "frames": 4,
+      "fps": 6,
+      "loop": false,
+      "directional": false,
+      "mirroring": "none (single row)",
+      "notes": "stagger, kneel, fall on side, fade into time particles",
+      "rows": {
+        "all": {
+          "row": 102,
+          "cells": [
+            [
+              0,
+              102
+            ],
+            [
+              1,
+              102
+            ],
+            [
+              2,
+              102
+            ],
+            [
+              3,
+              102
+            ]
+          ],
+          "godot_name": "death"
+        }
+      }
+    },
+    {
+      "name": "push",
+      "group": "interaction",
+      "frames": 4,
+      "fps": 6,
+      "loop": true,
+      "directional": true,
+      "mirroring": "right = mirror of left",
+      "notes": "hands on object, stepping",
+      "rows": {
+        "down": {
+          "row": 103,
+          "cells": [
+            [
+              0,
+              103
+            ],
+            [
+              1,
+              103
+            ],
+            [
+              2,
+              103
+            ],
+            [
+              3,
+              103
+            ]
+          ],
+          "godot_name": "push_down"
+        },
+        "up": {
+          "row": 104,
+          "cells": [
+            [
+              0,
+              104
+            ],
+            [
+              1,
+              104
+            ],
+            [
+              2,
+              104
+            ],
+            [
+              3,
+              104
+            ]
+          ],
+          "godot_name": "push_up"
+        },
+        "left": {
+          "row": 105,
+          "cells": [
+            [
+              0,
+              105
+            ],
+            [
+              1,
+              105
+            ],
+            [
+              2,
+              105
+            ],
+            [
+              3,
+              105
+            ]
+          ],
+          "godot_name": "push_left"
+        },
+        "right": {
+          "row": 106,
+          "cells": [
+            [
+              0,
+              106
+            ],
+            [
+              1,
+              106
+            ],
+            [
+              2,
+              106
+            ],
+            [
+              3,
+              106
+            ]
+          ],
+          "godot_name": "push_right"
+        }
+      }
+    },
+    {
+      "name": "pull",
+      "group": "interaction",
+      "frames": 2,
+      "fps": 6,
+      "loop": true,
+      "directional": true,
+      "mirroring": "right = mirror of left",
+      "notes": "leaning back, gripping",
+      "rows": {
+        "down": {
+          "row": 107,
+          "cells": [
+            [
+              0,
+              107
+            ],
+            [
+              1,
+              107
+            ]
+          ],
+          "godot_name": "pull_down"
+        },
+        "up": {
+          "row": 108,
+          "cells": [
+            [
+              0,
+              108
+            ],
+            [
+              1,
+              108
+            ]
+          ],
+          "godot_name": "pull_up"
+        },
+        "left": {
+          "row": 109,
+          "cells": [
+            [
+              0,
+              109
+            ],
+            [
+              1,
+              109
+            ]
+          ],
+          "godot_name": "pull_left"
+        },
+        "right": {
+          "row": 110,
+          "cells": [
+            [
+              0,
+              110
+            ],
+            [
+              1,
+              110
+            ]
+          ],
+          "godot_name": "pull_right"
+        }
+      }
+    },
+    {
+      "name": "lift",
+      "group": "interaction",
+      "frames": 3,
+      "fps": 8,
+      "loop": false,
+      "directional": false,
+      "mirroring": "none (single row)",
+      "notes": "facing camera; bend, grab, raise overhead",
+      "rows": {
+        "all": {
+          "row": 111,
+          "cells": [
+            [
+              0,
+              111
+            ],
+            [
+              1,
+              111
+            ],
+            [
+              2,
+              111
+            ]
+          ],
+          "godot_name": "lift"
+        }
+      }
+    },
+    {
+      "name": "carry_idle",
+      "group": "interaction",
+      "frames": 2,
+      "fps": 3,
+      "loop": true,
+      "directional": true,
+      "mirroring": "right = mirror of left",
+      "notes": "object held overhead",
+      "rows": {
+        "down": {
+          "row": 112,
+          "cells": [
+            [
+              0,
+              112
+            ],
+            [
+              1,
+              112
+            ]
+          ],
+          "godot_name": "carry_idle_down"
+        },
+        "up": {
+          "row": 113,
+          "cells": [
+            [
+              0,
+              113
+            ],
+            [
+              1,
+              113
+            ]
+          ],
+          "godot_name": "carry_idle_up"
+        },
+        "left": {
+          "row": 114,
+          "cells": [
+            [
+              0,
+              114
+            ],
+            [
+              1,
+              114
+            ]
+          ],
+          "godot_name": "carry_idle_left"
+        },
+        "right": {
+          "row": 115,
+          "cells": [
+            [
+              0,
+              115
+            ],
+            [
+              1,
+              115
+            ]
+          ],
+          "godot_name": "carry_idle_right"
+        }
+      }
+    },
+    {
+      "name": "carry_walk",
+      "group": "interaction",
+      "frames": 4,
+      "fps": 8,
+      "loop": true,
+      "directional": true,
+      "mirroring": "right = mirror of left",
+      "notes": "walk cycle with object overhead",
+      "rows": {
+        "down": {
+          "row": 116,
+          "cells": [
+            [
+              0,
+              116
+            ],
+            [
+              1,
+              116
+            ],
+            [
+              2,
+              116
+            ],
+            [
+              3,
+              116
+            ]
+          ],
+          "godot_name": "carry_walk_down"
+        },
+        "up": {
+          "row": 117,
+          "cells": [
+            [
+              0,
+              117
+            ],
+            [
+              1,
+              117
+            ],
+            [
+              2,
+              117
+            ],
+            [
+              3,
+              117
+            ]
+          ],
+          "godot_name": "carry_walk_up"
+        },
+        "left": {
+          "row": 118,
+          "cells": [
+            [
+              0,
+              118
+            ],
+            [
+              1,
+              118
+            ],
+            [
+              2,
+              118
+            ],
+            [
+              3,
+              118
+            ]
+          ],
+          "godot_name": "carry_walk_left"
+        },
+        "right": {
+          "row": 119,
+          "cells": [
+            [
+              0,
+              119
+            ],
+            [
+              1,
+              119
+            ],
+            [
+              2,
+              119
+            ],
+            [
+              3,
+              119
+            ]
+          ],
+          "godot_name": "carry_walk_right"
+        }
+      }
+    },
+    {
+      "name": "throw",
+      "group": "interaction",
+      "frames": 3,
+      "fps": 10,
+      "loop": false,
+      "directional": true,
+      "mirroring": "right = mirror of left",
+      "notes": "overhead, release, follow-through",
+      "rows": {
+        "down": {
+          "row": 120,
+          "cells": [
+            [
+              0,
+              120
+            ],
+            [
+              1,
+              120
+            ],
+            [
+              2,
+              120
+            ]
+          ],
+          "godot_name": "throw_down"
+        },
+        "up": {
+          "row": 121,
+          "cells": [
+            [
+              0,
+              121
+            ],
+            [
+              1,
+              121
+            ],
+            [
+              2,
+              121
+            ]
+          ],
+          "godot_name": "throw_up"
+        },
+        "left": {
+          "row": 122,
+          "cells": [
+            [
+              0,
+              122
+            ],
+            [
+              1,
+              122
+            ],
+            [
+              2,
+              122
+            ]
+          ],
+          "godot_name": "throw_left"
+        },
+        "right": {
+          "row": 123,
+          "cells": [
+            [
+              0,
+              123
+            ],
+            [
+              1,
+              123
+            ],
+            [
+              2,
+              123
+            ]
+          ],
+          "godot_name": "throw_right"
+        }
+      }
+    },
+    {
+      "name": "swim",
+      "group": "water",
+      "frames": 4,
+      "fps": 6,
+      "loop": true,
+      "directional": true,
+      "mirroring": "right = mirror of left",
+      "notes": "Tide Pearl; head and shoulders above water, arms stroke",
+      "rows": {
+        "down": {
+          "row": 124,
+          "cells": [
+            [
+              0,
+              124
+            ],
+            [
+              1,
+              124
+            ],
+            [
+              2,
+              124
+            ],
+            [
+              3,
+              124
+            ]
+          ],
+          "godot_name": "swim_down"
+        },
+        "up": {
+          "row": 125,
+          "cells": [
+            [
+              0,
+              125
+            ],
+            [
+              1,
+              125
+            ],
+            [
+              2,
+              125
+            ],
+            [
+              3,
+              125
+            ]
+          ],
+          "godot_name": "swim_up"
+        },
+        "left": {
+          "row": 126,
+          "cells": [
+            [
+              0,
+              126
+            ],
+            [
+              1,
+              126
+            ],
+            [
+              2,
+              126
+            ],
+            [
+              3,
+              126
+            ]
+          ],
+          "godot_name": "swim_left"
+        },
+        "right": {
+          "row": 127,
+          "cells": [
+            [
+              0,
+              127
+            ],
+            [
+              1,
+              127
+            ],
+            [
+              2,
+              127
+            ],
+            [
+              3,
+              127
+            ]
+          ],
+          "godot_name": "swim_right"
+        }
+      }
+    },
+    {
+      "name": "dive",
+      "group": "water",
+      "frames": 2,
+      "fps": 6,
+      "loop": false,
+      "directional": false,
+      "mirroring": "none (single row)",
+      "notes": "arms up, then bubbles where he went under",
+      "rows": {
+        "all": {
+          "row": 128,
+          "cells": [
+            [
+              0,
+              128
+            ],
+            [
+              1,
+              128
+            ]
+          ],
+          "godot_name": "dive"
+        }
+      }
+    },
+    {
+      "name": "wade",
+      "group": "water",
+      "frames": 4,
+      "fps": 6,
+      "loop": true,
+      "directional": true,
+      "mirroring": "right = mirror of left",
+      "notes": "walk cycle with shallow water at the boots",
+      "rows": {
+        "down": {
+          "row": 129,
+          "cells": [
+            [
+              0,
+              129
+            ],
+            [
+              1,
+              129
+            ],
+            [
+              2,
+              129
+            ],
+            [
+              3,
+              129
+            ]
+          ],
+          "godot_name": "wade_down"
+        },
+        "up": {
+          "row": 130,
+          "cells": [
+            [
+              0,
+              130
+            ],
+            [
+              1,
+              130
+            ],
+            [
+              2,
+              130
+            ],
+            [
+              3,
+              130
+            ]
+          ],
+          "godot_name": "wade_up"
+        },
+        "left": {
+          "row": 131,
+          "cells": [
+            [
+              0,
+              131
+            ],
+            [
+              1,
+              131
+            ],
+            [
+              2,
+              131
+            ],
+            [
+              3,
+              131
+            ]
+          ],
+          "godot_name": "wade_left"
+        },
+        "right": {
+          "row": 132,
+          "cells": [
+            [
+              0,
+              132
+            ],
+            [
+              1,
+              132
+            ],
+            [
+              2,
+              132
+            ],
+            [
+              3,
+              132
+            ]
+          ],
+          "godot_name": "wade_right"
+        }
+      }
+    },
+    {
+      "name": "ladder_climb",
+      "group": "traversal",
+      "frames": 4,
+      "fps": 6,
+      "loop": true,
+      "directional": false,
+      "mirroring": "none (single row)",
+      "notes": "seen from behind, hands alternate",
+      "rows": {
+        "all": {
+          "row": 133,
+          "cells": [
+            [
+              0,
+              133
+            ],
+            [
+              1,
+              133
+            ],
+            [
+              2,
+              133
+            ],
+            [
+              3,
+              133
+            ]
+          ],
+          "godot_name": "ladder_climb"
+        }
+      }
+    },
+    {
+      "name": "stairs",
+      "group": "traversal",
+      "frames": 4,
+      "fps": 8,
+      "loop": true,
+      "directional": true,
+      "mirroring": "right = mirror of left",
+      "notes": "reuses the walk cycle; stairs are drawn by the level",
+      "rows": {
+        "down": {
+          "row": 134,
+          "cells": [
+            [
+              0,
+              134
+            ],
+            [
+              1,
+              134
+            ],
+            [
+              2,
+              134
+            ],
+            [
+              3,
+              134
+            ]
+          ],
+          "godot_name": "stairs_down"
+        },
+        "up": {
+          "row": 135,
+          "cells": [
+            [
+              0,
+              135
+            ],
+            [
+              1,
+              135
+            ],
+            [
+              2,
+              135
+            ],
+            [
+              3,
+              135
+            ]
+          ],
+          "godot_name": "stairs_up"
+        },
+        "left": {
+          "row": 136,
+          "cells": [
+            [
+              0,
+              136
+            ],
+            [
+              1,
+              136
+            ],
+            [
+              2,
+              136
+            ],
+            [
+              3,
+              136
+            ]
+          ],
+          "godot_name": "stairs_left"
+        },
+        "right": {
+          "row": 137,
+          "cells": [
+            [
+              0,
+              137
+            ],
+            [
+              1,
+              137
+            ],
+            [
+              2,
+              137
+            ],
+            [
+              3,
+              137
+            ]
+          ],
+          "godot_name": "stairs_right"
+        }
+      }
+    },
+    {
+      "name": "ledge_hop",
+      "group": "traversal",
+      "frames": 3,
+      "fps": 10,
+      "loop": false,
+      "directional": true,
+      "mirroring": "right = mirror of left",
+      "notes": "crouch, airborne tuck, land; matches hop_to()",
+      "rows": {
+        "down": {
+          "row": 138,
+          "cells": [
+            [
+              0,
+              138
+            ],
+            [
+              1,
+              138
+            ],
+            [
+              2,
+              138
+            ]
+          ],
+          "godot_name": "ledge_hop_down"
+        },
+        "up": {
+          "row": 139,
+          "cells": [
+            [
+              0,
+              139
+            ],
+            [
+              1,
+              139
+            ],
+            [
+              2,
+              139
+            ]
+          ],
+          "godot_name": "ledge_hop_up"
+        },
+        "left": {
+          "row": 140,
+          "cells": [
+            [
+              0,
+              140
+            ],
+            [
+              1,
+              140
+            ],
+            [
+              2,
+              140
+            ]
+          ],
+          "godot_name": "ledge_hop_left"
+        },
+        "right": {
+          "row": 141,
+          "cells": [
+            [
+              0,
+              141
+            ],
+            [
+              1,
+              141
+            ],
+            [
+              2,
+              141
+            ]
+          ],
+          "godot_name": "ledge_hop_right"
+        }
+      }
+    },
+    {
+      "name": "time_reset",
+      "group": "story",
+      "frames": 7,
+      "fps": 8,
+      "loop": false,
+      "directional": false,
+      "mirroring": "none (single row)",
+      "notes": "hourglass raised, clock ring, dissolve into time sand, reappear",
+      "rows": {
+        "all": {
+          "row": 142,
+          "cells": [
+            [
+              0,
+              142
+            ],
+            [
+              1,
+              142
+            ],
+            [
+              2,
+              142
+            ],
+            [
+              3,
+              142
+            ],
+            [
+              4,
+              142
+            ],
+            [
+              5,
+              142
+            ],
+            [
+              6,
+              142
+            ]
+          ],
+          "godot_name": "time_reset"
+        }
+      }
+    },
+    {
+      "name": "victory",
+      "group": "story",
+      "frames": 2,
+      "fps": 4,
+      "loop": true,
+      "directional": false,
+      "mirroring": "none (single row)",
+      "notes": "sword raised",
+      "rows": {
+        "all": {
+          "row": 143,
+          "cells": [
+            [
+              0,
+              143
+            ],
+            [
+              1,
+              143
+            ]
+          ],
+          "godot_name": "victory"
+        }
+      }
+    },
+    {
+      "name": "talk",
+      "group": "story",
+      "frames": 2,
+      "fps": 3,
+      "loop": true,
+      "directional": false,
+      "mirroring": "none (single row)",
+      "notes": "idle with a small gesture",
+      "rows": {
+        "all": {
+          "row": 144,
+          "cells": [
+            [
+              0,
+              144
+            ],
+            [
+              1,
+              144
+            ]
+          ],
+          "godot_name": "talk"
+        }
+      }
+    }
+  ]
+}
