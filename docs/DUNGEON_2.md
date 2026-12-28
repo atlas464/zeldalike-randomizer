@@ -4,7 +4,7 @@ Purpose: the build spec for Dungeon 2 of the Wildroot set. Read before building 
 
 ## Overview
 
-- **Dungeon:** Dungeon 2, Wildroot set. Working name **Hanging Canopy** (for review). 18 rooms on a grid, two of them on an upper floor. Coordinates `(x,y)`: `x` grows east, `y` grows north. Upper-floor rooms carry the suffix `U`.
+- **Dungeon:** Dungeon 2, Wildroot set. Working name **Hanging Canopy** (accepted by Bryce, Dec 27). 18 rooms on a grid, two of them on an upper floor. Coordinates `(x,y)`: `x` grows east, `y` grows north. Upper-floor rooms carry the suffix `U`.
 - **Theme:** a ruined canopy walkway strung between giant trees, split by deep gaps. Swing branches and vine posts cross the gaps, hanging bridges link the platforms, and thorn beds grow at the bottom of the gaps. (R6)
 - **Own item: Vine Whip.** Swings the player from branches and posts across gaps, pulls items, switches, and shields toward the player, and lashes enemies at mid range. (I1, I2)
 - **Dungeon Map:** reveals the full 18-room grid, with the upper floor drawn as a second layer, on the pause screen.
@@ -68,11 +68,13 @@ Each dungeon should be a bit harder than the one before. Damage is in half-heart
 | Item puzzle depth | 1 step per gate: burn a curtain, or light braziers (timed in `(2,1)`) | 2–3 steps per gate: branch chains, a timed moving branch, a pull across a gap |
 | Hazards | braziers, vine curtains | thorn-bed gaps (1 damage and return to the near ledge), swinging branches on timers |
 | Regular enemy HP | beetle 3, bat 2 | beetle 3, bat 2, Barkguard 4, Lashvine 5 |
-| Regular enemy damage | 1 (contact only; beetles and bats do not attack) | contact 1; Barkguard bash 1; Lashvine lash 2 |
+| Regular enemy damage | 1 (contact only; beetles and bats do not attack) | 1 for every hit: contact, Barkguard bash, Lashvine lash |
 | Regular enemies per room | 0–3, 14 in total | 0–3, 22 in total, in mixed pairs |
 | Mini-boss | Bramble Stalker, 8 HP, 1 phase with a faster charge below half HP | Canopy Snapper, 12 HP, 2 phases, adds a grab in phase 2 |
 | Boss | Briarheart, 12 HP, 2 phases | Boughmother, 18 HP, 3 phases, arena split by gaps |
 | Checks | 10 + boss reward | 15 + boss reward |
+
+**Damage (decided by Bryce, Dec 27):** for now, all regular enemies deal 1 damage. Damage tuning comes later. Dungeon 2 gets its step up from enemy HP, speed, shorter tells, the layout (more rooms, a longer key chain, multi-step Vine Whip puzzles, and hazards), and the stronger mini-boss and boss.
 
 Enemy counts stay low: no room holds more than 3 regular enemies. The step up comes from tougher enemies, mixed pairs, hazards, and longer puzzles, not from larger crowds.
 
@@ -217,7 +219,7 @@ The sword-only C2 checks sit in rooms reachable with the sword, so a player who 
   - The player swings to a side platform, pulls a seed pod with the Vine Whip, and the pod bursts against the boss, opening the petals for about 5 s. The core is then exposed to sword or Vine Whip hits.
   - When the petals close, the player repeats.
 - **Phase 2 (12 to 7 HP):**
-  - The boss adds vine lashes across the gaps (tell about 0.5 s, 2 damage) and shakes thorn pods down onto the platforms.
+  - The boss adds vine lashes across the gaps (tell about 0.5 s, 1 damage) and shakes thorn pods down onto the platforms.
   - One swing branch retracts for a few seconds at a time, so the player times the swing.
   - A Vine Whip lash on the open core pulls the petals wider, extending the exposed window.
 - **Phase 3 (6 to 0 HP):**
@@ -271,10 +273,14 @@ The Dungeon 1 systems (small keys, persistent doors, chest IDs, health, pods, on
 
 Then build the 18 room scenes, the mini-boss, and the boss, and run the critical path walk above in Godot 4.6.
 
+## Decisions [Decided by Bryce — Dec 27]
+
+- **Dungeon name:** **Hanging Canopy** is accepted as the working name. Bryce will solidify details later.
+- **Enemy damage:** for now, all regular enemies deal 1 damage. Damage tuning comes later; the step up comes from HP, speed, tells, layout, and the bosses.
+
 ## Open questions for Bryce [Draft — for review]
 
-1. **Dungeon name:** is **Hanging Canopy** a good name, or do you prefer another?
-2. **Upper floor:** is a second floor for the two optional rooms `(3,3)` and `(2,3) U` welcome, or should Dungeon 2 stay on one floor?
-3. **Canopy Switch:** should the bridge to the Boss Door need the switch in the east wing, or should the Boss Key alone open the way?
-4. **Enemy names:** Barkguard and Lashvine come from the parallel enemy roster draft. Keep them once that roster is reviewed?
-5. **Difficulty:** are 3 small keys, 18 rooms, and the boss at 18 HP with 3 phases the right step up from Dungeon 1?
+1. **Upper floor:** is a second floor for the two optional rooms `(3,3)` and `(2,3) U` welcome, or should Dungeon 2 stay on one floor?
+2. **Canopy Switch:** should the bridge to the Boss Door need the switch in the east wing, or should the Boss Key alone open the way?
+3. **Enemy names:** Barkguard and Lashvine come from the parallel enemy roster draft. Keep them once that roster is reviewed?
+4. **Difficulty:** are 3 small keys, 18 rooms, and the boss at 18 HP with 3 phases the right step up from Dungeon 1?
