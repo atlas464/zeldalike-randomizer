@@ -14,10 +14,10 @@ Saves live under `user://saves/` as `slot_0.json` … `slot_2.json`. The pause m
 
 **Defaults that the design docs do not settle:** three save slots; autosave on every play-scene change plus a manual Save on the pause menu; Continue loads the last slot that was saved or loaded.
 
-Headless save tests:
+Headless save tests live in `tests/test_save.gd` and run with the suite runner from the headless-tests change:
 
 ```
-godot --headless --path . --script res://tests/run_save_tests.gd
+godot --headless --path . --script res://tests/run_tests.gd
 ```
 
 The project is set up for pixel art: a 320x180 viewport, shown in a 1280x720 window with integer scaling, and nearest-neighbor texture filtering.
