@@ -1,6 +1,18 @@
 # Overworld Plan
 
-Purpose: a plan for turning the single-screen `overworld.tscn` into a multi-screen overworld that links Dungeon 1 (Ember Crypt, own item Emberseed) and the planned Dungeons 2 to 10. **Design only.** No game code, scenes or assets change with this document. Rule IDs `R1`–`R14` and constraints `C1`/`C2` come from [LEVEL_DESIGN.md](LEVEL_DESIGN.md); item rules `I1`–`I12` come from [ITEM_DESIGN.md](ITEM_DESIGN.md). Everything marked **Default** is a proposal made for this draft, not a decision by Bryce. Choices that need Bryce are collected under [Open questions for Bryce](#open-questions-for-bryce).
+Purpose: a plan for turning the single-screen `overworld.tscn` into a multi-screen overworld that links Dungeon 1 (Ember Crypt, own item Emberseed) and the planned Dungeons 2 to 10. **Design only.** No game code, scenes or assets change with this document. Rule IDs `R1`–`R14` and constraints `C1`/`C2` come from [LEVEL_DESIGN.md](LEVEL_DESIGN.md); item rules `I1`–`I12` come from [ITEM_DESIGN.md](ITEM_DESIGN.md). Everything marked **Default** is a proposal made for this draft, not a decision by Bryce. Points marked **Decided by Bryce (Dec 27)** are settled and listed under [Decisions](#decisions-bryce-dec-27). Choices that need Bryce are collected under [Open questions for Bryce](#open-questions-for-bryce).
+
+## Decisions (Bryce, Dec 27)
+
+| # | Decision | Where it applies |
+| --- | --- | --- |
+| 1 | Keep the 8 by 8 grid for now. Bryce expects it will be too small later, and the overworld will be finalized later. | [Screen grid](#screen-grid) |
+| 2 | Screens scroll into each other, in the classic 16-bit top-down style, rather than flipping. | [Movement between screens](#movement-between-screens) |
+| 3 | Overworld enemies: a killed enemy stays gone while the player remains on the overworld, and respawns after the player enters a cave or dungeon and comes back out. | [Overworld enemies](#overworld-enemies) |
+| 4 | All regular enemies deal 1 damage for now. | [Overworld enemies](#overworld-enemies) |
+| 5 | Names for Dungeons 3 to 10 are deferred. | [Dungeon placement](#dungeon-placement) |
+| 6 | Shop items will be in the randomizer pool eventually. The first goal is a working vanilla playthrough, so shop randomization comes after that. | [Shops and healing spots](#shops-and-healing-spots) |
+| 7 | Dungeon 2 is named **Hanging Canopy** (working name accepted). | [Dungeon placement](#dungeon-placement) |
 
 ## The current overworld
 
@@ -24,7 +36,7 @@ Checked against `main` at `daa2fdd`.
 
 ## Screen grid
 
-**Default:** an 8 by 8 grid, 64 screens, each one 320x180 screen like the current overworld. Columns are A to H from west to east. Rows are 1 to 8 from north to south. The current overworld becomes screen **D4, Ember Clearing**, kept as it is except that its walls open where a neighboring screen exists.
+**Decided by Bryce (Dec 27):** an 8 by 8 grid, 64 screens, kept for now. Bryce expects it will be too small later, and the overworld will be finalized later. Each one is a 320x180 screen like the current overworld. Columns are A to H from west to east. Rows are 1 to 8 from north to south. The current overworld becomes screen **D4, Ember Clearing**, kept as it is except that its walls open where a neighboring screen exists.
 
 ![Overworld grid](art/overworld_grid.png)
 
@@ -89,7 +101,7 @@ Legend: `D1`–`D10` dungeon entrance. `^` high ground with a glider launch or l
 | H1 | Sky Ledge | Highlands | Isolated ledge reached only by gliding. Optional check `ow_sky_ledge`. |
 | A2 | Root Warren | West | **Dungeon 8** entrance (Burrow Form). |
 | B2 | Old Growth | West | Forest. Creature guardian blocks an optional grove, `ow_old_growth_mask` (Wildspeak Mask). |
-| C2 | North Woods | North | Forest path. |
+| C2 | North Woods | North | Forest path. **Dungeon 2, Hanging Canopy**, entrance (Vine Whip). **Default** location. |
 | D2 | North Approach | North | Road north from the crypt. |
 | E2 | Gale Heights | North | **Dungeon 3** entrance (Galeleaf Fan). |
 | F2 | Frost Foothills | Northeast | Path up to Dungeon 6. |
@@ -146,12 +158,12 @@ Legend: `D1`–`D10` dungeon entrance. `^` high ground with a glider launch or l
 
 ### Dungeon placement
 
-**Default** placements. Only Dungeon 1's location exists in the game today. Dungeons 2 to 10 have no names yet, so they are listed by number and own item.
+**Default** placements. Only Dungeon 1's location exists in the game today. Dungeon 2 is **Hanging Canopy** (working name accepted by Bryce, Dec 27). Names for Dungeons 3 to 10 are deferred by Bryce (Dec 27), so they are listed by number and own item.
 
 | Dungeon | Own item | Screen | Region | Reachable on foot from the start |
 | --- | --- | --- | --- | --- |
 | 1, Ember Crypt | Emberseed | D4 | Center | Yes, it is the start screen |
-| 2 | Vine Whip | **C2, North Woods (Default)** | North | Yes |
+| 2, Hanging Canopy | Vine Whip | **C2, North Woods (Default)** | North | Yes |
 | 3 | Galeleaf Fan | E2 | North | Yes |
 | 4 | Tide Pearl | E7 | South | Yes |
 | 5 | Barkhide Shell | E8 | South | Yes |
@@ -161,15 +173,23 @@ Legend: `D1`–`D10` dungeon entrance. `^` high ground with a glider launch or l
 | 9 | Beastcall Whistle | A6 | Southwest | Yes |
 | 10 | Mosslight Spores | D1 | North highlands | Yes |
 
-**Dungeon 2.** LEVEL_DESIGN.md describes its second layout concept, L-B, as a flooded vault, but that concept belongs to an older item set (Grapple Hook). ITEM_DESIGN.md makes Vine Whip the Dungeon 2 item: it swings from branches and posts. The parallel Dungeon 2 spec was not available when this plan was written. **Default:** Dungeon 2 sits at **C2, North Woods**, a forest screen two screens north and one west of the start, which suits a vine and branch theme and puts the second seed-zero dungeon close to the first. Its entrance location is an open question.
+**Dungeon 2.** LEVEL_DESIGN.md describes its second layout concept, L-B, as a flooded vault, but that concept belongs to an older item set (Grapple Hook). ITEM_DESIGN.md makes Vine Whip the Dungeon 2 item: it swings from branches and posts. The Dungeon 2 spec (`docs/DUNGEON_2.md`, on branch `design/dungeon2`) names it Hanging Canopy, a ruined walkway strung between giant trees, and does not place its overworld entrance. **Default:** Hanging Canopy sits at **C2, North Woods**, a forest screen two screens north and one west of the start, which suits a vine and branch theme and puts the second seed-zero dungeon close to the first. Its entrance location is an open question.
 
 The seed-zero order runs outward from the center: D1 in the center, D2 and D3 to the north, D4 and D5 to the south, D6 in the northeast, D7 to D9 in the west and southwest, and D10 at the northern summit. Because every entrance is open from the start, the order is only a suggestion for seed zero.
 
 ## Movement between screens
 
-- **Default:** walking off a screen edge loads the neighboring screen, and the hero arrives at the opposite edge. This matches the current door-based scene changes.
+- **Decided by Bryce (Dec 27):** screens scroll into each other, in the classic 16-bit top-down style, rather than flipping. When the hero walks off a screen edge, the view scrolls to the neighboring screen.
 - Edges blocked by terrain (cliffs, deep water, bog) stop the player unless the matching item is owned.
 - Each overworld screen keeps `From*` arrival markers for each edge it connects to, following the `room.gd` convention.
+
+## Overworld enemies
+
+The current overworld has no enemies. The enemy roster (`docs/ENEMY_DESIGN.md`, on its own branch) proposes overworld enemies.
+
+- **Decided by Bryce (Dec 27):** a killed overworld enemy stays gone while the player remains on the overworld. It respawns after the player enters a cave or dungeon and comes back out to the overworld.
+- **Decided by Bryce (Dec 27):** all regular enemies deal 1 damage for now. Damage tuning comes later.
+- **Default:** "remains on the overworld" includes scrolling between overworld screens, so moving to the next screen does not bring enemies back.
 
 ## Overworld items and the optional areas they gate
 
@@ -295,13 +315,15 @@ The overworld items are not tied to a dungeon, so in a shuffled run they can arr
 
 | Place | Screen | Type | Notes |
 | --- | --- | --- | --- |
-| Hamlet shop | B4 | Shop | **Default:** two shop slots, which can be randomizer checks. Sells healing and currency items in seed zero. |
+| Hamlet shop | B4 | Shop | **Default:** two shop slots. Sells healing and currency items in seed zero. |
 | East Beach shop | H6 | Shop | **Default:** one shop slot. Reached on foot along the south shore. |
 | Hamlet spring | B4 | Healing | Restores health for free. |
 | South Clearing spring | C8 | Healing | Restores health for free. |
 | Heartseed Isle spring | G8 | Healing | The spring beside the Heartseed Relic's default home. Reached by raft. |
 
 **Default:** healing spots are free springs, and shops sell recovery items for currency. Prices and stock are open questions.
+
+**Decided by Bryce (Dec 27):** shop items will be in the randomizer pool eventually. The first goal is a working vanilla playthrough, so shop randomization comes after that. Until then, the shop slots listed as checks above are vanilla shop stock.
 
 ## Travel and fast travel
 
@@ -321,15 +343,12 @@ The overworld items are not tied to a dungeon, so in a shuffled run they can arr
 
 ## Open questions for Bryce
 
-1. **Dungeon 2 entrance.** The default is C2, North Woods. Should Dungeon 2 go there, or somewhere else? The parallel Dungeon 2 spec may suggest a setting.
-2. **Dungeon names.** Dungeons 2 to 10 have no names yet. Should they get names, and which?
-3. **Grid size.** The default is 8 by 8 (64 screens). Is that too big or too small?
-4. **Screen transitions.** Should screens switch instantly when the hero walks off an edge, or scroll?
-5. **Dungeon entrances and items.** This plan leaves every dungeon entrance open from the start. Do you agree, or should seed zero gate some entrances, knowing that shuffled runs would then need those gates removed?
-6. **Seed-zero homes of the six overworld items.** Are the defaults in the table above right?
-7. **Shops as checks.** Should shop slots be randomizer checks, and does currency count in logic?
-8. **Heart pieces.** How many heart pieces make a Heart Container?
-9. **Waystones.** Are four waystones enough, and should they need activation?
-10. **Overworld defeat.** Should the hero restart on the screen where they fell, or at the last spring or waystone?
-11. **Castle sprite.** The current overworld shows a castle over the Dungeon 1 entrance. Should the Ember Crypt keep that look or get its own entrance art?
-12. **Under-explored minimum.** How many come-back-later spots should each region have? The default is two.
+1. **Dungeon 2 entrance.** The default is C2, North Woods. Should Hanging Canopy go there, or somewhere else?
+2. **Dungeon entrances and items.** This plan leaves every dungeon entrance open from the start. Do you agree, or should seed zero gate some entrances, knowing that shuffled runs would then need those gates removed?
+3. **Seed-zero homes of the six overworld items.** Are the defaults in the table above right?
+4. **Currency in shop logic.** Once shop slots are randomized, does currency count in logic?
+5. **Heart pieces.** How many heart pieces make a Heart Container?
+6. **Waystones.** Are four waystones enough, and should they need activation?
+7. **Overworld defeat.** Should the hero restart on the screen where they fell, or at the last spring or waystone?
+8. **Castle sprite.** The current overworld shows a castle over the Dungeon 1 entrance. Should the Ember Crypt keep that look or get its own entrance art?
+9. **Under-explored minimum.** How many come-back-later spots should each region have? The default is two.
