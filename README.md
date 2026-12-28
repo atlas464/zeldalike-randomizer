@@ -12,6 +12,25 @@ A Godot 4 scaffold for a top-down, 2D action-adventure game. Play starts on an o
 
 The project is set up for pixel art: a 320x180 viewport, shown in a 1280x720 window with integer scaling, and nearest-neighbor texture filtering.
 
+## Tests
+
+Headless tests live in `tests/` and run with a small custom runner (`godot --headless --script`). They cover small-key doors, chests, per-dungeon item tracking, vine curtains, braziers and lit gates, player damage and respawn, and a smoke load of every scene in `rooms/` plus `overworld.tscn` and `title_screen.tscn`.
+
+1. Install [Godot 4.6.x](https://godotengine.org/download/archive/) (standard build, not .NET). The CI workflow pins 4.6.3.
+2. From the project root, import once so `.godot/` exists:
+
+```
+godot --headless --path . --import
+```
+
+3. Run the suite:
+
+```
+godot --headless --path . --script res://tests/run_tests.gd
+```
+
+The process exits `0` when every check passes and `1` when any check fails. GitHub Actions runs the same import and test commands on every push and pull request (`.github/workflows/tests.yml`).
+
 ## Input map
 
 Godot has no standalone `input_map.tres`. The Input Map is stored in the `[input]` section of `project.godot`, so that is where it is defined. You can also edit it in the editor under **Project > Project Settings > Input Map**.
