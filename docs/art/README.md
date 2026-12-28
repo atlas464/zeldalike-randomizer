@@ -1,0 +1,36 @@
+# Art guide
+
+Start here for any visual work. This file says what each art file is for and how to apply it to the game.
+
+## What's here
+
+| Path | Purpose |
+| --- | --- |
+| [THEMES.md](THEMES.md) | The chosen visual direction: take C for Dungeon 1 (Ember Crypt) and take B for Dungeon 2 (Hanging Canopy), with the sample images. |
+| [dungeon1/ART_DIRECTION.md](dungeon1/ART_DIRECTION.md) | Ember Crypt style rules: palette, lighting, tile and prop language, enemy look. Follow it when making or changing any Dungeon 1 art. |
+| [dungeon2/ART_DIRECTION.md](dungeon2/ART_DIRECTION.md) | Hanging Canopy style rules. Follow it when making or changing any Dungeon 2 art. |
+| [../../art/dungeon1/README.md](../../art/dungeon1/README.md) | Ember Crypt starter assets: tileset, props, palette and idle enemy, mini-boss and boss sprites, with Godot 4.6 import steps and a map of every tile. |
+| [../../art/dungeon2/README.md](../../art/dungeon2/README.md) | Hanging Canopy starter assets, laid out the same way. |
+| [hero/sprite/SPRITES.md](hero/sprite/SPRITES.md) | The hero (Hourglass Blade Wanderer, Sand and Teal) sprite sheet: every animation with its row, frame count, fps, loop and mirroring, plus the frames that still need polish. |
+| [hero/sprite/SPRITE_RESEARCH.md](hero/sprite/SPRITE_RESEARCH.md) | Background research on sprite-sheet conventions. Reference only. |
+| [hero/round3/](hero/round3/) | Hourglass Blade Wanderer concept variants. Variant D (Sand and Teal) is the chosen look; the others are possible future skins. |
+
+## Shared specs
+
+- Tiles are 16x16 and the viewport is 320x180.
+- Hero frames are 32x32 (body about 12x20, feet at y=28). The current placeholder `art/player.png` uses 24x24 frames, so `player_frames.tres` and any sprite offsets must be updated when the hero is swapped in.
+- Import pixel art with filtering off (Nearest) and no mipmaps.
+- Keep the palette files as the source of truth for colors. New art should use only those colors unless the art direction doc allows an exception.
+- Filenames describe function or mood, never franchise names (see Naming Conventions in AGENTS.md).
+
+## Applying the art to the game
+
+Do these as separate, reviewable steps. Check each one in the running game before moving on.
+
+1. **Dungeon 1 rooms.** Follow `art/dungeon1/README.md` to build a Godot TileSet from `ember_crypt_tileset.png`, then replace the placeholder floor and wall art (`art/dungeon_floor.png`, `art/wall_brick.png` and similar) in the Dungeon 1 rooms under `rooms/`. Place props from `ember_crypt_props.png` following `docs/art/dungeon1/ART_DIRECTION.md`. Do not change collision, room layout, gates or checks.
+2. **Dungeon 1 enemies.** Swap the enemy and boss placeholder sprites for the idle sprites in `art/dungeon1/`. Only idle frames exist so far; keep the current animation names, and reuse the idle frames until walk and attack frames are drawn.
+3. **Dungeon 2.** Do the same with `art/dungeon2/` once Dungeon 2 rooms exist. The specs live in `docs/DUNGEON_2.md`.
+4. **Hero.** Build a new SpriteFrames resource from `docs/art/hero/sprite/hero_sheet.png` and `hero_frames.json`. Animation names follow the existing `<animation>_<direction>` pattern used by `player.gd`. The sheet draws the sword inside the hero frames, while the game currently draws sword swings separately (`art/sword_slash.png`). Pick one approach so the sword doesn't appear twice, and ask Bryce if unsure.
+5. **Skins (later).** `hero_sheet_indexed.png` and `hero_palette.json` store colors by palette group, so cosmetic skins can be palette swaps. Don't build a skin system until it is asked for.
+
+All of this is draft art. If something reads badly in game, note it rather than redesigning it.

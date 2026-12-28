@@ -112,6 +112,7 @@ Examples: `feat: add player 8-direction controller`, `fix: door gate checks item
 - [docs/OVERWORLD.md](docs/OVERWORLD.md): read before planning or building overworld screens, dungeon entrances, or overworld checks.
 - [docs/ENEMY_DESIGN.md](docs/ENEMY_DESIGN.md): read before adding or changing enemies or placing them in rooms.
 - [docs/art/THEMES.md](docs/art/THEMES.md): read when reviewing Dungeon 1 or Dungeon 2 visual direction.
+- [docs/art/README.md](docs/art/README.md): read before any art, sprite, tileset, or visual-style work. It indexes the art direction guides, starter assets, and hero sprite sheet, and lists the steps for applying them.
 - [assets/audio/README.md](assets/audio/README.md): read before adding or replacing sound effects or music.
 
 ## Save data
