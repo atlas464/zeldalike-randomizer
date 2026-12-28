@@ -9,6 +9,17 @@ const TEST_DIR := "user://test_saves"
 
 func test_save_and_reload_round_trip() -> void:
 	_prepare()
+	# capture_save() snapshots the live Player when one is in the current scene.
+	# Put the bow and the stored position on that hero so the round trip matches
+	# a real save. Continue still does not restore this position.
+	var scene: Node = await Helpers.load_scene(tree, "res://rooms/d1_guard_room.tscn")
+	assert_not_null(scene, "guard room loads for the save round trip")
+	var player := scene.get_node_or_null("Player") as Player if scene != null else null
+	assert_not_null(player, "guard room has a Player")
+	var bow := load("res://items/bow.tres") as ItemData
+	if player != null:
+		player.item_slot = bow
+		player.global_position = Vector2(160.0, 120.0)
 	Game.save_seed = 42
 	Game.shuffle_mode = "local_keys"
 	Game.current_scene_path = "res://rooms/d1_guard_room.tscn"
