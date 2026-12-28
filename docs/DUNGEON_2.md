@@ -1,10 +1,10 @@
-# Dungeon 2: Vine Whip
+# Dungeon 2: Hanging Canopy
 
 Purpose: the build spec for Dungeon 2 of the Wildroot set. Read before building or changing any Dungeon 2 room, gate, chest, or check. Rule IDs `R1`–`R14` and constraints `C1`/`C2` come from [LEVEL_DESIGN.md](LEVEL_DESIGN.md); item rules `I1`–`I12` come from [ITEM_DESIGN.md](ITEM_DESIGN.md). Sections marked **[Draft — for review]** are first passes and are not final.
 
 ## Overview
 
-- **Dungeon:** Dungeon 2, Wildroot set. Working name **Hanging Canopy** (accepted by Bryce, Dec 27). 18 rooms on a grid, two of them on an upper floor. Coordinates `(x,y)`: `x` grows east, `y` grows north. Upper-floor rooms carry the suffix `U`.
+- **Dungeon:** Dungeon 2, **Hanging Canopy**, Wildroot set. The name is accepted (Bryce, Dec 27, 2026). 18 rooms on a grid, two of them on an upper floor. Coordinates `(x,y)`: `x` grows east, `y` grows north. Upper-floor rooms carry the suffix `U`. Vine Whip is the dungeon's own item.
 - **Theme:** a ruined canopy walkway strung between giant trees, split by deep gaps. Swing branches and vine posts cross the gaps, hanging bridges link the platforms, and thorn beds grow at the bottom of the gaps. (R6)
 - **Own item: Vine Whip.** Swings the player from branches and posts across gaps, pulls items, switches, and shields toward the player, and lashes enemies at mid range. (I1, I2)
 - **Dungeon Map:** reveals the full 18-room grid, with the upper floor drawn as a second layer, on the pause screen.
@@ -59,7 +59,7 @@ Steps 3, 4, 5, and 11 are optional checks; the route works without them. If a sh
 
 Each dungeon should be a bit harder than the one before. Damage is in half-heart units, and the hero starts with 6 (3 hearts).
 
-| Measure | Dungeon 1 (Emberseed) | Dungeon 2 (Vine Whip) |
+| Measure | Dungeon 1, Ember Crypt | Dungeon 2, Hanging Canopy |
 | --- | --- | --- |
 | Rooms | 13, one floor | 18, with 2 rooms on an upper floor (R8) |
 | Small keys / small-key locks | 2 / 2, in a fixed order | 3 / 3; Lock 2 and Lock 3 can be opened in either order (R2) |
@@ -274,7 +274,7 @@ Then build the 18 room scenes, the mini-boss, and the boss, and run the critical
 
 ## Decisions [Decided by Bryce — Dec 27]
 
-- **Dungeon name:** **Hanging Canopy** is accepted as the working name. Bryce will solidify details later.
+- **Dungeon name:** **Hanging Canopy** is accepted (Bryce, Dec 27, 2026).
 - **Enemy damage:** for now, all regular enemies deal 1 damage. Damage tuning comes later; the step up comes from HP, speed, tells, layout, and the bosses.
 
 ## Open questions for Bryce [Draft — for review]

@@ -91,6 +91,8 @@ Examples: `feat: add player 8-direction controller`, `fix: door gate checks item
 - **Decided (Dec 27, 2026):** every item check is shuffleable by default, in current and future dungeons and the overworld. An exception exists only if Bryce explicitly calls one out.
 - **Decided (Dec 27, 2026):** reachability assumes worst-case small-key use. Required logic lists only each check's direct gate.
 - **Decided (Dec 27, 2026):** Continue after save-and-quit does not restore the saved position. For now it always starts the player at the default spawn in the center of the overworld grid. Later, Bryce will define a set of predetermined continue points so players can save-warp, for example save and quit inside a dungeon and continue outside it. Not built yet.
+- **Decided (Dec 27, 2026):** Dungeon 1 is **Ember Crypt** and Dungeon 2 is **Hanging Canopy**. Emberseed is the Dungeon 1 item, not the dungeon name.
+- **Decided (Dec 27, 2026):** the Dungeon 1 progression reward is the Heart Container, a max-life increase. That reward is final unless Bryce changes it.
 
 ## Agent Behavior
 

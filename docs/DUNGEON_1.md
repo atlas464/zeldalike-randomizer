@@ -1,11 +1,11 @@
-# Dungeon 1: Emberseed
+# Dungeon 1: Ember Crypt
 
 Purpose: the build spec for Dungeon 1 of the Wildroot set. Read before building or changing any Dungeon 1 room, gate, chest, or check. Rule IDs `R1`–`R14` and constraints `C1`/`C2` come from [LEVEL_DESIGN.md](LEVEL_DESIGN.md); item rules `I1`–`I12` come from [ITEM_DESIGN.md](ITEM_DESIGN.md). Sections marked **[Draft — for review]** are first passes and are not final.
 
 ## Overview
 
-- **Dungeon:** Dungeon 1, Wildroot set. 13 rooms on a grid. Coordinates `(x,y)`: `x` grows east, `y` grows north.
-- **Own item: Emberseed.** A fire seed shot in a straight line. It lights braziers, burns vine curtains, thaws ice, and burns foes. (I1, I2)
+- **Dungeon:** Dungeon 1, Ember Crypt, Wildroot set. 13 rooms on a grid. Coordinates `(x,y)`: `x` grows east, `y` grows north. The name Ember Crypt is accepted (Bryce, Dec 27, 2026). Emberseed is the dungeon's own item.
+- **Own item: Emberseed.** A fire seed shot in a straight line. It lights braziers, burns vine curtains, thaws ice, and burns foes. (I1, I2) The dungeon name is Ember Crypt; Emberseed is the item.
 - **Dungeon Map:** reveals the full 13-room grid on the pause screen.
 - **Wayfinder:** the compass-equivalent. It marks unopened chests and the boss room on the Dungeon Map.
 - **Small keys:** Key 1 opens Lock 1, Key 2 opens Lock 2. Small keys are interchangeable and dungeon-local.
@@ -34,7 +34,7 @@ Start with the sword only.
 12. In `(2,2)` Boss Key Room, open chest `d1_bosskey_boss_key` (Boss Key).
 13. Take the **one-way ledge drop** west from `(2,2)` into `(1,2)` Boss Antechamber.
 14. Use the Boss Key on the **Boss Door**, the north door from `(1,2)` to `(1,3)`.
-15. Defeat the boss in `(1,3)`. It drops a Heart Container and the Dungeon 1 progression reward.
+15. Defeat the boss in `(1,3)`. It drops a Heart Container.
 
 Steps 3, 4, and 10 are optional checks; the route works without them. If a shuffle moves Key 1 or Key 2, the player searches the reachable checks listed under Randomizer logic.
 
@@ -88,7 +88,7 @@ Each room is one screen and one scene under `rooms/`, following the repo convent
 | `(3,1)` | Wayfinder Grove | West: `(2,1)` open. | 1 | 0 | `d1_wayfinder_wayfinder`: Wayfinder | Optional side room (R3). |
 | `(2,2)` | Boss Key Room | South: `(2,1)` **Lock 2**. West: one-way ledge drop to `(1,2)`. | 1 | 1 | `d1_bosskey_boss_key`: Boss Key | Emberseed twist. The drop cannot be climbed back up. |
 | `(1,2)` | Boss Antechamber | South: `(1,1)` open. North: `(1,3)` **Boss Door**. East: landing of the one-way drop from `(2,2)`. | 0 | 2 | `d1_c2_vinewhip`: optional bonus, across the gap, behind Vine Whip. | Quiet room before the boss (R14). Vine Whip gap and post (C2). |
-| `(1,3)` | Boss Room | South: `(1,2)` **Boss Door**. | Boss (1) | 0 | Boss drop: Heart Container + Dungeon 1 progression reward | Final exam (R11). |
+| `(1,3)` | Boss Room | South: `(1,2)` **Boss Door**. | Boss (1) | 0 | Boss drop: Heart Container | Final exam (R11). |
 
 Totals: 13 rooms. Enemies are 0–3 per room plus the mini-boss and boss.
 
@@ -116,7 +116,7 @@ Totals: 13 rooms. Enemies are 0–3 per room plus the mini-boss and boss.
 | `d1_c2_burrow` | `(-1,0)` | Optional bonus | Burrow Form |
 | `d1_c2_galeleaf` | `(0,1)` | Optional bonus | Galeleaf Fan |
 | `d1_c2_vinewhip` | `(1,2)` | Optional bonus | Vine Whip |
-| Boss reward | `(1,3)` | Heart Container + progression reward | Boss Key + Emberseed |
+| Boss reward | `(1,3)` | Heart Container | Boss Key + Emberseed |
 
 Required logic lists only each check's direct gate (decided Dec 27, 2026). The Item Key Room and Wayfinder Grove need the Emberseed, not Lock 1. Reachability assumes worst-case small-key use: the player can spend keys on any reachable door, in any order.
 
@@ -173,7 +173,7 @@ Every item check in this pool is shuffleable, including the mini-boss chest and 
   - Sweeps are faster, and the boss sends out 1–2 vine hazards that creep across the floor.
   - The vine hazards snuff the braziers. The Emberseed burns the hazards away and relights the braziers.
   - An Emberseed hit on the exposed core briefly stuns the boss, giving a window to finish it.
-- **Defeat:** drops a Heart Container (+1 max health) and the Dungeon 1 progression reward.
+- **Defeat:** drops a Heart Container (+1 max health). That reward is final unless Bryce changes it (decided Dec 27, 2026).
 - **Sword-only note:** the boss cannot be beaten without the Emberseed, so the Boss Room must never be reachable without it (C1).
 
 ## First-pass UI and HUD rules [Draft — for review]

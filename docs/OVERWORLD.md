@@ -12,7 +12,7 @@ Purpose: a plan for turning the single-screen `overworld.tscn` into a multi-scre
 | 4 | All regular enemies deal 1 damage for now. | [Overworld enemies](#overworld-enemies) |
 | 5 | Names for Dungeons 3 to 10 are deferred. | [Dungeon placement](#dungeon-placement) |
 | 6 | Shop items will be in the randomizer pool eventually. The first goal is a working vanilla playthrough, so shop randomization comes after that. | [Shops and healing spots](#shops-and-healing-spots) |
-| 7 | Dungeon 2 is named **Hanging Canopy** (working name accepted). | [Dungeon placement](#dungeon-placement) |
+| 7 | Dungeon 1 is named **Ember Crypt** and Dungeon 2 is named **Hanging Canopy** (accepted Dec 27, 2026). | [Dungeon placement](#dungeon-placement) |
 
 ## The current overworld
 
@@ -158,7 +158,7 @@ Legend: `D1`–`D10` dungeon entrance. `^` high ground with a glider launch or l
 
 ### Dungeon placement
 
-**Default** placements. Only Dungeon 1's location exists in the game today. Dungeon 2 is **Hanging Canopy** (working name accepted by Bryce, Dec 27). Names for Dungeons 3 to 10 are deferred by Bryce (Dec 27), so they are listed by number and own item.
+**Default** placements. Only Dungeon 1's location exists in the game today. Dungeon 1 is **Ember Crypt** and Dungeon 2 is **Hanging Canopy** (accepted by Bryce, Dec 27, 2026). Names for Dungeons 3 to 10 are deferred by Bryce (Dec 27), so they are listed by number and own item.
 
 | Dungeon | Own item | Screen | Region | Reachable on foot from the start |
 | --- | --- | --- | --- | --- |

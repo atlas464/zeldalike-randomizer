@@ -104,4 +104,4 @@ Compared with Dungeon 1, these samples add thorn-bed gaps, layered walkways, spl
 
 - The samples show direction, not final sprites. Tiles and characters would be redrawn on the game's sprite grid.
 - Thornling, Sporepod, Cinder Moth, Barkguard, and Lashvine are proposed names from the enemy roster draft and may change after review.
-- "Hanging Canopy" is the working name from the Dungeon 2 spec and is still open for review.
+- Dungeon 1 is **Ember Crypt** and Dungeon 2 is **Hanging Canopy** (accepted by Bryce, Dec 27, 2026).
