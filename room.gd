@@ -16,6 +16,8 @@ func _ready() -> void:
 	Game.mark_room_visited(room_id if room_id != "" else scene_file_path)
 	if room_id.begins_with("d1_"):
 		EmberCryptLook.apply(self)
+	elif room_id.begins_with("d2_"):
+		HangingCanopyLook.apply(self)
 	var player := get_node_or_null("Player") as Player
 	if player == null:
 		return

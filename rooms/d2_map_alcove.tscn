@@ -1,0 +1,188 @@
+[gd_scene load_steps=14 format=3]
+[ext_resource type="Script" path="res://room.gd" id="ext_5"]
+[ext_resource type="Texture2D" path="res://art/dungeon_floor.png" id="ext_6"]
+[ext_resource type="Texture2D" path="res://art/wall_brick.png" id="ext_1"]
+[ext_resource type="PackedScene" path="res://door.tscn" id="ext_2"]
+[ext_resource type="PackedScene" path="res://vine_curtain.tscn" id="ext_3"]
+[ext_resource type="PackedScene" path="res://player.tscn" id="ext_4"]
+
+[sub_resource type="RectangleShape2D" id="shape_WallNorth"]
+size = Vector2(320, 16)
+
+[sub_resource type="RectangleShape2D" id="shape_WallSouth"]
+size = Vector2(320, 16)
+
+[sub_resource type="RectangleShape2D" id="shape_WallWest"]
+size = Vector2(16, 148)
+
+[sub_resource type="RectangleShape2D" id="shape_WallEastT"]
+size = Vector2(16, 58)
+
+[sub_resource type="RectangleShape2D" id="shape_WallEastB"]
+size = Vector2(16, 58)
+
+[sub_resource type="RectangleShape2D" id="shape_CorkTop"]
+size = Vector2(16, 58)
+
+[sub_resource type="RectangleShape2D" id="shape_CorkBottom"]
+size = Vector2(16, 58)
+
+[node name="Room" type="Node2D"]
+script = ExtResource("ext_5")
+room_id = "d2_map_alcove"
+dungeon_id = "dungeon_2"
+
+[node name="Floor" type="TextureRect" parent="."]
+texture_repeat = 2
+offset_right = 320.0
+offset_bottom = 180.0
+mouse_filter = 2
+texture = ExtResource("ext_6")
+stretch_mode = 1
+
+[node name="WallNorth" type="StaticBody2D" parent="."]
+position = Vector2(160, 8)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WallNorth"]
+shape = SubResource("shape_WallNorth")
+
+[node name="Sprite" type="TextureRect" parent="WallNorth"]
+texture_repeat = 2
+offset_left = -160
+offset_top = -8
+offset_right = 160
+offset_bottom = 8
+mouse_filter = 2
+texture = ExtResource("ext_1")
+stretch_mode = 1
+
+[node name="WallSouth" type="StaticBody2D" parent="."]
+position = Vector2(160, 172)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WallSouth"]
+shape = SubResource("shape_WallSouth")
+
+[node name="Sprite" type="TextureRect" parent="WallSouth"]
+texture_repeat = 2
+offset_left = -160
+offset_top = -8
+offset_right = 160
+offset_bottom = 8
+mouse_filter = 2
+texture = ExtResource("ext_1")
+stretch_mode = 1
+
+[node name="WallWest" type="StaticBody2D" parent="."]
+position = Vector2(8, 90)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WallWest"]
+shape = SubResource("shape_WallWest")
+
+[node name="Sprite" type="TextureRect" parent="WallWest"]
+texture_repeat = 2
+offset_left = -8
+offset_top = -74
+offset_right = 8
+offset_bottom = 74
+mouse_filter = 2
+texture = ExtResource("ext_1")
+stretch_mode = 1
+
+[node name="WallEastT" type="StaticBody2D" parent="."]
+position = Vector2(312, 45)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WallEastT"]
+shape = SubResource("shape_WallEastT")
+
+[node name="Sprite" type="TextureRect" parent="WallEastT"]
+texture_repeat = 2
+offset_left = -8
+offset_top = -29
+offset_right = 8
+offset_bottom = 29
+mouse_filter = 2
+texture = ExtResource("ext_1")
+stretch_mode = 1
+
+[node name="WallEastB" type="StaticBody2D" parent="."]
+position = Vector2(312, 135)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WallEastB"]
+shape = SubResource("shape_WallEastB")
+
+[node name="Sprite" type="TextureRect" parent="WallEastB"]
+texture_repeat = 2
+offset_left = -8
+offset_top = -29
+offset_right = 8
+offset_bottom = 29
+mouse_filter = 2
+texture = ExtResource("ext_1")
+stretch_mode = 1
+
+[node name="CorkTop" type="StaticBody2D" parent="."]
+position = Vector2(96, 45)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CorkTop"]
+shape = SubResource("shape_CorkTop")
+
+[node name="Sprite" type="TextureRect" parent="CorkTop"]
+texture_repeat = 2
+offset_left = -8
+offset_top = -29
+offset_right = 8
+offset_bottom = 29
+mouse_filter = 2
+texture = ExtResource("ext_1")
+stretch_mode = 1
+
+[node name="CorkBottom" type="StaticBody2D" parent="."]
+position = Vector2(96, 135)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CorkBottom"]
+shape = SubResource("shape_CorkBottom")
+
+[node name="Sprite" type="TextureRect" parent="CorkBottom"]
+texture_repeat = 2
+offset_left = -8
+offset_top = -29
+offset_right = 8
+offset_bottom = 29
+mouse_filter = 2
+texture = ExtResource("ext_1")
+stretch_mode = 1
+
+[node name="DoorEast" parent="." instance=ExtResource("ext_2")]
+position = Vector2(312, 90)
+rotation = 1.570796
+target_scene_path = "res://rooms/d2_root_guard.tscn"
+arrival_marker = "FromWest"
+arrival_facing = Vector2(1, 0)
+show_sprite = false
+
+[node name="FromEast" type="Marker2D" parent="."]
+position = Vector2(260, 90)
+
+[node name="EmberCurtain" parent="." instance=ExtResource("ext_3")]
+position = Vector2(96, 90)
+flag_id = "d2_c2_emberseed_vines"
+width_tiles = 1
+height_tiles = 2
+
+[node name="Player" parent="." instance=ExtResource("ext_4")]
+position = Vector2(230, 90)
+
