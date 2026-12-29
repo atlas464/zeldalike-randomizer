@@ -40,7 +40,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 	elif event.is_action_pressed("interact") or event.is_action_pressed("ui_accept"):
 		_confirm()
-		get_viewport().set_input_as_handled()
+		if is_inside_tree() and get_viewport() != null:
+			get_viewport().set_input_as_handled()
 	elif event.is_action_pressed("pause") or event.is_action_pressed("use_item"):
 		_back()
 		get_viewport().set_input_as_handled()
