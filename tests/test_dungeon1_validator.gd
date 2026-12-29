@@ -25,7 +25,7 @@ func test_layout_matches_map_data() -> void:
 		{"id": "d1_wayfinder_grove", "coord": Vector2i(3, 1), "chests": ["d1_wayfinder_wayfinder"]},
 		{"id": "d1_boss_key_room", "coord": Vector2i(2, 2), "chests": ["d1_bosskey_boss_key"]},
 		{"id": "d1_boss_antechamber", "coord": Vector2i(1, 2), "chests": ["d1_c2_vinewhip"]},
-		{"id": "d1_boss_room", "coord": Vector2i(1, 3), "chests": []},
+		{"id": "d1_boss_room", "coord": Vector2i(1, 3), "chests": ["d1_boss_heart"]},
 	]
 	var map_links: Array[Dictionary] = [
 		{"a": Vector2i(-1, 0), "b": Vector2i(0, 0), "kind": "open"},
@@ -54,8 +54,14 @@ func test_layout_matches_map_data() -> void:
 	_assert_eq(Dungeon1Logic.GATES.size(), map_links.size(), "gate count matches map links")
 	for link in map_links:
 		_assert_true(_has_matching_gate(link), "logic has %s link %s-%s" % [link["kind"], link["a"], link["b"]])
-	_assert_eq(Dungeon1Logic.placeable_check_ids().size(), 10, "10 placeable checks")
-	_assert_true(Dungeon1Logic.check_by_id(Dungeon1Logic.BOSS_REWARD_CHECK).get("placeable", true) == false, "boss reward is not a shuffle slot")
+	_assert_eq(Dungeon1Logic.placeable_check_ids().size(), 11, "10 checks plus the boss reward are shuffleable")
+	_assert_true(Dungeon1Logic.check_by_id("d1_miniboss_emberseed").get("placeable", false), "Emberseed chest shuffles")
+	_assert_true(Dungeon1Logic.check_by_id(Dungeon1Logic.BOSS_REWARD_CHECK).get("placeable", false), "boss reward shuffles")
+	_assert_eq(Dungeon1Logic.BOSS_REWARD_CHECK, "d1_boss_heart", "boss check id matches the room chest")
+	_assert_eq(Dungeon1Logic.check_by_id("d1_guard_key1").get("requires_items", ["x"]), [], "sword-only check lists no extra gate")
+	_assert_eq(Dungeon1Logic.check_by_id("d1_itemkey_key2").get("requires_items", []), [Dungeon1Logic.ITEM_EMBERSEED], "Item Key Room direct gate is the Emberseed")
+	_assert_eq(Dungeon1Logic.check_by_id("d1_bosskey_boss_key").get("requires_items", []), [Dungeon1Logic.ITEM_EMBERSEED], "Boss Key Room direct gate is the Emberseed")
+	_assert_eq(Dungeon1Logic.check_by_id(Dungeon1Logic.BOSS_REWARD_CHECK).get("requires_items", []), [Dungeon1Logic.ITEM_EMBERSEED], "boss reward direct gate is the Emberseed")
 
 
 func test_vanilla_placement_is_beatable() -> void:
@@ -110,69 +116,44 @@ func test_one_way_drop_cannot_be_climbed() -> void:
 
 
 func test_local_key_shuffle_rules_hold() -> void:
-	# Local key shuffle moves keys among Dungeon 1 checks. These cases keep
-	# the Emberseed in its vanilla check, so a key in the mini-boss chest is
-	# covered separately: that slot's vanilla item is the Emberseed, and the
-	# spec does not say where a displaced dungeon item goes.
-	var legal := 0
-	var sword := Dungeon1Logic.SWORD_ONLY_CHECKS
-	var key2_slots := _pre_lock_2_slots_keeping_emberseed()
-	var boss_slots := _boss_key_slots_keeping_emberseed()
-	for key1 in sword:
-		for key2 in key2_slots:
-			if key2 == key1:
-				continue
-			for boss in boss_slots:
-				if boss == key1 or boss == key2:
-					continue
-				var placement := _swap_keys_from_vanilla(key1, key2, boss)
-				var violations := Dungeon1Validator.local_key_shuffle_violations(placement)
-				_assert_true(violations.is_empty(), "legal local shuffle %s/%s/%s has no rule violations" % [key1, key2, boss])
-				_assert_eq(placement["d1_miniboss_emberseed"], Dungeon1Logic.ITEM_EMBERSEED, "Emberseed stays in the mini-boss check")
-				var result := Dungeon1Validator.validate(placement)
-				_assert_true(result["beatable"], "legal local shuffle %s/%s/%s is beatable" % [key1, key2, boss])
-				legal += 1
-	_assert_true(legal > 0, "enumerated at least one legal local key shuffle")
-	print("  legal local key shuffles checked: %d" % legal)
+	_assert_true(Dungeon1Validator.local_key_shuffle_violations(Dungeon1Logic.vanilla_placement()).is_empty(), "vanilla placement keeps two small keys and one Boss Key")
 
-	# Key 2 may sit in the mini-boss check. With the Emberseed moved to a
-	# sword-only check, that placement is beatable. The spec allows the slot
-	# and does not name the Emberseed destination.
+	# Emberseed may leave the mini-boss chest. Key 2 can sit there when the
+	# Emberseed is reachable with the sword.
 	var key2_in_miniboss := Dungeon1Logic.vanilla_placement()
 	key2_in_miniboss["d1_itemkey_key2"] = Dungeon1Logic.ITEM_FILLER
 	key2_in_miniboss["d1_hub_optional"] = Dungeon1Logic.ITEM_EMBERSEED
 	key2_in_miniboss["d1_miniboss_emberseed"] = Dungeon1Logic.ITEM_SMALL_KEY
-	_assert_true(Dungeon1Validator.local_key_shuffle_violations(key2_in_miniboss).is_empty(), "Key 2 in the mini-boss check matches local shuffle slot rules")
+	_assert_true(Dungeon1Validator.local_key_shuffle_violations(key2_in_miniboss).is_empty(), "Key 2 in the mini-boss check still has two keys and a Boss Key")
 	_assert_true(Dungeon1Validator.validate(key2_in_miniboss)["beatable"], "Key 2 in the mini-boss check is beatable when the Emberseed is sword-reachable")
 
-	var key1_behind := Dungeon1Logic.vanilla_placement()
-	key1_behind["d1_guard_key1"] = Dungeon1Logic.ITEM_FILLER
-	key1_behind["d1_miniboss_emberseed"] = Dungeon1Logic.ITEM_SMALL_KEY
-	key1_behind["d1_itemkey_key2"] = Dungeon1Logic.ITEM_EMBERSEED
-	_assert_true(not Dungeon1Validator.local_key_shuffle_violations(key1_behind).is_empty(), "both small keys behind Lock 1 break local shuffle rules")
-	_assert_true(not Dungeon1Validator.validate(key1_behind)["beatable"], "both small keys behind Lock 1 are reported unbeatable")
+	var shuffled_reward := Dungeon1Logic.vanilla_placement()
+	shuffled_reward["d1_hub_optional"] = Dungeon1Logic.ITEM_HEART_CONTAINER
+	shuffled_reward[Dungeon1Logic.BOSS_REWARD_CHECK] = Dungeon1Logic.ITEM_FILLER
+	_assert_true(Dungeon1Validator.validate(shuffled_reward)["beatable"], "boss reward can leave the boss chest")
+	_assert_true(Dungeon1Validator.validate(shuffled_reward)["reachable_checks"].has("d1_hub_optional"), "Heart Container in a sword check is reachable")
 
-	var key_in_c2 := Dungeon1Logic.vanilla_placement()
-	key_in_c2["d1_guard_key1"] = Dungeon1Logic.ITEM_FILLER
-	key_in_c2["d1_c2_burrow"] = Dungeon1Logic.ITEM_SMALL_KEY
-	_assert_true(not Dungeon1Validator.local_key_shuffle_violations(key_in_c2).is_empty(), "small key in a C2 check breaks local shuffle rules")
-	_assert_true(not Dungeon1Validator.validate(key_in_c2)["beatable"], "small key in a C2 check is reported unbeatable without Burrow Form")
+	var missing_key := Dungeon1Logic.vanilla_placement()
+	missing_key["d1_guard_key1"] = Dungeon1Logic.ITEM_FILLER
+	_assert_true(not Dungeon1Validator.local_key_shuffle_violations(missing_key).is_empty(), "local key shuffle needs two small keys")
 
-	var key_behind_lock_2 := Dungeon1Logic.vanilla_placement()
-	key_behind_lock_2["d1_itemkey_key2"] = Dungeon1Logic.ITEM_FILLER
-	key_behind_lock_2["d1_bosskey_boss_key"] = Dungeon1Logic.ITEM_SMALL_KEY
-	key_behind_lock_2["d1_hub_optional"] = Dungeon1Logic.ITEM_BOSS_KEY
-	# Boss Key moved out, but the second small key is still behind Lock 2 and
-	# the Boss Key is reachable, so this particular table can be beatable.
-	# The spec still forbids the small-key slot. A needed key behind Lock 2
-	# is covered in the stranded-key test.
-	_assert_true(not Dungeon1Validator.local_key_shuffle_violations(key_behind_lock_2).is_empty(), "small key behind Lock 2 breaks local shuffle rules")
 
-	var boss_in_c2 := Dungeon1Logic.vanilla_placement()
-	boss_in_c2["d1_c2_vinewhip"] = Dungeon1Logic.ITEM_BOSS_KEY
-	boss_in_c2["d1_bosskey_boss_key"] = Dungeon1Logic.ITEM_FILLER
-	_assert_true(not Dungeon1Validator.local_key_shuffle_violations(boss_in_c2).is_empty(), "Boss Key in a C2 check breaks local shuffle rules")
-	_assert_true(not Dungeon1Validator.validate(boss_in_c2)["beatable"], "Boss Key in a C2 check is reported unbeatable without Vine Whip")
+func test_worst_case_key_use_can_make_a_placement_invalid() -> void:
+	# Emberseed is sword-reachable, so Lock 1 and Lock 2 are both reachable
+	# with one small key. Spending that key on Lock 2 leaves the Boss Key
+	# behind Lock 1. Opening Lock 1 first still works; worst-case key use
+	# treats the placement as unbeatable.
+	var placed := Dungeon1Logic.vanilla_placement()
+	placed["d1_hub_optional"] = Dungeon1Logic.ITEM_EMBERSEED
+	placed["d1_miniboss_emberseed"] = Dungeon1Logic.ITEM_BOSS_KEY
+	placed["d1_itemkey_key2"] = Dungeon1Logic.ITEM_FILLER
+	placed["d1_bosskey_boss_key"] = Dungeon1Logic.ITEM_FILLER
+	placed[Dungeon1Logic.BOSS_REWARD_CHECK] = Dungeon1Logic.ITEM_SMALL_KEY
+	var result := Dungeon1Validator.validate(placed)
+	_assert_true(not result["beatable"], "worst-case key use makes this placement unbeatable")
+	_assert_true(not result["boss_reward_reachable"], "a wasted key can strand the Boss Key behind Lock 1")
+	_assert_true(result["reachable_rooms"].has("d1_boss_key_room"), "Lock 2 is reachable once the Emberseed is found")
+	_assert_true(result["reachable_checks"].has("d1_miniboss_emberseed"), "some key order still opens Lock 1")
 
 
 func test_key_stranded_behind_its_own_lock_is_reported_unbeatable() -> void:
@@ -228,6 +209,7 @@ func test_placement_adapter_accepts_item_data_and_aliases() -> void:
 		"d1_c2_burrow": "optional bonus",
 		"d1_c2_galeleaf": "Currency Shard",
 		"d1_c2_vinewhip": "",
+		"d1_boss_heart": load("res://items/heart_container.tres"),
 	}
 	var result := Dungeon1Validator.validate(placement)
 	_assert_true(result["beatable"], "adapter placement using ItemData and paths is beatable")
@@ -237,54 +219,6 @@ func test_placement_adapter_accepts_item_data_and_aliases() -> void:
 	_assert_eq(Dungeon1Validator.normalize_item(emberseed), Dungeon1Logic.ITEM_EMBERSEED, "Emberseed ItemData maps by fire flags")
 	var unknown := Dungeon1Validator.validate({"not_a_check": "small_key"})
 	_assert_true(not unknown["errors"].is_empty(), "unknown check ids are reported")
-
-
-## Move the three key items onto the chosen checks, starting from vanilla.
-## Non-key items that leave a destination check fill the vacated key slots.
-func _swap_keys_from_vanilla(key1: String, key2: String, boss: String) -> Dictionary:
-	var placement := Dungeon1Logic.vanilla_placement()
-	var targets: Array[String] = [key1, key2, boss]
-	var saved: Dictionary = {}
-	for check_id in targets:
-		saved[check_id] = str(placement[check_id])
-	for check_id in Dungeon1Logic.placeable_check_ids():
-		var held := str(placement[check_id])
-		if held == Dungeon1Logic.ITEM_SMALL_KEY or held == Dungeon1Logic.ITEM_BOSS_KEY:
-			placement[check_id] = Dungeon1Logic.ITEM_FILLER
-	placement[key1] = Dungeon1Logic.ITEM_SMALL_KEY
-	placement[key2] = Dungeon1Logic.ITEM_SMALL_KEY
-	placement[boss] = Dungeon1Logic.ITEM_BOSS_KEY
-	var holes: Array[String] = []
-	for check_id in ["d1_guard_key1", "d1_itemkey_key2", "d1_bosskey_boss_key"]:
-		if str(placement[check_id]) == Dungeon1Logic.ITEM_FILLER:
-			holes.append(check_id)
-	for check_id in targets:
-		var item_id := str(saved[check_id])
-		if item_id == Dungeon1Logic.ITEM_SMALL_KEY or item_id == Dungeon1Logic.ITEM_BOSS_KEY:
-			continue
-		if holes.is_empty():
-			break
-		placement[holes.pop_front()] = item_id
-	return placement
-
-
-func _pre_lock_2_slots_keeping_emberseed() -> PackedStringArray:
-	var slots := PackedStringArray()
-	for check_id in Dungeon1Logic.PRE_LOCK_2_CHECKS:
-		if check_id != "d1_miniboss_emberseed":
-			slots.append(check_id)
-	return slots
-
-
-func _boss_key_slots_keeping_emberseed() -> PackedStringArray:
-	var slots := PackedStringArray()
-	for check_id in Dungeon1Logic.placeable_check_ids():
-		if Dungeon1Logic.C2_CHECKS.has(check_id):
-			continue
-		if check_id == "d1_miniboss_emberseed":
-			continue
-		slots.append(check_id)
-	return slots
 
 
 func _has_matching_gate(link: Dictionary) -> bool:

@@ -3,17 +3,16 @@ extends StaticBody2D
 ## A chest that holds one item-table entry. Interact from any side, while close,
 ## to collect it. Opened state is saved by chest_id, not by item, so chests can
 ## hold duplicates (small keys, currency) and open while the slot is full.
-## Contents come from the placement table by check ID; the exported item is the
-## fallback when the table has no entry. What the entry does on pickup is
-## decided by its data in Game.collect_item().
+## Contents come from the placement table by check ID. What the entry does on
+## pickup is decided by its data in Game.collect_item().
 
 const INTERACT_SFX := preload("res://assets/audio/sfx/sfx_interact.ogg")
 const PICKUP_SFX := preload("res://assets/audio/sfx/sfx_item_pickup.ogg")
 
 signal opened(item: ItemData)
 
-## Fallback contents when the placement table has no entry for this check.
-@export var item: ItemData
+## Runtime contents from the placement table. Not a scene export.
+var item: ItemData
 ## Saved check id, such as "d1_guard_key1". Empty uses "room scene path#node name".
 @export var chest_id: String = ""
 
@@ -23,7 +22,7 @@ var is_open: bool = false
 
 
 func _ready() -> void:
-	item = Game.placed_item(get_chest_id(), item)
+	item = Game.placed_item(get_chest_id())
 	if Game.is_chest_opened(get_chest_id()):
 		_show_open()
 

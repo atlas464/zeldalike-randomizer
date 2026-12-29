@@ -46,13 +46,13 @@ Run before calling an item done. Each item names the rules it checks.
 
 Checked against `main` at `97e9d8b`.
 
-- **Items as data.** Per `AGENTS.md`, every key item is an `ItemData` resource in `items/` (`item_data.gd`), with name, what it enables, starting location, and dependency notes. Never hardcode "if player has X" in room scripts; gate through the item table. Existing entries: `items/hammer.tres`, `items/bow.tres`, `items/boss_key.tres`.
+- **Items as data.** Per `AGENTS.md`, every key item is an `ItemData` resource in `items/` (`item_data.gd`), with name, what it enables, and dependency notes. Seed-zero location lives on the check in `placements/vanilla.tres`. Never hardcode "if player has X" in room scripts; gate through the item table. Existing entries: `items/hammer.tres`, `items/bow.tres`, `items/boss_key.tres`.
 - **Item table fields.** `item_data.gd` supports melee swings (`melee_swing`) and ranged projectiles (`ranged`, `projectile_speed`, `projectile_texture`), plus `icon` and `use_sound`. New mechanics such as swimming, gliding, or companions need new fields or scripts.
 - **Using items.** The `use_item` input action uses whatever is in the player's single item slot (`player.gd`, `item_slot`). Collected items are cycled with the swap controls and equipped from the pause menu.
 - **Collected state.** `game.gd` tracks `collected_paths` and the equipped item, and compares items by resource path. `Game.has_item()` is true if the item is equipped or collected.
 - **Doors.** `door.gd` (`door.tscn`) stays blocked until its `required_item` entry has been collected.
 - **Switches.** `switch.gd` (`switch.tscn`) is smashed only by its `required_item`.
-- **Chests.** `chest.gd` (`chest.tscn`) holds one item-table entry and equips it.
+- **Chests.** `chest.gd` (`chest.tscn`) looks up its contents by `chest_id` through `Game.placed_item()` and equips that item-table entry.
 - **Pickups.** `pickup.gd` adds an entry to the collected set without replacing the equipped slot.
 - **Boss.** `boss.gd` takes damage only from its `vulnerable_to` item. Set it to the dungeon's own item.
 - **Design doc.** `DESIGN.md` holds the item table and asks that late-game items list retroactive unlocks of earlier dungeons.

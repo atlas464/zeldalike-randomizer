@@ -250,7 +250,6 @@ position = Vector2(48, 132)
 
 [node name="ChestHub" parent="." instance=ExtResource("ext_7")]
 position = Vector2(80, 70)
-item = ExtResource("ext_6")
 chest_id = "d2_hub_optional"
 
 [node name="Barkguard" parent="." instance=ExtResource("ext_8")]

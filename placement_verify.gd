@@ -1,16 +1,11 @@
 class_name PlacementVerify
 extends RefCounted
-## Confirms the vanilla placement table matches the items currently exported
-## on room chests, and that runtime lookup returns those same entries.
+## Confirms every room chest has a unique check id in the vanilla placement
+## table, and that runtime lookup returns that table entry.
 ## Used by the headless verifier and the placement tests.
 
 const ROOMS_DIR := "res://rooms"
-
-
-## Scene-exported item on a chest, read before lookup overwrites it.
-## Instantiating a room off-tree leaves Chest._ready uncalled.
-static func scene_item(chest: Chest) -> ItemData:
-	return chest.item if chest != null else null
+const EXTRA_SCENES: PackedStringArray = ["res://main.tscn"]
 
 
 static func room_paths() -> PackedStringArray:
@@ -25,6 +20,8 @@ static func room_paths() -> PackedStringArray:
 			paths.append("%s/%s" % [ROOMS_DIR, name])
 		name = dir.get_next()
 	dir.list_dir_end()
+	for extra in EXTRA_SCENES:
+		paths.append(extra)
 	paths.sort()
 	return paths
 
@@ -42,8 +39,7 @@ static func _collect_chests(node: Node, found: Array[Chest]) -> void:
 		_collect_chests(child, found)
 
 
-## Compare vanilla table entries to the items exported on room scenes.
-## A chest with no table entry is allowed: it keeps its scene item.
+## Every chest needs an explicit chest_id that exists in the vanilla table.
 ## Returns an empty array when they match.
 static func vanilla_mismatches(table: PlacementTable = null) -> PackedStringArray:
 	var problems := PackedStringArray()
@@ -62,29 +58,25 @@ static func vanilla_mismatches(table: PlacementTable = null) -> PackedStringArra
 		for chest in chests_in(room):
 			var check_id := chest.chest_id
 			if check_id == "":
+				problems.append("%s chest %s has no chest_id" % [path, chest.name])
 				continue
+			if seen.has(check_id):
+				problems.append("duplicate chest_id %s" % check_id)
 			seen[check_id] = true
 			if not vanilla.has_check(check_id):
-				continue
-			var exported := scene_item(chest)
-			var placed := vanilla.item_for(check_id)
-			if not Game.same_item(placed, exported):
-				problems.append("%s table holds %s but the scene exports %s" % [
-					check_id, _item_path(placed), _item_path(exported)
-				])
+				problems.append("%s is missing from the placement table" % check_id)
+			elif vanilla.item_for(check_id) == null:
+				problems.append("table check %s has no item" % check_id)
 		room.free()
 
 	for check_id in vanilla.check_ids():
 		if not seen.has(check_id):
 			problems.append("table check %s has no room chest" % check_id)
-		elif vanilla.item_for(check_id) == null:
-			problems.append("table check %s has no item" % check_id)
 
 	return problems
 
 
-## After rooms enter the tree, every chest should hold the table item or,
-## when the table has no entry, the item exported on the scene.
+## After rooms enter the tree, every chest should hold the table item.
 static func runtime_mismatches() -> PackedStringArray:
 	var problems := PackedStringArray()
 	var tree := Engine.get_main_loop() as SceneTree
@@ -97,12 +89,6 @@ static func runtime_mismatches() -> PackedStringArray:
 		if packed == null:
 			problems.append("could not load room %s" % path)
 			continue
-		var preview := packed.instantiate()
-		var exported: Dictionary = {}
-		for chest in chests_in(preview):
-			exported[chest.name] = scene_item(chest)
-		preview.free()
-
 		var room := packed.instantiate()
 		tree.root.add_child(room)
 		if not room.is_inside_tree():
@@ -112,9 +98,10 @@ static func runtime_mismatches() -> PackedStringArray:
 		for chest in chests_in(room):
 			if chest.is_open:
 				continue
-			var fallback: ItemData = exported.get(chest.name) as ItemData
-			var expected := Game.placed_item(chest.get_chest_id(), fallback)
-			if not Game.same_item(chest.item, expected):
+			var expected := Game.placed_item(chest.get_chest_id())
+			if expected == null:
+				problems.append("%s has no placement table entry" % chest.get_chest_id())
+			elif not Game.same_item(chest.item, expected):
 				problems.append("%s runtime item is %s, expected %s" % [
 					chest.get_chest_id(), _item_path(chest.item), _item_path(expected)
 				])

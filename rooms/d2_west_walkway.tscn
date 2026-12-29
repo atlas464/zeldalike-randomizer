@@ -291,7 +291,6 @@ far_landing = Vector2(-28, 0)
 
 [node name="ChestFog" parent="." instance=ExtResource("ext_6")]
 position = Vector2(260, 28)
-item = ExtResource("ext_5")
 chest_id = "d2_c2_galeleaf"
 
 [node name="FogAlcove" parent="." instance=ExtResource("ext_7")]

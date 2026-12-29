@@ -7,7 +7,6 @@
 script = ExtResource("1_item")
 item_name = "Heart"
 unlocks = "Restores one full heart."
-starting_location = "Random drop from breakable pods"
 dependency_notes = "Consumable drop. Never placed in a check."
 equippable = false
 grants_health = 2

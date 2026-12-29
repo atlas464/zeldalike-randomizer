@@ -4,16 +4,14 @@ extends RefCounted
 ##
 ## Layout matches dungeon_map_data.gd (coords, chest ids, link kinds). Rules
 ## come from docs/DUNGEON_1.md, section "Randomizer logic and check pool".
-## Gameplay code does not read this table; a shuffler or the seed validator
-## does. Item ids are logic names, never ItemData.item_name.
-##
-## The check-pool "Required logic" column is the vanilla critical path. The
-## search walks the room graph: Item Key Room and Wayfinder Grove need the
-## Emberseed, and Lock 1 only when the Emberseed itself sits behind Lock 1.
+## Every check, including the mini-boss chest and the boss reward, is
+## shuffleable. Reachability assumes worst-case small-key use. Required logic
+## lists only each check's direct gate. Item ids are logic names, never
+## ItemData.item_name.
 
 const DUNGEON_ID := "dungeon_1"
 const START_ROOM := "d1_entrance"
-const BOSS_REWARD_CHECK := "d1_boss_reward"
+const BOSS_REWARD_CHECK := "d1_boss_heart"
 
 ## Logic item ids. Small keys are interchangeable; Key 1 and Key 2 are the
 ## same id. Filler covers optional chests, currency, and other non-logic items.
@@ -41,17 +39,6 @@ const SWORD_ONLY_CHECKS: PackedStringArray = [
 	"d1_guard_key1",
 	"d1_map_dungeon_map",
 	"d1_hub_optional",
-]
-
-## Checks reachable before Lock 2 on the vanilla critical path. Key 2 may
-## sit in any of these under local key shuffle.
-const PRE_LOCK_2_CHECKS: PackedStringArray = [
-	"d1_guard_key1",
-	"d1_map_dungeon_map",
-	"d1_hub_optional",
-	"d1_miniboss_emberseed",
-	"d1_itemkey_key2",
-	"d1_wayfinder_wayfinder",
 ]
 
 const C2_CHECKS: PackedStringArray = [
@@ -97,9 +84,8 @@ const GATES: Array[Dictionary] = [
 	{"id": "d1_ledge_drop", "from": "d1_boss_key_room", "to": "d1_boss_antechamber", "kind": "drop"},
 ]
 
-## Placeable checks (10) plus the boss reward. "requires_items" are extra
-## needs after the room is reached. Mini-boss and boss fights need the sword
-## (always owned) and, for the boss, the Emberseed. C2 checks need later items.
+## Required logic lists only each check's direct gate. Lock gates are walked
+## on the room graph. Every check is shuffleable, including the boss reward.
 const CHECKS: Array[Dictionary] = [
 	{
 		"id": "d1_guard_key1",
@@ -133,21 +119,21 @@ const CHECKS: Array[Dictionary] = [
 		"id": "d1_itemkey_key2",
 		"room": "d1_item_key_room",
 		"vanilla": ITEM_SMALL_KEY,
-		"requires_items": [],
+		"requires_items": [ITEM_EMBERSEED],
 		"placeable": true,
 	},
 	{
 		"id": "d1_wayfinder_wayfinder",
 		"room": "d1_wayfinder_grove",
 		"vanilla": ITEM_WAYFINDER,
-		"requires_items": [],
+		"requires_items": [ITEM_EMBERSEED],
 		"placeable": true,
 	},
 	{
 		"id": "d1_bosskey_boss_key",
 		"room": "d1_boss_key_room",
 		"vanilla": ITEM_BOSS_KEY,
-		"requires_items": [],
+		"requires_items": [ITEM_EMBERSEED],
 		"placeable": true,
 	},
 	{
@@ -176,7 +162,7 @@ const CHECKS: Array[Dictionary] = [
 		"room": "d1_boss_room",
 		"vanilla": ITEM_HEART_CONTAINER,
 		"requires_items": [ITEM_EMBERSEED],
-		"placeable": false,
+		"placeable": true,
 	},
 ]
 
@@ -209,7 +195,7 @@ static func gate_by_id(gate_id: String) -> Dictionary:
 	return {}
 
 
-## The 10 placeable check ids, in CHECKS order.
+## Every shuffleable check id, including the boss reward.
 static func placeable_check_ids() -> PackedStringArray:
 	var ids := PackedStringArray()
 	for check in CHECKS:
@@ -226,8 +212,7 @@ static func all_check_ids() -> PackedStringArray:
 	return ids
 
 
-## Seed-zero placement: check id -> logic item id. Boss reward is omitted
-## because it is not shuffled.
+## Seed-zero placement: check id -> logic item id.
 static func vanilla_placement() -> Dictionary:
 	var placement := {}
 	for check in CHECKS:

@@ -139,7 +139,6 @@ position = Vector2(60, 90)
 
 [node name="ChestWayfinder" parent="." instance=ExtResource("ext_4")]
 position = Vector2(200, 56)
-item = ExtResource("ext_3")
 chest_id = "d2_wayfinder_wayfinder"
 
 [node name="Lashvine" parent="." instance=ExtResource("ext_5")]

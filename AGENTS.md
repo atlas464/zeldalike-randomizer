@@ -33,14 +33,7 @@ Never hardcode “if player has bow, open this door” inside room scripts. The 
 - **Every item check is shuffleable by default** (decided Dec 27, 2026). This is a game-wide standard for current and future dungeons and the overworld. Nothing is pinned to its vanilla check unless Bryce explicitly calls out an exception. If he does not say otherwise, the check is shuffleable. Under shuffle, a progression item such as the Emberseed can land in any check that is reachable without that item.
 - **Reachability assumes worst-case small-key use** (decided Dec 27, 2026), the way the Palace of Darkness does. A player can spend keys on any door they can reach, in any order. Logic cannot depend on the vanilla layout or route. A check pool's required-logic column lists only that check's direct gate.
 
-`placements/vanilla.tres` is the seed-zero table: check name → item-table entry. Access logic lives on the check, not on the item. Chests look up contents by check name through `Game.placed_item()`. The exported scene `item` is a fallback only when the table has no entry; it is not the source of truth.
-
-### Known code gaps
-
-These are deviations to fix during alignment work. They are not exceptions to the rules above.
-
-- The Dungeon 1 validator leaves the Emberseed and the boss reward in place, and it does not model worst-case small-key use. Both need updating so every check is shuffleable and reachability assumes worst-case key use.
-- Continue currently reopens the saved scene instead of starting at the overworld center.
+`placements/vanilla.tres` is the seed-zero table: check name → item-table entry. Access logic lives on the check, not on the item. Chests look up contents by check name through `Game.placed_item()`. A check missing from the table is an error.
 
 Before pushing, run the placement verifier and make sure it passes:
 
@@ -48,15 +41,14 @@ Before pushing, run the placement verifier and make sure it passes:
 godot --headless --path . res://tools/verify_vanilla_placements.tscn
 ```
 
-The verifier scans every `rooms/*.tscn`. The same check also runs with `godot --headless --path . -- --verify-placements`. Placement tests live in `tests/test_placement.gd` and run through `godot --headless --path . --script res://tests/run_tests.gd`.
+The verifier scans every `rooms/*.tscn` and the sandbox chest in `main.tscn`. The same check also runs with `godot --headless --path . -- --verify-placements`. Placement tests live in `tests/test_placement.gd` and run through `godot --headless --path . --script res://tests/run_tests.gd`.
 
 ## Branch & Review Workflow
 
-**Current phase: pull requests into `main`.** Branch protection on `main` requires pull requests for everyone except Bryce’s admin account.
+**Decided by Bryce, Dec 29, 2026.** Grok Build cloud agents working on Bryce's repos run from his `atlas464` account and push directly to `main` without pull requests, matching `.cursor/rules/atlas464-direct-push.mdc`. Bryce reverts anything he doesn't want.
 
-- **Cloud agents** (Grok Build cloud agents, which push as the Cursor app/bot identity) must not push to `main`. They push a branch and open a pull request. Bryce or Efficiency Bot (his assistant) merges it.
-- **Bryce’s own account (`atlas464`)**, and tools running under it (his desktop Grok Build and Coding Bot), can still push directly to `main` through admin bypass (`enforce_admins` is off).
-- Pull first (see Pull Before Work below). Feature branches are how cloud-agent work lands; `staging` is unused in this phase.
+- **atlas464** (Bryce, and tools running under that account, including Grok Build cloud agents, desktop Grok Build, and Coding Bot) pushes directly to `main`. Do not open pull requests under `atlas464`.
+- Pull first (see Pull Before Work below). `staging` is unused in this phase.
 - The `require-staging-source` check workflow has been removed, so it no longer blocks merges into `main`.
 
 **TODO (later):** Once a stable first product exists, restore the full three-branch protection model:
@@ -66,8 +58,7 @@ The verifier scans every `rooms/*.tscn`. The same check also runs with `godot --
 
 ### Bypass Policy
 
-- **atlas464 (Bryce, repo admin)** bypasses the pull request, approval, required status check and conversation-resolution requirements on `main`. This works through admin bypass (`enforce_admins` is off). GitHub did not accept an explicit per-user pull request bypass allowance on this personal repo, so admin status is the only bypass mechanism. Tools running under `atlas464` (desktop Grok Build and Coding Bot) use that same bypass and can push directly to `main`.
-- **Cloud agents** push as the Cursor app/bot identity. They must not push to `main`. They push a branch and open a pull request. Bryce or Efficiency Bot merges it.
+- **atlas464 (Bryce, repo admin)** bypasses the pull request, approval, required status check and conversation-resolution requirements on `main`. This works through admin bypass (`enforce_admins` is off). GitHub did not accept an explicit per-user pull request bypass allowance on this personal repo, so admin status is the only bypass mechanism. Tools running under `atlas464`, including Grok Build cloud agents, desktop Grok Build, and Coding Bot, use that same bypass and push directly to `main` without pull requests. Bryce reverts anything he doesn't want.
 - **Everyone else** must follow branch protection on `main`, which requires pull requests.
 
 ## Commit Style
@@ -99,7 +90,7 @@ Examples: `feat: add player 8-direction controller`, `fix: door gate checks item
 - Grok agents handle all work on the repo, including dependency-graph and seed-validator reasoning. Confirm seed logic with headless tests. Bryce's own playtesting backs this up.
 - Always read this file at the start of a session. Also read `README.md`, `DESIGN.md`, and every file under `docs/` before starting work.
 - Do not edit spec or design docs (`DESIGN.md`, `docs/*`) unless Bryce asks. List proposed doc changes for him instead.
-- Cloud agents must not push to `main`. Push a branch and open a pull request; Bryce or Efficiency Bot merges it. Bryce’s account (`atlas464`) and tools running under it may still push directly to `main`. Once the three-branch model is restored, follow that model.
+- Grok Build cloud agents working on Bryce's repos run from his `atlas464` account and push directly to `main` without pull requests. Bryce reverts anything he doesn't want. Once the three-branch model is restored, follow that model.
 - When uncertain about a design decision, stop and ask rather than inventing logic.
 
 ## Docs map

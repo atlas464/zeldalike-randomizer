@@ -204,7 +204,6 @@ stretch_mode = 1
 
 [node name="ChestPool" parent="." instance=ExtResource("ext_7")]
 position = Vector2(272, 110)
-item = ExtResource("ext_6")
 chest_id = "d2_c2_tidepearl"
 
 [node name="DeepPool" parent="." instance=ExtResource("ext_8")]

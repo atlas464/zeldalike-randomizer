@@ -7,7 +7,6 @@
 script = ExtResource("1_item")
 item_name = "Wayfinder"
 unlocks = "Marks unopened chests and the boss room on the dungeon map."
-starting_location = "Dungeon 2 Wayfinder Perch (3,1), chest d2_wayfinder_wayfinder"
 dependency_notes = "Never required for logic."
 equippable = false
 is_wayfinder = true

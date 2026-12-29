@@ -420,14 +420,12 @@ func set_placement_table(table: PlacementTable) -> void:
 	placement_table = table
 
 
-## Item this check holds. The placement table wins; otherwise the scene fallback.
-## Lookup is by check ID. Callers must not branch on item names.
-func placed_item(check_id: String, fallback: ItemData = null) -> ItemData:
+## Item this check holds. Lookup is by check ID against the placement table.
+## Callers must not branch on item names. A missing check returns null.
+func placed_item(check_id: String) -> ItemData:
 	if placement_table != null:
-		var placed := placement_table.item_for(check_id)
-		if placed != null:
-			return placed
-	return fallback
+		return placement_table.item_for(check_id)
+	return null
 
 
 # --- Chests, flags, rooms ----------------------------------------------------
@@ -706,14 +704,20 @@ func begin_new_game(slot: int) -> bool:
 	return save_slot(slot)
 
 
-## Loads a slot and returns the scene path to resume, or "" on failure.
+## Loads a slot and returns the scene path to start. Continue and Load Game
+## restore run state, then start at the default overworld spawn. Saved
+## scene_path, player_x, and player_y stay in the save format and in memory
+## after load_slot(), but they are not used to resume play.
 func begin_load_game(slot: int) -> String:
 	if not load_slot(slot):
 		return ""
 	_skip_next_autosave = true
-	if current_scene_path == "" or not ResourceLoader.exists(current_scene_path):
-		current_scene_path = START_SCENE
-	return current_scene_path
+	current_scene_path = START_SCENE
+	current_room_id = ""
+	arrival_marker = ""
+	arrival_facing = Vector2.ZERO
+	overworld_screen = "D4"
+	return START_SCENE
 
 
 func quit_to_title() -> void:

@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="PlacementTable" load_steps=14 format=3]
+[gd_resource type="Resource" script_class="PlacementTable" load_steps=15 format=3]
 
 [ext_resource type="Script" path="res://placement_table.gd" id="1_table"]
 [ext_resource type="Resource" path="res://items/small_key.tres" id="2_key"]
@@ -13,6 +13,7 @@
 [ext_resource type="Resource" path="res://items/d2_wayfinder.tres" id="11_d2_way"]
 [ext_resource type="Resource" path="res://items/d2_boss_key.tres" id="12_d2_boss"]
 [ext_resource type="Resource" path="res://items/vine_whip.tres" id="13_whip"]
+[ext_resource type="Resource" path="res://items/hammer.tres" id="14_hammer"]
 
 [resource]
 script = ExtResource("1_table")
@@ -43,5 +44,6 @@ placements = {
 "d2_map_dungeon_map": ExtResource("10_d2_map"),
 "d2_miniboss_vine_whip": ExtResource("13_whip"),
 "d2_swingnook_key2": ExtResource("9_d2_key"),
-"d2_wayfinder_wayfinder": ExtResource("11_d2_way")
+"d2_wayfinder_wayfinder": ExtResource("11_d2_way"),
+"sandbox_hammer": ExtResource("14_hammer")
 }

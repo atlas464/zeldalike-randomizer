@@ -186,12 +186,10 @@ position = Vector2(190, 110)
 
 [node name="ChestMap" parent="." instance=ExtResource("ext_8")]
 position = Vector2(150, 70)
-item = ExtResource("ext_7")
 chest_id = "d1_map_dungeon_map"
 
 [node name="ChestBurrow" parent="." instance=ExtResource("ext_8")]
 position = Vector2(52, 90)
-item = ExtResource("ext_9")
 chest_id = "d1_c2_burrow"
 
 [node name="BurrowSoil" parent="." instance=ExtResource("ext_10")]

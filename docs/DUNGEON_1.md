@@ -140,11 +140,6 @@ Every item check in this pool is shuffleable, including the mini-boss chest and 
 - C2 checks count in logic only once their later item is reachable.
 - Dungeon Map and Wayfinder are never required for logic; they only help the player.
 
-### Known code gaps
-
-- The Dungeon 1 validator leaves the Emberseed and the boss reward in place, and it does not model worst-case small-key use. Both need updating to match these rules.
-- Continue currently reopens the saved scene instead of the overworld center.
-
 ## First-pass mini-boss behavior [Draft — for review]
 
 **Bramble Stalker.** A low, armored thorn beast that guards the Emberseed chest in `(0,2)`. It is fought with the **sword only**, because the Emberseed has not been found yet. It teaches spacing and timing.

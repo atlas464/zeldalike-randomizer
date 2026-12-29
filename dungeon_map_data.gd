@@ -20,7 +20,7 @@ const ROOMS: Array[Dictionary] = [
 	{"id": "d1_wayfinder_grove", "coord": Vector2i(3, 1), "name": "Wayfinder Grove", "chests": ["d1_wayfinder_wayfinder"]},
 	{"id": "d1_boss_key_room", "coord": Vector2i(2, 2), "name": "Boss Key Room", "chests": ["d1_bosskey_boss_key"]},
 	{"id": "d1_boss_antechamber", "coord": Vector2i(1, 2), "name": "Boss Antechamber", "chests": ["d1_c2_vinewhip"]},
-	{"id": "d1_boss_room", "coord": Vector2i(1, 3), "name": "Boss Room", "chests": [], "boss": true},
+	{"id": "d1_boss_room", "coord": Vector2i(1, 3), "name": "Boss Room", "chests": ["d1_boss_heart"], "boss": true},
 ]
 
 ## Doorways between rooms, as pairs of grid coords. "kind" is one of
@@ -67,7 +67,7 @@ static func room_at(coord: Vector2i) -> Dictionary:
 	return {}
 
 
-## Every chest id in the dungeon (10 checks).
+## Every chest id in the dungeon (10 checks plus the boss reward).
 static func all_chest_ids() -> PackedStringArray:
 	var ids := PackedStringArray()
 	for room in ROOMS:

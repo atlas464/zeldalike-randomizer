@@ -7,7 +7,6 @@
 script = ExtResource("1_item")
 item_name = "Currency Shard"
 unlocks = "Adds 1 currency."
-starting_location = "Random drop from breakable pods"
 dependency_notes = "Consumable drop. Never placed in a check."
 equippable = false
 grants_currency = 1

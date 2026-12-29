@@ -2,14 +2,13 @@ class_name ItemData
 extends Resource
 ## One row of the item data table.
 ##
-## Fields match DESIGN.md: name, what it enables, starting location on the
-## fixed (seed-zero) playthrough, and dependency notes. Combat items also carry
-## the data for a sword-like swing. Callers must use these fields and must not
-## branch on item_name.
+## Fields match DESIGN.md: name, what it enables, and dependency notes.
+## Seed-zero location lives on the check in placements/vanilla.tres, not here.
+## Combat items also carry the data for a sword-like swing. Callers must use
+## these fields and must not branch on item_name.
 
 @export var item_name: String = ""
 @export var unlocks: String = ""
-@export var starting_location: String = ""
 @export var dependency_notes: String = ""
 
 ## When true, use_item() plays a swing with the same pattern as the sword.

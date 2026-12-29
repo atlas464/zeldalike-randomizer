@@ -178,6 +178,43 @@ func test_slots_are_independent() -> void:
 	_cleanup()
 
 
+func test_continue_starts_at_overworld_center() -> void:
+	_prepare()
+	var scene: Node = await Helpers.load_scene(tree, "res://rooms/d1_guard_room.tscn")
+	assert_not_null(scene, "guard room loads before continue")
+	var player := scene.get_node_or_null("Player") as Player if scene != null else null
+	assert_not_null(player, "guard room has a Player")
+	if player != null:
+		player.global_position = Vector2(48.0, 72.0)
+	Game.current_scene_path = "res://rooms/d1_guard_room.tscn"
+	Game.current_room_id = "d1_guard_room"
+	Game.player_x = 48.0
+	Game.player_y = 72.0
+	Game.currency = 19
+	assert_true(Game.save_slot(0), "save dungeon state")
+
+	var saved: Dictionary = Game.saves().read_slot(0)
+	assert_eq(int(saved["status"]), SaveData.Status.OK, "saved slot is readable")
+	assert_eq(str(saved["data"]["scene_path"]), "res://rooms/d1_guard_room.tscn", "save keeps scene_path")
+	assert_true(is_equal_approx(float(saved["data"]["player_x"]), 48.0), "save keeps player_x")
+	assert_true(is_equal_approx(float(saved["data"]["player_y"]), 72.0), "save keeps player_y")
+
+	Game.reset_run()
+	var path := Game.begin_load_game(0)
+	assert_eq(path, Game.START_SCENE, "continue starts on the overworld")
+	assert_eq(Game.currency, 19, "continue restores run state")
+	assert_eq(Game.overworld_screen, "D4", "continue uses the center overworld screen")
+
+	var overworld: Node = await Helpers.load_scene(tree, path)
+	assert_not_null(overworld, "overworld loads after continue")
+	var hero := overworld.get_node_or_null("Player") as Player if overworld != null else null
+	assert_not_null(hero, "overworld has a Player")
+	if hero != null:
+		assert_true(is_equal_approx(hero.global_position.x, 160.0), "continue uses the default spawn x")
+		assert_true(is_equal_approx(hero.global_position.y, 120.0), "continue uses the default spawn y")
+	_cleanup()
+
+
 func test_canopy_switch_saves_and_restores() -> void:
 	_prepare()
 	Game.canopy_switch_pulled = true

@@ -136,6 +136,7 @@ position = Vector2(200, 56)
 
 [node name="Chest" parent="." instance=ExtResource("6_chest")]
 position = Vector2(48, 128)
+chest_id = "sandbox_hammer"
 
 [node name="Player" parent="." instance=ExtResource("1_player")]
 position = Vector2(160, 90)

@@ -171,7 +171,6 @@ boss_path = NodePath("../Boughmother")
 
 [node name="ChestHeart" parent="." instance=ExtResource("ext_8")]
 position = Vector2(160, 118)
-item = ExtResource("ext_7")
 chest_id = "d2_boss_heart"
 visible = false
 

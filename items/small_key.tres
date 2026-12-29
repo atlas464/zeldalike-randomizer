@@ -7,8 +7,7 @@
 script = ExtResource("1_item")
 item_name = "Small Key"
 unlocks = "Opens one small-key door. Spent on use; the door stays open."
-starting_location = "Dungeon 1: d1_guard_key1 (Key 1) and d1_itemkey_key2 (Key 2)"
-dependency_notes = "Dungeon-local in local key shuffle. Key 1 must sit in a sword-only check."
+dependency_notes = "Dungeon-local in local key shuffle. Reachability assumes worst-case small-key use."
 equippable = false
 is_small_key = true
 icon = ExtResource("2_icon")

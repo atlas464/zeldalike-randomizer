@@ -1,8 +1,8 @@
 class_name PlacementTable
 extends Resource
 ## Maps check IDs to item-table entries. Seed zero loads the vanilla table.
-## Item name, unlocks, seed-zero location, and dependency notes stay on the
-## ItemData row (AGENTS.md). This table only says which row a check holds.
+## Item name, unlocks, and dependency notes stay on the ItemData row.
+## This table says which row a check holds. Access logic lives on the check.
 ## Chests look up contents by check ID. Callers never branch on item names.
 
 ## check id (String) -> ItemData

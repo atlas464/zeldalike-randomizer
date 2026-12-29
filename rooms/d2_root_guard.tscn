@@ -216,7 +216,6 @@ position = Vector2(272, 132)
 
 [node name="ChestKey" parent="." instance=ExtResource("ext_5")]
 position = Vector2(160, 110)
-item = ExtResource("ext_4")
 chest_id = "d2_guard_key1"
 
 [node name="BeetleA" parent="." instance=ExtResource("ext_6")]

@@ -7,7 +7,6 @@
 script = ExtResource("1_item")
 item_name = "Dungeon Map"
 unlocks = "Reveals every room of the dungeon map on the pause screen."
-starting_location = "Dungeon 2 Map Alcove (-1,0), chest d2_map_dungeon_map"
 dependency_notes = "Never required for logic."
 equippable = false
 is_dungeon_map = true

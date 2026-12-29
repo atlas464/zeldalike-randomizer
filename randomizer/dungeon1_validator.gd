@@ -6,17 +6,18 @@ extends RefCounted
 ## without sharing types. Values may be logic item ids, ItemData rows, item
 ## resource paths, or a Dictionary with "item" / "id" / "item_id".
 ##
+## Every check is a shuffle slot, including the Emberseed chest and the boss
+## reward. Small-key locks branch under worst-case key use: the player can
+## spend keys on any reachable lock, in any order. A placement is beatable
+## only when every key-spend path can still reach the boss reward.
+##
 ## The search tracks small keys, the Emberseed, and the Boss Key, treats the
 ## ledge drop as one-way, and leaves C2 checks closed until their later item
 ## is owned. Gameplay scenes and Game state are never read.
-##
-## validate() reports whether the boss reward is reachable and which checks
-## are not. It does not accept or reject a seed; that choice stays with the
-## caller. Seed validity is still an open decision in AGENTS.md.
 
 
 ## Validate a placement. Returns:
-##   beatable: boss reward reachable
+##   beatable: boss reward reachable on every key-spend path
 ##   boss_reward_reachable: same flag, named for callers that want it
 ##   unreachable_checks: check ids that cannot be collected
 ##   reachable_checks / reachable_rooms: ids collected or entered on some path
@@ -33,7 +34,7 @@ static func validate(placement: Dictionary, options: Dictionary = {}) -> Diction
 	for check_id in Dungeon1Logic.all_check_ids():
 		if not search["reachable_checks"].has(check_id):
 			unreachable.append(check_id)
-	var boss_ok: bool = search["reachable_checks"].has(Dungeon1Logic.BOSS_REWARD_CHECK)
+	var boss_ok: bool = bool(search.get("worst_case_boss", false))
 	return {
 		"beatable": boss_ok,
 		"boss_reward_reachable": boss_ok,
@@ -45,8 +46,9 @@ static func validate(placement: Dictionary, options: Dictionary = {}) -> Diction
 	}
 
 
-## Flood-and-collect search. Branches when more than one closed lock is
-## reachable and fewer keys remain than locks, then unions the results.
+## Flood-and-collect search. Branches on every reachable closed lock so keys
+## can be spent in any order, then unions the results. worst_case_boss is
+## true only when every terminal key-spend path still reaches the boss reward.
 static func search_reachability(placement: Dictionary, starting_items: Array = []) -> Dictionary:
 	var start := _initial_state(starting_items)
 	var stack: Array[Dictionary] = [start]
@@ -54,6 +56,8 @@ static func search_reachability(placement: Dictionary, starting_items: Array = [
 	var reachable_checks: Dictionary = {}
 	var reachable_rooms: Dictionary = {}
 	var collected_items: Dictionary = {}
+	var worst_case_boss := true
+	var saw_terminal := false
 	while not stack.is_empty():
 		var state: Dictionary = stack.pop_back()
 		state = _expand_and_collect(state, placement)
@@ -65,21 +69,29 @@ static func search_reachability(placement: Dictionary, starting_items: Array = [
 		_union_into(reachable_checks, state["collected"])
 		_union_into(collected_items, state["items"])
 		var remaining := _remaining_keys(state)
-		if remaining <= 0:
-			continue
-		for gate in Dungeon1Logic.GATES:
-			if str(gate["kind"]) != "lock":
-				continue
-			var lock_id := str(gate["id"])
-			if state["opened_locks"].has(lock_id):
-				continue
-			if not _lock_is_reachable(state, gate):
-				continue
-			stack.append(_open_lock(state, lock_id))
+		var branched := false
+		if remaining > 0:
+			for gate in Dungeon1Logic.GATES:
+				if str(gate["kind"]) != "lock":
+					continue
+				var lock_id := str(gate["id"])
+				if state["opened_locks"].has(lock_id):
+					continue
+				if not _lock_is_reachable(state, gate):
+					continue
+				stack.append(_open_lock(state, lock_id))
+				branched = true
+		if not branched:
+			saw_terminal = true
+			if not state["collected"].has(Dungeon1Logic.BOSS_REWARD_CHECK):
+				worst_case_boss = false
+	if not saw_terminal:
+		worst_case_boss = false
 	return {
 		"reachable_checks": reachable_checks,
 		"reachable_rooms": reachable_rooms,
 		"collected_items": collected_items,
+		"worst_case_boss": worst_case_boss,
 	}
 
 
@@ -95,9 +107,6 @@ static func normalize_placement(placement: Dictionary) -> Dictionary:
 		var check_id := str(raw_id)
 		if Dungeon1Logic.check_by_id(check_id).is_empty():
 			errors.append("unknown check: %s" % check_id)
-			continue
-		if not bool(Dungeon1Logic.check_by_id(check_id).get("placeable", false)):
-			# Boss reward and other non-placeable checks are ignored as slots.
 			continue
 		var item_id := normalize_item(placement[raw_id])
 		if item_id == "":
@@ -136,8 +145,8 @@ static func normalize_item(value: Variant) -> String:
 
 
 ## Spec rules for local key shuffle (docs/DUNGEON_1.md). Empty means the
-## key slots match those rules. This is a placement check for a shuffler;
-## validate() still scores reachability on its own and does not reject seeds.
+## dungeon still holds two small keys and one Boss Key. Completability under
+## worst-case key use is scored by validate().
 static func local_key_shuffle_violations(placement: Dictionary) -> PackedStringArray:
 	var parsed := normalize_placement(placement)
 	var table: Dictionary = parsed["placement"]
@@ -154,19 +163,6 @@ static func local_key_shuffle_violations(placement: Dictionary) -> PackedStringA
 		violations.append("local key shuffle needs exactly 2 small keys in Dungeon 1 checks")
 	if boss_key_checks.size() != 1:
 		violations.append("local key shuffle needs exactly 1 Boss Key in a Dungeon 1 check")
-	var sword_only_keys := 0
-	for check_id in small_key_checks:
-		if Dungeon1Logic.C2_CHECKS.has(check_id) or check_id == "d1_bosskey_boss_key":
-			violations.append("small key cannot sit in %s" % check_id)
-		elif not Dungeon1Logic.PRE_LOCK_2_CHECKS.has(check_id):
-			violations.append("small key in %s is not reachable before Lock 2" % check_id)
-		if Dungeon1Logic.SWORD_ONLY_CHECKS.has(check_id):
-			sword_only_keys += 1
-	if small_key_checks.size() == 2 and sword_only_keys < 1:
-		violations.append("at least one small key must sit in a sword-only check")
-	for check_id in boss_key_checks:
-		if Dungeon1Logic.C2_CHECKS.has(check_id):
-			violations.append("Boss Key in %s is not reachable with Lock 1, Emberseed, and Lock 2" % check_id)
 	return violations
 
 
@@ -210,10 +206,7 @@ static func _expand_and_collect(state: Dictionary, placement: Dictionary) -> Dic
 				continue
 			next["collected"][check_id] = true
 			progressed = true
-			if bool(check.get("placeable", false)):
-				_grant_item(next, str(placement.get(check_id, Dungeon1Logic.ITEM_FILLER)))
-			else:
-				_grant_item(next, str(check.get("vanilla", Dungeon1Logic.ITEM_FILLER)))
+			_grant_item(next, str(placement.get(check_id, Dungeon1Logic.ITEM_FILLER)))
 	return next
 
 

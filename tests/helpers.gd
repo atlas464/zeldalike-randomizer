@@ -92,9 +92,14 @@ static func spawn_door(tree: SceneTree, door_id: String, dungeon_id: String = ""
 
 
 static func spawn_chest(tree: SceneTree, chest_id: String, item: ItemData) -> Chest:
+	var source := game().placement_table as PlacementTable
+	var table := PlacementTable.new()
+	if source != null:
+		table.placements = source.placements.duplicate()
+	table.placements[chest_id] = item
+	game().set_placement_table(table)
 	var chest := packed("res://chest.tscn").instantiate() as Chest
 	chest.chest_id = chest_id
-	chest.item = item
 	tree.root.add_child(chest)
 	await tree.process_frame
 	return chest

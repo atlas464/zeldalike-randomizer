@@ -193,12 +193,10 @@ stretch_mode = 1
 
 [node name="ChestBonus" parent="." instance=ExtResource("ext_6")]
 position = Vector2(160, 56)
-item = ExtResource("ext_5")
 chest_id = "d2_highbough_bonus"
 
 [node name="ChestShutter" parent="." instance=ExtResource("ext_6")]
 position = Vector2(40, 80)
-item = ExtResource("ext_5")
 chest_id = "d2_c2_thornbloom"
 
 [node name="WoodShutter" parent="." instance=ExtResource("ext_7")]

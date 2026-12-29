@@ -149,7 +149,6 @@ position = Vector2(272, 130)
 
 [node name="ChestWhip" parent="." instance=ExtResource("ext_5")]
 position = Vector2(160, 112)
-item = ExtResource("ext_4")
 chest_id = "d2_miniboss_vine_whip"
 visible = false
 

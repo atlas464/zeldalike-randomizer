@@ -154,12 +154,10 @@ position = Vector2(48, 48)
 
 [node name="ChestNear" parent="." instance=ExtResource("ext_7")]
 position = Vector2(56, 56)
-item = ExtResource("ext_6")
 chest_id = "d2_branch_optional"
 
 [node name="ChestFar" parent="." instance=ExtResource("ext_7")]
 position = Vector2(250, 56)
-item = ExtResource("ext_6")
 chest_id = "d2_branch_far_ledge"
 
 [node name="Lashvine" parent="." instance=ExtResource("ext_8")]

@@ -189,12 +189,10 @@ height_tiles = 2
 
 [node name="ChestMap" parent="." instance=ExtResource("ext_5")]
 position = Vector2(160, 70)
-item = ExtResource("ext_4")
 chest_id = "d2_map_dungeon_map"
 
 [node name="ChestEmber" parent="." instance=ExtResource("ext_5")]
 position = Vector2(48, 90)
-item = ExtResource("ext_6")
 chest_id = "d2_c2_emberseed"
 
 [node name="Beetle" parent="." instance=ExtResource("ext_7")]

@@ -55,9 +55,9 @@ Checked against `main` at `de46f33`.
 - **Room script.** `room.gd` places the hero at the arrival marker and restores the equipped item. Give each room a `Player` node and `From*` `Marker2D` nodes for arrivals.
 - **Doors.** `door.gd` (`door.tscn`) is a walk-through doorway. Set `target_scene_path`, `arrival_marker`, and `arrival_facing`. Set `required_item` to an item-table entry to keep it blocked until that entry is collected. The door checks `Game.has_item()` and never checks names.
 - **Switches.** `switch.gd` (`switch.tscn`) is smashed only by its `required_item` and reveals nodes in the `boss_key` group.
-- **Chests.** `chest.gd` (`chest.tscn`) holds one item-table entry in `item` and equips it.
+- **Chests.** `chest.gd` (`chest.tscn`) looks up its contents by `chest_id` through `Game.placed_item()` and equips that item-table entry.
 - **Pickups.** `pickup.gd` adds an entry to the collected set without replacing the equipped slot. `boss_key_pickup.tscn` and `bow_pickup.tscn` use it.
-- **Items as data.** Per `AGENTS.md`, every key item is an `ItemData` resource in `items/` (`item_data.gd`), with name, what it enables, starting location, and dependency notes. Never hardcode "if player has X" in room scripts; gate through the item table. Existing entries: `items/hammer.tres`, `items/bow.tres`, `items/boss_key.tres`.
+- **Items as data.** Per `AGENTS.md`, every key item is an `ItemData` resource in `items/` (`item_data.gd`), with name, what it enables, and dependency notes. Seed-zero location lives on the check in `placements/vanilla.tres`. Never hardcode "if player has X" in room scripts; gate through the item table. Existing entries: `items/hammer.tres`, `items/bow.tres`, `items/boss_key.tres`.
 - **Boss.** `boss.gd` takes damage only from its `vulnerable_to` item and flashes otherwise. Set it to the dungeon's own item. (R11)
 - **Keys are dungeon-local.** Small keys and the big key belong to their dungeon and are never carried between dungeons. The game has no small-key counter yet; the boss key is an item-table entry.
 - **Existing dungeon.** Entrance, cross, chest room (hammer), hall (bow), switch room, boss room. The hammer opens the sealed door on the cross's east exit, smashes the switch, and is the only thing that hurts the boss.
