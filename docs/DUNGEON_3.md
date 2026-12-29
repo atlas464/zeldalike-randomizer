@@ -6,11 +6,11 @@ Dungeon 3 has no name yet. Bryce deferred names for Dungeons 3 to 10 (Dec 27, 20
 
 ## Overview
 
-- **Dungeon:** Dungeon 3 (unnamed), Wildroot set. 21 rooms on a grid: 18 on the main floor and 3 on an upper terrace. Coordinates `(x,y)`: `x` grows east, `y` grows north. Upper-terrace rooms carry the suffix `U`. Galeleaf Fan is the dungeon's own item.
+- **Dungeon:** Dungeon 3 (unnamed), Wildroot set. 22 rooms on a grid: 19 on the main floor and 3 on an upper terrace. Coordinates `(x,y)`: `x` grows east, `y` grows north. Upper-terrace rooms carry the suffix `U`. Galeleaf Fan is the dungeon's own item.
 - **Overworld entrance:** **E2, Gale Heights**, North region, on the 8 by 8 overworld grid ([OVERWORLD.md](OVERWORLD.md)). The entrance is on the south wall of `(1,0)`.
 - **Theme:** a wind-scoured highland sanctuary of stone terraces, built around the old wind engines of a ruined sky temple. Wind wheels drive lifts, shutters, and bridges. Fog banks fill the lower courts, cloth sails and banners show which way the wind blows, and light stone blocks slide along the floor. (R6)
 - **Own item: Galeleaf Fan.** Blows a gust of wind in the facing direction. It spins wind wheels, clears fog, pushes light blocks and objects, pushes enemies back, and deflects light projectiles. (I1, I2)
-- **Dungeon Map:** reveals the full 21-room grid, with the upper terrace drawn as a second layer, on the pause screen.
+- **Dungeon Map:** reveals the full 22-room grid, with the upper terrace drawn as a second layer, on the pause screen.
 - **Wayfinder:** the compass-equivalent. It marks unopened chests and the boss room on the Dungeon Map.
 - **Small keys:** Key 1, Key 2, Key 3, and Key 4. Key 1 opens Lock 1. Key 2, Key 3, and Key 4 open Lock 2, Lock 3, and Lock 4 in any order. Small keys are interchangeable and dungeon-local.
 - **Gale Switch:** a dungeon-local wind wheel in `(3,2)` that turns the wind bridge in `(1,3)`. It is spun with the Galeleaf Fan. It is not an item and never shuffles.
@@ -68,7 +68,7 @@ Each dungeon should be a bit harder than the one before. Damage is in half-heart
 
 | Measure | Dungeon 2, Hanging Canopy | Dungeon 3 |
 | --- | --- | --- |
-| Rooms | 18, with 2 rooms on an upper floor | 21, with 3 rooms on an upper terrace (R8) |
+| Rooms | 18, with 2 rooms on an upper floor | 22, with 3 rooms on an upper terrace (R8) |
 | Small keys / small-key locks | 3 / 3; Lock 2 and Lock 3 in either order | 4 / 4; Lock 2, Lock 3, and Lock 4 in any order (R2) |
 | Key chain depth (steps from entry to Boss Door) | 8: Key 1, Lock 1, Vine Whip, Key 2 and Key 3, Lock 2 and Lock 3, Boss Key and Canopy Switch | 11: Key 1, Lock 1, Galeleaf Fan, Key 2, Key 3 and Key 4, Lock 2, Lock 3 and Lock 4, Boss Key, Gale Switch and Vane Wheel |
 | Extra dungeon-local conditions | 1: Canopy Switch raises the bridge to the Boss Door | 2: Gale Switch turns the wind bridge, and Vane Wheel opens the wind seal, both before the Boss Door (R9) |
@@ -150,7 +150,7 @@ Gust lanes are floor strips with a steady wind. A player standing in one is push
 | `(1,3)` | Boss Antechamber | South: `(1,2)` open. North: `(1,4)` **Boss Door**, reached across the wind bridge and through the wind seal. East: landing of the one-way chute from `(2,3)`. | 0 | 2 | none | Quiet room before the boss (R14). The bridge starts turned aside and the seal starts closed. |
 | `(1,4)` | Boss Room | South: `(1,3)` **Boss Door**. | Boss (1) | 0 | Boss drop: Heart Container + Dungeon 3 progression reward | Final exam (R11). |
 
-Totals: 21 rooms. Enemies are 0–3 per room plus the mini-boss and boss. Regular enemies: 27.
+Totals: 22 rooms. Enemies are 0–3 per room plus the mini-boss and boss. Regular enemies: 27.
 
 ### Gate rules
 
@@ -296,7 +296,7 @@ Starting point: the layout conventions of classic 16-bit top-down action games. 
   - A separate Dungeon Items row shows the **Dungeon Map**, **Wayfinder**, **Boss Key**, and the **small-key count** for Dungeon 3. Items not yet collected show as empty slots.
 - **Right panel: Dungeon Map grid.**
   - Before the Dungeon Map is collected, show only rooms the player has visited, or nothing.
-  - Once the Dungeon Map is collected, show all 21 rooms and highlight the current room. Upper-terrace rooms `(3,3)`, `(4,3)`, and `(2,3) U` are drawn as a second layer over or beside their floor.
+  - Once the Dungeon Map is collected, show all 22 rooms and highlight the current room. Upper-terrace rooms `(3,3)`, `(4,3)`, and `(2,3) U` are drawn as a second layer over or beside their floor.
   - Once the Wayfinder is collected, add markers for unopened chests in rooms that still have checks, and a boss marker on `(1,4)`. This helps randomizer players see what is left.
   - The grid follows the room coordinates in this spec.
 
@@ -311,7 +311,7 @@ Starting point: the layout conventions of classic 16-bit top-down action games. 
 
 ## Build order for missing systems
 
-The Dungeon 1 and Dungeon 2 systems (small keys, persistent doors, chest IDs, health, pods, one-way drops, upper floors, HUD, pause map, and Wayfinder) are already built. Build these before the 21 room scenes. Each is a separate change for review.
+The Dungeon 1 and Dungeon 2 systems (small keys, persistent doors, chest IDs, health, pods, one-way drops, upper floors, HUD, pause map, and Wayfinder) are already built. Build these before the 22 room scenes. Each is a separate change for review.
 
 1. **Galeleaf Fan gust.** Add the Galeleaf Fan item entry and a gust in the facing direction that pushes enemies and light objects and deflects light projectiles.
 2. **Wind wheels, fog banks, and lifts.** Add wheels that stay spun, fog banks that stay cleared, and lifts that run both ways once started.
@@ -320,7 +320,7 @@ The Dungeon 1 and Dungeon 2 systems (small keys, persistent doors, chest IDs, he
 5. **Gust lanes and the one-way wind chute.** Add gust lanes that push without damage, and the chute from `(2,3)` to `(1,3)`.
 6. **New enemies and C2 hook placeholders.** Add the Gustwing, the Vane Sentinel, and the Stormcrown Roc, and placeholder props for the Emberseed vine curtain, Vine Whip post, Tide Pearl pool, and Thornbloom Bow shutter.
 
-Then build the 21 room scenes, and run the critical path walk above in Godot 4.6.
+Then build the 22 room scenes, and run the critical path walk above in Godot 4.6.
 
 ## Open questions for Bryce [Draft — for review]
 
