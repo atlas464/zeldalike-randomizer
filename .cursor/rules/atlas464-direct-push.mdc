@@ -1,0 +1,22 @@
+---
+description: Work under the atlas464 GitHub username pushes directly to the target branch and does not open pull requests
+alwaysApply: true
+---
+
+# atlas464 direct push
+
+Anything operating under the `atlas464` GitHub username pushes changes directly to the relevant branch. Do not open pull requests under `atlas464`.
+
+- If a change is meant for `main`, push it to `main`.
+- If a change is meant for another target branch, push it to that branch.
+- Do not create a feature branch and pull request as a substitute for that direct push when the work is running as `atlas464`.
+
+This applies to every agent and automated tool using those credentials.
+
+## Skip tests
+
+Default: before a direct push, run the Godot headless tests and the placement verifier from `AGENTS.md`.
+
+Skip option: if the user explicitly says to push without testing, skip that Godot headless test verification and push. Examples of an explicit skip: "push without testing", "skip the tests", "push without running tests".
+
+Do not skip tests unless the user explicitly asks. A general request to push, or approval of the change, still runs the tests.

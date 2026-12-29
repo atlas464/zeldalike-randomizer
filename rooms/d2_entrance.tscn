@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3]
+[gd_scene load_steps=15 format=3]
 [ext_resource type="Script" path="res://room.gd" id="ext_5"]
 [ext_resource type="Texture2D" path="res://art/dungeon_floor.png" id="ext_6"]
 [ext_resource type="Texture2D" path="res://art/wall_brick.png" id="ext_1"]
@@ -12,8 +12,11 @@ size = Vector2(144, 16)
 [sub_resource type="RectangleShape2D" id="shape_WallNorthR"]
 size = Vector2(144, 16)
 
-[sub_resource type="RectangleShape2D" id="shape_WallSouth"]
-size = Vector2(320, 16)
+[sub_resource type="RectangleShape2D" id="shape_WallSouthL"]
+size = Vector2(144, 16)
+
+[sub_resource type="RectangleShape2D" id="shape_WallSouthR"]
+size = Vector2(144, 16)
 
 [sub_resource type="RectangleShape2D" id="shape_WallWestT"]
 size = Vector2(16, 58)
@@ -76,19 +79,37 @@ mouse_filter = 2
 texture = ExtResource("ext_1")
 stretch_mode = 1
 
-[node name="WallSouth" type="StaticBody2D" parent="."]
-position = Vector2(160, 172)
+[node name="WallSouthL" type="StaticBody2D" parent="."]
+position = Vector2(72, 172)
 collision_layer = 1
 collision_mask = 0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="WallSouth"]
-shape = SubResource("shape_WallSouth")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WallSouthL"]
+shape = SubResource("shape_WallSouthL")
 
-[node name="Sprite" type="TextureRect" parent="WallSouth"]
+[node name="Sprite" type="TextureRect" parent="WallSouthL"]
 texture_repeat = 2
-offset_left = -160
+offset_left = -72
 offset_top = -8
-offset_right = 160
+offset_right = 72
+offset_bottom = 8
+mouse_filter = 2
+texture = ExtResource("ext_1")
+stretch_mode = 1
+
+[node name="WallSouthR" type="StaticBody2D" parent="."]
+position = Vector2(248, 172)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WallSouthR"]
+shape = SubResource("shape_WallSouthR")
+
+[node name="Sprite" type="TextureRect" parent="WallSouthR"]
+texture_repeat = 2
+offset_left = -72
+offset_top = -8
+offset_right = 72
 offset_bottom = 8
 mouse_filter = 2
 texture = ExtResource("ext_1")
@@ -165,6 +186,14 @@ offset_bottom = 29
 mouse_filter = 2
 texture = ExtResource("ext_1")
 stretch_mode = 1
+
+[node name="DoorSouth" parent="." instance=ExtResource("ext_2")]
+position = Vector2(160, 172)
+rotation = 3.141593
+target_scene_path = "res://overworld.tscn"
+arrival_marker = "FromCanopy"
+arrival_facing = Vector2(0, 1)
+show_sprite = false
 
 [node name="DoorWest" parent="." instance=ExtResource("ext_2")]
 position = Vector2(8, 90)
