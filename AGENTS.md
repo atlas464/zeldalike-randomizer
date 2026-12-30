@@ -108,6 +108,9 @@ Examples: `feat: add player 8-direction controller`, `fix: door gate checks item
 - [docs/art/README.md](docs/art/README.md): read before any art, sprite, tileset, or visual-style work. It indexes the art direction guides, starter assets, and hero sprite sheet, and lists the steps for applying them.
 - [assets/audio/README.md](assets/audio/README.md): read before adding or replacing sound effects or music.
 - [docs/DEBUG_TOOLS.md](docs/DEBUG_TOOLS.md): read before changing the debug menu, warp tools, or the debug flag.
+- [docs/STORY.md](docs/STORY.md): read before writing or changing any story, lore, or narrative content. Owned by Story Bot. Draft content is not final.
+- [docs/CHARACTERS.md](docs/CHARACTERS.md): read before writing character dialogue or making character art. Owned by Story Bot. Contains the hero's only visual reference.
+- [docs/CORRUPTION_MECHANICS.md](docs/CORRUPTION_MECHANICS.md): read before working on corruption levels, resets, or the unlock for the future. Owned by Coding Bot (to be written by Coding Bot).
 
 ## Save data
 

@@ -14,9 +14,10 @@ Start here for any visual work. This file says what each art file is for and how
 | [../../art/dungeon1/README.md](../../art/dungeon1/README.md) | Ember Crypt starter assets: tileset, props, palette and idle enemy, mini-boss and boss sprites, with Godot 4.6 import steps and a map of every tile. |
 | [../../art/dungeon2/README.md](../../art/dungeon2/README.md) | Hanging Canopy starter assets, laid out the same way. |
 | [../../art/dungeon3/README.md](../../art/dungeon3/README.md) | Sunbleached Sky Shrine starter assets, laid out the same way, plus idle sprites for the Gustwing, Rootbound Husk, Vane Sentinel and Stormcrown Roc. |
-| [hero/sprite/SPRITES.md](hero/sprite/SPRITES.md) | The hero (Hourglass Blade Wanderer, Sand and Teal) sprite sheet: every animation with its row, frame count, fps, loop and mirroring, plus the frames that still need polish. |
+| [hero/concept/hero_base_cel_vigil.jpg](hero/concept/hero_base_cel_vigil.jpg) | **Current hero concept** (`docs/art/hero/concept/hero_base_cel_vigil.jpg`). **Decided by Bryce, Dec 30, 2026.** The only visual reference for the hero; see [../CHARACTERS.md](../CHARACTERS.md). |
+| [hero/sprite/SPRITES.md](hero/sprite/SPRITES.md) | Superseded hero sprite sheet (Sand and Teal): every animation with its row, frame count, fps, loop and mirroring, plus the frames that still need polish. |
 | [hero/sprite/SPRITE_RESEARCH.md](hero/sprite/SPRITE_RESEARCH.md) | Background research on sprite-sheet conventions. Reference only. |
-| [hero/round3/](hero/round3/) | Hourglass Blade Wanderer concept variants. Variant D (Sand and Teal) is the chosen look; the others are possible future skins. |
+| [hero/round3/](hero/round3/) | Superseded hero concept variants, including Variant D (Sand and Teal). Replaced by [hero/concept/hero_base_cel_vigil.jpg](hero/concept/hero_base_cel_vigil.jpg) (**Decided by Bryce, Dec 30, 2026**). |
 
 ## Shared specs
 
@@ -34,7 +35,7 @@ Do these as separate, reviewable steps. Check each one in the running game befor
 2. **Dungeon 1 enemies.** Swap the enemy and boss placeholder sprites for the idle sprites in `art/dungeon1/`. Only idle frames exist so far; keep the current animation names, and reuse the idle frames until walk and attack frames are drawn.
 3. **Dungeon 2.** Do the same with `art/dungeon2/` once Dungeon 2 rooms exist. The specs live in `docs/DUNGEON_2.md`.
 4. **Dungeon 3.** Do the same with `art/dungeon3/` once Dungeon 3 rooms exist. The specs live in `docs/DUNGEON_3.md`.
-5. **Hero.** Build a new SpriteFrames resource from `docs/art/hero/sprite/hero_sheet.png` and `hero_frames.json`. Animation names follow the existing `<animation>_<direction>` pattern used by `player.gd`. The sheet draws the sword inside the hero frames, while the game currently draws sword swings separately (`art/sword_slash.png`). Pick one approach so the sword doesn't appear twice, and ask Bryce if unsure.
+5. **Hero.** The current hero sheet is superseded; redraw it from [hero/concept/hero_base_cel_vigil.jpg](hero/concept/hero_base_cel_vigil.jpg) before using it. Build a new SpriteFrames resource from `docs/art/hero/sprite/hero_sheet.png` and `hero_frames.json`. Animation names follow the existing `<animation>_<direction>` pattern used by `player.gd`. The sheet draws the sword inside the hero frames, while the game currently draws sword swings separately (`art/sword_slash.png`). Pick one approach so the sword doesn't appear twice, and ask Bryce if unsure.
 6. **Skins (later).** `hero_sheet_indexed.png` and `hero_palette.json` store colors by palette group, so cosmetic skins can be palette swaps. Don't build a skin system until it is asked for.
 
 All of this is draft art. If something reads badly in game, note it rather than redesigning it.
