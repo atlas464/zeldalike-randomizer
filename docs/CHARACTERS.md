@@ -61,14 +61,14 @@
 
 - One hundred years ago he did something that wrecked the world.
 - He is not clean-cut evil.
-- On the first playthrough he is not aware of the hero.
 - When cornered at the tower, he spends his remaining power to reset and reshuffle the world. Each loop, his power corrupts the world further.
-- After the hero obtains the item tentatively called the reset-stopping item, the antagonist flees to the ruined future.
+
+**Decided by Bryce, Dec 30, 2026:** When the hero clears the second randomized run, the antagonist flees to the ruined future, and his flight opens the future. The antagonist does not know the hero when the game starts. From that moment, he and the hero experience events in sequence, whatever time period they are in, and both keep the memories made from then on through every reset. Meeting the hero in the past does not mean he always knew him in the present. Neither character's history is rewritten.
 
 ### Working ideas
 
 - **Draft** baseline: the same act gave him his power and made him ageless and immortal, so he is still alive in the present. This may be twisted later.
-- **Draft.** After the first reset, he could begin to recognize the hero as a threat. How much he remembers across loops is TBD.
+- **Draft.** After the first reset, he could begin to recognize the hero as a threat.
 - **Draft.** Before they meet, the player could learn about him through the damage his power leaves behind.
 
 ## The ally (name TBD)
@@ -93,7 +93,7 @@
 
 1. What links the hero and the antagonist? Parked by Bryce until the backstories exist; must be answered before the story is final.
 2. What is the hero's name? What are the specific details of his wound?
-3. Who is the antagonist, and what did he do 100 years ago? What are his motives, and does he remember each loop?
+3. Who is the antagonist, and what did he do 100 years ago? What are his motives?
 4. Who is the ally, and what role does she play over the course of the story?
 5. Which answers fill in the hero's character worksheet, and should this framework be used?
 6. Does the hero remain completely silent, or can he speak rarely?
