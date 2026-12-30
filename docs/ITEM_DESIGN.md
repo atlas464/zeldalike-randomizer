@@ -44,9 +44,9 @@ Run before calling an item done. Each item names the rules it checks.
 
 ## Repo conventions
 
-Checked against `main` at `97e9d8b`.
+Checked against `main` at `413fd87`.
 
-- **Items as data.** Per `AGENTS.md`, every key item is an `ItemData` resource in `items/` (`item_data.gd`), with name, what it enables, and dependency notes. Seed-zero location lives on the check in `placements/vanilla.tres`. Never hardcode "if player has X" in room scripts; gate through the item table. Existing entries: `items/hammer.tres`, `items/bow.tres`, `items/boss_key.tres`.
+- **Items as data.** Per `AGENTS.md`, every key item is an `ItemData` resource in `items/` (`item_data.gd`), with name, what it enables, and dependency notes. Seed-zero location lives on the check in `placements/vanilla.tres`. Never hardcode "if player has X" in room scripts; gate through the item table. Existing entries: `items/hammer.tres`, `items/bow.tres`, `items/boss_key.tres`, `items/emberseed.tres`, `items/vine_whip.tres`, `items/small_key.tres`, `items/dungeon_map.tres`, `items/wayfinder.tres`, `items/d2_small_key.tres`, `items/d2_dungeon_map.tres`, `items/d2_wayfinder.tres`, `items/d2_boss_key.tres`, `items/heart_container.tres`, `items/heart_drop.tres`, `items/currency_shard.tres`.
 - **Item table fields.** `item_data.gd` supports melee swings (`melee_swing`) and ranged projectiles (`ranged`, `projectile_speed`, `projectile_texture`), plus `icon` and `use_sound`. New mechanics such as swimming, gliding, or companions need new fields or scripts.
 - **Using items.** The `use_item` input action uses whatever is in the player's single item slot (`player.gd`, `item_slot`). Collected items are cycled with the swap controls and equipped from the pause menu.
 - **Collected state.** `game.gd` tracks `collected_paths` and the equipped item, and compares items by resource path. `Game.has_item()` is true if the item is equipped or collected.
@@ -54,7 +54,7 @@ Checked against `main` at `97e9d8b`.
 - **Switches.** `switch.gd` (`switch.tscn`) is smashed only by its `required_item`.
 - **Chests.** `chest.gd` (`chest.tscn`) looks up its contents by `chest_id` through `Game.placed_item()` and equips that item-table entry.
 - **Pickups.** `pickup.gd` adds an entry to the collected set without replacing the equipped slot.
-- **Boss.** `boss.gd` takes damage only from its `vulnerable_to` item. Set it to the dungeon's own item.
+- **Boss.** `boss.gd` is the old sandbox boss; it takes damage only from its `vulnerable_to` item. The built bosses are `briarheart.gd` (Dungeon 1) and `boughmother.gd` (Dungeon 2), which use their own damage rules tied to the dungeon's own item.
 - **Design doc.** `DESIGN.md` holds the item table and asks that late-game items list retroactive unlocks of earlier dungeons.
 - **Naming.** No franchise or trademarked names in any file name.
 

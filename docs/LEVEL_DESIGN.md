@@ -49,18 +49,18 @@ Run before calling a level done. Each item names the rules it checks.
 
 ## Repo conventions
 
-Checked against `main` at `de46f33`.
+Checked against `main` at `413fd87`.
 
-- **Rooms.** Each room is one screen (320x180 viewport) and one scene under `rooms/`. Existing rooms: `rooms/entrance.tscn`, `rooms/cross.tscn`, `rooms/chest_room.tscn`, `rooms/hall.tscn`, `rooms/switch_room.tscn`, `rooms/boss_room.tscn`. The overworld is `overworld.tscn`.
+- **Rooms.** Each room is one screen (320x180 viewport) and one scene under `rooms/`. Existing rooms: the 13 Dungeon 1 scenes (`rooms/d1_*.tscn`) and the 18 Dungeon 2 scenes (`rooms/d2_*.tscn`). The overworld is `overworld.tscn`.
 - **Room script.** `room.gd` places the hero at the arrival marker and restores the equipped item. Give each room a `Player` node and `From*` `Marker2D` nodes for arrivals.
 - **Doors.** `door.gd` (`door.tscn`) is a walk-through doorway. Set `target_scene_path`, `arrival_marker`, and `arrival_facing`. Set `required_item` to an item-table entry to keep it blocked until that entry is collected. The door checks `Game.has_item()` and never checks names.
 - **Switches.** `switch.gd` (`switch.tscn`) is smashed only by its `required_item` and reveals nodes in the `boss_key` group.
 - **Chests.** `chest.gd` (`chest.tscn`) looks up its contents by `chest_id` through `Game.placed_item()` and equips that item-table entry.
 - **Pickups.** `pickup.gd` adds an entry to the collected set without replacing the equipped slot. `boss_key_pickup.tscn` and `bow_pickup.tscn` use it.
-- **Items as data.** Per `AGENTS.md`, every key item is an `ItemData` resource in `items/` (`item_data.gd`), with name, what it enables, and dependency notes. Seed-zero location lives on the check in `placements/vanilla.tres`. Never hardcode "if player has X" in room scripts; gate through the item table. Existing entries: `items/hammer.tres`, `items/bow.tres`, `items/boss_key.tres`.
-- **Boss.** `boss.gd` takes damage only from its `vulnerable_to` item and flashes otherwise. Set it to the dungeon's own item. (R11)
-- **Keys are dungeon-local.** Small keys and the big key belong to their dungeon and are never carried between dungeons. The game has no small-key counter yet; the boss key is an item-table entry.
-- **Existing dungeon.** Entrance, cross, chest room (hammer), hall (bow), switch room, boss room. The hammer opens the sealed door on the cross's east exit, smashes the switch, and is the only thing that hurts the boss.
+- **Items as data.** Per `AGENTS.md`, every key item is an `ItemData` resource in `items/` (`item_data.gd`), with name, what it enables, and dependency notes. Seed-zero location lives on the check in `placements/vanilla.tres`. Never hardcode "if player has X" in room scripts; gate through the item table. Existing entries: `items/hammer.tres`, `items/bow.tres`, `items/boss_key.tres`, `items/emberseed.tres`, `items/vine_whip.tres`, `items/small_key.tres`, `items/dungeon_map.tres`, `items/wayfinder.tres`, `items/d2_small_key.tres`, `items/d2_dungeon_map.tres`, `items/d2_wayfinder.tres`, `items/d2_boss_key.tres`, `items/heart_container.tres`, `items/heart_drop.tres`, `items/currency_shard.tres`.
+- **Boss.** `boss.gd` is the old sandbox boss; it takes damage only from its `vulnerable_to` item and flashes otherwise. The built bosses are `briarheart.gd` (Dungeon 1) and `boughmother.gd` (Dungeon 2), which use their own damage rules tied to the dungeon's own item. (R11)
+- **Keys are dungeon-local.** Small keys and the big key belong to their dungeon and are never carried between dungeons. Small keys are counted per dungeon in `Game.small_keys_by_dungeon`; the boss key is an item-table entry.
+- **Existing dungeons.** Dungeon 1, Ember Crypt, is the 13 `d1_` rooms, specified in [DUNGEON_1.md](DUNGEON_1.md). Its own item is the Emberseed, which lights braziers and burns vine curtains. Dungeon 2, Hanging Canopy, is the 18 `d2_` rooms, specified in [DUNGEON_2.md](DUNGEON_2.md). Its own item is the Vine Whip, which swings across gaps and pulls switches and ladders. The old six-room hammer dungeon is gone; the hammer is left only as the `sandbox_hammer` check in `main.tscn`.
 - **Naming.** No franchise or trademarked names in any file name. Use `sfx_` and `music_` prefixes for audio.
 
 ## Layout concepts

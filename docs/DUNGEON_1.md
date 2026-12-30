@@ -9,7 +9,7 @@ Purpose: the build spec for Dungeon 1 of the Wildroot set. Read before building 
 - **Dungeon Map:** reveals the full 13-room grid on the pause screen.
 - **Wayfinder:** the compass-equivalent. It marks unopened chests and the boss room on the Dungeon Map.
 - **Small keys:** Key 1 opens Lock 1, Key 2 opens Lock 2. Small keys are interchangeable and dungeon-local.
-- **Shuffle modes:** the game offers both **local key shuffle** (small keys and the Boss Key stay inside Dungeon 1) and **global shuffle** (any check can hold any item). Both are supported by the logic below.
+- **Shuffle modes:** the logic below supports both **local key shuffle** (small keys and the Boss Key stay inside Dungeon 1) and **global shuffle** (any check can hold any item). The Dungeon 1 validator (`randomizer/dungeon1_validator.gd`) models both; the game does not shuffle items yet.
 - **Constraints verified:**
   - **C1:** the critical path needs only the sword and the Emberseed, plus dungeon-local keys.
   - **C2:** three optional hooks for later Wildroot items (Burrow Form, Galeleaf Fan, Vine Whip). None is on the critical path.

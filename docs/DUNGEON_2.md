@@ -11,7 +11,7 @@ Purpose: the build spec for Dungeon 2 of the Wildroot set. Read before building 
 - **Wayfinder:** the compass-equivalent. It marks unopened chests and the boss room on the Dungeon Map.
 - **Small keys:** Key 1, Key 2, and Key 3. Key 1 opens Lock 1. Key 2 and Key 3 open Lock 2 and Lock 3 in either order. Small keys are interchangeable and dungeon-local.
 - **Canopy Switch:** a dungeon-local switch in `(3,2)` that raises the hanging bridge in `(1,3)`. It is not an item and never shuffles.
-- **Shuffle modes:** the game offers both **local key shuffle** (small keys and the Boss Key stay inside Dungeon 2) and **global shuffle** (any check can hold any item). Both are supported by the logic below.
+- **Shuffle modes:** the logic below supports both **local key shuffle** (small keys and the Boss Key stay inside Dungeon 2) and **global shuffle** (any check can hold any item). The Dungeon 2 validator (`randomizer/dungeon2_validator.gd`) models both; the game does not shuffle items yet.
 - **Per-dungeon items:** the Vine Whip, Dungeon Map, Wayfinder, small keys, and Boss Key belong to Dungeon 2 (`dungeon_id` `dungeon_2`). The Vine Whip auto-equips on pickup, as the Emberseed does.
 - **Constraints verified:**
   - **C1:** the critical path needs only the sword and the Vine Whip, plus dungeon-local keys and the Canopy Switch. The Emberseed is never required.
@@ -41,7 +41,7 @@ Start with the sword only.
 14. Through Lock 3, in `(3,2)` Switch Bough, pull the **Canopy Switch** ring across the gap. The hanging bridge in `(1,3)` rises (R9).
 15. Take the **one-way vine slide** west from `(2,3)` into `(1,3)` Boss Antechamber, or walk back to `(1,1)` and go north through `(1,2)`.
 16. Cross the raised bridge in `(1,3)` and use the Boss Key on the **Boss Door**, the north door from `(1,3)` to `(1,4)`.
-17. Defeat the boss in `(1,4)`. It drops a Heart Container and the Dungeon 2 progression reward.
+17. Defeat the boss in `(1,4)`. It drops a Heart Container. The Dungeon 2 progression reward is planned and not implemented yet.
 
 Steps 3, 4, 5, and 11 are optional checks; the route works without them. If a shuffle moves Key 1, Key 2, or Key 3, the player searches the reachable checks listed under Randomizer logic.
 
@@ -131,7 +131,7 @@ Gaps are thorn-bed gaps. A player who falls in takes 1 damage and is returned to
 | `(3,3)` | Crown Perch (upper floor) | South: `U` ladder down to `(3,2)`. West: `(2,3) U` Vine Whip branch chain. | 1 Barkguard | 0 | `d2_c2_tidepearl`: optional bonus, in a deep pool, behind Tide Pearl. | Upper floor (R8). Optional mastery branch (R10). Tide Pearl pool (C2). |
 | `(2,3) U` | High Bough (upper floor) | East: `(3,3)` Vine Whip branch chain. | 1 Lashvine | 0 | `d2_highbough_bonus`: optional bonus. `d2_c2_thornbloom`: optional bonus, behind a wooden shutter pinned by Thornbloom Bow. | Upper floor above the Boss Key Loft (R8). Thornbloom Bow shutter (C2). |
 | `(1,3)` | Boss Antechamber | South: `(1,2)` open. North: `(1,4)` **Boss Door**, reached across the hanging bridge. East: landing of the one-way slide from `(2,3)`. | 0 | 2 | none | Quiet room before the boss (R14). The bridge starts lowered over a gap and rises when the Canopy Switch is pulled. |
-| `(1,4)` | Boss Room | South: `(1,3)` **Boss Door**. | Boss (1) | 0 | Boss drop: Heart Container + Dungeon 2 progression reward | Final exam (R11). |
+| `(1,4)` | Boss Room | South: `(1,3)` **Boss Door**. | Boss (1) | 0 | Boss drop: Heart Container (the Dungeon 2 progression reward is planned, not implemented yet) | Final exam (R11). |
 
 Totals: 18 rooms. Enemies are 0–3 per room plus the mini-boss and boss.
 
@@ -166,7 +166,7 @@ Totals: 18 rooms. Enemies are 0–3 per room plus the mini-boss and boss.
 | `d2_c2_galeleaf` | `(0,1)` | Optional bonus | Galeleaf Fan |
 | `d2_c2_tidepearl` | `(3,3)` | Optional bonus | Vine Whip + Lock 3 + Tide Pearl |
 | `d2_c2_thornbloom` | `(2,3) U` | Optional bonus | Vine Whip + Lock 3 + Thornbloom Bow |
-| Boss reward | `(1,4)` | Heart Container + progression reward | Vine Whip + Canopy Switch + Boss Key |
+| Boss reward | `(1,4)` | Heart Container (progression reward planned, not implemented yet) | Vine Whip + Canopy Switch + Boss Key |
 
 Required logic lists only each check's direct gate (decided Dec 27, 2026). Reachability assumes worst-case small-key use. Every item check in this pool is shuffleable, including the mini-boss chest and the boss reward. The Canopy Switch is not an item and does not shuffle.
 
@@ -224,7 +224,7 @@ The sword-only C2 checks sit in rooms reachable with the sword, so a player who 
 - **Phase 3 (6 to 0 HP):**
   - Sweeps and lashes are faster. The boss pulls the player toward the island with grasping vines (tell: vines creep along the floor), which can drag the player into a gap.
   - Both side branches retract in turn. The player pulls seed pods and strikes the core in shorter windows.
-- **Defeat:** drops a Heart Container (+1 max health) and the Dungeon 2 progression reward.
+- **Defeat:** drops a Heart Container (+1 max health). The Dungeon 2 progression reward is planned and not implemented yet.
 - **Sword-only note:** the boss cannot be beaten without the Vine Whip, so the Boss Room must never be reachable without it (C1). The Emberseed is not needed.
 
 ## First-pass UI and HUD rules [Draft — for review]

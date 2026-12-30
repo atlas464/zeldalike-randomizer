@@ -16,13 +16,14 @@ Purpose: a plan for turning the single-screen `overworld.tscn` into a multi-scre
 
 ## The current overworld
 
-Checked against `main` at `daa2fdd`.
+Checked against `main` at `413fd87`.
 
 - `overworld.tscn` is one 320x180 screen (the project viewport size). It uses `room.gd`, so its `dungeon_id` falls back to `dungeon_1`.
 - The floor is tiled grass. All four edges are solid brick walls, so the player cannot leave the screen.
 - A castle sprite sits at the top center, at (160, 56). An invisible door, `DoorCave`, at (160, 68) leads to `rooms/d1_entrance.tscn` and arrives at `FromSouth`.
 - `FromCave` at (160, 100) is where the hero lands when leaving Dungeon 1. The hero starts at (160, 120).
-- There are no enemies, chests, shops, NPCs or other exits.
+- A canopy sprite sits at (72, 56). A second invisible door, `DoorCanopy`, at (72, 68) is a test entrance to Dungeon 2: it leads to `rooms/d2_entrance.tscn` and arrives at `FromSouth`. `FromCanopy` at (72, 100) is where the hero lands when leaving Dungeon 2.
+- There are no enemies, chests, shops or NPCs.
 - `game.gd` plays `music_overworld_dark.ogg` when the scene path ends in `overworld.tscn`, and `player.gd` plays grass footsteps on that same scene. Both checks match one exact file name, so new overworld screens will need a different way to be recognized (see Implementation notes).
 - After a defeat outside a dungeon room, the current scene reloads at its default start point. On a multi-screen overworld that means the screen where the hero fell.
 
@@ -158,7 +159,7 @@ Legend: `D1`–`D10` dungeon entrance. `^` high ground with a glider launch or l
 
 ### Dungeon placement
 
-**Default** placements. Only Dungeon 1's location exists in the game today. Dungeon 1 is **Ember Crypt** and Dungeon 2 is **Hanging Canopy** (accepted by Bryce, Dec 27, 2026). Names for Dungeons 3 to 10 are deferred by Bryce (Dec 27), so they are listed by number and own item.
+**Default** placements. Dungeon 1's entrance and a test Dungeon 2 entrance both exist on the current overworld today. Dungeon 1 is **Ember Crypt** and Dungeon 2 is **Hanging Canopy** (accepted by Bryce, Dec 27, 2026). Names for Dungeons 3 to 10 are deferred by Bryce (Dec 27), so they are listed by number and own item.
 
 | Dungeon | Own item | Screen | Region | Reachable on foot from the start |
 | --- | --- | --- | --- | --- |
@@ -173,7 +174,7 @@ Legend: `D1`–`D10` dungeon entrance. `^` high ground with a glider launch or l
 | 9 | Beastcall Whistle | A6 | Southwest | Yes |
 | 10 | Mosslight Spores | D1 | North highlands | Yes |
 
-**Dungeon 2.** LEVEL_DESIGN.md describes its second layout concept, L-B, as a flooded vault, but that concept belongs to an older item set (Grapple Hook). ITEM_DESIGN.md makes Vine Whip the Dungeon 2 item: it swings from branches and posts. The Dungeon 2 spec ([DUNGEON_2.md](DUNGEON_2.md)) names it Hanging Canopy, a ruined walkway strung between giant trees, and does not place its overworld entrance. **Default:** Hanging Canopy sits at **C2, North Woods**, a forest screen two screens north and one west of the start, which suits a vine and branch theme and puts the second seed-zero dungeon close to the first. Its entrance location is an open question.
+**Dungeon 2.** LEVEL_DESIGN.md describes its second layout concept, L-B, as a flooded vault, but that concept belongs to an older item set (Grapple Hook). ITEM_DESIGN.md makes Vine Whip the Dungeon 2 item: it swings from branches and posts. The Dungeon 2 spec ([DUNGEON_2.md](DUNGEON_2.md)) names it Hanging Canopy, a ruined walkway strung between giant trees, and does not place its overworld entrance. **Default:** Hanging Canopy sits at **C2, North Woods**, a forest screen two screens north and one west of the start, which suits a vine and branch theme and puts the second seed-zero dungeon close to the first. Its entrance location is an open question. For now the game has a test Dungeon 2 entrance on the current overworld screen (D4), at (72, 68), not at C2.
 
 The seed-zero order runs outward from the center: D1 in the center, D2 and D3 to the north, D4 and D5 to the south, D6 in the northeast, D7 to D9 in the west and southwest, and D10 at the northern summit. Because every entrance is open from the start, the order is only a suggestion for seed zero.
 

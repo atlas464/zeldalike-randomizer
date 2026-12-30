@@ -2,7 +2,7 @@ See [AGENTS.md](AGENTS.md) for project rules and [DESIGN.md](DESIGN.md) for the 
 
 # zeldalike
 
-A Godot 4 scaffold for a top-down, 2D action-adventure game. Play starts on an overworld. A castle door leads into a six-room dungeon: find the hammer, open the sealed door, smash the switch for the boss key, and fight a boss that only the hammer can hurt. `main.tscn` is still the old combat sandbox. The art is generated placeholder pixel art (see `tools/gen_sprites.py`).
+A Godot 4 top-down, 2D action-adventure game. Play starts on an overworld. A castle door leads into Dungeon 1, Ember Crypt (13 rooms), whose own item is the Emberseed, and a canopy door on the same screen leads into Dungeon 2, Hanging Canopy (18 rooms), whose own item is the Vine Whip. `main.tscn` is still the old combat sandbox. The art is generated placeholder pixel art (see `tools/gen_sprites.py`).
 
 ## Open and run
 
@@ -24,7 +24,7 @@ The project is set up for pixel art: a 320x180 viewport, shown in a 1280x720 win
 
 ## Tests
 
-Headless tests live in `tests/` and run with a small custom runner (`godot --headless --script`). They cover small-key doors, chests, per-dungeon item tracking, vine curtains, braziers and lit gates, player damage and respawn, and a smoke load of every scene in `rooms/` plus `overworld.tscn` and `title_screen.tscn`.
+Headless tests live in `tests/` and run with a small custom runner (`godot --headless --script`). They cover small-key doors, chests, per-dungeon item tracking, vine curtains, braziers and lit gates, player damage and respawn, the placement table, the Dungeon 1 and Dungeon 2 logic validators, saves, debug tools, the overworld dungeon entrances, and a smoke load of every scene in `rooms/` plus `overworld.tscn` and `title_screen.tscn`.
 
 1. Install [Godot 4.6.x](https://godotengine.org/download/archive/) (standard build, not .NET). The CI workflow pins 4.6.3.
 2. From the project root, import once so `.godot/` exists:
@@ -65,9 +65,9 @@ Keyboard bindings use physical keycodes, so they follow key position on non-QWER
 - `project.godot`: project settings, display and stretch setup, Input Map.
 - `player.gd`: player controller (`CharacterBody2D`).
 - `player.tscn`: player scene.
-- `overworld.tscn`: the starting scene. `main.tscn` is the old combat sandbox.
-- `rooms/`: the six dungeon rooms.
-- `item_data.gd` / `items/hammer.tres`: the item data table. The hammer is the first entry.
+- `overworld.tscn`: the overworld, where a new run starts. `main.tscn` is the old combat sandbox.
+- `rooms/`: the 31 dungeon rooms, 13 in Dungeon 1 (`d1_*.tscn`) and 18 in Dungeon 2 (`d2_*.tscn`).
+- `item_data.gd` / `items/`: the item data table. `items/` holds 15 entries: `items/hammer.tres`, `items/bow.tres`, `items/boss_key.tres`, `items/emberseed.tres`, `items/vine_whip.tres`, `items/small_key.tres`, `items/dungeon_map.tres`, `items/wayfinder.tres`, `items/d2_small_key.tres`, `items/d2_dungeon_map.tres`, `items/d2_wayfinder.tres`, `items/d2_boss_key.tres`, `items/heart_container.tres`, `items/heart_drop.tres`, `items/currency_shard.tres`.
 - `chest.gd` / `chest.tscn`: a chest that gives its item to the player's item slot.
 - `enemy.gd` / `enemy.tscn`: slime test enemy with 3 health.
 - `health_pips.gd`: small health pip row drawn above the enemy.
@@ -89,7 +89,7 @@ Keyboard bindings use physical keycodes, so they follow key position on non-QWER
 ## What is stubbed
 
 - **Interact.** Pressing the action checks a short ray in the facing direction and calls `interact` on whatever it hits (the chest). It also emits `interacted(facing)`.
-- **Items.** `use_item()` does nothing while the slot is empty. A melee item, such as the hammer, runs the sword's swing pattern from the item's own data. Other items only emit `item_used` so far.
+- **Items.** `use_item()` does nothing while the slot is empty. A melee item, such as the hammer, runs the sword's swing pattern from the item's own data. The bow fires an arrow, the Emberseed fires a fire seed, and the Vine Whip swings, pulls, and lashes. Other items play a use sound and emit `item_used`.
 - **Enemy AI.** The slime does not move or attack; it is a training dummy.
 - **Art.** Placeholder pixel art only, and there is no `config/icon`.
 - **Camera.** There is no `Camera2D`. The arena is exactly one screen (320x180).
