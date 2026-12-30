@@ -1,6 +1,6 @@
 # Enemy Design
 
-Purpose: audit of the current enemies, a proposed roster of original Wildroot enemies, a difficulty curve across dungeons, and a per-room placement plan for Dungeon 1. Read before adding or changing enemies or placing them in rooms. Rule IDs `R1`–`R14` and constraints `C1`/`C2` come from [LEVEL_DESIGN.md](LEVEL_DESIGN.md); item rules `I1`–`I12` come from [ITEM_DESIGN.md](ITEM_DESIGN.md); the Dungeon 1 rooms come from [DUNGEON_1.md](DUNGEON_1.md). Everything below the audit is **[Draft — for review]**.
+Purpose: audit of the current enemies, a proposed roster of original Wildroot enemies, a difficulty curve across dungeons, and a per-room placement plan for Dungeon 1. Read before adding or changing enemies or placing them in rooms. Rule IDs `R1`–`R14` and constraints `C1`/`C2` come from [LEVEL_DESIGN.md](LEVEL_DESIGN.md); item rules `I1`–`I11` come from [ITEM_DESIGN.md](ITEM_DESIGN.md); the Dungeon 1 rooms come from [DUNGEON_1.md](DUNGEON_1.md). Everything below the audit is **[Draft — for review]**.
 
 Audited against `main` at `daa2fdd`. This is design only: no game code, scenes or assets were changed.
 

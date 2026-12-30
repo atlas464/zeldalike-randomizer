@@ -97,7 +97,7 @@ Examples: `feat: add player 8-direction controller`, `fix: door gate checks item
 
 - [DESIGN.md](DESIGN.md): read for the high-level randomizer concept, the check → item placement convention, item-table fields, and open design questions. Current code and [docs/DUNGEON_1.md](docs/DUNGEON_1.md) are authoritative where this file is stale.
 - [docs/LEVEL_DESIGN.md](docs/LEVEL_DESIGN.md): read before any level, room, or dungeon work. Rule IDs `R1`–`R14` and constraints `C1`/`C2` live here. Current code and [docs/DUNGEON_1.md](docs/DUNGEON_1.md) are authoritative where the Repo conventions section is stale.
-- [docs/ITEM_DESIGN.md](docs/ITEM_DESIGN.md): read before designing, adding, or changing items. Rule IDs `I1`–`I12` and the Wildroot item set live here. Current code and [docs/DUNGEON_1.md](docs/DUNGEON_1.md) are authoritative where the Repo conventions section is stale.
+- [docs/ITEM_DESIGN.md](docs/ITEM_DESIGN.md): read before designing, adding, or changing items. Rule IDs `I1`–`I11` and the Wildroot item set live here. Current code and [docs/DUNGEON_1.md](docs/DUNGEON_1.md) are authoritative where the Repo conventions section is stale.
 - [docs/DUNGEON_1.md](docs/DUNGEON_1.md): read before building or changing any Dungeon 1 room, gate, chest, or check. This spec is authoritative for Dungeon 1.
 - [docs/DUNGEON_2.md](docs/DUNGEON_2.md): read before building or changing any Dungeon 2 room, gate, chest, or check.
 - [docs/DUNGEON_3.md](docs/DUNGEON_3.md): read before building or changing any Dungeon 3 room, gate, chest, or check.
@@ -110,7 +110,7 @@ Examples: `feat: add player 8-direction controller`, `fix: door gate checks item
 - [docs/DEBUG_TOOLS.md](docs/DEBUG_TOOLS.md): read before changing the debug menu, warp tools, or the debug flag.
 - [docs/STORY.md](docs/STORY.md): read before writing or changing any story, lore, or narrative content. Owned by Story Bot. Draft content is not final.
 - [docs/CHARACTERS.md](docs/CHARACTERS.md): read before writing character dialogue or making character art. Owned by Story Bot. Contains the hero's only visual reference.
-- [docs/CORRUPTION_MECHANICS.md](docs/CORRUPTION_MECHANICS.md): read before working on corruption levels, resets, or the unlock for the future. Owned by Coding Bot (to be written by Coding Bot).
+- [docs/CORRUPTION_MECHANICS.md](docs/CORRUPTION_MECHANICS.md): read before working on corruption tiers, resets, cross-run unlocks, boss shuffle, or the enemy randomizer. Owned by Coding Bot. Draft content is not final.
 
 ## Save data
 

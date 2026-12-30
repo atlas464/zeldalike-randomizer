@@ -9,6 +9,7 @@ Purpose: rules and reference layouts for building dungeon levels in this randomi
 - **C2. Other items are optional only.** Items from other dungeons may interact with a dungeon only through optional content: shortcuts, secrets, heart pieces, alternate routes. A hook must never be needed to reach or beat the boss.
   - Check: every obstacle that needs a different item sits on an optional branch.
   - This applies to items from earlier dungeons too, because a shuffled run can hand them to the player later.
+  - **Decided by Bryce, Dec 30, 2026:** C2's optional-only limit applies to dungeon items used in other dungeons. Overworld items are exempt from C2, and no limit is placed on what they can gate for now. They can be required; for example, all present-era items are needed before the past opens. C1 still applies: finishing a dungeon requires only that dungeon's own item.
 
 ## Rules
 

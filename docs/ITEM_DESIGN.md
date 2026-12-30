@@ -1,11 +1,11 @@
 # Item Design
 
-Purpose: rules and the chosen Wildroot item set for designing items in this randomizer. Read before designing, adding, or changing items. Rule IDs (I1–I12) are stable; cite them in plans and reviews. Constraints C1 and C2 are defined in [LEVEL_DESIGN.md](LEVEL_DESIGN.md).
+Purpose: rules and the chosen Wildroot item set for designing items in this randomizer. Read before designing, adding, or changing items. Rule IDs (I1–I11) are stable; cite them in plans and reviews. Constraints C1 and C2 are defined in [LEVEL_DESIGN.md](LEVEL_DESIGN.md).
 
 ## Hard constraints (MUST)
 
 - **C1. Own item only.** The only item required to finish a dungeon is that dungeon's own item. Each dungeon item below is its dungeon's required item.
-- **C2. Other items are optional only.** Items from other dungeons, and overworld items, may open only optional content elsewhere: shortcuts, secrets, heart pieces, alternate routes.
+- **C2. Other dungeon items are optional only.** Items from other dungeons may open only optional content in another dungeon: shortcuts, secrets, heart pieces, alternate routes. **Decided by Bryce, Dec 30, 2026:** overworld items are exempt from C2, and no limit is placed on what they can gate for now. C1 still applies to every dungeon.
 
 ## Rules
 
@@ -20,9 +20,8 @@ Each rule is imperative. Rationale and sources follow in brackets.
 7. **I7. Treat items as logic keys, and list what each one unlocks.** [Randomizer logic needs clear item-to-gate rules. S10, S11]
 8. **I8. Avoid soft-locks.** [One-way paths, irreversible states and lost items can strand a player. S12, S13]
 9. **I9. Allow intended sequence breaks only through skill, never required.** [Optional skips reward mastery without breaking logic. S2, S11]
-10. **I10. Use travel items to cut backtracking, not to gate progress.** [Fast travel helps large worlds but should stay optional. S2, S3]
-11. **I11. Each dungeon requires only its own item (C1).** [Keeps every dungeon finishable with a sword and its own item. Level design C1]
-12. **I12. Other items open only optional content elsewhere (C2).** [Keeps shuffled runs fair and rewards returning later. Level design C2]
+10. **I10. Each dungeon requires only its own item (C1).** [Keeps every dungeon finishable with a sword and its own item. Level design C1]
+11. **I11. Use dungeon items in other dungeons only for optional content (C2).** Overworld items are exempt for now. [Keeps shuffled runs fair and rewards returning later. Level design C2]
 
 ## Item build checklist
 
@@ -32,11 +31,10 @@ Run before calling an item done. Each item names the rules it checks.
 - [ ] Its targets are visually distinct, and the obstacle it solves is shown before the item is found. (I3, I5)
 - [ ] It is distinct from every other item in the set. (I6)
 - [ ] Any combination with another item is optional, never required. (I4)
-- [ ] If it is a dungeon item, its dungeon can be finished with only a sword and this item. Walk the critical path from a sword-only start. (C1, I11)
-- [ ] Every use of this item in another dungeon opens only optional content. (C2, I12)
+- [ ] If it is a dungeon item, its dungeon can be finished with only a sword and this item. Walk the critical path from a sword-only start. (C1, I10)
+- [ ] If it is a dungeon item, every use of this item in another dungeon opens only optional content. Overworld items are exempt from C2, with no limit on what they can gate for now. (C2, I11)
 - [ ] It cannot strand the player: no one-way travel without a way back, no irreversible state, no lost companion. (I8)
 - [ ] Any sequence break it enables is skill-based and never required. (I9)
-- [ ] If it is a travel item, it cuts backtracking and is not required for progress. (I10)
 - [ ] If it is a risk-reward relic or economy item, it is marked as never a logic key. (I7)
 - [ ] Its logic notes list what it unlocks and whether it is a logic key. (I7)
 - [ ] It is an item-table entry in `items/`, and gates check the entry, never the item name. (Repo conventions)
@@ -103,9 +101,9 @@ Movement includes Vine Whip, Tide Pearl, Leaf Glider, and Mossback Mount. Transf
 | Leaf Glider | Overworld | Movement, travel | Glides from heights across gaps and to lower areas. | A cliff above a safe meadow. | Reaches optional high ledges. | None. | Travel option. One-way glides; check landings. |
 | River Raft | Overworld | Travel | Rides rivers and lakes between docks. | A dock beside the start. | Reaches island optional areas. | None. | Travel option. Keep docks connected both ways. |
 | Mossback Mount | Overworld | Movement, travel | A mount that runs faster, crosses shallow bogs, and charges through foes. | A short open field. | Crosses bogs to optional areas. | Charge attack. | Travel convenience. Not a logic key unless a bog is the only route. |
-| Waystone Chime | Overworld | Travel | Warps between activated waystones. | Two waystones close together. | Returns to optional areas quickly. | None. | Fast travel. Never required (I10). |
+| Waystone Chime | Overworld | Travel | Warps between activated waystones. | Two waystones close together. | Returns to optional areas quickly. | None. | Fast travel. Never required. |
 | Heartseed Relic | Overworld | Resource, Risk-reward | Trades a permanent heart pip for a powerful bloom burst that clears a room. | A relic beside a healing spring. | Clears optional guarded caches quickly. | Screen-clearing burst. | Never a logic key. The trade is optional and must not drop health below survival. |
-| Wildspeak Mask | Overworld | Perception, Transformation | Lets the player understand and calm wild creatures, opening creature-guarded optional paths. | A shy creature blocking a side path. | Calms guardians of optional caches. | Avoids fights. | Logic key only for optional content; never required (C2). |
+| Wildspeak Mask | Overworld | Perception, Transformation | Lets the player understand and calm wild creatures, opening creature-guarded optional paths. | A shy creature blocking a side path. | Calms guardians of optional caches. | Avoids fights. | Logic key. No limit is placed on what it can gate for now (Decided by Bryce, Dec 30, 2026). |
 
 ## Cross-dungeon C2 hook matrix
 

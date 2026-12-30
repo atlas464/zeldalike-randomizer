@@ -1,6 +1,6 @@
 # Dungeon 3
 
-Purpose: the build spec for Dungeon 3 of the Wildroot set. Read before building or changing any Dungeon 3 room, gate, chest, or check. Rule IDs `R1`–`R14` and constraints `C1`/`C2` come from [LEVEL_DESIGN.md](LEVEL_DESIGN.md); item rules `I1`–`I12` come from [ITEM_DESIGN.md](ITEM_DESIGN.md). Sections marked **[Draft — for review]** are first passes and are not final.
+Purpose: the build spec for Dungeon 3 of the Wildroot set. Read before building or changing any Dungeon 3 room, gate, chest, or check. Rule IDs `R1`–`R14` and constraints `C1`/`C2` come from [LEVEL_DESIGN.md](LEVEL_DESIGN.md); item rules `I1`–`I11` come from [ITEM_DESIGN.md](ITEM_DESIGN.md). Sections marked **[Draft — for review]** are first passes and are not final.
 
 Dungeon 3 has no name yet. Bryce deferred names for Dungeons 3 to 10 (Dec 27, 2026), so this spec calls it **Dungeon 3** throughout. Name suggestions are listed under [Open questions](#open-questions-for-bryce-draft--for-review).
 

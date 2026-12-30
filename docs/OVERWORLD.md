@@ -1,6 +1,6 @@
 # Overworld Plan
 
-Purpose: a plan for turning the single-screen `overworld.tscn` into a multi-screen overworld that links Dungeon 1 (Ember Crypt, own item Emberseed) and the planned Dungeons 2 to 10. **Design only.** No game code, scenes or assets change with this document. Rule IDs `R1`–`R14` and constraints `C1`/`C2` come from [LEVEL_DESIGN.md](LEVEL_DESIGN.md); item rules `I1`–`I12` come from [ITEM_DESIGN.md](ITEM_DESIGN.md). Everything marked **Default** is a proposal made for this draft, not a decision by Bryce. Points marked **Decided by Bryce (Dec 27)** are settled and listed under [Decisions](#decisions-bryce-dec-27). Choices that need Bryce are collected under [Open questions for Bryce](#open-questions-for-bryce).
+Purpose: a plan for turning the single-screen `overworld.tscn` into a multi-screen overworld that links Dungeon 1 (Ember Crypt, own item Emberseed) and the planned Dungeons 2 to 10. **Design only.** No game code, scenes or assets change with this document. Rule IDs `R1`–`R14` and constraints `C1`/`C2` come from [LEVEL_DESIGN.md](LEVEL_DESIGN.md); item rules `I1`–`I11` come from [ITEM_DESIGN.md](ITEM_DESIGN.md). Everything marked **Default** is a proposal made for this draft, not a decision by Bryce. Points marked **Decided by Bryce (Dec 27)** are settled and listed under [Decisions](#decisions-bryce-dec-27). Choices that need Bryce are collected under [Open questions for Bryce](#open-questions-for-bryce).
 
 ## Decisions (Bryce, Dec 27)
 
@@ -30,10 +30,9 @@ Checked against `main` at `413fd87`.
 ## Design goals
 
 1. **Every dungeon entrance is reachable on foot with the sword.** No dungeon entrance sits behind an overworld item or another dungeon's item. This keeps C1 true in shuffled runs, where the player may visit dungeons in any order.
-2. **Overworld items open only optional content** (C2, I10, I12): optional areas, heart pieces, caches and shortcuts.
+2. **No limit is placed on what overworld items can gate for now (Decided by Bryce, Dec 30, 2026).** They can be required; for example, all present-era items, including the present's overworld items, are needed before the past opens. They can still open optional areas, heart pieces, caches and shortcuts. **Superseded (Dec 30, 2026):** the earlier goal that overworld items open only optional content.
 3. **Later items send the player back** to earlier areas (DESIGN.md, Retroactive Progression; R13). Every earlier region shows blocked optional spots with clear landmarks.
-4. **Travel items cut backtracking and never gate progress** (I10).
-5. **No soft-locks** (I8): every one-way route has a way back, and no optional area traps the player.
+4. **No soft-locks** (I8): every one-way route has a way back, and no optional area traps the player.
 
 ## Screen grid
 
@@ -194,7 +193,7 @@ The current overworld has no enemies. The enemy roster ([ENEMY_DESIGN.md](ENEMY_
 
 ## Overworld items and the optional areas they gate
 
-All six overworld items open optional content only (C2, I10, I12).
+**Decided by Bryce, Dec 30, 2026:** no limit is placed on what overworld items can gate for now. They can be required; for example, all present-era items, including the present's overworld items, are needed before the past opens. The table below lists the optional areas the current plan gives them. **Superseded (Dec 30, 2026):** the earlier rule that all six overworld items open optional content only.
 
 | Item | Optional area it opens | Screens | Way back (I8) |
 | --- | --- | --- | --- |
@@ -269,7 +268,7 @@ Logic notes:
 
 - **Currency in shop logic.** Shop slots need enough currency. Whether currency counts in logic is an open question. **Default:** shop slots are treated as reachable with the sword, because currency drops from pods and enemies everywhere.
 - **Heartseed Relic** never appears in any requirement.
-- **Waystone Chime** never appears in any requirement (I10).
+- **Waystone Chime** never appears in any requirement.
 - **Heart pieces.** How many heart pieces make a Heart Container is not decided. **Default:** heart pieces are ordinary optional checks.
 - **Global shuffle.** Any overworld check may hold any item. Because every dungeon entrance is reachable with the sword, an overworld item placed on a dungeon check never blocks access to a dungeon, and a dungeon item placed on an overworld check is reachable by the logic above.
 - **Local shuffle.** Overworld checks join the global pool only. **Default:** in local key shuffle, overworld checks may hold anything except dungeon-local small keys and Boss Keys, which stay in their own dungeon.
@@ -279,7 +278,7 @@ Logic notes:
 DESIGN.md asks that late-game items list at least one retroactive unlock of earlier areas, and that the fixed playthrough leave areas under-explored so the randomizer can send players back. The two hard rules still apply:
 
 - **C1.** A dungeon only requires its own item to complete. No retroactive hook is ever on a critical path.
-- **C2.** Future items unlock optional content in earlier areas.
+- **C2.** Later dungeon items unlock optional content in earlier areas. Overworld items are exempt from C2 for now (Decided by Bryce, Dec 30, 2026).
 
 ### Later dungeon items opening earlier overworld areas
 
@@ -332,7 +331,7 @@ The overworld items are not tied to a dungeon, so in a shuffled run they can arr
 - **Mossback Mount** runs faster on open ground and crosses shallow bogs. On firm ground it is a speed convenience only.
 - **River Raft** travels between docks: F3, E4, E5, G6 and the island docks. Every dock connects both ways.
 - **Leaf Glider** makes one-way glides from high ground to lower ground, which work as shortcuts. Every landing has a walking way back (I8).
-- **Waystone Chime** warps between activated waystones. **Default** waystones: D4 Ember Clearing, B1 High Pass, D1 Summit Shrine, D7 South Gate. A waystone activates when the player touches it. Fast travel is never required (I10).
+- **Waystone Chime** warps between activated waystones. **Default** waystones: D4 Ember Clearing, B1 High Pass, D1 Summit Shrine, D7 South Gate. A waystone activates when the player touches it. Fast travel is never required.
 - **Tide Pearl** (Dungeon 4) lets the player swim, which can open optional water shortcuts. **Default:** swimming is not needed for any route the raft serves.
 
 ## Implementation notes (for later, not part of this design task)
