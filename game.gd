@@ -50,6 +50,20 @@ var canopy_switch_pulled: bool:
 	set(value):
 		set_flag("d2_canopy_switch", value)
 
+## Dungeon 3 Gale Switch. Saved with room_flags under d3_gale_switch.
+var gale_switch_spun: bool:
+	get:
+		return has_flag("d3_gale_switch")
+	set(value):
+		set_flag("d3_gale_switch", value)
+
+## Dungeon 3 Vane Wheel. Saved with room_flags under d3_vane_wheel.
+var vane_wheel_spun: bool:
+	get:
+		return has_flag("d3_vane_wheel")
+	set(value):
+		set_flag("d3_vane_wheel", value)
+
 ## Dungeon the hero is in now. Rooms set it through their dungeon_id (room.gd).
 var current_dungeon_id: String = "dungeon_1"
 ## Dungeon items are kept per dungeon, keyed by dungeon id.
@@ -117,6 +131,8 @@ func _ready() -> void:
 		call_deferred("_run_headless_placement_verify")
 	if OS.get_cmdline_user_args().has("--dungeon2"):
 		call_deferred("_start_dungeon2_debug")
+	if OS.get_cmdline_user_args().has("--dungeon3"):
+		call_deferred("_start_dungeon3_debug")
 
 
 func _process(_delta: float) -> void:
@@ -409,6 +425,16 @@ func _start_dungeon2_debug() -> void:
 	get_tree().change_scene_to_file("res://rooms/d2_entrance.tscn")
 
 
+## Debug/test entry. Dungeon 3 is not linked to the overworld yet.
+## godot --path . -- --dungeon3
+func _start_dungeon3_debug() -> void:
+	reset_run()
+	current_dungeon_id = "dungeon_3"
+	arrival_marker = "FromSouth"
+	arrival_facing = Vector2.UP
+	get_tree().change_scene_to_file("res://rooms/d3_entrance.tscn")
+
+
 ## Headless/debug: godot --headless --path . -- --verify-placements
 func _run_headless_placement_verify() -> void:
 	var problems := PlacementVerify.vanilla_mismatches(placement_table)
@@ -531,6 +557,8 @@ func respawn_after_defeat(player: Player) -> void:
 		var respawn := DUNGEON_RESPAWN_SCENE
 		if current_dungeon_id == "dungeon_2":
 			respawn = "res://rooms/d2_entrance.tscn"
+		elif current_dungeon_id == "dungeon_3":
+			respawn = "res://rooms/d3_entrance.tscn"
 		if ResourceLoader.exists(respawn):
 			arrival_marker = DUNGEON_RESPAWN_MARKER
 			arrival_facing = Vector2.UP

@@ -9,6 +9,8 @@ const ITEMS_DIR := "res://items"
 const OVERWORLD_DIR := "res://overworld"
 const OVERWORLD_SCENE := "res://overworld.tscn"
 const CANOPY_SWITCH_FLAG := "d2_canopy_switch"
+const GALE_SWITCH_FLAG := "d3_gale_switch"
+const VANE_WHEEL_FLAG := "d3_vane_wheel"
 const WORLD_LAYER := 1
 const ONE_HIT_DAMAGE := 999
 
@@ -333,10 +335,14 @@ static func discover_flags() -> Array[Dictionary]:
 	var flags: Array[Dictionary] = [
 		{"id": "switch_smashed", "kind": "switch_smashed", "label": "SWITCH SMASHED"},
 		{"id": CANOPY_SWITCH_FLAG, "kind": "flag", "label": "CANOPY SWITCH"},
+		{"id": GALE_SWITCH_FLAG, "kind": "flag", "label": "GALE SWITCH"},
+		{"id": VANE_WHEEL_FLAG, "kind": "flag", "label": "VANE WHEEL"},
 	]
 	var seen: Dictionary = {
 		"switch_smashed": true,
 		CANOPY_SWITCH_FLAG: true,
+		GALE_SWITCH_FLAG: true,
+		VANE_WHEEL_FLAG: true,
 	}
 	for path in room_scene_paths():
 		_collect_flag_ids(path, flags, seen)
