@@ -105,6 +105,7 @@ Examples: `feat: add player 8-direction controller`, `fix: door gate checks item
 - [docs/art/THEMES.md](docs/art/THEMES.md): read when reviewing Dungeon 1 or Dungeon 2 visual direction.
 - [docs/art/README.md](docs/art/README.md): read before any art, sprite, tileset, or visual-style work. It indexes the art direction guides, starter assets, and hero sprite sheet, and lists the steps for applying them.
 - [assets/audio/README.md](assets/audio/README.md): read before adding or replacing sound effects or music.
+- [docs/DEBUG_TOOLS.md](docs/DEBUG_TOOLS.md): read before changing the debug menu, warp tools, or the debug flag.
 
 ## Save data
 
@@ -126,6 +127,10 @@ Rules:
 - Any new persistent state (for example Dungeon 2's Canopy Switch) must be a `Game` field captured by the save, with a save/load test.
 - Every room in a new dungeon must set its own `dungeon_id`. `room.gd` defaults to `"dungeon_1"`.
 - Continue after save-and-quit does not restore the saved scene or pixel position. It starts the player at the default spawn in the center of the overworld grid. Predetermined continue points / save-warp are not built yet.
+
+## Debug tools
+
+Dev-only menu for warping, granting items, and play cheats. See [docs/DEBUG_TOOLS.md](docs/DEBUG_TOOLS.md). Debug builds enable it by default. Release exports keep it off unless `--debug-tools` or `ZELDALIKE_DEBUG=1` is set. Open with F1, backtick, or LB+RB+Start.
 
 ## Testing
 

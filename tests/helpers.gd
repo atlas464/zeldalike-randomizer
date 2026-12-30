@@ -37,6 +37,9 @@ static func reset_run() -> void:
 	g.load_vanilla_placements()
 	debug_mode().infinite_health = false
 	debug_mode().infinite_damage = false
+	var tools: Node = Engine.get_main_loop().root.get_node_or_null("DebugTools")
+	if tools != null and tools.has_method("reset_for_tests"):
+		tools.reset_for_tests()
 	dismiss_overlay()
 
 

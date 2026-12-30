@@ -72,6 +72,9 @@ func is_open() -> bool:
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_echo():
 		return
+	var debug_tools := get_node_or_null("/root/DebugTools")
+	if debug_tools != null and debug_tools.has_method("is_open") and debug_tools.is_open():
+		return
 	if event.is_action_pressed("pause"):
 		if _on_title():
 			return

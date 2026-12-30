@@ -35,9 +35,20 @@ func _ready() -> void:
 	visible = true
 	_canvas.draw.connect(_draw_panel)
 	_canvas.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if not DebugFlags.enabled():
+		_open = false
+		infinite_health = false
+		infinite_damage = false
 
 
 func _process(_delta: float) -> void:
+	if not DebugFlags.enabled():
+		_open = false
+		infinite_health = false
+		infinite_damage = false
+		if _canvas:
+			_canvas.queue_redraw()
+		return
 	_apply_live()
 	if _open:
 		_canvas.queue_redraw()
@@ -47,6 +58,8 @@ func _process(_delta: float) -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_echo():
+		return
+	if not DebugFlags.enabled():
 		return
 	if event.is_action_pressed("debug_toggle"):
 		_open = not _open
