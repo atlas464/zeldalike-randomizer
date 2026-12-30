@@ -26,6 +26,8 @@ const UNLOCK_DELAY := 0.25
 ## Dungeon whose small keys or boss key this door checks.
 ## Empty uses Game.current_dungeon_id.
 @export var dungeon_id: String = ""
+## Saved flag that must be set before this door opens. Empty means no flag gate.
+@export var required_flag: String = ""
 
 var _open: bool = true
 var _busy: bool = false
@@ -46,7 +48,7 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	_denied_cooldown = maxf(_denied_cooldown - delta, 0.0)
-	if _busy or (required_item == null and not requires_small_key and not _sealed):
+	if _busy or (required_item == null and not requires_small_key and required_flag == "" and not _sealed):
 		return
 	var passable := _is_open_now() and not _sealed
 	if passable != _open:
@@ -63,6 +65,8 @@ func is_key_locked() -> bool:
 
 
 func _is_open_now() -> bool:
+	if required_flag != "" and not Game.has_flag(required_flag):
+		return false
 	return not is_key_locked() and Game.meets_requirement(required_item, dungeon_id)
 
 
@@ -89,7 +93,7 @@ func _on_sense_body_entered(body: Node) -> void:
 	if is_key_locked():
 		_try_unlock(body as Player)
 		return
-	if target_scene_path == "" or not Game.meets_requirement(required_item, dungeon_id):
+	if target_scene_path == "" or not _is_open_now():
 		return
 	_go_through(body as Player)
 
