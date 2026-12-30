@@ -100,9 +100,11 @@ Examples: `feat: add player 8-direction controller`, `fix: door gate checks item
 - [docs/ITEM_DESIGN.md](docs/ITEM_DESIGN.md): read before designing, adding, or changing items. Rule IDs `I1`–`I12` and the Wildroot item set live here. Current code and [docs/DUNGEON_1.md](docs/DUNGEON_1.md) are authoritative where the Repo conventions section is stale.
 - [docs/DUNGEON_1.md](docs/DUNGEON_1.md): read before building or changing any Dungeon 1 room, gate, chest, or check. This spec is authoritative for Dungeon 1.
 - [docs/DUNGEON_2.md](docs/DUNGEON_2.md): read before building or changing any Dungeon 2 room, gate, chest, or check.
+- [docs/DUNGEON_3.md](docs/DUNGEON_3.md): read before building or changing any Dungeon 3 room, gate, chest, or check.
 - [docs/OVERWORLD.md](docs/OVERWORLD.md): read before planning or building overworld screens, dungeon entrances, or overworld checks.
 - [docs/ENEMY_DESIGN.md](docs/ENEMY_DESIGN.md): read before adding or changing enemies or placing them in rooms.
 - [docs/art/THEMES.md](docs/art/THEMES.md): read when reviewing Dungeon 1 or Dungeon 2 visual direction.
+- [docs/art/dungeon3/THEMES_D3.md](docs/art/dungeon3/THEMES_D3.md): read when reviewing Dungeon 3 visual direction. Take A (Sunbleached Sky Shrine) is the chosen direction.
 - [docs/art/README.md](docs/art/README.md): read before any art, sprite, tileset, or visual-style work. It indexes the art direction guides, starter assets, and hero sprite sheet, and lists the steps for applying them.
 - [assets/audio/README.md](assets/audio/README.md): read before adding or replacing sound effects or music.
 - [docs/DEBUG_TOOLS.md](docs/DEBUG_TOOLS.md): read before changing the debug menu, warp tools, or the debug flag.

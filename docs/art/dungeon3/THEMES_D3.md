@@ -1,6 +1,6 @@
 # Dungeon 3 Theme Samples
 
-Purpose: visual theme samples for Dungeon 3, for review. Design only; no game code or existing art is changed. Dungeon 3 shows one mock room in three different takes (A, B, C), each with a palette, plus a combined comparison image. Dungeon 3 has no name yet, because Bryce deferred names for Dungeons 3 to 10 (Dec 27, 2026).
+Purpose: visual theme samples for Dungeon 3, and the chosen direction. Design only; no game code or existing art is changed. Dungeon 3 shows one mock room in three different takes (A, B, C), each with a palette, plus a combined comparison image. Dungeon 3 has no name yet, because Bryce deferred names for Dungeons 3 to 10 (Dec 27, 2026).
 
 The samples are top-down pixel art drawn on the game's own grid: 320x180, 16x16 tiles. Each take is saved at native size and as a 4x nearest-neighbor preview. They are mood and direction references, not final in-game sprites. The chosen directions for the earlier dungeons are in [THEMES.md](../THEMES.md): take C for Dungeon 1 (Ember Crypt) and take B for Dungeon 2 (Hanging Canopy).
 
@@ -17,6 +17,14 @@ Every take shows the same mock room, so the three palettes and materials can be 
 
 The layout follows the Dungeon 3 spec ([../../DUNGEON_3.md](../../DUNGEON_3.md)): a wind-scoured highland sanctuary built around old wind engines, with wind wheels, fog banks, sails and banners, and light blocks.
 
+## Chosen direction
+
+Bryce picked **take A, Sunbleached Sky Shrine**, for Dungeon 3 on Dec 29, 2026. Takes B and C are rejected alternatives, kept here for reference.
+
+| Dungeon | Pick | Samples |
+| --- | --- | --- |
+| Dungeon 3 (unnamed) | Take A: Sunbleached Sky Shrine | [take_a.png](take_a.png), [take_a_4x.png](take_a_4x.png) |
+
 ## Comparison
 
 ![Dungeon 3 style takes A, B and C side by side](styles_compare.png)
@@ -25,9 +33,9 @@ The layout follows the Dungeon 3 spec ([../../DUNGEON_3.md](../../DUNGEON_3.md))
 
 | Take | Native (320x180) | Preview (4x) | Description |
 | --- | --- | --- | --- |
-| A | [take_a.png](take_a.png) | ![Dungeon 3 take A preview](take_a_4x.png) | **Sunbleached Sky Shrine.** A bright, open highland shrine of pale limestone flagstones and ashlar walls, with a carved spiral frieze, fluted columns, and wind-blown sand drifts in the corners. Sky-blue wheel blades and pennants, brass fittings, and terracotta banners. Airy and sunlit. |
-| B | [take_b.png](take_b.png) | ![Dungeon 3 take B preview](take_b_4x.png) | **Stormspire Observatory.** A dark night-time tower of indigo and violet stone, with a star-chart ring inlaid in the floor, small star glints along the walls, and cyan wind streaks. Silver-blue wheel blades, a gold-trimmed chest, and storm-yellow and cyan pennants. Moody and stormy. |
-| C | [take_c.png](take_c.png) | ![Dungeon 3 take C preview](take_c_4x.png) | **Verdigris Windmill Terrace.** A warm working windmill of honey-brown plank floors and timber walls, banded with oxidized copper (verdigris) trim and copper-bound posts. Copper wheel blades and fittings, and red and teal pennants. Warm, crafted, and weathered. |
+| A (chosen) | [take_a.png](take_a.png) | ![Dungeon 3 take A preview](take_a_4x.png) | **Sunbleached Sky Shrine.** A bright, open highland shrine of pale limestone flagstones and ashlar walls, with a carved spiral frieze, fluted columns, and wind-blown sand drifts in the corners. Sky-blue wheel blades and pennants, brass fittings, and terracotta banners. Airy and sunlit. |
+| B (not chosen) | [take_b.png](take_b.png) | ![Dungeon 3 take B preview](take_b_4x.png) | **Stormspire Observatory.** A dark night-time tower of indigo and violet stone, with a star-chart ring inlaid in the floor, small star glints along the walls, and cyan wind streaks. Silver-blue wheel blades, a gold-trimmed chest, and storm-yellow and cyan pennants. Moody and stormy. |
+| C (not chosen) | [take_c.png](take_c.png) | ![Dungeon 3 take C preview](take_c_4x.png) | **Verdigris Windmill Terrace.** A warm working windmill of honey-brown plank floors and timber walls, banded with oxidized copper (verdigris) trim and copper-bound posts. Copper wheel blades and fittings, and red and teal pennants. Warm, crafted, and weathered. |
 
 ## Palettes
 
@@ -75,8 +83,8 @@ Each palette has 24 colors. Outline and void, floor, wall, sky and wind accents,
 - **Dungeon 2, Hanging Canopy (take B):** warm bark and plank browns, moss and leaf greens, and deep gaps, in a shaded forest ruin.
 - **Dungeon 3 takes** share a wind motif (wheels, pennants, gust streaks, fog) and each uses a palette neither earlier dungeon uses: pale limestone with sky blue (A), indigo night with cyan (B), and honey wood with verdigris copper (C). Take C uses warm wood like Dungeon 2, but its plank floors are lighter and more golden, and the verdigris copper bands separate it from the canopy's moss greens.
 
-## Notes for review
+## Notes
 
-- The samples show direction, not final sprites. Once a take is picked, an art bible like [../dungeon2/ART_DIRECTION.md](../dungeon2/ART_DIRECTION.md) and starter assets can be drawn to it.
+- The samples show direction, not final sprites. With take A chosen, an art bible like [../dungeon2/ART_DIRECTION.md](../dungeon2/ART_DIRECTION.md) and starter assets can be drawn to it.
 - Rootbound Husk is a proposed name from the enemy roster draft.
 - The take names describe the look only. They are not proposed dungeon names.

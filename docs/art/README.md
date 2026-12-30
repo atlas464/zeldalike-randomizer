@@ -7,6 +7,7 @@ Start here for any visual work. This file says what each art file is for and how
 | Path | Purpose |
 | --- | --- |
 | [THEMES.md](THEMES.md) | The chosen visual direction: take C for Dungeon 1 (Ember Crypt) and take B for Dungeon 2 (Hanging Canopy), with the sample images. |
+| [dungeon3/THEMES_D3.md](dungeon3/THEMES_D3.md) | Dungeon 3 visual style samples. The chosen direction is take A (Sunbleached Sky Shrine), picked by Bryce on Dec 29, 2026. The Dungeon 3 layout map is [dungeon3_map.png](dungeon3_map.png), and the spec is [../DUNGEON_3.md](../DUNGEON_3.md). |
 | [dungeon1/ART_DIRECTION.md](dungeon1/ART_DIRECTION.md) | Ember Crypt style rules: palette, lighting, tile and prop language, enemy look. Follow it when making or changing any Dungeon 1 art. |
 | [dungeon2/ART_DIRECTION.md](dungeon2/ART_DIRECTION.md) | Hanging Canopy style rules. Follow it when making or changing any Dungeon 2 art. |
 | [../../art/dungeon1/README.md](../../art/dungeon1/README.md) | Ember Crypt starter assets: tileset, props, palette and idle enemy, mini-boss and boss sprites, with Godot 4.6 import steps and a map of every tile. |

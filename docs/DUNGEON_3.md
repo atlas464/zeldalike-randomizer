@@ -14,7 +14,7 @@ Dungeon 3 has no name yet. Bryce deferred names for Dungeons 3 to 10 (Dec 27, 20
 - **Wayfinder:** the compass-equivalent. It marks unopened chests and the boss room on the Dungeon Map.
 - **Small keys:** Key 1, Key 2, Key 3, and Key 4. Key 1 opens Lock 1. Key 2, Key 3, and Key 4 open Lock 2, Lock 3, and Lock 4 in any order. Small keys are interchangeable and dungeon-local.
 - **Gale Switch:** a dungeon-local wind wheel in `(3,2)` that turns the wind bridge in `(1,3)`. It is spun with the Galeleaf Fan. It is not an item and never shuffles.
-- **Vane Wheel:** a dungeon-local wind wheel in `(0,3)` that opens the wind seal in `(1,3)`. It is spun with the Galeleaf Fan. It is not an item and never shuffles.
+- **Vane Wheel:** a dungeon-local wind wheel in `(1,2)` Vane Chamber that opens the wind seal in `(1,3)`. It is spun with the Galeleaf Fan. It is not an item and never shuffles.
 - **Shuffle modes:** the game offers both **local key shuffle** (small keys and the Boss Key stay inside Dungeon 3) and **global shuffle** (any check can hold any item). Both are supported by the logic below.
 - **Per-dungeon items:** the Galeleaf Fan, Dungeon Map, Wayfinder, small keys, and Boss Key belong to Dungeon 3 (`dungeon_id` `dungeon_3`). The Galeleaf Fan auto-equips on pickup, as the Emberseed and Vine Whip do.
 - **Constraints verified:**
@@ -22,7 +22,7 @@ Dungeon 3 has no name yet. Bryce deferred names for Dungeons 3 to 10 (Dec 27, 20
   - **C2:** two optional hooks for earlier items (Emberseed, Vine Whip) and two optional hooks for later Wildroot items (Tide Pearl, Thornbloom Bow). None is on the critical path.
 - **Difficulty:** Dungeon 3 is a deliberate step up from Dungeon 2. See [Difficulty step-up vs Dungeon 2](#difficulty-step-up-vs-dungeon-2).
 - **Map image:** [art/dungeon3_map.png](art/dungeon3_map.png).
-- **Visual style samples:** [art/dungeon3/THEMES_D3.md](art/dungeon3/THEMES_D3.md), three takes (A, B, C) for review.
+- **Visual style:** **take A, Sunbleached Sky Shrine**, chosen by Bryce on Dec 29, 2026. Takes B and C are rejected alternatives. See [art/dungeon3/THEMES_D3.md](art/dungeon3/THEMES_D3.md).
 
 ## Progression and critical path
 
@@ -34,19 +34,19 @@ Start with the sword only.
 2. Go west to `(0,0)` Guard Court. Fight 1 Barkguard and 2 beetles. Open chest `d3_guard_key1` (Key 1).
 3. Go west to `(-1,0)` Map Alcove. Open chest `d3_map_dungeon_map` (Dungeon Map). Optional.
 4. Return to `(1,0)`, go east to `(2,0)` Wheel Terrace. See a wind wheel across a fog bank, with a chest behind it (Galeleaf Fan preview, R4). Optional.
-5. Go north to `(1,1)` Gale Hub. Open chest `d3_hub_optional` (optional check). Optional. See the fog bank on the east door to `(2,1)` and the still lift wheel on the north door to `(1,2)` (previews).
+5. Go north to `(1,1)` Gale Hub. Open chest `d3_hub_optional` (optional check). Optional. See the fog bank on the east door to `(2,1)` (preview). The north wall of the hub is solid.
 6. Go west to `(0,1)` West Gallery. See the wind wheel on the west door to `(-1,1)` (preview).
 7. Use Key 1 on **Lock 1**, the north door from `(0,1)` to `(0,2)`.
 8. Defeat the mini-boss in `(0,2)`. Chest `d3_miniboss_galeleaf_fan` appears: **Galeleaf Fan**.
 9. Return to `(0,1)`. Spin the west wheel with the Galeleaf Fan and enter `(-1,1)` Wheel Nook. Open chest `d3_wheelnook_key2` (Key 2).
 10. Return to `(1,1)`. Clear the east fog bank and enter `(2,1)` Sail Walk. Read the sails, push the light block, and open chest `d3_sail_key3` (Key 3).
 11. Optional: go east to `(3,1)` Wayfinder Loft. Open chest `d3_wayfinder_wayfinder` (Wayfinder).
-12. From `(3,1)`, push the light block east and enter `(4,1)` Block Yard. Open chest `d3_blockyard_key4` (Key 4).
+12. From `(3,1)`, blow the gust block east with the Galeleaf Fan and enter `(4,1)` Block Yard. Open chest `d3_blockyard_key4` (Key 4).
 13. Return to `(2,1)` and go north to `(2,2)` Split Court. Three locked doors are visible: **Lock 2** to the north, **Lock 3** to the east, and **Lock 4** to the west. Open them with Key 2, Key 3, and Key 4 in any order (R2).
 14. Through Lock 2, in `(2,3)` Boss Key Loft, push the light blocks onto the floor plates and open chest `d3_bosskey_boss_key` (Boss Key).
 15. Through Lock 3, in `(3,2)` Switch Terrace, spin the **Gale Switch** wheel with the Galeleaf Fan. The wind bridge in `(1,3)` turns into place (R9).
-16. Through Lock 4, in `(1,2)` Wind Stair and then `(0,3)` Vane Chamber, spin the **Vane Wheel** with the Galeleaf Fan. The wind seal in `(1,3)` opens (R9).
-17. Take the **one-way wind chute** west from `(2,3)` into `(1,3)` Boss Antechamber, or walk to `(1,2)` and go north.
+16. Through Lock 4, in `(1,2)` Vane Chamber, spin the **Vane Wheel** with the Galeleaf Fan. The wind seal in `(1,3)` opens (R9).
+17. Take the **one-way wind chute** west from `(2,3)` into `(1,3)` Boss Antechamber, or take the **one-way stair** north from `(1,2)` into `(1,3)`.
 18. Cross the turned wind bridge, pass the open wind seal, and use the Boss Key on the **Boss Door**, the north door from `(1,3)` to `(1,4)`.
 19. Defeat the boss in `(1,4)`. It drops a Heart Container and the Dungeon 3 progression reward.
 
@@ -56,10 +56,10 @@ Steps 3, 4, 5, and 11 are optional checks; the route works without them. If a sh
 
 | Step | Room(s) | What the player learns |
 | --- | --- | --- |
-| Preview (R4, I3) | `(2,0)` Wheel Terrace, `(1,1)` east and north doors, `(0,1)` west door | Wind wheels, fog banks, and the still lift wheel are visible before the Galeleaf Fan is found. |
+| Preview (R4, I3) | `(2,0)` Wheel Terrace, `(1,1)` east door, `(0,1)` west door | Wind wheels and fog banks are visible before the Galeleaf Fan is found. |
 | Safe intro | `(-1,1)` Wheel Nook | One wheel opens one shutter, with no enemies, to reach Key 2. The wheel stays turned. |
 | Develop | `(2,1)` Sail Walk and `(4,1)` Block Yard | Clearing fog, reading wind direction from sails, and pushing a light block, with 1 Barkguard and 1 Gustwing applying pressure. The fan's push and deflect are useful here. |
-| Twist | `(2,3)` Boss Key Loft, `(3,2)` Switch Terrace, `(0,3)` Vane Chamber | Blocks that must sit on floor plates, and wheels that change a distant room, each with enemies. |
+| Twist | `(2,3)` Boss Key Loft, `(3,2)` Switch Terrace, `(1,2)` Vane Chamber | Blocks that must sit on floor plates, and wheels that change a distant room, each with enemies. |
 | Final exam | `(1,4)` Boss | The boss is beaten with the Galeleaf Fan and the skills above. |
 
 ### Difficulty step-up vs Dungeon 2
@@ -96,12 +96,11 @@ flowchart TB
   EN --- HUB["(1,1) Gale Hub"]
   WN["(-1,1) Wheel Nook"] -. Galeleaf Fan wheel .-> WG
   WG -- Lock 1 --> MB["(0,2) Mini-boss"]
-  HUB -. Galeleaf Fan lift wheel .-> WS["(1,2) Wind Stair"]
-  WS --- BA["(1,3) Boss Antechamber"]
+  VC["(1,2) Vane Chamber"] -. one-way stair .-> BA["(1,3) Boss Antechamber"]
   BA -- Boss Door --> BOSS["(1,4) Boss"]
   HUB -. Galeleaf Fan fog .-> SW["(2,1) Sail Walk"]
   SW --- WL["(3,1) Wayfinder Loft"]
-  WL -. Galeleaf Fan block .-> BY["(4,1) Block Yard"]
+  WL -. Galeleaf Fan gust block .-> BY["(4,1) Block Yard"]
   SW --- SC["(2,2) Split Court"]
   SC -- Lock 2 --> BK["(2,3) Boss Key Loft"]
   BK -. one-way chute .-> BA
@@ -109,10 +108,10 @@ flowchart TB
   ST --- LO["(4,2) Lookout"]
   ST -. Galeleaf Fan lift .-> HT["(3,3) High Terrace U"]
   HT --- CL["(4,3) Cloud Loft U"]
-  SC -- Lock 4 --> WS
-  WS -- Lock 4 --> VC["(0,3) Vane Chamber"]
+  SC -- Lock 4 --> VC
   ST -. Gale Switch turns bridge .-> BA
   VC -. Vane Wheel opens seal .-> BA
+  BA --- LOFT["(0,3) West Loft"]
   BK -. Galeleaf Fan lift .-> SP["(2,3) Spire Loft U"]
   EXT(["Overworld E2"]) --> EN
 ```
@@ -131,37 +130,39 @@ Gust lanes are floor strips with a steady wind. A player standing in one is push
 | `(0,0)` | Guard Court | East: `(1,0)` open. West: `(-1,0)` open. North: `(0,1)` open. | 1 Barkguard, 2 beetles | 4 (corners) | `d3_guard_key1`: Key 1 | First combat room. |
 | `(-1,0)` | Map Alcove | East: `(0,0)` open. | 1 beetle | 0 | `d3_map_dungeon_map`: Dungeon Map. `d3_c2_emberseed`: optional bonus, behind an Emberseed vine curtain. | Emberseed vine curtain (C2, R13). |
 | `(2,0)` | Wheel Terrace | West: `(1,0)` open. | 1 Gustwing | 1 | `d3_wheel_optional`: optional check, near side. `d3_wheel_far_side`: optional bonus, behind the fog bank and wheel, needs Galeleaf Fan. `d3_c2_vinewhip`: optional bonus, on a ledge across a gap with a swing post, needs Vine Whip. | Galeleaf Fan preview (R4). Vine Whip post (C2). |
-| `(1,1)` | Gale Hub | South: `(1,0)`. West: `(0,1)`. Both open. East: `(2,1)` fog bank, cleared by Galeleaf Fan. North: `(1,2)` lift wheel, spun by Galeleaf Fan. | 1 Barkguard, 1 Gustwing | 1 | `d3_hub_optional`: optional check | Central landmark (R7). Shows the fog and lift-wheel previews. |
+| `(1,1)` | Gale Hub | South: `(1,0)`. West: `(0,1)`. Both open. East: `(2,1)` fog bank, cleared by Galeleaf Fan. North: solid wall. | 1 Barkguard, 1 Gustwing | 1 | `d3_hub_optional`: optional check | Central landmark (R7). Shows the fog preview. |
 | `(0,1)` | West Gallery | East: `(1,1)` open. South: `(0,0)` open. West: `(-1,1)` wind wheel, spun by Galeleaf Fan. North: `(0,2)` **Lock 1**. | 1 Lashvine, 1 bat | 0 | none | Shows Lock 1 and the wheel preview. |
 | `(0,2)` | Mini-boss Room | South: `(0,1)` **Lock 1**. | Mini-boss (1) | 2 | `d3_miniboss_galeleaf_fan`: Galeleaf Fan. Appears when the mini-boss is defeated. | Doors seal during the fight. |
 | `(-1,1)` | Wheel Nook | East: `(0,1)` wind wheel. | 0 | 2 | `d3_wheelnook_key2`: Key 2 | Safe Galeleaf Fan intro: one wheel, one shutter. |
-| `(1,2)` | Wind Stair | South: `(1,1)` lift wheel. North: `(1,3)` open. West: `(0,3)` **Lock 4**. East: `(2,2)` **Lock 4**. | 1 Rootbound Husk | 1 | none | Combat beat on the way to the boss (R14). Lock 4 is the door between `(1,2)` and `(2,2)`, and between `(1,2)` and `(0,3)`. |
+| `(1,2)` | Vane Chamber | East: `(2,2)` **Lock 4**. North: one-way stair up to `(1,3)`. South: solid wall. West: solid wall. | 1 Rootbound Husk, 1 Lashvine | 1 | `d3_vane_bonus`: optional bonus | Vane Wheel. Spinning it opens the wind seal in `(1,3)` (R9). Lock 4 is its only entrance. |
 | `(2,1)` | Sail Walk | West: `(1,1)` fog bank. East: `(3,1)` open. North: `(2,2)` open. | 1 Barkguard, 1 Gustwing | 1 | `d3_sail_key3`: Key 3 | Develop: fog, sails, and a light block under enemy pressure. |
-| `(3,1)` | Wayfinder Loft | West: `(2,1)` open. East: `(4,1)` light block, pushed by Galeleaf Fan. | 1 Lashvine | 0 | `d3_wayfinder_wayfinder`: Wayfinder | Optional side room (R3). |
-| `(4,1)` | Block Yard | West: `(3,1)` light block. | 1 Rootbound Husk, 1 beetle | 1 | `d3_blockyard_key4`: Key 4 | Develop: push the block out of the doorway, then reach the chest past a gust lane. |
+| `(3,1)` | Wayfinder Loft | West: `(2,1)` open. East: `(4,1)` gust block, moved only by the Galeleaf Fan. | 1 Lashvine | 0 | `d3_wayfinder_wayfinder`: Wayfinder | Optional side room (R3). |
+| `(4,1)` | Block Yard | West: `(3,1)` gust block. | 1 Rootbound Husk, 1 beetle | 1 | `d3_blockyard_key4`: Key 4 | Develop: blow the gust block out of the doorway, then reach the chest past a gust lane. |
 | `(2,2)` | Split Court | South: `(2,1)` open. North: `(2,3)` **Lock 2**. East: `(3,2)` **Lock 3**. West: `(1,2)` **Lock 4**. | 1 Barkguard, 1 Lashvine | 1 | none | All three locks visible together, so the player chooses the order (R2). |
 | `(2,3)` | Boss Key Loft (lower floor) | South: `(2,2)` **Lock 2**. West: one-way wind chute to `(1,3)`. Lift wheel up to `(2,3) U`. | 1 Barkguard, 1 Lashvine | 1 | `d3_bosskey_boss_key`: Boss Key | Galeleaf Fan twist: two light blocks pushed onto floor plates. The chute cannot be climbed back up. |
 | `(3,2)` | Switch Terrace | West: `(2,2)` **Lock 3**. East: `(4,2)` open. North: lift up to `(3,3) U`, started by the Galeleaf Fan. | 1 Rootbound Husk, 1 Gustwing | 1 | none | Gale Switch wheel. Spinning it turns the wind bridge in `(1,3)` (R9). |
 | `(4,2)` | Lookout | West: `(3,2)` open. | 1 Gustwing | 0 | `d3_lookout_bonus`: optional bonus | Optional side room (R3). |
-| `(0,3)` | Vane Chamber | East: `(1,2)` **Lock 4**. | 1 Lashvine, 1 Rootbound Husk | 1 | `d3_vane_bonus`: optional bonus | Vane Wheel. Spinning it opens the wind seal in `(1,3)` (R9). |
+| `(0,3)` | West Loft | East: `(1,3)` open. | 1 Lashvine | 1 | none | Optional side room (R3). No check. |
 | `(3,3)` | High Terrace (upper floor) | South: lift down to `(3,2)`. East: `(4,3)` open. | 1 Rootbound Husk | 0 | `d3_high_bonus`: optional bonus | Upper terrace (R8). Optional mastery branch (R10). |
 | `(4,3)` | Cloud Loft (upper floor) | West: `(3,3)` open. | 1 Gustwing | 0 | `d3_c2_tidepearl`: optional bonus, in a deep pool, behind Tide Pearl. | Upper terrace (R8). Tide Pearl pool (C2). |
 | `(2,3) U` | Spire Loft (upper floor) | Down: lift to `(2,3)` Boss Key Loft. | 1 Lashvine | 0 | `d3_c2_thornbloom`: optional bonus, behind a wooden shutter pinned by Thornbloom Bow. | Upper floor above the Boss Key Loft (R8). Thornbloom Bow shutter (C2). |
-| `(1,3)` | Boss Antechamber | South: `(1,2)` open. North: `(1,4)` **Boss Door**, reached across the wind bridge and through the wind seal. East: landing of the one-way chute from `(2,3)`. | 0 | 2 | none | Quiet room before the boss (R14). The bridge starts turned aside and the seal starts closed. |
+| `(1,3)` | Boss Antechamber | South: one-way stair landing from `(1,2)`; the stair cannot be climbed down. West: `(0,3)` open. North: `(1,4)` **Boss Door**, reached across the wind bridge and through the wind seal. East: landing of the one-way chute from `(2,3)`. | 0 | 2 | none | Quiet room before the boss (R14). The bridge starts turned aside and the seal starts closed. |
 | `(1,4)` | Boss Room | South: `(1,3)` **Boss Door**. | Boss (1) | 0 | Boss drop: Heart Container + Dungeon 3 progression reward | Final exam (R11). |
 
 Totals: 22 rooms. Enemies are 0–3 per room plus the mini-boss and boss. Regular enemies: 27.
 
 ### Gate rules
 
-- **Lock 1, Lock 2, Lock 3, and Lock 4** are small-key doors. Opening one spends one small key. An opened lock stays open for the rest of the run. Lock 4 is one lock: the door between `(2,2)` and `(1,2)` and the door between `(1,2)` and `(0,3)` are the same lock, and opening either opens both.
+- **Lock 1, Lock 2, Lock 3, and Lock 4** are small-key doors. Opening one spends one small key. An opened lock stays open for the rest of the run. Lock 4 is a single door, the west door of `(2,2)` Split Court into `(1,2)` Vane Chamber. It is the only way into `(1,2)`.
 - **Wind wheels** are spun by a Galeleaf Fan gust. A spun wheel stays spun. Wheels that open a shutter or start a lift can be used from either side.
 - **Fog banks** block a doorway until a Galeleaf Fan gust clears them. A cleared fog bank stays clear.
 - **Light blocks** slide when pushed by a gust or by the player walking into them. They never cover a required doorway in a way that cannot be undone.
+- **Gust block** between `(3,1)` and `(4,1)`: a heavy block wedged in a doorway slot. The player cannot walk-push it, because there is no room to stand behind it from the Block Yard side and it is too heavy to push by walking. Only a Galeleaf Fan gust from `(3,1)` blows it into `(4,1)`, clearing the doorway. It stays cleared, and the doorway can be crossed both ways afterward.
 - **Gale Switch:** spinning its wheel with the Galeleaf Fan turns the wind bridge in `(1,3)` into place. The bridge stays turned. The switch is dungeon-local and is not a check.
 - **Vane Wheel:** spinning it with the Galeleaf Fan opens the wind seal in `(1,3)`. The seal stays open. The wheel is dungeon-local and is not a check.
 - **Boss Door** needs the Boss Key and stays open once opened. It can only be reached after the wind bridge is turned and the wind seal is open.
-- **One-way wind chute** `(2,3) -> (1,3)`: the player can ride west from `(2,3)` but cannot climb back. It is a shortcut, never a gate (R1, R8). The Boss Antechamber can also be reached on foot from `(1,2)`.
+- **One-way wind chute** `(2,3) -> (1,3)`: the player can ride west from `(2,3)` but cannot climb back. It is a shortcut, never a gate (R1, R8).
+- **One-way stair** `(1,2) -> (1,3)`: the player can climb north from the Vane Chamber into the Boss Antechamber but cannot go back down. It is a shortcut, never a gate, and it never lets the player into `(1,2)` (R1, R8).
 - **Upper-terrace lifts** `(3,2)` to `(3,3)` and `(2,3)` to `(2,3) U`: the lift starts only when its wheel is spun with the Galeleaf Fan, and then runs both ways.
 - Every gate checks data (an item-table entry, a key count, a switch state, or a saved door state), never an item name.
 
@@ -206,7 +207,7 @@ All regular enemies deal 1 damage for now (decided by Bryce, Dec 27).
 | `d3_wheel_far_side` | `(2,0)` | Optional bonus | Galeleaf Fan |
 | `d3_bosskey_boss_key` | `(2,3)` | Boss Key | Galeleaf Fan + Lock 2 (small key) |
 | `d3_lookout_bonus` | `(4,2)` | Optional bonus | Galeleaf Fan + Lock 3 (small key) |
-| `d3_vane_bonus` | `(0,3)` | Optional bonus | Galeleaf Fan + Lock 4 (small key) |
+| `d3_vane_bonus` | `(1,2)` | Optional bonus | Galeleaf Fan + Lock 4 (small key) |
 | `d3_high_bonus` | `(3,3)` | Optional bonus | Galeleaf Fan + Lock 3 (small key) |
 | `d3_c2_emberseed` | `(-1,0)` | Optional bonus | Emberseed |
 | `d3_c2_vinewhip` | `(2,0)` | Optional bonus | Vine Whip |
@@ -218,7 +219,25 @@ Required logic lists only each check's direct gate (as in Dungeon 2). Reachabili
 
 The sword-only C2 checks sit in rooms reachable with the sword, so a player who returns with the other item can take them at any time. The upper-terrace C2 checks need a lock and the Galeleaf Fan as well. None is ever required (C2).
 
-**Why Lock 4 cannot soft-lock:** Lock 4 and every lock except Lock 1 sit behind a Galeleaf Fan gate (the lift wheel north of `(1,1)`, the fog east of `(1,1)`, or a wheel, fog bank, or block on the key rooms). Before the Galeleaf Fan, the only reachable lock is Lock 1, so the one early small key can only be spent there or saved. After the Galeleaf Fan, Key 2, Key 3, and Key 4 are all reachable without opening Lock 2, Lock 3, or Lock 4, so the player always has enough keys for the locks that remain.
+**Why Lock 4 cannot soft-lock:** Lock 4 is a single door, and it is the only way into `(1,2)`. Lock 2, Lock 3, and Lock 4 are all doors of `(2,2)` Split Court, which is reached only through the fog bank east of `(1,1)`. That fog bank needs the Galeleaf Fan. Lock 1 is the only lock reachable before the fan.
+
+Worst-case key walk, checked for the vanilla placement and for targeted shuffled placements (a small model of this layout tried all 24 orders of spending keys on Lock 1 to Lock 4, always spending a key on the first reachable closed lock in that order):
+
+1. **Before the Galeleaf Fan.** The only reachable lock is Lock 1. A small key can only be spent there or saved. No other lock can be reached, so no key can be wasted before the fan.
+2. **Vanilla placement** (fan behind Lock 1; keys in `(0,0)`, `(-1,1)`, `(2,1)`, `(4,1)`; Boss Key behind Lock 2): beatable in all 24 orders.
+3. **Fan moved to a sword-only check** (`(1,1)` hub, or `(-1,0)` Map Alcove), keys in their vanilla places: beatable in all 24 orders.
+4. **Fan behind Lock 1, Key 1 moved behind Lock 2, one extra key reachable early:** beatable in all 24 orders.
+5. **Global shuffle, all 4 small keys and the Boss Key outside Dungeon 3,** fan in its vanilla chest: beatable in all 24 orders.
+6. **Global shuffle, fan outside Dungeon 3, 3 small keys outside, one behind Lock 1:** beatable in all 24 orders.
+
+**Placement rule the seed logic must enforce:** in a shuffle, a small key can land behind Lock 2, Lock 3, or Lock 4. If the Galeleaf Fan is not behind Lock 1, Lock 1 becomes optional, but it still costs a small key. A player who spends a key on Lock 1 can then be short of keys for the locks that hold the other keys. Two examples failed in some orders:
+
+- Local shuffle, fan in the `(-1,0)` Map Alcove, one small key behind Lock 4, the other three in early rooms: beatable in 18 of 24 orders. Orders that open Lock 1 before the lock holding the key can fail.
+- Global shuffle, fan outside Dungeon 3, one small key in `(0,0)`, the other three behind Lock 2, Lock 3, and Lock 4: beatable in 8 of 24 orders.
+
+So the layout is safe for the vanilla placement, but shuffled placements are safe only if the seed logic checks worst-case key use and rejects placements like these. The check: after the fan, count the reachable small keys, subtract one for Lock 1 if Lock 1 is still closed and opening it is not needed to reach anything required, and require that the remaining keys cover every lock that holds a required item or a small key, including keys held behind those locks. This is a placement rule, not a layout change.
+
+Global shuffle: small keys and the Boss Key may be anywhere in the seed, and Dungeon 3 keys may sit outside Dungeon 3. Before the fan, the only Dungeon 3 lock a key can be spent on is Lock 1. After the fan, Lock 2, Lock 3, and Lock 4 are all reachable from `(2,2)` without opening each other. The seed logic must count reachable small keys across the whole seed, under worst-case key use, and apply the placement rule above.
 
 ### Retroactive progression (C2, R13)
 
@@ -329,4 +348,3 @@ Then build the 22 room scenes, and run the critical path walk above in Godot 4.6
 3. **Two distant switches:** should both the Gale Switch and the Vane Wheel be needed before the Boss Door, or only one?
 4. **Upper terrace:** are the three optional upper-terrace rooms welcome, or should Dungeon 3 stay on one floor?
 5. **New names:** Gustwing, Vane Sentinel, and Stormcrown Roc are proposals. Keep them, or rename?
-6. **Visual style:** which of takes A, B, and C in [art/dungeon3/THEMES_D3.md](art/dungeon3/THEMES_D3.md) should Dungeon 3 use?
