@@ -63,6 +63,15 @@ extends Resource
 ## How far the lash reaches, in pixels.
 @export var whip_range: float = 48.0
 
+@export_group("Galeleaf Fan")
+## When true, use_item() blows a gust in the facing direction. Callers read
+## this flag and must not branch on item_name.
+@export var galeleaf_fan: bool = false
+## How far the gust reaches, in pixels.
+@export var gust_range: float = 64.0
+## Half-width of the gust cone, in pixels.
+@export var gust_half_width: float = 16.0
+
 @export_group("Fire")
 ## When true, use_item() fires a straight fire shot that ignites what it hits.
 ## The shot uses projectile_speed and projectile_texture from above.
