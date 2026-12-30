@@ -6,7 +6,7 @@ const Helpers := preload("res://tests/helpers.gd")
 
 func test_room_discovery_lists_dungeon_rooms_and_overworld() -> void:
 	var rooms := DebugCatalog.discover_rooms()
-	assert_true(rooms.size() >= 32, "expected dungeon rooms plus the overworld")
+	assert_true(rooms.size() >= 54, "expected dungeon rooms plus the overworld")
 	var paths: Dictionary = {}
 	var groups: Dictionary = {}
 	for room in rooms:
@@ -15,12 +15,15 @@ func test_room_discovery_lists_dungeon_rooms_and_overworld() -> void:
 	assert_true(paths.has("res://overworld.tscn"), "overworld is a warp target")
 	assert_true(paths.has("res://rooms/d1_entrance.tscn"), "Dungeon 1 entrance is discovered")
 	assert_true(paths.has("res://rooms/d2_entrance.tscn"), "Dungeon 2 entrance is discovered")
+	assert_true(paths.has("res://rooms/d3_entrance.tscn"), "Dungeon 3 entrance is discovered")
 	assert_eq(str(paths["res://overworld.tscn"].get("group", "")), "overworld")
 	assert_eq(str(paths["res://rooms/d1_entrance.tscn"].get("dungeon_id", "")), "dungeon_1")
 	assert_eq(str(paths["res://rooms/d2_entrance.tscn"].get("dungeon_id", "")), "dungeon_2")
+	assert_eq(str(paths["res://rooms/d3_entrance.tscn"].get("dungeon_id", "")), "dungeon_3")
 	assert_true(groups.has("overworld"))
 	assert_true(groups.has("dungeon_1"))
 	assert_true(groups.has("dungeon_2"))
+	assert_true(groups.has("dungeon_3"))
 	var d1_spawns: PackedStringArray = paths["res://rooms/d1_entrance.tscn"].get("spawns", PackedStringArray())
 	assert_true(d1_spawns.has("FromSouth"), "Dungeon 1 entrance exposes FromSouth")
 	var listed := DebugCatalog.room_scene_paths()
