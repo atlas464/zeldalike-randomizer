@@ -18,6 +18,8 @@ func _ready() -> void:
 		EmberCryptLook.apply(self)
 	elif room_id.begins_with("d2_"):
 		HangingCanopyLook.apply(self)
+	elif room_id.begins_with("d3_"):
+		SkyShrineLook.apply(self)
 	var player := get_node_or_null("Player") as Player
 	if player == null:
 		return

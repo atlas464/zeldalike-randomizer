@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://item_data.gd" id="1_item"]
+[ext_resource type="Texture2D" path="res://art/dungeon3/sunbleached_sky_shrine_props.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_item")
+item_name = "Galeleaf Fan"
+unlocks = "Blows a gust in the facing direction. Spins wind wheels, clears fog, pushes light blocks and enemies, and deflects light shots."
+dependency_notes = "Found in the West Item Vault with no small keys. Required for every Galeleaf Fan gate in Dungeon 3 and for the Dungeon 3 boss. Opens optional Galeleaf Fan checks in earlier dungeons."
+equippable = true
+dungeon_id = "dungeon_3"
+galeleaf_fan = true
+gust_range = 64.0
+gust_half_width = 16.0
+use_cooldown = 0.35
+icon = ExtResource("2_icon")

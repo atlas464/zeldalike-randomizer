@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="PlacementTable" load_steps=15 format=3]
+[gd_resource type="Resource" script_class="PlacementTable" load_steps=20 format=3]
 
 [ext_resource type="Script" path="res://placement_table.gd" id="1_table"]
 [ext_resource type="Resource" path="res://items/small_key.tres" id="2_key"]
@@ -14,6 +14,11 @@
 [ext_resource type="Resource" path="res://items/d2_boss_key.tres" id="12_d2_boss"]
 [ext_resource type="Resource" path="res://items/vine_whip.tres" id="13_whip"]
 [ext_resource type="Resource" path="res://items/hammer.tres" id="14_hammer"]
+[ext_resource type="Resource" path="res://items/d3_small_key.tres" id="15_d3_key"]
+[ext_resource type="Resource" path="res://items/d3_dungeon_map.tres" id="16_d3_map"]
+[ext_resource type="Resource" path="res://items/d3_wayfinder.tres" id="17_d3_way"]
+[ext_resource type="Resource" path="res://items/d3_boss_key.tres" id="18_d3_boss"]
+[ext_resource type="Resource" path="res://items/galeleaf_fan.tres" id="19_fan"]
 
 [resource]
 script = ExtResource("1_table")
@@ -42,5 +47,20 @@ placements = {
 "d2_se_key_chest": ExtResource("9_d2_key"),
 "d2_sw_nook_chest": ExtResource("11_d2_way"),
 "d2_west_c2_ember": ExtResource("4_currency"),
+"d3_2f_terrace_c2_whip": ExtResource("4_currency"),
+"d3_2f_vane_chest": ExtResource("4_currency"),
+"d3_boss_heart": ExtResource("8_heart"),
+"d3_boss_key_chest": ExtResource("18_d3_boss"),
+"d3_east_lock_chest": ExtResource("15_d3_key"),
+"d3_hub_chest": ExtResource("16_d3_map"),
+"d3_item_vault_chest": ExtResource("19_fan"),
+"d3_miniboss_chest": ExtResource("15_d3_key"),
+"d3_ne_vault_chest": ExtResource("4_currency"),
+"d3_north_fog_chest": ExtResource("15_d3_key"),
+"d3_nw_cache_chest": ExtResource("4_currency"),
+"d3_se_c2_ember": ExtResource("4_currency"),
+"d3_sw_basin_chest": ExtResource("17_d3_way"),
+"d3_sw_c2_pearl": ExtResource("4_currency"),
+"d3_west_key_chest": ExtResource("15_d3_key"),
 "sandbox_hammer": ExtResource("14_hammer")
 }

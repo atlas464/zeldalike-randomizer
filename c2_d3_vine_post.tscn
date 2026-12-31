@@ -1,0 +1,22 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://c2_hook.gd" id="1_hook"]
+[ext_resource type="Texture2D" path="res://art/dungeon3/sunbleached_sky_shrine_props.png" id="2_tex"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gap"]
+size = Vector2(32, 16)
+
+[node name="C2VinePost" type="StaticBody2D"]
+collision_layer = 1
+collision_mask = 0
+script = ExtResource("1_hook")
+flag_id = "d3_c2_vinewhip"
+design_note = "Ledge across a gap with a swing post. Vine Whip crosses it. Optional (C2)."
+
+[node name="Art" type="Sprite2D" parent="."]
+texture = ExtResource("2_tex")
+region_enabled = true
+region_rect = Rect2(112, 0, 16, 32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_gap")

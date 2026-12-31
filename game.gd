@@ -50,6 +50,13 @@ var canopy_switch_pulled: bool:
 	set(value):
 		set_flag("d2_canopy_switch", value)
 
+## Dungeon 3 Upper Vane Switch. Saved with room_flags under d3_vane_wheel.
+var vane_wheel_spun: bool:
+	get:
+		return has_flag("d3_vane_wheel")
+	set(value):
+		set_flag("d3_vane_wheel", value)
+
 ## Dungeon the hero is in now. Rooms set it through their dungeon_id (room.gd).
 var current_dungeon_id: String = "dungeon_1"
 ## Dungeon items are kept per dungeon, keyed by dungeon id.
@@ -531,6 +538,8 @@ func respawn_after_defeat(player: Player) -> void:
 		var respawn := DUNGEON_RESPAWN_SCENE
 		if current_dungeon_id == "dungeon_2":
 			respawn = "res://rooms/d2_entrance.tscn"
+		if current_dungeon_id == "dungeon_3":
+			respawn = "res://rooms/d3_entrance.tscn"
 		if ResourceLoader.exists(respawn):
 			arrival_marker = DUNGEON_RESPAWN_MARKER
 			arrival_facing = Vector2.UP

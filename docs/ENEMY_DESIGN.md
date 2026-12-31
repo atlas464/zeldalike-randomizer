@@ -85,15 +85,15 @@ Dungeon 2, Hanging Canopy, is built on `main`. Its 16 rooms place 6 Barkguards, 
 - **Canopy Snapper:** alternates lunges and sweeps. A lunge is warned for 0.6 s (0.45 s at 6 HP or less), lasts up to 0.45 s, and is followed by 1.2 s of recovery. A sweep is warned for 0.5 s, hits within 28 px over 0.3 s, and is followed by 1.0 s of recovery. At 6 HP or less, each choice of next attack has a 34% chance of a grab: it disappears, tracks the hero for 0.8 s, appears there and grabs for 0.25 s.
 - **Boughmother:** ignores all hits while its core is closed. It attacks every 1.8 s in phase 1 (18 to 13 HP), every 1.4 s in phase 2 (12 to 7 HP), and every 1.1 s in phase 3 (6 to 0 HP). Each attack deals 1 within 36 px. From phase 2 it also deals 1 within 90 px and retracts a swing branch for 2.4 s. In phase 3 it pulls the hero toward it at 28 px/s for 0.7 s, unless the hero is hopping. If the core is closed during an attack, the boss-room seed pods reset.
 
-### 1.6 Dungeon 3 enemies (planned)
+### 1.6 Dungeon 3 enemies
 
-**Planned, not on `main`.** These come from [DUNGEON_3.md](DUNGEON_3.md). The spec's Dungeon 3 also reuses the beetle, cave bat, Barkguard and Lashvine.
+Dungeon 3 is built on `main`. Its 18 rooms place 9 Gustwings, 4 Rootbound Husks, 4 Barkguards, 4 Lashvines, 3 beetles and 2 bats (26 regular enemies, matching the room-by-room table), plus the Vane Sentinel in `rooms/d3_miniboss.tscn` and Stormcrown Roc in `rooms/d3_boss_room.tscn`. The room scenes do not override these enemies' HP or contact damage.
 
 | Planned enemy | Planned role | Planned HP | Planned behavior |
 | --- | --- | --- | --- |
 | Rootbound Husk | Dungeon 3 regular, heavy bruiser | 6 | Slam shockwave with a 28 px radius. A Galeleaf Fan gust staggers it (optional). |
 | Gustwing | Dungeon 3 regular, wind-lane flier | 5 | Glides back and forth along a fixed wind lane at 55 px/s and dives when the hero is ahead in the lane. Contact and dive deal 1. It flashes for 0.45 s before diving, then climbs back over 0.8 s. A Galeleaf Fan gust pushes it off its lane and stuns it for 1.0 s. |
-| Vane Sentinel | Dungeon 3 mini-boss | 16 | Fought with the sword only. Spinning vane blades deflect front hits; its back and pauses take damage. Three phases; gust clap, vane sweep, and a spinning charge in the last phase. Attacks and contact deal 1. |
+| Vane Sentinel | Dungeon 3 mini-boss | 16 | Galeleaf Fan gusts stall its spinning vane blades and open a sword window. Spinning vane blades deflect front hits; its back and pauses take damage. Three phases; gust clap, vane sweep, and a spinning charge in the last phase. Attacks and contact deal 1. |
 | Stormcrown Roc | Dungeon 3 boss | 24 | Sword hits reach it only when a Galeleaf Fan gust on a side wheel grounds it. Three phases; feather shots, pecks and sweeps, then dives and summoned Gustwings. |
 
 ### 1.7 Respawning

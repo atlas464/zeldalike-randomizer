@@ -146,7 +146,7 @@ SPECS = [
             p("Bat", BAT, 220, 60),
             p("VineEast", VINE, 292, 90, flag_id="d1_vine_west_key", width_tiles=1, height_tiles=2),
             p("ChestKey", CHEST, 160, 90, chest_id="d1_west_key_chest"),
-            p("FanFog", FOG, 48, 40, flag_id="d1_c2_galeleaf"),
+            p("FanFog", FOG, 48, 40, flag_id="d1_c2_galeleaf", required_item="res://items/galeleaf_fan.tres"),
             p("ChestFan", CHEST, 48, 56, chest_id="d1_west_c2_fan"),
         ],
     },

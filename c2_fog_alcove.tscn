@@ -11,7 +11,7 @@ collision_layer = 1
 collision_mask = 0
 script = ExtResource("1_hook")
 flag_id = "d1_c2_galeleaf"
-design_note = "Dense fog barrier over an alcove. A later wind item blows it away. Optional (C2)."
+design_note = "Dense fog barrier over an alcove. Galeleaf Fan blows it away. Optional (C2)."
 
 [node name="Art" type="Sprite2D" parent="."]
 modulate = Color(1, 1, 1, 0.9)

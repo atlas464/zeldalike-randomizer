@@ -226,6 +226,17 @@ func test_canopy_switch_saves_and_restores() -> void:
 	_cleanup()
 
 
+func test_upper_vane_saves_and_restores() -> void:
+	_prepare()
+	Game.vane_wheel_spun = true
+	assert_true(Game.save_slot(0), "upper vane save writes")
+	Game.reset_run()
+	assert_false(Game.vane_wheel_spun, "reset clears the Upper Vane Switch")
+	assert_true(Game.load_slot(0), "upper vane save loads")
+	assert_true(Game.vane_wheel_spun, "Upper Vane Switch stays spun after load")
+	_cleanup()
+
+
 func _prepare() -> void:
 	_wipe_test_dir()
 	Game.autosave_enabled = false

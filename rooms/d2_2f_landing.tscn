@@ -1,4 +1,4 @@
-[gd_scene load_steps=17 format=3]
+[gd_scene load_steps=18 format=3]
 [ext_resource type="Script" path="res://room.gd" id="ext_8"]
 [ext_resource type="Texture2D" path="res://art/wall_brick.png" id="ext_1"]
 [ext_resource type="PackedScene" path="res://door.tscn" id="ext_2"]
@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" path="res://c2_canopy_fog.tscn" id="ext_6"]
 [ext_resource type="Texture2D" path="res://art/dungeon_floor.png" id="ext_7"]
 [ext_resource type="PackedScene" path="res://player.tscn" id="ext_9"]
+[ext_resource type="Resource" path="res://items/galeleaf_fan.tres" id="ext_10"]
 
 [sub_resource type="RectangleShape2D" id="shape_WallNorthL"]
 size = Vector2(144, 16)
@@ -226,6 +227,7 @@ chest_id = "d2_2f_landing_chest"
 [node name="FanFog" parent="." instance=ExtResource("ext_6")]
 position = Vector2(48, 40)
 flag_id = "d2_2f_landing_c2_fan"
+required_item = ExtResource("ext_10")
 
 [node name="ChestFan" parent="." instance=ExtResource("ext_5")]
 position = Vector2(48, 56)

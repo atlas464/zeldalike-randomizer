@@ -1,6 +1,6 @@
 # Dungeon 3
 
-**Build status:** not on `main`; spec and art only (0 rooms on `main`); see [README Build status](../README.md#build-status). Redesigned Dec 30, 2026 under [DUNGEON_RULES.md](DUNGEON_RULES.md); the code on the unmerged `dungeon-3` branch predates this redesign and needs a rebuild.
+**Build status:** built on `main` (18 rooms) to this Dec 30, 2026 redesign; see [README Build status](../README.md#build-status).
 
 Purpose: authoritative mechanical layout spec for Dungeon 3 under `DR1`–`DR16`, `C1`/`C2` ([LEVEL_DESIGN.md](LEVEL_DESIGN.md)), and `I1`–`I11` ([ITEM_DESIGN.md](ITEM_DESIGN.md)). Dungeon 3 has no final name yet (deferred by Bryce, Dec 27, 2026).
 

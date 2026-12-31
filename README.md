@@ -4,7 +4,7 @@ See [AGENTS.md](AGENTS.md) for project rules and [DESIGN.md](DESIGN.md) for the 
 
 > **Placeholder:** the names and design of specific items mentioned in this introduction are not final, pending Bryce's item decisions. Items already implemented in code remain implemented, but their design is also a placeholder.
 
-A Godot 4 top-down, 2D action-adventure game. Play starts on an overworld. A castle door leads into Dungeon 1, Ember Crypt (13 rooms), whose own item is the Emberseed, and a canopy door on the same screen leads into Dungeon 2, Hanging Canopy (16 rooms), whose own item is the Vine Whip. `main.tscn` is still the old combat sandbox. The art is generated placeholder pixel art (see `tools/gen_sprites.py`).
+A Godot 4 top-down, 2D action-adventure game. Play starts on an overworld. A castle door leads into Dungeon 1, Ember Crypt (13 rooms), whose own item is the Emberseed, a canopy door on the same screen leads into Dungeon 2, Hanging Canopy (16 rooms), whose own item is the Vine Whip, and a shrine door leads into Dungeon 3 (18 rooms), whose own item is the Galeleaf Fan. `main.tscn` is still the old combat sandbox. The art is generated placeholder pixel art (see `tools/gen_sprites.py`).
 
 ## Build status
 
@@ -14,12 +14,12 @@ This is the single source of truth for what is built on `main`. "Rooms built" co
 | --- | --- | --- | --- | --- |
 | [Dungeon 1: Ember Crypt](docs/DUNGEON_1.md) | 13 | 4 cave bats, 10 beetles; mini-boss: Bramble Stalker; boss: Briarheart | Yes: room and enemy art | Castle door `DoorCave` on D4 |
 | [Dungeon 2: Hanging Canopy](docs/DUNGEON_2.md) | 16 | 6 Barkguards, 5 Lashvines, 4 beetles, 6 cave bats; mini-boss: Canopy Snapper; boss: Boughmother | Yes: room and enemy art | Test entrance `DoorCanopy` on D4 |
-| [Dungeon 3](docs/DUNGEON_3.md) | 0 | None on `main` | No: art assets exist but are not applied to any rooms on `main` | None on `main` |
+| [Dungeon 3](docs/DUNGEON_3.md) | 18 | 9 Gustwings, 4 Rootbound Husks, 4 Barkguards, 4 Lashvines, 3 beetles, 2 cave bats; mini-boss: Vane Sentinel; boss: Stormcrown Roc | Yes: room and enemy art | Test entrance `DoorShrine` on D4 |
 | [Dungeon 4](docs/DUNGEON_4.md) | 0 | None on `main` | No: layout spec only | None on `main` |
 | [Dungeon 5](docs/DUNGEON_5.md) | 0 | None on `main` | No: layout spec only | None on `main` |
 | [Dungeon 6](docs/DUNGEON_6.md) | 0 | None on `main` | No: layout spec only | None on `main` |
 
-Dungeons 1–6 were redesigned on Dec 30, 2026 under [docs/DUNGEON_RULES.md](docs/DUNGEON_RULES.md) (see [docs/DUNGEON_SCOPE_COMPARISON.md](docs/DUNGEON_SCOPE_COMPARISON.md)). Dungeons 1 and 2 on `main` match that redesign. Dungeon 3 on the unmerged `dungeon-3` branch still predates it and needs a rebuild.
+Dungeons 1–6 were redesigned on Dec 30, 2026 under [docs/DUNGEON_RULES.md](docs/DUNGEON_RULES.md) (see [docs/DUNGEON_SCOPE_COMPARISON.md](docs/DUNGEON_SCOPE_COMPARISON.md)). Dungeons 1, 2, and 3 on `main` match that redesign.
 
 Other docs should link to this table rather than repeat build status.
 
@@ -45,7 +45,7 @@ The project is set up for pixel art: a 320x180 viewport, shown in a 1280x720 win
 
 ## Tests
 
-Headless tests live in `tests/` and run with a small custom runner (`godot --headless --script`). They cover small-key doors, chests, per-dungeon item tracking, vine curtains, braziers and lit gates, player damage and respawn, the placement table, the Dungeon 1 and Dungeon 2 logic validators, saves, debug tools, the overworld dungeon entrances, and a smoke load of every scene in `rooms/` plus `overworld.tscn` and `title_screen.tscn`.
+Headless tests live in `tests/` and run with a small custom runner (`godot --headless --script`). They cover small-key doors, chests, per-dungeon item tracking, vine curtains, braziers and lit gates, player damage and respawn, the placement table, the Dungeon 1, Dungeon 2, and Dungeon 3 logic validators, saves, debug tools, the overworld dungeon entrances, and a smoke load of every scene in `rooms/` plus `overworld.tscn` and `title_screen.tscn`.
 
 1. Install [Godot 4.6.x](https://godotengine.org/download/archive/) (standard build, not .NET). The CI workflow pins 4.6.3.
 2. From the project root, import once so `.godot/` exists:
@@ -87,8 +87,8 @@ Keyboard bindings use physical keycodes, so they follow key position on non-QWER
 - `player.gd`: player controller (`CharacterBody2D`).
 - `player.tscn`: player scene.
 - `overworld.tscn`: the overworld, where a new run starts. `main.tscn` is the old combat sandbox.
-- `rooms/`: the 29 dungeon rooms, 13 in Dungeon 1 (`d1_*.tscn`) and 16 in Dungeon 2 (`d2_*.tscn`). Dungeon 3 has a spec and art direction, but `main` has no Dungeon 3 rooms; its rooms are on the unmerged `dungeon-3` branch.
-- `item_data.gd` / `items/`: the item data table. `items/` holds 15 entries: `items/hammer.tres`, `items/bow.tres`, `items/boss_key.tres`, `items/emberseed.tres`, `items/vine_whip.tres`, `items/small_key.tres`, `items/dungeon_map.tres`, `items/wayfinder.tres`, `items/d2_small_key.tres`, `items/d2_dungeon_map.tres`, `items/d2_wayfinder.tres`, `items/d2_boss_key.tres`, `items/heart_container.tres`, `items/heart_drop.tres`, `items/currency_shard.tres`.
+- `rooms/`: the 47 dungeon rooms, 13 in Dungeon 1 (`d1_*.tscn`), 16 in Dungeon 2 (`d2_*.tscn`), and 18 in Dungeon 3 (`d3_*.tscn`).
+- `item_data.gd` / `items/`: the item data table. `items/` holds 20 entries: `items/hammer.tres`, `items/bow.tres`, `items/boss_key.tres`, `items/emberseed.tres`, `items/vine_whip.tres`, `items/galeleaf_fan.tres`, `items/small_key.tres`, `items/dungeon_map.tres`, `items/wayfinder.tres`, `items/d2_small_key.tres`, `items/d2_dungeon_map.tres`, `items/d2_wayfinder.tres`, `items/d2_boss_key.tres`, `items/d3_small_key.tres`, `items/d3_dungeon_map.tres`, `items/d3_wayfinder.tres`, `items/d3_boss_key.tres`, `items/heart_container.tres`, `items/heart_drop.tres`, `items/currency_shard.tres`.
 - `chest.gd` / `chest.tscn`: a chest that gives its item to the player's item slot.
 - `enemy.gd` / `enemy.tscn`: slime test enemy with 3 health.
 - `health_pips.gd`: small health pip row drawn above the enemy.

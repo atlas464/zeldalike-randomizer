@@ -77,3 +77,12 @@ extends Resource
 @export var burst_radius: float = 12.0
 ## Seconds before the item can be used again.
 @export var use_cooldown: float = 0.0
+
+@export_group("Galeleaf Fan")
+## When true, use_item() blows a gust in the facing direction. Callers read
+## this flag and must not branch on item_name.
+@export var galeleaf_fan: bool = false
+## How far the gust reaches, in pixels.
+@export var gust_range: float = 64.0
+## Half-width of the gust cone, in pixels.
+@export var gust_half_width: float = 16.0

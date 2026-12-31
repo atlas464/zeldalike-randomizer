@@ -4,7 +4,7 @@ Native-resolution pixel art in the chosen art direction, take A (Sunbleached Sky
 
 All PNGs are RGBA, use only colors from the `sunbleached_sky_shrine` palette, and use alpha 0 or 255 only (no partial transparency). Tiles and props sit on a 16x16 grid with no spacing and no margin. Atlas coordinates below are given as cell (column, row), counted from 0 at the top-left, and as a pixel rectangle.
 
-These are starter and placeholder assets. They are not wired into any scene yet.
+These are starter and placeholder assets. Dungeon 3 rooms on `main` apply this tileset and these props through `sky_shrine_look.gd`.
 
 ## Files
 

@@ -324,7 +324,7 @@ SPECS = [
             p("Barkguard", BARK, 90, 80),
             p("Bat", BAT, 220, 70),
             p("ChestKey", CHEST, 200, 110, chest_id="d2_2f_landing_chest"),
-            p("FanFog", FOG, 48, 40, flag_id="d2_2f_landing_c2_fan"),
+            p("FanFog", FOG, 48, 40, flag_id="d2_2f_landing_c2_fan", required_item="res://items/galeleaf_fan.tres"),
             p("ChestFan", CHEST, 48, 56, chest_id="d2_2f_landing_c2_fan"),
         ],
     },

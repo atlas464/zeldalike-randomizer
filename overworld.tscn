@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3]
+[gd_scene load_steps=13 format=3]
 
 [ext_resource type="Script" path="res://room.gd" id="1_room"]
 [ext_resource type="Texture2D" path="res://art/grass.png" id="2_floor"]
@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" path="res://player.tscn" id="5_player"]
 [ext_resource type="Texture2D" path="res://art/castle.png" id="7_castle"]
 [ext_resource type="Texture2D" path="res://art/dungeon2/hanging_canopy_props.png" id="8_canopy"]
+[ext_resource type="Texture2D" path="res://art/dungeon3/sunbleached_sky_shrine_props.png" id="9_shrine"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_WallNorth"]
 size = Vector2(320, 16)
@@ -132,6 +133,22 @@ show_sprite = false
 
 [node name="FromCanopy" type="Marker2D" parent="."]
 position = Vector2(72, 100)
+
+[node name="ShrineEntrance" type="Sprite2D" parent="."]
+position = Vector2(248, 56)
+texture = ExtResource("9_shrine")
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 32)
+
+[node name="DoorShrine" parent="." instance=ExtResource("4_door")]
+position = Vector2(248, 68)
+target_scene_path = "res://rooms/d3_entrance.tscn"
+arrival_marker = "FromSouth"
+arrival_facing = Vector2(0, -1)
+show_sprite = false
+
+[node name="FromShrine" type="Marker2D" parent="."]
+position = Vector2(248, 100)
 
 [node name="Player" parent="." instance=ExtResource("5_player")]
 position = Vector2(160, 120)

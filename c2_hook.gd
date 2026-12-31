@@ -22,6 +22,7 @@ var is_cleared: bool = false
 
 func _ready() -> void:
 	add_to_group("c2_hooks")
+	add_to_group("fan_targets")
 	if Game.has_flag(get_flag_id()):
 		_clear(false)
 
@@ -37,6 +38,11 @@ func take_damage(_amount: int, _from_dir: Vector2 = Vector2.ZERO, source: ItemDa
 
 func interact(_player: Player) -> void:
 	if required_item != null and Game.has_item(required_item):
+		clear()
+
+
+func receive_gust(_dir: Vector2, item: ItemData) -> void:
+	if required_item != null and Game.same_item(item, required_item):
 		clear()
 
 

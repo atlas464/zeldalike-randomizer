@@ -309,31 +309,49 @@ func _in_dungeon2() -> bool:
 	return Game.current_dungeon_id == "dungeon_2" or str(Game.current_room_id).begins_with("d2_")
 
 
+func _in_dungeon3() -> bool:
+	return Game.current_dungeon_id == "dungeon_3" or str(Game.current_room_id).begins_with("d3_")
+
+
 func _map_name() -> String:
+	if _in_dungeon3():
+		return Dungeon3MapData.DUNGEON_NAME
 	return Dungeon2MapData.DUNGEON_NAME if _in_dungeon2() else DungeonMapData.DUNGEON_NAME
 
 
 func _map_bounds() -> Rect2i:
+	if _in_dungeon3():
+		return Dungeon3MapData.bounds()
 	return Dungeon2MapData.bounds() if _in_dungeon2() else DungeonMapData.bounds()
 
 
 func _map_links() -> Array:
+	if _in_dungeon3():
+		return Dungeon3MapData.LINKS
 	return Dungeon2MapData.LINKS if _in_dungeon2() else DungeonMapData.LINKS
 
 
 func _map_rooms() -> Array:
+	if _in_dungeon3():
+		return Dungeon3MapData.ROOMS
 	return Dungeon2MapData.ROOMS if _in_dungeon2() else DungeonMapData.ROOMS
 
 
 func _map_room_at(coord: Vector2i) -> Dictionary:
+	if _in_dungeon3():
+		return Dungeon3MapData.room_at(coord)
 	return Dungeon2MapData.room_at(coord) if _in_dungeon2() else DungeonMapData.room_at(coord)
 
 
 func _map_find(room_id: String) -> Dictionary:
+	if _in_dungeon3():
+		return Dungeon3MapData.find_room(room_id)
 	return Dungeon2MapData.find_room(room_id) if _in_dungeon2() else DungeonMapData.find_room(room_id)
 
 
 func _map_unopened(room: Dictionary) -> PackedStringArray:
+	if _in_dungeon3():
+		return Dungeon3MapData.unopened_chests(room)
 	return Dungeon2MapData.unopened_chests(room) if _in_dungeon2() else DungeonMapData.unopened_chests(room)
 
 
