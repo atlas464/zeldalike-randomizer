@@ -45,13 +45,14 @@ func refresh() -> void:
 					child.queue_free()
 			var x := -size.x * 0.5
 			while x < size.x * 0.5:
-				var w := minf(16.0, size.x * 0.5 - x)
+				var w := minf(96.0, size.x * 0.5 - x)
 				var tile := Sprite2D.new()
 				tile.texture = TILES
 				tile.region_enabled = true
-				tile.region_rect = Rect2(_art.region_rect.position, Vector2(w, size.y))
+				tile.region_rect = Rect2(_art.region_rect.position, Vector2(w / 6.0, size.y / 6.0))
 				tile.centered = false
 				tile.position = Vector2(x, -size.y * 0.5)
+				tile.scale = Vector2(6, 6)
 				tile.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 				holder.add_child(tile)
 				x += w

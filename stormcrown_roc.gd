@@ -74,9 +74,9 @@ func _attack() -> void:
 	_attack_wait = 1.0 if phase == 3 else (1.3 if phase == 2 else 1.7)
 	if player == null:
 		return
-	if _ground_left > 0.0 and global_position.distance_to(player.global_position) <= 36.0:
+	if _ground_left > 0.0 and global_position.distance_to(player.global_position) <= 216.0:
 		player.take_damage(1, global_position)
-	elif _ground_left <= 0.0 and global_position.distance_to(player.global_position) <= 80.0:
+	elif _ground_left <= 0.0 and global_position.distance_to(player.global_position) <= 480.0:
 		player.take_damage(1, global_position)
 	if phase >= 2 and _gustwings_called < 2:
 		_call_gustwing()
@@ -94,7 +94,7 @@ func _call_gustwing() -> void:
 	var bird := packed.instantiate()
 	bird.name = "GustwingAdd%d" % _gustwings_called
 	host.add_child(bird)
-	(bird as Node2D).global_position = global_position + Vector2(-40 if _gustwings_called == 0 else 40, 24)
+	(bird as Node2D).global_position = global_position + Vector2(-240 if _gustwings_called == 0 else 240, 144)
 	_gustwings_called += 1
 
 

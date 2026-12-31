@@ -2,12 +2,13 @@ extends "res://room.gd"
 ## Ember Clearing: twelve clock-face entrances driven by OverworldEntrances.
 
 const LABEL_COLOR := Color(0.96, 0.94, 0.88)
-const SENSE_SIZE := Vector2(18, 12)
+const SENSE_SIZE := Vector2(108, 72)
 
 
 func _ready() -> void:
-	super()
+	# Place clock doors and return markers before room.gd reads the arrival marker.
 	_apply_entrances()
+	super()
 	_ensure_label_layer()
 	var player := get_node_or_null("Player") as Node2D
 	if player != null:

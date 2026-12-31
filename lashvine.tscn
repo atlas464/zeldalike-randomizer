@@ -6,10 +6,10 @@
 [ext_resource type="AudioStream" path="res://assets/audio/sfx/sfx_hit_light.ogg" id="4_hit"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
-size = Vector2(10, 8)
+size = Vector2(60, 48)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hurt"]
-size = Vector2(14, 22)
+size = Vector2(84, 132)
 
 [node name="Lashvine" type="CharacterBody2D" groups=["enemies"]]
 collision_layer = 4
@@ -20,12 +20,14 @@ max_health = 5
 knockback_speed = 0.0
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
-position = Vector2(0, -8)
+position = Vector2(0, -48)
 sprite_frames = ExtResource("2_frames")
 animation = &"idle"
 
+scale = Vector2(6, 6)
+
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(0, 4)
+position = Vector2(0, 24)
 shape = SubResource("RectangleShape2D_body")
 
 [node name="Hurtbox" type="Area2D" parent="."]
@@ -34,11 +36,11 @@ collision_mask = 0
 monitoring = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
-position = Vector2(0, -4)
+position = Vector2(0, -24)
 shape = SubResource("RectangleShape2D_hurt")
 
 [node name="HealthPips" type="Node2D" parent="."]
-position = Vector2(0, -26)
+position = Vector2(0, -156)
 script = ExtResource("3_pips")
 
 [node name="HitSfx" type="AudioStreamPlayer" parent="."]

@@ -7,30 +7,30 @@
 [ext_resource type="PackedScene" path="res://player.tscn" id="5_player"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_WallNorth"]
-size = Vector2(320, 16)
+size = Vector2(1920, 96)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_WallSouth"]
-size = Vector2(320, 16)
+size = Vector2(1920, 96)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_WallWest"]
-size = Vector2(16, 148)
+size = Vector2(96, 888)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_WallEast"]
-size = Vector2(16, 148)
+size = Vector2(96, 888)
 
 [node name="Overworld" type="Node2D"]
 script = ExtResource("1_room")
 
 [node name="Floor" type="TextureRect" parent="."]
 texture_repeat = 2
-offset_right = 320.0
-offset_bottom = 180.0
+offset_right = 1920
+offset_bottom = 1080
 mouse_filter = 2
 texture = ExtResource("2_floor")
 stretch_mode = 1
 
 [node name="WallNorth" type="StaticBody2D" parent="."]
-position = Vector2(160, 8)
+position = Vector2(960, 48)
 collision_layer = 1
 collision_mask = 0
 
@@ -39,16 +39,16 @@ shape = SubResource("RectangleShape2D_WallNorth")
 
 [node name="Sprite" type="TextureRect" parent="WallNorth"]
 texture_repeat = 2
-offset_left = -160.0
-offset_top = -8.0
-offset_right = 160.0
-offset_bottom = 8.0
+offset_left = -960
+offset_top = -48
+offset_right = 960
+offset_bottom = 48
 mouse_filter = 2
 texture = ExtResource("3_brick")
 stretch_mode = 1
 
 [node name="WallSouth" type="StaticBody2D" parent="."]
-position = Vector2(160, 172)
+position = Vector2(960, 1032)
 collision_layer = 1
 collision_mask = 0
 
@@ -57,16 +57,16 @@ shape = SubResource("RectangleShape2D_WallSouth")
 
 [node name="Sprite" type="TextureRect" parent="WallSouth"]
 texture_repeat = 2
-offset_left = -160.0
-offset_top = -8.0
-offset_right = 160.0
-offset_bottom = 8.0
+offset_left = -960
+offset_top = -48
+offset_right = 960
+offset_bottom = 48
 mouse_filter = 2
 texture = ExtResource("3_brick")
 stretch_mode = 1
 
 [node name="WallWest" type="StaticBody2D" parent="."]
-position = Vector2(8, 90)
+position = Vector2(48, 540)
 collision_layer = 1
 collision_mask = 0
 
@@ -75,16 +75,16 @@ shape = SubResource("RectangleShape2D_WallWest")
 
 [node name="Sprite" type="TextureRect" parent="WallWest"]
 texture_repeat = 2
-offset_left = -8.0
-offset_top = -74.0
-offset_right = 8.0
-offset_bottom = 74.0
+offset_left = -48
+offset_top = -444
+offset_right = 48
+offset_bottom = 444
 mouse_filter = 2
 texture = ExtResource("3_brick")
 stretch_mode = 1
 
 [node name="WallEast" type="StaticBody2D" parent="."]
-position = Vector2(312, 90)
+position = Vector2(1872, 540)
 collision_layer = 1
 collision_mask = 0
 
@@ -93,81 +93,81 @@ shape = SubResource("RectangleShape2D_WallEast")
 
 [node name="Sprite" type="TextureRect" parent="WallEast"]
 texture_repeat = 2
-offset_left = -8.0
-offset_top = -74.0
-offset_right = 8.0
-offset_bottom = 74.0
+offset_left = -48
+offset_top = -444
+offset_right = 48
+offset_bottom = 444
 mouse_filter = 2
 texture = ExtResource("3_brick")
 stretch_mode = 1
 
 [node name="Door1" parent="." instance=ExtResource("4_door")]
-position = Vector2(189, 40)
+position = Vector2(1134, 240)
 rotation = 0.523599
 show_sprite = false
 
 [node name="Door2" parent="." instance=ExtResource("4_door")]
-position = Vector2(210, 61)
+position = Vector2(1260, 366)
 rotation = 1.047198
 show_sprite = false
 
 [node name="Door3" parent="." instance=ExtResource("4_door")]
-position = Vector2(218, 90)
+position = Vector2(1308, 540)
 rotation = 1.570796
 show_sprite = false
 
 [node name="Door4" parent="." instance=ExtResource("4_door")]
-position = Vector2(210, 119)
+position = Vector2(1260, 714)
 rotation = 2.094395
 show_sprite = false
 
 [node name="Door5" parent="." instance=ExtResource("4_door")]
-position = Vector2(189, 140)
+position = Vector2(1134, 840)
 rotation = 2.617994
 show_sprite = false
 
 [node name="Door6" parent="." instance=ExtResource("4_door")]
-position = Vector2(160, 148)
+position = Vector2(960, 888)
 rotation = 3.141593
 show_sprite = false
 
 [node name="Door7" parent="." instance=ExtResource("4_door")]
-position = Vector2(131, 140)
+position = Vector2(786, 840)
 rotation = 3.665191
 show_sprite = false
 
 [node name="Door8" parent="." instance=ExtResource("4_door")]
-position = Vector2(110, 119)
+position = Vector2(660, 714)
 rotation = 4.188790
 show_sprite = false
 
 [node name="Door9" parent="." instance=ExtResource("4_door")]
-position = Vector2(102, 90)
+position = Vector2(612, 540)
 rotation = 4.712389
 show_sprite = false
 
 [node name="Door10" parent="." instance=ExtResource("4_door")]
-position = Vector2(110, 61)
+position = Vector2(660, 366)
 rotation = 5.235988
 show_sprite = false
 
 [node name="Door11" parent="." instance=ExtResource("4_door")]
-position = Vector2(131, 40)
+position = Vector2(786, 240)
 rotation = 5.759587
 show_sprite = false
 
 [node name="Door12" parent="." instance=ExtResource("4_door")]
-position = Vector2(160, 32)
+position = Vector2(960, 192)
 show_sprite = false
 
 [node name="FromCave" type="Marker2D" parent="."]
-position = Vector2(176, 63)
+position = Vector2(1056, 378)
 
 [node name="FromCanopy" type="Marker2D" parent="."]
-position = Vector2(187, 74)
+position = Vector2(1122, 444)
 
 [node name="FromShrine" type="Marker2D" parent="."]
-position = Vector2(192, 90)
+position = Vector2(1152, 540)
 
 [node name="Player" parent="." instance=ExtResource("5_player")]
-position = Vector2(160, 90)
+position = Vector2(960, 540)

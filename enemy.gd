@@ -12,9 +12,9 @@ signal died
 
 @export var max_health: int = 3
 ## Initial knockback speed when hit, in pixels per second.
-@export var knockback_speed: float = 140.0
+@export var knockback_speed: float = 840.0
 ## How fast knockback slows down, in pixels per second squared.
-@export var knockback_friction: float = 900.0
+@export var knockback_friction: float = 5400.0
 ## Damage dealt to the hero on touch, in half-heart units. 0 disables it.
 @export var contact_damage: int = 1
 
@@ -71,7 +71,7 @@ func _build_contact_area() -> void:
 	var src := _hurtbox_shape.shape as RectangleShape2D
 	if src != null:
 		var rect := RectangleShape2D.new()
-		rect.size = src.size + Vector2(4.0, 4.0)
+		rect.size = src.size + Vector2(24.0, 24.0)
 		shape.shape = rect
 	else:
 		shape.shape = _hurtbox_shape.shape

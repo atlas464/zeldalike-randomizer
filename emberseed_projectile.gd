@@ -10,15 +10,15 @@ const BURST_SFX := preload("res://assets/audio/sfx/sfx_fire_burst.wav")
 ## Physics layers the shot and burst check: world bodies (1) and enemy hurtboxes (16).
 const BURST_MASK := 1 | 16
 ## Radius of the shot itself when checking for impact.
-const HIT_RADIUS := 4.0
+const HIT_RADIUS := 24.0
 
 signal burst(at: Vector2)
 
 var _direction: Vector2 = Vector2.RIGHT
-var _speed: float = 170.0
-var _range_left: float = 96.0
+var _speed: float = 1020.0
+var _range_left: float = 576.0
 var _damage: int = 1
-var _burst_radius: float = 12.0
+var _burst_radius: float = 72.0
 var _ignites: bool = true
 var _source: ItemData
 var _spent: bool = false
@@ -61,7 +61,7 @@ func _physics_process(delta: float) -> void:
 			explode()
 			return
 	_seed.rotation += 12.0 * delta
-	if _range_left <= 0.0 or position.x < 12.0 or position.x > 308.0 or position.y < 12.0 or position.y > 168.0:
+	if _range_left <= 0.0 or position.x < 72.0 or position.x > 1848.0 or position.y < 72.0 or position.y > 1008.0:
 		explode()
 
 

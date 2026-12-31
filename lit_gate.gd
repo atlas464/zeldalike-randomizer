@@ -18,12 +18,14 @@ var is_open: bool = false
 
 
 func _ready() -> void:
-	var size := Vector2(16 * maxi(width_tiles, 1), 16 * maxi(height_tiles, 1))
+	var atlas := Vector2(16 * maxi(width_tiles, 1), 16 * maxi(height_tiles, 1))
+	var size := atlas * 6.0
 	var rect := RectangleShape2D.new()
 	rect.size = size
 	_shape.shape = rect
 	_sprite.region_enabled = true
-	_sprite.region_rect = Rect2(Vector2.ZERO, size)
+	_sprite.region_rect = Rect2(Vector2.ZERO, atlas)
+	_sprite.scale = Vector2(6, 6)
 	if Game.has_flag(get_flag_id()):
 		_open_gate(false)
 		return

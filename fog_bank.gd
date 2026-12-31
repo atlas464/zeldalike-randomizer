@@ -21,7 +21,7 @@ var _frame: float = 0.0
 func _ready() -> void:
 	add_to_group("fan_targets")
 	add_to_group("fog_banks")
-	var size := Vector2(16 * maxi(width_tiles, 1), 16 * maxi(height_tiles, 1))
+	var size := Vector2(96 * maxi(width_tiles, 1), 96 * maxi(height_tiles, 1))
 	var rect := RectangleShape2D.new()
 	rect.size = size
 	_shape.shape = rect
@@ -79,4 +79,4 @@ func _paint() -> void:
 	_art.region_enabled = true
 	var swirl := int(_frame * 3.0) % 2
 	_art.region_rect = Rect2(96, 80, 16, 16) if swirl == 1 else Rect2(80, 80, 16, 16)
-	_art.scale = Vector2(float(maxi(width_tiles, 1)), float(maxi(height_tiles, 1)))
+	_art.scale = Vector2(float(maxi(width_tiles, 1)) * 6.0, float(maxi(height_tiles, 1)) * 6.0)

@@ -84,7 +84,7 @@ func test_item_vault_block_accepts_a_fan_gust_from_the_hero() -> void:
 	var block := scene.get_node("PushBlock") as GustBlock
 	var player := scene.get_node("Player") as Player
 	assert_eq(block.required_from, Vector2.ZERO, "item vault block accepts any side")
-	player.global_position = block.global_position + Vector2(0, 24)
+	player.global_position = block.global_position + Vector2(0, 144)
 	player.facing_4 = Vector2.UP
 	GaleleafFan.use(player, _fan())
 	assert_true(block.is_cleared, "fan gust from the hero clears the vault block")
@@ -115,21 +115,21 @@ func test_gust_lane_does_not_push_the_hero_past_the_room_edge() -> void:
 	var player := scene.get_node("Player") as Player
 	player.global_position = lane.global_position
 	await _wait_overlap(lane)
-	player.global_position = Vector2(299.0, lane.global_position.y)
+	player.global_position = Vector2(1794.0, lane.global_position.y)
 	lane.push_dir = Vector2.RIGHT
 	lane._physics_process(0.5)
-	assert_true(is_equal_approx(player.global_position.x, 299.0), "lane never pushes past x 300")
-	player.global_position = Vector2(21.0, lane.global_position.y)
+	assert_true(is_equal_approx(player.global_position.x, 1794.0), "lane never pushes past x 1800")
+	player.global_position = Vector2(126.0, lane.global_position.y)
 	lane.push_dir = Vector2.LEFT
 	lane._physics_process(0.5)
-	assert_true(is_equal_approx(player.global_position.x, 21.0), "lane never pushes past x 20")
+	assert_true(is_equal_approx(player.global_position.x, 126.0), "lane never pushes past x 120")
 
 
 func test_gust_lane_leaves_the_hero_alone_outside_it() -> void:
 	var scene: Node = await Helpers.load_scene(tree, "res://rooms/d3_west_wind.tscn")
 	var lane := scene.get_node("WindLane") as GustLane
 	var player := scene.get_node("Player") as Player
-	player.global_position = lane.global_position + Vector2(0, -45)
+	player.global_position = lane.global_position + Vector2(0, -270)
 	for _i in 4:
 		await tree.physics_frame
 	var before := player.global_position
@@ -139,11 +139,11 @@ func test_gust_lane_leaves_the_hero_alone_outside_it() -> void:
 
 func test_gust_lane_shape_matches_its_size() -> void:
 	var lane := await _spawn("res://gust_lane.tscn") as GustLane
-	lane.size = Vector2(16, 64)
+	lane.size = Vector2(96, 384)
 	lane.push_dir = Vector2(0, -1)
 	lane._ready()
 	var shape := (lane.get_node("CollisionShape2D") as CollisionShape2D).shape as RectangleShape2D
-	assert_eq(shape.size, Vector2(16, 64), "lane collision matches its size")
+	assert_eq(shape.size, Vector2(96, 384), "lane collision matches its size")
 	assert_eq(lane.collision_mask, 2, "lane senses the player layer")
 	Helpers.free_node(lane)
 
@@ -191,8 +191,8 @@ func test_fog_bank_shape_matches_its_tile_size() -> void:
 	var north := scene.get_node("FogNorth") as FogBank
 	var west_shape := (west.get_node("CollisionShape2D") as CollisionShape2D).shape as RectangleShape2D
 	var north_shape := (north.get_node("CollisionShape2D") as CollisionShape2D).shape as RectangleShape2D
-	assert_eq(west_shape.size, Vector2(16, 32), "1x2 fog bank")
-	assert_eq(north_shape.size, Vector2(32, 16), "2x1 fog bank")
+	assert_eq(west_shape.size, Vector2(96, 192), "1x2 fog bank")
+	assert_eq(north_shape.size, Vector2(192, 96), "2x1 fog bank")
 
 
 # --- Shortcut gate ----------------------------------------------------------
@@ -236,13 +236,13 @@ func test_shortcut_gate_opens_when_the_hero_touches_the_marked_side() -> void:
 	var gate := Helpers.packed("res://shortcut_gate.tscn").instantiate() as ShortcutGate
 	gate.flag_id = "test_shortcut_touch"
 	gate.unlock_on_touch = true
-	gate.position = Vector2(160, 120)
-	player.global_position = gate.position + Vector2(0, -60)
+	gate.position = Vector2(960, 720)
+	player.global_position = gate.position + Vector2(0, -360)
 	host.add_child(gate)
 	await Helpers.wait_frames(tree)
 	await Helpers.wait_frames(tree, 3)
 	assert_false(gate.is_open, "gate stays shut while the hero is away")
-	player.global_position = gate.global_position + Vector2(0, -10)
+	player.global_position = gate.global_position + Vector2(0, -60)
 	await Helpers.wait_frames(tree, 3)
 	assert_true(gate.is_open, "touching the marked side opens the shortcut")
 	assert_true(Game.has_flag("test_shortcut_touch"))
@@ -269,7 +269,7 @@ func test_shortcut_gate_far_side_does_not_open_on_touch() -> void:
 	var gate := scene.get_node("ShortcutGate") as ShortcutGate
 	var player := scene.get_node("Player") as Player
 	assert_false(gate.unlock_on_touch, "sanctum side is the far side")
-	player.global_position = gate.global_position + Vector2(0, 10)
+	player.global_position = gate.global_position + Vector2(0, 60)
 	await Helpers.wait_frames(tree, 3)
 	assert_false(gate.is_open, "far side stays shut on touch")
 	assert_false(Game.has_flag("d3_shortcut_boss_key"))

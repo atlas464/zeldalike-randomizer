@@ -10,7 +10,7 @@ signal burned
 
 ## Saved flag id. Empty uses "room scene path#node name".
 @export var flag_id: String = ""
-## Size in 16-pixel tiles. Door gaps are 2 tiles wide.
+## Size in 96-pixel tiles. Door gaps are 2 tiles wide.
 @export var width_tiles: int = 2
 @export var height_tiles: int = 1
 
@@ -21,12 +21,14 @@ var is_burned: bool = false
 
 
 func _ready() -> void:
-	var size := Vector2(16 * maxi(width_tiles, 1), 16 * maxi(height_tiles, 1))
+	var atlas := Vector2(16 * maxi(width_tiles, 1), 16 * maxi(height_tiles, 1))
+	var size := atlas * 6.0
 	var rect := RectangleShape2D.new()
 	rect.size = size
 	_shape.shape = rect
 	_sprite.region_enabled = true
-	_sprite.region_rect = Rect2(Vector2.ZERO, size)
+	_sprite.region_rect = Rect2(Vector2.ZERO, atlas)
+	_sprite.scale = Vector2(6, 6)
 	if Game.has_flag(get_flag_id()):
 		_clear(false)
 

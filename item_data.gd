@@ -26,7 +26,7 @@ extends Resource
 ## When true, use_item() fires a projectile instead of swinging.
 @export var ranged: bool = false
 @export var ranged_damage: int = 1
-@export var projectile_speed: float = 160.0
+@export var projectile_speed: float = 960.0
 @export var projectile_texture: Texture2D
 ## Played when the item is used, if set. Melee swings keep their own swing sounds.
 @export var use_sound: AudioStream
@@ -61,7 +61,7 @@ extends Resource
 ## Mid-range lash damage.
 @export var whip_damage: int = 1
 ## How far the lash reaches, in pixels.
-@export var whip_range: float = 48.0
+@export var whip_range: float = 288.0
 
 @export_group("Fire")
 ## When true, use_item() fires a straight fire shot that ignites what it hits.
@@ -72,9 +72,9 @@ extends Resource
 ## Damage dealt to enemies caught by the shot or its burst.
 @export var fire_damage: int = 1
 ## How far the shot flies before it bursts on its own, in pixels.
-@export var fire_range: float = 96.0
+@export var fire_range: float = 576.0
 ## Radius of the burst where the shot stops, in pixels.
-@export var burst_radius: float = 12.0
+@export var burst_radius: float = 72.0
 ## Seconds before the item can be used again.
 @export var use_cooldown: float = 0.0
 
@@ -83,6 +83,6 @@ extends Resource
 ## this flag and must not branch on item_name.
 @export var galeleaf_fan: bool = false
 ## How far the gust reaches, in pixels.
-@export var gust_range: float = 64.0
+@export var gust_range: float = 384.0
 ## Half-width of the gust cone, in pixels.
-@export var gust_half_width: float = 16.0
+@export var gust_half_width: float = 96.0

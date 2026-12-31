@@ -1,8 +1,9 @@
 class_name PixelFont
 extends RefCounted
 ## Tiny 3x5 pixel font drawn with rectangles, so HUD and menu text stays crisp
-## at the 320x180 viewport without a font asset (UI rule U1). Letters are
+## at the 1920x1080 viewport without a font asset (UI rule U1). Letters are
 ## uppercase only; lowercase input is converted. Unknown characters draw blank.
+## Default scale 6 keeps each font pixel an integer block on the 1080p canvas.
 
 const GLYPH_W := 3
 const GLYPH_H := 5
@@ -60,15 +61,18 @@ const GLYPHS := {
 }
 
 
+const DEFAULT_SCALE := 6
+
+
 ## Width in pixels of text drawn at the given scale.
-static func text_width(text: String, scale: int = 1) -> int:
+static func text_width(text: String, scale: int = DEFAULT_SCALE) -> int:
 	if text.is_empty():
 		return 0
 	return (text.length() * ADVANCE - 1) * scale
 
 
 ## Draws text with its top-left corner at pos. Call only from a draw callback.
-static func draw_text(canvas: CanvasItem, pos: Vector2, text: String, color: Color, scale: int = 1, shadow: bool = true) -> void:
+static func draw_text(canvas: CanvasItem, pos: Vector2, text: String, color: Color, scale: int = DEFAULT_SCALE, shadow: bool = true) -> void:
 	var x := pos.x
 	for ch in text.to_upper():
 		var bits: int = GLYPHS.get(ch, 0)

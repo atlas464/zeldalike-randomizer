@@ -43,7 +43,7 @@ func _physics_process(delta: float) -> void:
 		var player := _player()
 		if player != null and not player.is_hopping():
 			var toward := (global_position - player.global_position).normalized()
-			player.global_position += toward * 28.0 * delta
+			player.global_position += toward * 168.0 * delta
 
 
 func open_core(extra: float = 0.0) -> void:
@@ -75,9 +75,9 @@ func _attack() -> void:
 	_attack_wait = 1.1 if phase == 3 else (1.4 if phase == 2 else 1.8)
 	if player == null:
 		return
-	if global_position.distance_to(player.global_position) <= 36.0:
+	if global_position.distance_to(player.global_position) <= 216.0:
 		player.take_damage(1, global_position)
-	if phase >= 2 and global_position.distance_to(player.global_position) <= 90.0:
+	if phase >= 2 and global_position.distance_to(player.global_position) <= 540.0:
 		player.take_damage(1, global_position)
 	if phase >= 2:
 		_retract_branch(phase)

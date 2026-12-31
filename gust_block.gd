@@ -12,7 +12,7 @@ const BLOW_SFX := preload("res://assets/audio/sfx/sfx_interact.ogg")
 ## Gust must come from this direction (the loft side). Zero accepts any gust.
 @export var required_from: Vector2 = Vector2.LEFT
 ## Where the block sits after it is blown clear.
-@export var cleared_position: Vector2 = Vector2(48, 90)
+@export var cleared_position: Vector2 = Vector2(288, 540)
 
 var is_cleared: bool = false
 

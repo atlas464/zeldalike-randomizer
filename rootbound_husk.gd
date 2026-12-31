@@ -4,9 +4,9 @@ extends Enemy
 ## A Galeleaf Fan gust staggers it. Sword always works.
 
 const HP := 6
-const SPEED := 30.0
+const SPEED := 180.0
 const TELL := 0.45
-const SLAM_RADIUS := 28.0
+const SLAM_RADIUS := 168.0
 const ROOT := 1.0
 const STAGGER := 0.8
 
@@ -33,7 +33,7 @@ func _ready() -> void:
 func receive_gust(dir: Vector2, _item: ItemData) -> void:
 	if is_dead:
 		return
-	global_position += dir.normalized() * 16.0
+	global_position += dir.normalized() * 96.0
 	_phase = Phase.STAGGER
 	_time = STAGGER
 	velocity = Vector2.ZERO
@@ -50,7 +50,7 @@ func _physics_process(_delta: float) -> void:
 				velocity = Vector2.ZERO
 				return
 			var to_player := player.global_position - global_position
-			if to_player.length() <= 22.0:
+			if to_player.length() <= 132.0:
 				_phase = Phase.TELLING
 				_time = TELL
 				_sprite_node.play(&"tell")

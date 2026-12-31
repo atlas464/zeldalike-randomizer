@@ -2,8 +2,8 @@ class_name Beetle
 extends Enemy
 ## Ground crawler. Paces left and right, separate from the slime dummy.
 
-@export var patrol_distance: float = 36.0
-@export var patrol_speed: float = 28.0
+@export var patrol_distance: float = 216.0
+@export var patrol_speed: float = 168.0
 
 var _origin_x: float = 0.0
 var _dir: float = 1.0

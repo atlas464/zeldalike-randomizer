@@ -14,9 +14,9 @@ signal dropped
 
 ## Direction of the drop: from the high side toward the low side. Cardinal only.
 @export var drop_direction: Vector2 = Vector2.LEFT
-@export var drop_distance: float = 36.0
+@export var drop_distance: float = 216.0
 ## Length of the ledge across the drop, in pixels.
-@export var length: float = 32.0
+@export var length: float = 192.0
 ## Optional: drop into another room instead of across this one.
 @export_file("*.tscn") var target_scene_path: String = ""
 @export var arrival_marker: String = ""
@@ -35,15 +35,16 @@ func _ready() -> void:
 	_dir = _snap(drop_direction)
 	var across := Vector2(absf(_dir.y), absf(_dir.x))  # axis along the ledge
 	var wall := RectangleShape2D.new()
-	wall.size = across * length + Vector2(absf(_dir.x), absf(_dir.y)) * 16.0
+	wall.size = across * length + Vector2(absf(_dir.x), absf(_dir.y)) * 96.0
 	_wall_shape.shape = wall
 	var trig := RectangleShape2D.new()
-	trig.size = across * (length - 4.0) + Vector2(absf(_dir.x), absf(_dir.y)) * 10.0
+	trig.size = across * (length - 24.0) + Vector2(absf(_dir.x), absf(_dir.y)) * 60.0
 	_trigger_shape.shape = trig
-	_trigger.position = -_dir * 12.0
+	_trigger.position = -_dir * 72.0
 	# The art is drawn for a downward drop; turn it to face drop_direction.
 	_sprite.region_enabled = true
-	_sprite.region_rect = Rect2(0.0, 0.0, length, 16.0)
+	_sprite.region_rect = Rect2(0.0, 0.0, length / 6.0, 16.0)
+	_sprite.scale = Vector2(6, 6)
 	_sprite.rotation = _dir.angle() - PI / 2.0
 
 

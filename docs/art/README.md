@@ -21,7 +21,7 @@ Start here for any visual work. This file says what each art file is for and how
 ## Shared specs
 
 - **Art standard: native 1920x1080 detailed pixel art. Decided by Bryce, Dec 30, 2026.** Tiles are 96x96 and a screen shows about 20 x 11.25 tiles. The hero is about 120 px tall, seen from a classic top-down angle. All new art is drawn at this size. The reference scene is in the 1080p comparison drafts.
-- Hero frame size is set when the hero is redrawn from the concept. The current 32x32 placeholder sheet and existing 16x16 tiles are legacy and will be replaced.
+- Hero frame size is set when the hero is redrawn from the concept. On this branch the v2 hero sheet (`art/hero_v2/`) is wired at 1:1 in 1920x1080 rooms. Existing 16x16 tiles and placeholder sprites stay in the repo and display at 6x.
 - Import pixel art with filtering off (Nearest) and no mipmaps.
 - Keep the palette files as the source of truth for colors. New art should use only those colors unless the art direction doc allows an exception.
 - Filenames describe function or mood, never franchise names (see Naming Conventions in AGENTS.md).

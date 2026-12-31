@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" path="res://art/vine_curtain.png" id="2_tex"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
-size = Vector2(32, 16)
+size = Vector2(192, 96)
 
 [node name="LitGate" type="StaticBody2D"]
 collision_layer = 1
@@ -17,6 +17,8 @@ texture_repeat = 2
 texture = ExtResource("2_tex")
 region_enabled = true
 region_rect = Rect2(0, 0, 32, 16)
+
+scale = Vector2(6, 6)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("RectangleShape2D_body")

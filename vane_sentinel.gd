@@ -25,7 +25,7 @@ func _ready() -> void:
 	_pips.max_value = HP
 	_pips.value = health
 	contact_damage = 1
-	knockback_speed = 30.0
+	knockback_speed = 180.0
 
 
 func _physics_process(delta: float) -> void:
@@ -47,10 +47,10 @@ func _physics_process(delta: float) -> void:
 		Phase.CLAP:
 			if player != null and not _hit:
 				var to_player := player.global_position - global_position
-				if to_player.length() <= 72.0 and to_player.normalized().dot(_facing) > 0.7:
+				if to_player.length() <= 432.0 and to_player.normalized().dot(_facing) > 0.7:
 					_hit = true
 					player.take_damage(1, global_position)
-					player.global_position += _facing * 16.0
+					player.global_position += _facing * 96.0
 			if _time <= 0.0:
 				_phase = Phase.CLAP_OPEN
 				_time = 1.0
@@ -71,7 +71,7 @@ func _physics_process(delta: float) -> void:
 				_time = 0.25
 				_hit = false
 		Phase.SWEEP:
-			if not _hit and player != null and global_position.distance_to(player.global_position) <= 28.0:
+			if not _hit and player != null and global_position.distance_to(player.global_position) <= 168.0:
 				_hit = true
 				player.take_damage(1, global_position)
 			if _time <= 0.0:
@@ -88,9 +88,9 @@ func _physics_process(delta: float) -> void:
 				_time = 0.55
 				_hit = false
 		Phase.CHARGE:
-			velocity = _facing * 140.0
+			velocity = _facing * 840.0
 			move_and_slide()
-			if not _hit and player != null and global_position.distance_to(player.global_position) <= 16.0:
+			if not _hit and player != null and global_position.distance_to(player.global_position) <= 96.0:
 				_hit = true
 				player.take_damage(1, global_position)
 			if _time <= 0.0 or get_slide_collision_count() > 0:

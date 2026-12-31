@@ -13,22 +13,22 @@
 [ext_resource type="PackedScene" path="res://player.tscn" id="ext_12"]
 
 [sub_resource type="RectangleShape2D" id="shape_WallNorth"]
-size = Vector2(320, 16)
+size = Vector2(1920, 96)
 
 [sub_resource type="RectangleShape2D" id="shape_WallSouthL"]
-size = Vector2(144, 16)
+size = Vector2(864, 96)
 
 [sub_resource type="RectangleShape2D" id="shape_WallSouthR"]
-size = Vector2(144, 16)
+size = Vector2(864, 96)
 
 [sub_resource type="RectangleShape2D" id="shape_WallWest"]
-size = Vector2(16, 148)
+size = Vector2(96, 888)
 
 [sub_resource type="RectangleShape2D" id="shape_WallEastT"]
-size = Vector2(16, 58)
+size = Vector2(96, 348)
 
 [sub_resource type="RectangleShape2D" id="shape_WallEastB"]
-size = Vector2(16, 58)
+size = Vector2(96, 348)
 
 [node name="Room" type="Node2D"]
 script = ExtResource("ext_11")
@@ -37,14 +37,14 @@ dungeon_id = "dungeon_3"
 
 [node name="Floor" type="TextureRect" parent="."]
 texture_repeat = 2
-offset_right = 320.0
-offset_bottom = 180.0
+offset_right = 1920
+offset_bottom = 1080
 mouse_filter = 2
 texture = ExtResource("ext_10")
 stretch_mode = 1
 
 [node name="WallNorth" type="StaticBody2D" parent="."]
-position = Vector2(160, 8)
+position = Vector2(960, 48)
 collision_layer = 1
 collision_mask = 0
 
@@ -53,16 +53,16 @@ shape = SubResource("shape_WallNorth")
 
 [node name="Sprite" type="TextureRect" parent="WallNorth"]
 texture_repeat = 2
-offset_left = -160
-offset_top = -8
-offset_right = 160
-offset_bottom = 8
+offset_left = -960
+offset_top = -48
+offset_right = 960
+offset_bottom = 48
 mouse_filter = 2
 texture = ExtResource("ext_1")
 stretch_mode = 1
 
 [node name="WallSouthL" type="StaticBody2D" parent="."]
-position = Vector2(72, 172)
+position = Vector2(432, 1032)
 collision_layer = 1
 collision_mask = 0
 
@@ -71,16 +71,16 @@ shape = SubResource("shape_WallSouthL")
 
 [node name="Sprite" type="TextureRect" parent="WallSouthL"]
 texture_repeat = 2
-offset_left = -72
-offset_top = -8
-offset_right = 72
-offset_bottom = 8
+offset_left = -432
+offset_top = -48
+offset_right = 432
+offset_bottom = 48
 mouse_filter = 2
 texture = ExtResource("ext_1")
 stretch_mode = 1
 
 [node name="WallSouthR" type="StaticBody2D" parent="."]
-position = Vector2(248, 172)
+position = Vector2(1488, 1032)
 collision_layer = 1
 collision_mask = 0
 
@@ -89,16 +89,16 @@ shape = SubResource("shape_WallSouthR")
 
 [node name="Sprite" type="TextureRect" parent="WallSouthR"]
 texture_repeat = 2
-offset_left = -72
-offset_top = -8
-offset_right = 72
-offset_bottom = 8
+offset_left = -432
+offset_top = -48
+offset_right = 432
+offset_bottom = 48
 mouse_filter = 2
 texture = ExtResource("ext_1")
 stretch_mode = 1
 
 [node name="WallWest" type="StaticBody2D" parent="."]
-position = Vector2(8, 90)
+position = Vector2(48, 540)
 collision_layer = 1
 collision_mask = 0
 
@@ -107,16 +107,16 @@ shape = SubResource("shape_WallWest")
 
 [node name="Sprite" type="TextureRect" parent="WallWest"]
 texture_repeat = 2
-offset_left = -8
-offset_top = -74
-offset_right = 8
-offset_bottom = 74
+offset_left = -48
+offset_top = -444
+offset_right = 48
+offset_bottom = 444
 mouse_filter = 2
 texture = ExtResource("ext_1")
 stretch_mode = 1
 
 [node name="WallEastT" type="StaticBody2D" parent="."]
-position = Vector2(312, 45)
+position = Vector2(1872, 270)
 collision_layer = 1
 collision_mask = 0
 
@@ -125,16 +125,16 @@ shape = SubResource("shape_WallEastT")
 
 [node name="Sprite" type="TextureRect" parent="WallEastT"]
 texture_repeat = 2
-offset_left = -8
-offset_top = -29
-offset_right = 8
-offset_bottom = 29
+offset_left = -48
+offset_top = -174
+offset_right = 48
+offset_bottom = 174
 mouse_filter = 2
 texture = ExtResource("ext_1")
 stretch_mode = 1
 
 [node name="WallEastB" type="StaticBody2D" parent="."]
-position = Vector2(312, 135)
+position = Vector2(1872, 810)
 collision_layer = 1
 collision_mask = 0
 
@@ -143,16 +143,16 @@ shape = SubResource("shape_WallEastB")
 
 [node name="Sprite" type="TextureRect" parent="WallEastB"]
 texture_repeat = 2
-offset_left = -8
-offset_top = -29
-offset_right = 8
-offset_bottom = 29
+offset_left = -48
+offset_top = -174
+offset_right = 48
+offset_bottom = 174
 mouse_filter = 2
 texture = ExtResource("ext_1")
 stretch_mode = 1
 
 [node name="DoorSouth" parent="." instance=ExtResource("ext_2")]
-position = Vector2(160, 172)
+position = Vector2(960, 1032)
 rotation = 3.141593
 target_scene_path = "res://rooms/d3_west_wind.tscn"
 arrival_marker = "FromNorth"
@@ -160,7 +160,7 @@ arrival_facing = Vector2(0, 1)
 show_sprite = false
 
 [node name="DoorEast" parent="." instance=ExtResource("ext_2")]
-position = Vector2(312, 90)
+position = Vector2(1872, 540)
 rotation = 1.570796
 target_scene_path = "res://rooms/d3_north_fog.tscn"
 arrival_marker = "FromWest"
@@ -169,38 +169,38 @@ required_item = ExtResource("ext_3")
 show_sprite = true
 
 [node name="FromSouth" type="Marker2D" parent="."]
-position = Vector2(160, 128)
+position = Vector2(960, 768)
 
 [node name="FromEast" type="Marker2D" parent="."]
-position = Vector2(260, 90)
+position = Vector2(1560, 540)
 
 [node name="PushBlock" parent="." instance=ExtResource("ext_4")]
-position = Vector2(200, 90)
+position = Vector2(1200, 540)
 flag_id = "d3_item_block"
 required_from = Vector2(0, 0)
 
 [node name="TargetWheel" parent="." instance=ExtResource("ext_5")]
-position = Vector2(240, 70)
+position = Vector2(1440, 420)
 flag_id = "d3_item_wheel"
 
 [node name="FogEast" parent="." instance=ExtResource("ext_6")]
-position = Vector2(292, 90)
+position = Vector2(1752, 540)
 flag_id = "d3_fog_item_east"
 width_tiles = 1
 height_tiles = 2
 
 [node name="ShortcutGate" parent="." instance=ExtResource("ext_7")]
-position = Vector2(292, 90)
+position = Vector2(1752, 540)
 flag_id = "d3_shortcut_fog"
 width_tiles = 1
 height_tiles = 2
 
 [node name="ChestItem" parent="." instance=ExtResource("ext_8")]
-position = Vector2(160, 100)
+position = Vector2(960, 600)
 chest_id = "d3_item_vault_chest"
 
 [node name="PodA" parent="." instance=ExtResource("ext_9")]
-position = Vector2(48, 48)
+position = Vector2(288, 288)
 
 [node name="Player" parent="." instance=ExtResource("ext_12")]
-position = Vector2(160, 128)
+position = Vector2(960, 768)

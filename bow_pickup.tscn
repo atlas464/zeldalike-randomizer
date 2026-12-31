@@ -5,7 +5,7 @@
 [ext_resource type="Resource" path="res://items/bow.tres" id="3_bow"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
-size = Vector2(12, 12)
+size = Vector2(72, 72)
 
 [node name="BowPickup" type="Area2D"]
 collision_layer = 0
@@ -15,6 +15,8 @@ item = ExtResource("3_bow")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture = ExtResource("2_tex")
+
+scale = Vector2(6, 6)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("RectangleShape2D_body")

@@ -27,7 +27,7 @@ func _ready() -> void:
 	super._ready()
 	if is_dead:
 		return
-	_sprite_node.scale = Vector2.ONE
+	_sprite_node.scale = Vector2(6, 6)
 	for path in [brazier_a, brazier_b]:
 		var brazier := get_node_or_null(path) as Brazier
 		if brazier != null and not brazier.lit_changed.is_connected(_on_brazier_lit):

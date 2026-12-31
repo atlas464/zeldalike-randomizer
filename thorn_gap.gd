@@ -3,7 +3,7 @@ extends Area2D
 ## A thorn-bed gap. Falling in deals 1 damage and returns the hero to the
 ## ledge they fell from, so a gap never strands the player (I8).
 
-@export var size: Vector2 = Vector2(48, 48)
+@export var size: Vector2 = Vector2(288, 288)
 
 var _safe: Vector2 = Vector2.ZERO
 var _busy: bool = false
@@ -40,7 +40,7 @@ func _on_body_entered(body: Node) -> void:
 	player.take_damage(1, global_position)
 	var dest := _safe
 	if dest == Vector2.ZERO:
-		dest = player.global_position + Vector2(0, 24)
+		dest = player.global_position + Vector2(0, 144)
 	player.global_position = dest
 	_busy = false
 

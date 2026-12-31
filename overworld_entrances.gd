@@ -4,10 +4,10 @@ extends RefCounted
 ## wiring a closed door later is one target_scene_path change.
 
 const CLOSED_MESSAGE := "Not built yet"
-const CENTER := Vector2(160, 90)
-const RADIUS := 58.0
-const RETURN_INSET := 26.0
-const LABEL_OUTSET := 10.0
+const CENTER := Vector2(960, 540)
+const RADIUS := 348.0
+const RETURN_INSET := 156.0
+const LABEL_OUTSET := 60.0
 
 ## Hour 1 is Dungeon 1, clockwise through Dungeon 10, then Overworld at 11
 ## and Tower at 12. Empty target_scene_path keeps the door closed.
@@ -136,7 +136,7 @@ static func label_origin(hour: int, label: String) -> Vector2:
 	var door := door_position(hour)
 	var center := door + outward(hour) * LABEL_OUTSET
 	var width := PixelFont.text_width(label)
-	return Vector2(round(center.x - width / 2.0), round(center.y - 2.0))
+	return Vector2(round(center.x - width / 2.0), round(center.y - 12.0))
 
 
 static func entry_for_door(door_name: String) -> Dictionary:

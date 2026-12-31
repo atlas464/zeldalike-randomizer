@@ -5,10 +5,10 @@
 [ext_resource type="Resource" path="res://items/hammer.tres" id="3_hammer"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
-size = Vector2(12, 8)
+size = Vector2(72, 48)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hurt"]
-size = Vector2(18, 14)
+size = Vector2(108, 84)
 
 [node name="Switch" type="StaticBody2D"]
 collision_layer = 1
@@ -20,8 +20,10 @@ required_item = ExtResource("3_hammer")
 texture = ExtResource("2_tex")
 hframes = 2
 
+scale = Vector2(6, 6)
+
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(0, 2)
+position = Vector2(0, 12)
 shape = SubResource("RectangleShape2D_body")
 
 [node name="Hurtbox" type="Area2D" parent="."]

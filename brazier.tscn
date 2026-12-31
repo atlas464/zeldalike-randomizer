@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" path="res://art/brazier.png" id="2_tex"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
-size = Vector2(12, 8)
+size = Vector2(72, 48)
 
 [node name="Brazier" type="StaticBody2D" groups=["fire_reactive"]]
 collision_layer = 1
@@ -15,6 +15,8 @@ script = ExtResource("1_brazier")
 texture = ExtResource("2_tex")
 hframes = 3
 
+scale = Vector2(6, 6)
+
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(0, 4)
+position = Vector2(0, 24)
 shape = SubResource("RectangleShape2D_body")

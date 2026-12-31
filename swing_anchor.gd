@@ -7,9 +7,9 @@ extends Node2D
 const SWING_SFX := preload("res://assets/audio/sfx/sfx_swing_light.ogg")
 
 ## Landing on this side of the gap.
-@export var near_landing: Vector2 = Vector2(-20, 0)
+@export var near_landing: Vector2 = Vector2(-120, 0)
 ## Landing on the far side of the gap.
-@export var far_landing: Vector2 = Vector2(20, 0)
+@export var far_landing: Vector2 = Vector2(120, 0)
 ## When true, the branch retracts on a timer.
 @export var timed: bool = false
 @export var open_time: float = 1.6

@@ -12,6 +12,6 @@ equippable = true
 dungeon_id = "dungeon_2"
 vine_whip = true
 whip_damage = 1
-whip_range = 48.0
+whip_range = 288.0
 use_cooldown = 0.35
 icon = ExtResource("2_icon")

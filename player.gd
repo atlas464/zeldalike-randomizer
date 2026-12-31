@@ -25,7 +25,7 @@ signal hop_finished
 enum State { IDLE, WALK, ATTACK }
 
 ## Walking speed in pixels per second.
-@export var walk_speed: float = 90.0
+@export var walk_speed: float = 540.0
 ## Damage the sword deals per hit.
 @export var sword_damage: int = 1
 ## How long one sword swing lasts, in seconds. The player stands still meanwhile.
@@ -35,7 +35,7 @@ enum State { IDLE, WALK, ATTACK }
 ## Seconds of invulnerability (with blinking) after taking a hit.
 @export var invulnerable_time: float = 0.8
 ## Initial knockback speed when hit, in pixels per second.
-@export var hurt_knockback_speed: float = 150.0
+@export var hurt_knockback_speed: float = 900.0
 ## How long knockback overrides movement, in seconds.
 @export var hurt_knockback_time: float = 0.15
 
@@ -55,13 +55,14 @@ var _attack_time_left: float = 0.0
 ## Latched from _unhandled_input so a short E or Space tap is not missed between physics ticks.
 var _interact_pressed: bool = false
 ## How close the hero must be to open a chest, from any side.
-const INTERACT_REACH: float = 28.0
+const INTERACT_REACH: float = 168.0
 const SWING_LIGHT := preload("res://assets/audio/sfx/sfx_swing_light.ogg")
 const SWING_HEAVY := preload("res://assets/audio/sfx/sfx_swing_heavy.ogg")
 const USE_ITEM_SFX := preload("res://assets/audio/sfx/sfx_use_item.ogg")
 const ARROW_SCENE := preload("res://arrow.tscn")
 const FIRE_SHOT_SCENE := preload("res://emberseed_projectile.tscn")
 const HURT_SFX := preload("res://assets/audio/sfx/sfx_player_hurt.wav")
+const LEGACY_FRAMES := preload("res://art/player_frames.tres")
 const STEP_GRASS: Array[AudioStream] = [
 	preload("res://assets/audio/sfx/sfx_footstep_grass_01.ogg"),
 	preload("res://assets/audio/sfx/sfx_footstep_grass_02.ogg"),
@@ -94,8 +95,8 @@ var _item_cooldown_left: float = 0.0
 var _locked: bool = false
 var _defeated: bool = false
 ## Unscaled sword hitbox, used by debug hitbox scale.
-var _base_sword_size: Vector2 = Vector2(14, 20)
-var _base_sword_offset: Vector2 = Vector2(11, 0)
+var _base_sword_size: Vector2 = Vector2(84, 120)
+var _base_sword_offset: Vector2 = Vector2(66, 0)
 var _hitbox_scale: float = 1.0
 
 @onready var _sprite: AnimatedSprite2D = $AnimatedSprite2D
@@ -110,11 +111,11 @@ var _hitbox_scale: float = 1.0
 @onready var _hammer_shape: CollisionShape2D = $Hammer/Hitbox/CollisionShape2D
 @onready var _swing_sfx: AudioStreamPlayer = $SwingSfx
 var _legacy_frames: SpriteFrames
-var _legacy_sprite_offset: Vector2 = Vector2(0, -8)
-var _legacy_body_size: Vector2 = Vector2(10, 6)
-var _legacy_body_offset: Vector2 = Vector2(0, 5)
-var _legacy_sword_size: Vector2 = Vector2(14, 20)
-var _legacy_sword_offset: Vector2 = Vector2(11, 0)
+var _legacy_sprite_offset: Vector2 = Vector2(0, -48)
+var _legacy_body_size: Vector2 = Vector2(60, 36)
+var _legacy_body_offset: Vector2 = Vector2(0, 30)
+var _legacy_sword_size: Vector2 = Vector2(84, 120)
+var _legacy_sword_offset: Vector2 = Vector2(66, 0)
 var _legacy_swing_duration: float = 0.2
 
 
@@ -372,7 +373,7 @@ func _fire_ranged(item: ItemData) -> void:
 		return
 	var arrow := ARROW_SCENE.instantiate() as Arrow
 	host.add_child(arrow)
-	arrow.global_position = global_position + facing_4 * (18.0 if use_hero_v2 else 12.0)
+	arrow.global_position = global_position + facing_4 * (108.0 if use_hero_v2 else 72.0)
 	arrow.launch(facing_4, item)
 	Game.play_sfx(item.use_sound if item.use_sound != null else USE_ITEM_SFX)
 
@@ -384,7 +385,7 @@ func _fire_shot(item: ItemData) -> void:
 		return
 	var shot := FIRE_SHOT_SCENE.instantiate() as EmberseedProjectile
 	host.add_child(shot)
-	shot.global_position = global_position + facing_4 * (16.0 if use_hero_v2 else 10.0)
+	shot.global_position = global_position + facing_4 * (96.0 if use_hero_v2 else 60.0)
 	shot.launch(facing_4, item)
 	Game.play_sfx(item.use_sound if item.use_sound != null else USE_ITEM_SFX)
 
@@ -445,7 +446,7 @@ func _on_defeated() -> void:
 
 ## Moves the hero to target in a short hop that ignores collision. Input is
 ## ignored until the hop ends. Emits hop_finished.
-func hop_to(target: Vector2, duration: float = 0.3, height: float = 8.0) -> void:
+func hop_to(target: Vector2, duration: float = 0.3, height: float = 48.0) -> void:
 	if _locked or _defeated:
 		return
 	_locked = true
@@ -540,26 +541,21 @@ func _store_sword_hitbox() -> void:
 
 
 func _capture_legacy_art() -> void:
-	if _sprite != null:
-		_legacy_frames = _sprite.sprite_frames
-		_legacy_sprite_offset = _sprite.offset
-	if _body_shape != null:
-		_legacy_body_offset = _body_shape.position
-		var body := _body_shape.shape as RectangleShape2D
-		if body != null:
-			_legacy_body_size = body.size
-	if _hitbox_shape != null:
-		_legacy_sword_offset = _hitbox_shape.position
-		var sword := _hitbox_shape.shape as RectangleShape2D
-		if sword != null:
-			_legacy_sword_size = sword.size
+	# The scene now stores the v2 art. Keep the old sheet and sizes for the flag.
+	_legacy_frames = LEGACY_FRAMES
+	_legacy_sprite_offset = Vector2(0, -48)
+	_legacy_body_size = Vector2(60, 36)
+	_legacy_body_offset = Vector2(0, 30)
+	_legacy_sword_size = Vector2(84, 120)
+	_legacy_sword_offset = Vector2(66, 0)
 	_legacy_swing_duration = swing_duration
 
 
 func _apply_hero_art() -> void:
 	if use_hero_v2:
 		if _sprite != null:
-			_sprite.sprite_frames = HeroV2.build_sprite_frames()
+			var baked := load("res://art/hero_v2/hero_v2_frames.tres") as SpriteFrames
+			_sprite.sprite_frames = baked if baked != null else HeroV2.build_sprite_frames()
 			_sprite.scale = Vector2(HeroV2.SCALE, HeroV2.SCALE)
 			_sprite.offset = HeroV2.SPRITE_OFFSET
 			_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
@@ -568,7 +564,7 @@ func _apply_hero_art() -> void:
 	else:
 		if _sprite != null:
 			_sprite.sprite_frames = _legacy_frames
-			_sprite.scale = Vector2.ONE
+			_sprite.scale = Vector2(6, 6)
 			_sprite.offset = _legacy_sprite_offset
 			_sprite.flip_h = false
 		_set_body_shape(_legacy_body_size, _legacy_body_offset)

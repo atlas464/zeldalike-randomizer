@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" path="res://art/arrow.png" id="2_tex"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hit"]
-size = Vector2(10, 4)
+size = Vector2(60, 24)
 
 [node name="Arrow" type="Area2D"]
 collision_layer = 8
@@ -14,6 +14,8 @@ script = ExtResource("1_arrow")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture = ExtResource("2_tex")
+
+scale = Vector2(6, 6)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("RectangleShape2D_hit")

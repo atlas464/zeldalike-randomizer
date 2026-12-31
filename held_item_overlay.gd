@@ -3,12 +3,12 @@ extends CanvasLayer
 ## indicator stays visible across rooms. Chest.gd asks it to name a pickup.
 ## Does not replace the HUD or pause menu.
 
-const BOX := Rect2(16, 124, 288, 48)
+const BOX := Rect2(96, 744, 1728, 288)
 const BOX_COLOR := Color(0.06, 0.05, 0.09, 0.94)
 const BORDER_COLOR := Color(0.85, 0.72, 0.38)
 const TEXT_COLOR := Color(0.96, 0.94, 0.88)
 const HINT_COLOR := Color(0.7, 0.68, 0.62)
-const INDICATOR_Y := 168.0
+const INDICATOR_Y := 1008.0
 
 var _message: String = ""
 var _showing: bool = false
@@ -112,11 +112,11 @@ func _draw_indicator() -> void:
 	if parts.is_empty():
 		return
 	var text := "  ".join(parts)
-	PixelFont.draw_text(_canvas, Vector2(8, INDICATOR_Y), text, TEXT_COLOR)
+	PixelFont.draw_text(_canvas, Vector2(48, INDICATOR_Y), text, TEXT_COLOR)
 
 
 func _draw_box() -> void:
 	_canvas.draw_rect(BOX, BOX_COLOR)
-	_canvas.draw_rect(BOX, BORDER_COLOR, false, 1.0)
-	PixelFont.draw_text(_canvas, Vector2(BOX.position.x + 8, BOX.position.y + 12), _message, TEXT_COLOR)
-	PixelFont.draw_text(_canvas, Vector2(BOX.position.x + 8, BOX.position.y + 28), "PRESS SPACE", HINT_COLOR)
+	_canvas.draw_rect(BOX, BORDER_COLOR, false, 6.0)
+	PixelFont.draw_text(_canvas, Vector2(BOX.position.x + 48, BOX.position.y + 72), _message, TEXT_COLOR)
+	PixelFont.draw_text(_canvas, Vector2(BOX.position.x + 48, BOX.position.y + 168), "PRESS SPACE", HINT_COLOR)

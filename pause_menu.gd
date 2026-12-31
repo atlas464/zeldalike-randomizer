@@ -8,11 +8,11 @@ extends CanvasLayer
 ## Escape or Start toggles it instantly (U3). Keyboard and pad both work (U2).
 
 const GRID_COLUMNS := 4
-const SLOT := 18
-const LEFT_PANEL := Rect2(8, 20, 148, 140)
-const RIGHT_PANEL := Rect2(164, 20, 148, 140)
-const ROOM_SIZE := Vector2(22, 14)
-const ROOM_PITCH := Vector2(28, 22)
+const SLOT := 108
+const LEFT_PANEL := Rect2(48, 120, 888, 840)
+const RIGHT_PANEL := Rect2(984, 120, 888, 840)
+const ROOM_SIZE := Vector2(132, 84)
+const ROOM_PITCH := Vector2(168, 132)
 const PANEL_COLOR := Color(0.1, 0.09, 0.15, 0.96)
 const BORDER_COLOR := Color(0.85, 0.72, 0.38)
 const TEXT_COLOR := Color(0.96, 0.94, 0.88)
@@ -199,56 +199,56 @@ func _draw_screen() -> void:
 	var hint := "START CLOSE"
 	if _save_flash > 0.0:
 		hint = "SAVED"
-	PixelFont.draw_text(_canvas, Vector2(320 - 8 - PixelFont.text_width(hint), 168), hint, SELECT_COLOR if _save_flash > 0.0 else DIM_TEXT)
+	PixelFont.draw_text(_canvas, Vector2(1920 - 48 - PixelFont.text_width(hint), 1008), hint, SELECT_COLOR if _save_flash > 0.0 else DIM_TEXT)
 
 
 func _draw_panel(rect: Rect2, title: String) -> void:
 	_canvas.draw_rect(rect, PANEL_COLOR)
-	_canvas.draw_rect(rect, BORDER_COLOR, false, 1.0)
+	_canvas.draw_rect(rect, BORDER_COLOR, false, 6.0)
 	var x := rect.position.x + (rect.size.x - PixelFont.text_width(title)) / 2.0
-	PixelFont.draw_text(_canvas, Vector2(x, rect.position.y + 4), title, BORDER_COLOR)
+	PixelFont.draw_text(_canvas, Vector2(x, rect.position.y + 24), title, BORDER_COLOR)
 
 
 func _draw_items() -> void:
-	var origin := LEFT_PANEL.position + Vector2(38, 16)
+	var origin := LEFT_PANEL.position + Vector2(228, 96)
 	var count := Game.collected_paths.size()
 	if count == 0:
-		PixelFont.draw_text(_canvas, origin + Vector2(0, 4), "NO ITEMS", DIM_TEXT)
+		PixelFont.draw_text(_canvas, origin + Vector2(0, 24), "NO ITEMS", DIM_TEXT)
 	for i in maxi(count, GRID_COLUMNS * 2):
 		var cell := origin + Vector2((i % GRID_COLUMNS) * SLOT, floori(i / float(GRID_COLUMNS)) * SLOT)
-		_canvas.draw_rect(Rect2(cell, Vector2(16, 16)), Color(0, 0, 0, 0.35))
+		_canvas.draw_rect(Rect2(cell, Vector2(96, 96)), Color(0, 0, 0, 0.35))
 		if i >= count:
 			continue
 		var item := load(Game.collected_paths[i]) as ItemData
 		if item != null and item.icon != null:
-			_canvas.draw_texture_rect(item.icon, Rect2(cell, Vector2(16, 16)), false)
+			_canvas.draw_texture_rect(item.icon, Rect2(cell, Vector2(96, 96)), false)
 		if Game.collected_paths[i] == Game.equipped_path:
-			_canvas.draw_rect(Rect2(cell - Vector2.ONE, Vector2(18, 18)), EQUIPPED_COLOR, false, 1.0)
+			_canvas.draw_rect(Rect2(cell - Vector2(6, 6), Vector2(108, 108)), EQUIPPED_COLOR, false, 6.0)
 		if i == _index and not _on_commands:
-			_canvas.draw_rect(Rect2(cell - Vector2(2, 2), Vector2(20, 20)), SELECT_COLOR, false, 1.0)
+			_canvas.draw_rect(Rect2(cell - Vector2(12, 12), Vector2(120, 120)), SELECT_COLOR, false, 6.0)
 	if count > 0:
 		var selected := load(Game.collected_paths[clampi(_index, 0, count - 1)]) as ItemData
 		if selected != null:
 			var item_label := selected.item_name
-			var y := LEFT_PANEL.position.y + 16 + ceili(maxi(count, GRID_COLUMNS * 2) / float(GRID_COLUMNS)) * SLOT + 4
+			var y := LEFT_PANEL.position.y + 96 + ceili(maxi(count, GRID_COLUMNS * 2) / float(GRID_COLUMNS)) * SLOT + 24
 			PixelFont.draw_text(_canvas, Vector2(LEFT_PANEL.position.x + (LEFT_PANEL.size.x - PixelFont.text_width(item_label)) / 2.0, y), item_label, TEXT_COLOR)
 
 
 func _draw_dungeon_items() -> void:
-	var y := LEFT_PANEL.end.y - 34
-	PixelFont.draw_text(_canvas, Vector2(LEFT_PANEL.position.x + 8, y), "DUNGEON ITEMS", BORDER_COLOR)
-	var x := LEFT_PANEL.position.x + 12
-	y += 10
+	var y := LEFT_PANEL.end.y - 204
+	PixelFont.draw_text(_canvas, Vector2(LEFT_PANEL.position.x + 48, y), "DUNGEON ITEMS", BORDER_COLOR)
+	var x := LEFT_PANEL.position.x + 72
+	y += 60
 	for slot in [[MAP_ICON, Game.has_dungeon_map()], [WAYFINDER_ICON, Game.has_wayfinder()], [BOSS_KEY_ICON, Game.has_boss_key()]]:
-		var cell := Rect2(Vector2(x, y), Vector2(16, 16))
+		var cell := Rect2(Vector2(x, y), Vector2(96, 96))
 		_canvas.draw_rect(cell, Color(0, 0, 0, 0.35))
 		if slot[1]:
 			_canvas.draw_texture_rect(slot[0], cell, false)
 		else:
-			_canvas.draw_rect(cell.grow(-0.5), Color(1, 1, 1, 0.15), false, 1.0)
-		x += 22
-	_canvas.draw_texture_rect(KEY_ICON, Rect2(Vector2(x + 4, y), Vector2(16, 16)), false)
-	PixelFont.draw_text(_canvas, Vector2(x + 22, y + 6), "X%d" % Game.get_small_keys(), TEXT_COLOR)
+			_canvas.draw_rect(cell.grow(-3.0), Color(1, 1, 1, 0.15), false, 6.0)
+		x += 132
+	_canvas.draw_texture_rect(KEY_ICON, Rect2(Vector2(x + 24, y), Vector2(96, 96)), false)
+	PixelFont.draw_text(_canvas, Vector2(x + 132, y + 36), "X%d" % Game.get_small_keys(), TEXT_COLOR)
 
 
 ## Top-left pixel of a room cell. North (higher y) is drawn higher up.
@@ -265,7 +265,7 @@ func _room_shown(room: Dictionary) -> bool:
 func _draw_map() -> void:
 	var bounds: Rect2i = _map_bounds()
 	var grid_size := Vector2(bounds.size.x * ROOM_PITCH.x - (ROOM_PITCH.x - ROOM_SIZE.x), bounds.size.y * ROOM_PITCH.y - (ROOM_PITCH.y - ROOM_SIZE.y))
-	var origin := Vector2(RIGHT_PANEL.position.x + floorf((RIGHT_PANEL.size.x - grid_size.x) / 2.0), RIGHT_PANEL.position.y + 16)
+	var origin := Vector2(RIGHT_PANEL.position.x + floorf((RIGHT_PANEL.size.x - grid_size.x) / 2.0), RIGHT_PANEL.position.y + 96)
 	var half := ROOM_SIZE / 2.0
 	for link in _map_links():
 		var a: Dictionary = _map_room_at(link["a"])
@@ -275,9 +275,9 @@ func _draw_map() -> void:
 		var pa := _room_pos(link["a"], bounds, origin) + half
 		var pb := _room_pos(link["b"], bounds, origin) + half
 		var color: Color = LINK_COLORS.get(link["kind"], Color.WHITE)
-		_canvas.draw_line(pa, pb, color, 2.0)
+		_canvas.draw_line(pa, pb, color, 12.0)
 		if link["kind"] != "open":
-			_canvas.draw_rect(Rect2((pa + pb) / 2.0 - Vector2(2, 2), Vector2(4, 4)), color)
+			_canvas.draw_rect(Rect2((pa + pb) / 2.0 - Vector2(12, 12), Vector2(24, 24)), color)
 	var any_shown := false
 	for room in _map_rooms():
 		if not _room_shown(room):
@@ -285,24 +285,24 @@ func _draw_map() -> void:
 		any_shown = true
 		var pos := _room_pos(room["coord"], bounds, origin)
 		if room.get("upper", false):
-			pos += Vector2(3, -3)
+			pos += Vector2(18, -18)
 		var is_current: bool = room["id"] == Game.current_room_id
 		var color := ROOM_VISITED if Game.is_room_visited(room["id"]) else ROOM_SEEN
 		if is_current and int(_time * 3.0) % 2 == 0:
 			color = ROOM_CURRENT
 		_canvas.draw_rect(Rect2(pos, ROOM_SIZE), Color(0.05, 0.05, 0.08))
-		_canvas.draw_rect(Rect2(pos + Vector2.ONE, ROOM_SIZE - Vector2(2, 2)), color)
+		_canvas.draw_rect(Rect2(pos + Vector2(6, 6), ROOM_SIZE - Vector2(12, 12)), color)
 		if Game.has_wayfinder():
 			if not _map_unopened(room).is_empty():
-				_canvas.draw_texture(CHEST_MARK, pos + Vector2(2, 3))
+				_canvas.draw_texture_rect(CHEST_MARK, Rect2(pos + Vector2(12, 18), Vector2(48, 48)), false)
 			if room.get("boss", false):
-				_canvas.draw_texture(SKULL_MARK, pos + Vector2(ROOM_SIZE.x - 10, 3))
+				_canvas.draw_texture_rect(SKULL_MARK, Rect2(pos + Vector2(ROOM_SIZE.x - 60, 18), Vector2(48, 48)), false)
 	if not any_shown:
-		PixelFont.draw_text(_canvas, origin + Vector2(0, 30), "NO MAP YET", DIM_TEXT)
+		PixelFont.draw_text(_canvas, origin + Vector2(0, 180), "NO MAP YET", DIM_TEXT)
 	var here: Dictionary = _map_find(Game.current_room_id)
 	var label: String = here.get("name", "") if not here.is_empty() else ""
 	if label != "":
-		PixelFont.draw_text(_canvas, Vector2(RIGHT_PANEL.position.x + (RIGHT_PANEL.size.x - PixelFont.text_width(label)) / 2.0, RIGHT_PANEL.end.y - 12), label, TEXT_COLOR)
+		PixelFont.draw_text(_canvas, Vector2(RIGHT_PANEL.position.x + (RIGHT_PANEL.size.x - PixelFont.text_width(label)) / 2.0, RIGHT_PANEL.end.y - 72), label, TEXT_COLOR)
 
 
 func _in_dungeon2() -> bool:
@@ -357,10 +357,10 @@ func _map_unopened(room: Dictionary) -> PackedStringArray:
 
 func _draw_commands() -> void:
 	var labels := ["SAVE", "TITLE"]
-	var x := 8.0
-	var y := 168.0
+	var x := 48.0
+	var y := 1008.0
 	for i in labels.size():
 		var color := SELECT_COLOR if _on_commands and i == _command else TEXT_COLOR
 		var prefix := ">" if _on_commands and i == _command else " "
 		PixelFont.draw_text(_canvas, Vector2(x, y), prefix + labels[i], color)
-		x += 48.0
+		x += 288.0

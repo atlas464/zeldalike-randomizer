@@ -40,7 +40,7 @@ func _wants(player: Player) -> bool:
 
 func _slide(player: Player) -> void:
 	_busy = true
-	player.hop_to(player.global_position + _dir * 28.0, 0.28, 6.0)
+	player.hop_to(player.global_position + _dir * 168.0, 0.28, 36.0)
 	await player.hop_finished
 	if target_scene_path != "":
 		Game.remember_equipment(player)

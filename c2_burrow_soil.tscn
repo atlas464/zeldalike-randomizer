@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" path="res://art/c2_burrow_soil.png" id="2_tex"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
-size = Vector2(16, 16)
+size = Vector2(96, 96)
 
 [node name="C2BurrowSoil" type="StaticBody2D"]
 collision_layer = 1
@@ -15,6 +15,8 @@ design_note = "Soft soil patch. A later burrowing item digs through to the bonus
 
 [node name="Art" type="Sprite2D" parent="."]
 texture = ExtResource("2_tex")
+
+scale = Vector2(6, 6)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("RectangleShape2D_body")

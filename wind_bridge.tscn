@@ -6,3 +6,5 @@
 script = ExtResource("1_bridge")
 
 [node name="Art" type="Sprite2D" parent="."]
+
+scale = Vector2(6, 6)

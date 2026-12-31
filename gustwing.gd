@@ -4,12 +4,12 @@ extends Enemy
 ## A Galeleaf Fan gust pushes it off the lane and stuns it. Sword always works.
 
 const HP := 5
-const SPEED := 55.0
+const SPEED := 330.0
 const TELL := 0.45
 const CLIMB := 0.8
 const STUN := 1.0
 
-@export var lane_span: float = 80.0
+@export var lane_span: float = 480.0
 
 enum Phase { GLIDE, TELLING, DIVE, CLIMB, STUNNED }
 
@@ -37,7 +37,7 @@ func _ready() -> void:
 func receive_gust(dir: Vector2, _item: ItemData) -> void:
 	if is_dead:
 		return
-	global_position += dir.normalized() * 20.0
+	global_position += dir.normalized() * 120.0
 	_phase = Phase.STUNNED
 	_time = STUN
 	velocity = Vector2.ZERO
@@ -53,9 +53,9 @@ func _physics_process(delta: float) -> void:
 			position.x += _dir * SPEED * delta
 			if absf(position.x - _origin.x) >= lane_span:
 				_dir *= -1.0
-			if player != null and absf(player.global_position.y - global_position.y) <= 18.0:
+			if player != null and absf(player.global_position.y - global_position.y) <= 108.0:
 				var ahead := (player.global_position.x - global_position.x) * _dir
-				if ahead > 0.0 and ahead < 48.0:
+				if ahead > 0.0 and ahead < 288.0:
 					_phase = Phase.TELLING
 					_time = TELL
 					_sprite_node.play(&"tell")
@@ -67,9 +67,9 @@ func _physics_process(delta: float) -> void:
 				_hit = false
 		Phase.DIVE:
 			if player != null:
-				velocity = (player.global_position - global_position).normalized() * 110.0
+				velocity = (player.global_position - global_position).normalized() * 660.0
 				move_and_slide()
-				if not _hit and global_position.distance_to(player.global_position) <= 14.0:
+				if not _hit and global_position.distance_to(player.global_position) <= 84.0:
 					_hit = true
 					player.take_damage(1, global_position)
 			_time -= delta
@@ -78,7 +78,7 @@ func _physics_process(delta: float) -> void:
 				_time = CLIMB
 				velocity = Vector2.ZERO
 		Phase.CLIMB:
-			position.y = move_toward(position.y, _origin.y, 40.0 * delta)
+			position.y = move_toward(position.y, _origin.y, 240.0 * delta)
 			_time -= delta
 			if _time <= 0.0:
 				_phase = Phase.GLIDE

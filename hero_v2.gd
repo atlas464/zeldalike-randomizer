@@ -1,28 +1,29 @@
 class_name HeroV2
 extends RefCounted
-## Builds SpriteFrames for the v2 hero pass and holds the scaled collision
-## and slash-hitbox numbers that match that art in the current 320x180 rooms.
+## Builds SpriteFrames for the v2 hero pass and holds the 1:1 collision
+## and slash-hitbox numbers that match that art in 1920x1080 rooms.
 
 const SHEET_PATH := "res://art/hero_v2/hero_v2_sheet.png"
 const JSON_PATH := "res://art/hero_v2/hero_v2_frames.json"
-## 192 px cells at 0.25 become 48 px. On the 1280x720 window (4x viewport)
-## that is native art size, so the walk and slash frames stay readable.
-const SCALE := 0.25
-## Feet sit at cell (96, 168). Offset puts those feet near the old sprite feet.
-const SPRITE_OFFSET := Vector2(0, -14)
-const BODY_SIZE := Vector2(14, 8)
-const BODY_OFFSET := Vector2(0, 4)
+## Native 192 px cells. The v2 sheet is drawn at 1080p size, so it stays 1:1.
+const SCALE := 1.0
+## Feet sit at cell (96, 168). Centered sprite origin is (96, 96), so offset
+## y = 96 - 168 puts the feet on the player origin.
+const SPRITE_OFFSET := Vector2(0, -72)
+const BODY_SIZE := Vector2(84, 48)
+const BODY_OFFSET := Vector2(0, 24)
 ## Fallback if the json is missing. slash_* total_duration_ms is 400.
 const SWING_DURATION := 0.4
 ## Slash frames 0-3 are the immediate strike and extended blade. 4-5 recover.
 const STRIKE_FRAME_LAST := 3
 const ANIM_SPEED_MS := 1000.0
 
-## Axis-aligned slash boxes in player space, sized to the drawn arcs at SCALE.
-const HITBOX_DOWN := {"size": Vector2(40, 22), "offset": Vector2(0, -6)}
-const HITBOX_UP := {"size": Vector2(38, 16), "offset": Vector2(0, -19)}
-const HITBOX_RIGHT := {"size": Vector2(24, 26), "offset": Vector2(13, -9)}
-const HITBOX_LEFT := {"size": Vector2(24, 26), "offset": Vector2(-13, -9)}
+## Axis-aligned slash boxes in player space, sized to the drawn arcs at 1:1
+## and then matched to the 6x world so reach stays the same in tiles.
+const HITBOX_DOWN := {"size": Vector2(240, 132), "offset": Vector2(0, -36)}
+const HITBOX_UP := {"size": Vector2(228, 96), "offset": Vector2(0, -114)}
+const HITBOX_RIGHT := {"size": Vector2(144, 156), "offset": Vector2(78, -54)}
+const HITBOX_LEFT := {"size": Vector2(144, 156), "offset": Vector2(-78, -54)}
 
 
 static func build_sprite_frames() -> SpriteFrames:

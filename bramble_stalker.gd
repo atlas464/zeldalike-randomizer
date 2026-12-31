@@ -10,15 +10,15 @@ const CHARGE_TIME := 0.9
 const STUN_TIME := 1.5
 const SPIN_TIME := 0.55
 const RECOVER_TIME := 1.0
-const CHARGE_SPEED := 110.0
-const ENRAGED_SPEED := 150.0
+const CHARGE_SPEED := 660.0
+const ENRAGED_SPEED := 900.0
 ## Default tunables. Debug mode may change the matching vars while the fight runs.
 const WINDUP_TIME := 1.5
 const SPIN_WINDUP := 1.2
-const THORN_RADIUS := 14.0
-const CONTACT_SIZE := Vector2(20, 16)
-const CONTACT_OFFSET := Vector2(0, 3)
-const SPRITE_SCALE := Vector2(1, 1)
+const THORN_RADIUS := 84.0
+const CONTACT_SIZE := Vector2(120, 96)
+const CONTACT_OFFSET := Vector2(0, 18)
+const SPRITE_SCALE := Vector2(6, 6)
 
 var windup_time: float = WINDUP_TIME
 var spin_windup: float = SPIN_WINDUP
@@ -31,7 +31,7 @@ var _use_charge: bool = true
 var _ring: Area2D
 var _ring_shape: CollisionShape2D
 var _contact_shape: CollisionShape2D
-var _base_hurt_size: Vector2 = Vector2(22, 16)
+var _base_hurt_size: Vector2 = Vector2(132, 96)
 var _base_contact_size: Vector2 = CONTACT_SIZE
 var _base_thorn_radius: float = THORN_RADIUS
 var _hitbox_scale: float = 1.0
@@ -64,7 +64,7 @@ func _process(delta: float) -> void:
 func _physics_process(delta: float) -> void:
 	if is_dead:
 		return
-	if velocity.length() > 8.0 and _phase != Phase.CHARGE:
+	if velocity.length() > 48.0 and _phase != Phase.CHARGE:
 		velocity = velocity.move_toward(Vector2.ZERO, knockback_friction * delta)
 		move_and_slide()
 		return

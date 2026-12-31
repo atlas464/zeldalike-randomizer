@@ -24,7 +24,7 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	_age += delta
-	_sprite.position.y = -2.0 + sin(_age * 6.0) * 1.5
+	_sprite.position.y = -12.0 + sin(_age * 6.0) * 9.0
 	if lifetime <= 0.0:
 		return
 	if _age > lifetime - 2.0:

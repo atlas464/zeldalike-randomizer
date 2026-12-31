@@ -3,7 +3,7 @@ extends RefCounted
 ## Vine Whip use: swing from a branch, pull a pullable, or lash.
 ## Targets are found by group and data flags, never by item name.
 
-const REACH := 28.0
+const REACH := 168.0
 const USE_SFX := preload("res://assets/audio/sfx/sfx_use_item.ogg")
 
 
@@ -48,7 +48,7 @@ static func _lash(player: Player, item: ItemData) -> void:
 		if enemy == null or not enemy.has_method("take_damage"):
 			continue
 		var offset := enemy.global_position - origin
-		if offset.length() > reach or offset.length() < 1.0:
+		if offset.length() > reach or offset.length() < 6.0:
 			continue
 		if offset.normalized().dot(facing) < 0.35:
 			continue

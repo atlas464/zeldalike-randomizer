@@ -2,20 +2,20 @@ extends CanvasLayer
 ## In-game debug panel. F3 toggles a small keyboard-driven overlay for
 ## infinite health, infinite damage, and live fight parameters.
 
-const PANEL := Rect2(4, 20, 118, 78)
+const PANEL := Rect2(24, 120, 708, 468)
 const PANEL_COLOR := Color(0.08, 0.07, 0.12, 0.92)
 const BORDER_COLOR := Color(0.85, 0.72, 0.38)
 const TEXT_COLOR := Color(0.96, 0.94, 0.88)
 const DIM_TEXT := Color(0.55, 0.52, 0.6)
 const SELECT_COLOR := Color(1.0, 0.86, 0.35)
-const ROW_H := 8
+const ROW_H := 48
 const INFINITE_DAMAGE := 999
 
 enum Row { INF_HEALTH, INF_DAMAGE, WALK, SWORD, BOSS_HP, WINDUP, HITBOX }
 
 var infinite_health: bool = false
 var infinite_damage: bool = false
-var walk_speed: float = 90.0
+var walk_speed: float = 540.0
 var sword_damage: int = 1
 var miniboss_max_health: int = 8
 var miniboss_windup: float = 1.5
@@ -98,7 +98,7 @@ func _nudge(step: int) -> void:
 		Row.INF_DAMAGE:
 			infinite_damage = not infinite_damage
 		Row.WALK:
-			walk_speed = clampf(walk_speed + step * 10.0, 20.0, 240.0)
+			walk_speed = clampf(walk_speed + step * 60.0, 120.0, 1440.0)
 		Row.SWORD:
 			sword_damage = clampi(sword_damage + step, 1, 20)
 		Row.BOSS_HP:
@@ -155,8 +155,8 @@ func _draw_panel() -> void:
 	if not _open:
 		return
 	_canvas.draw_rect(PANEL, PANEL_COLOR)
-	_canvas.draw_rect(PANEL, BORDER_COLOR, false, 1.0)
-	PixelFont.draw_text(_canvas, PANEL.position + Vector2(4, 3), "DEBUG F3", BORDER_COLOR)
+	_canvas.draw_rect(PANEL, BORDER_COLOR, false, 6.0)
+	PixelFont.draw_text(_canvas, PANEL.position + Vector2(24, 18), "DEBUG F3", BORDER_COLOR)
 	var labels := [
 		"INF HP  %s" % ("ON" if infinite_health else "OFF"),
 		"INF DMG %s" % ("ON" if infinite_damage else "OFF"),
@@ -167,8 +167,8 @@ func _draw_panel() -> void:
 		"HITBOX  %.1f" % hitbox_scale,
 	]
 	for i in labels.size():
-		var y := PANEL.position.y + 12 + i * ROW_H
+		var y := PANEL.position.y + 72 + i * ROW_H
 		var color := SELECT_COLOR if i == _index else TEXT_COLOR
 		var prefix := ">" if i == _index else " "
-		PixelFont.draw_text(_canvas, Vector2(PANEL.position.x + 4, y), prefix + labels[i], color)
-	PixelFont.draw_text(_canvas, Vector2(PANEL.position.x + 4, PANEL.end.y - 8), "TAB [ ] ENT", DIM_TEXT)
+		PixelFont.draw_text(_canvas, Vector2(PANEL.position.x + 24, y), prefix + labels[i], color)
+	PixelFont.draw_text(_canvas, Vector2(PANEL.position.x + 24, PANEL.end.y - 48), "TAB [ ] ENT", DIM_TEXT)

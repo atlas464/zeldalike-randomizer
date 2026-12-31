@@ -10,3 +10,5 @@ script = ExtResource("1_switch")
 texture = ExtResource("2_props")
 region_enabled = true
 region_rect = Rect2(80, 32, 16, 16)
+
+scale = Vector2(6, 6)

@@ -5,8 +5,8 @@ extends Area2D
 ## blocks the way back.
 
 @export var push_dir: Vector2 = Vector2.RIGHT
-@export var push_speed: float = 28.0
-@export var size: Vector2 = Vector2(64, 16)
+@export var push_speed: float = 168.0
+@export var size: Vector2 = Vector2(384, 96)
 
 const TILES := preload("res://art/dungeon3/sunbleached_sky_shrine_tileset.png")
 
@@ -31,7 +31,7 @@ func _physics_process(delta: float) -> void:
 			continue
 		var dir := push_dir.normalized()
 		var next := player.global_position + dir * push_speed * delta
-		if next.x < 20.0 or next.x > 300.0 or next.y < 20.0 or next.y > 160.0:
+		if next.x < 120.0 or next.x > 1800.0 or next.y < 120.0 or next.y > 960.0:
 			continue
 		player.global_position = next
 

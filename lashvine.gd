@@ -1,9 +1,9 @@
 class_name Lashvine
 extends Enemy
-## Dungeon 2 rooted reach attacker. Winds up for 0.5 s, lashes up to 64 px
+## Dungeon 2 rooted reach attacker. Winds up for 0.5 s, lashes up to 384 px
 ## for 1 damage, then recovers on the floor. Emberseed deals 2 and interrupts.
 
-const RANGE := 64.0
+const RANGE := 384.0
 const TELL := 0.5
 const LASH := 0.25
 const RECOVER := 0.8
@@ -74,7 +74,7 @@ func take_damage(amount: int, from_dir: Vector2 = Vector2.ZERO, source: ItemData
 
 func _in_lane(player: Player) -> bool:
 	var offset := player.global_position - global_position
-	if offset.length() > RANGE or offset.length() < 4.0:
+	if offset.length() > RANGE or offset.length() < 24.0:
 		return false
 	return offset.normalized().dot(_dir) > 0.7
 

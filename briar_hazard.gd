@@ -3,7 +3,7 @@ extends Area2D
 ## A vine that creeps across the floor. It snuffs braziers it touches and
 ## burns away when a fire shot calls ignite().
 
-const SPEED := 34.0
+const SPEED := 204.0
 
 var direction: Vector2 = Vector2.RIGHT
 
@@ -21,9 +21,9 @@ func _physics_process(delta: float) -> void:
 	position += direction * SPEED * delta
 	for node in get_tree().get_nodes_in_group("braziers"):
 		var brazier := node as Brazier
-		if brazier != null and global_position.distance_to(brazier.global_position) < 18.0:
+		if brazier != null and global_position.distance_to(brazier.global_position) < 108.0:
 			brazier.extinguish()
-	if position.x < 8.0 or position.x > 312.0 or position.y < 8.0 or position.y > 172.0:
+	if position.x < 48.0 or position.x > 1872.0 or position.y < 48.0 or position.y > 1032.0:
 		_burn()
 
 

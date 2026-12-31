@@ -49,7 +49,7 @@ func test_gustwing_fan_gust_pushes_and_stuns_it() -> void:
 	var bird := scene.get_node("Gustwing") as Gustwing
 	var before := bird.global_position
 	bird.receive_gust(Vector2.RIGHT, null)
-	assert_true(is_equal_approx(bird.global_position.x - before.x, 20.0), "gust pushes the Gustwing 20 px")
+	assert_true(is_equal_approx(bird.global_position.x - before.x, 120.0), "gust pushes the Gustwing 120 px")
 	assert_eq(bird._phase, Gustwing.Phase.STUNNED, "gust stuns the Gustwing")
 	assert_eq(bird.health, 5, "gust deals no damage")
 	bird.receive_gust(Vector2.RIGHT, null)
@@ -89,7 +89,7 @@ func test_rootbound_husk_fan_gust_staggers_it() -> void:
 	var husk := scene.get_node("Husk") as RootboundHusk
 	var before := husk.global_position
 	husk.receive_gust(Vector2.LEFT, null)
-	assert_true(is_equal_approx(before.x - husk.global_position.x, 16.0), "gust pushes the husk 16 px")
+	assert_true(is_equal_approx(before.x - husk.global_position.x, 96.0), "gust pushes the husk 96 px")
 	assert_eq(husk._phase, RootboundHusk.Phase.STAGGER, "gust staggers the husk")
 	assert_eq(husk.health, 6, "gust deals no damage")
 

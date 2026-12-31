@@ -55,5 +55,5 @@ texture_region_size = Vector2i(16, 16)
 7:5/0 = 0
 
 [resource]
-tile_size = Vector2i(16, 16)
+tile_size = Vector2i(96, 96)
 sources/0 = SubResource("TileSetAtlasSource_tiles")

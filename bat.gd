@@ -2,7 +2,7 @@ class_name CaveBat
 extends Enemy
 ## Flier. Circles a small patch of air until knocked back.
 
-@export var hover_radius: float = 22.0
+@export var hover_radius: float = 132.0
 @export var hover_speed: float = 1.6
 
 var _origin: Vector2 = Vector2.ZERO
@@ -32,6 +32,6 @@ func _physics_process(delta: float) -> void:
 			move_and_slide()
 			return
 	_time += delta
-	var target := _origin + Vector2(sin(_time * hover_speed) * hover_radius, cos(_time * hover_speed * 0.7) * 8.0)
+	var target := _origin + Vector2(sin(_time * hover_speed) * hover_radius, cos(_time * hover_speed * 0.7) * 48.0)
 	velocity = (target - position) * 3.0
 	move_and_slide()

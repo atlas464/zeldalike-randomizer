@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" path="res://art/currency_shard.png" id="2_tex"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_body"]
-radius = 6.0
+radius = 36
 
 [node name="PickupDrop" type="Area2D"]
 collision_layer = 16
@@ -13,6 +13,8 @@ script = ExtResource("1_drop")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture = ExtResource("2_tex")
+
+scale = Vector2(6, 6)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("CircleShape2D_body")

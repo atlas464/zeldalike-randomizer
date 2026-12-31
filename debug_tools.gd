@@ -8,14 +8,14 @@ const SELECT_SFX := preload("res://assets/audio/sfx/sfx_ui_select.ogg")
 const CONFIRM_SFX := preload("res://assets/audio/sfx/sfx_ui_confirm.ogg")
 const CANCEL_SFX := preload("res://assets/audio/sfx/sfx_ui_cancel.ogg")
 
-const PANEL := Rect2(4, 18, 312, 158)
+const PANEL := Rect2(24, 108, 1872, 948)
 const PANEL_COLOR := Color(0.1, 0.09, 0.15, 0.96)
 const BORDER_COLOR := Color(0.85, 0.72, 0.38)
 const TEXT_COLOR := Color(0.96, 0.94, 0.88)
 const DIM_TEXT := Color(0.55, 0.52, 0.6)
 const SELECT_COLOR := Color(1.0, 0.86, 0.35)
 const OVERLAY_COLOR := Color(1.0, 0.86, 0.35)
-const ROW_H := 8
+const ROW_H := 48
 const VISIBLE_ROWS := 14
 const TABS: PackedStringArray = ["WARP", "ITEMS", "FLAGS", "TOOLS"]
 
@@ -523,24 +523,24 @@ func _draw_all() -> void:
 		return
 	_canvas.draw_rect(Rect2(Vector2.ZERO, _canvas.size), Color(0, 0, 0, 0.45))
 	_canvas.draw_rect(PANEL, PANEL_COLOR)
-	_canvas.draw_rect(PANEL, BORDER_COLOR, false, 1.0)
+	_canvas.draw_rect(PANEL, BORDER_COLOR, false, 6.0)
 	_draw_tabs()
 	_draw_rows()
 	var hint := "Q/E TAB  ARROWS  A OK"
-	PixelFont.draw_text(_canvas, Vector2(PANEL.position.x + 4, PANEL.end.y - 8), hint, DIM_TEXT)
+	PixelFont.draw_text(_canvas, Vector2(PANEL.position.x + 24, PANEL.end.y - 48), hint, DIM_TEXT)
 
 
 func _draw_tabs() -> void:
-	var x := PANEL.position.x + 4.0
-	var y := PANEL.position.y + 3.0
+	var x := PANEL.position.x + 24.0
+	var y := PANEL.position.y + 18.0
 	for i in TABS.size():
 		var color := SELECT_COLOR if i == _tab else DIM_TEXT
 		PixelFont.draw_text(_canvas, Vector2(x, y), TABS[i], color)
-		x += PixelFont.text_width(TABS[i]) + 8
+		x += PixelFont.text_width(TABS[i]) + 48
 
 
 func _draw_rows() -> void:
-	var y := PANEL.position.y + 14.0
+	var y := PANEL.position.y + 84.0
 	var last := mini(_scroll + VISIBLE_ROWS, _rows.size())
 	for i in range(_scroll, last):
 		var row: Dictionary = _rows[i]
@@ -549,7 +549,7 @@ func _draw_rows() -> void:
 		var color := SELECT_COLOR if selected else (BORDER_COLOR if header else TEXT_COLOR)
 		var prefix := ">" if selected else " "
 		var text := prefix + _row_label(row)
-		PixelFont.draw_text(_canvas, Vector2(PANEL.position.x + 4, y), text, color)
+		PixelFont.draw_text(_canvas, Vector2(PANEL.position.x + 24, y), text, color)
 		y += ROW_H
 
 
@@ -562,5 +562,5 @@ func _draw_check_overlay() -> void:
 		var placed := Game.placed_item(check_id)
 		var item_label := placed.item_name if placed != null else "?"
 		var text := "%s %s" % [check_id, item_label]
-		var pos := chest.get_global_transform_with_canvas().origin + Vector2(-20, -16)
+		var pos := chest.get_global_transform_with_canvas().origin + Vector2(-120, -96)
 		PixelFont.draw_text(_canvas, pos, text, OVERLAY_COLOR)

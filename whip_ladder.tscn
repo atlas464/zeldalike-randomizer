@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" path="res://art/dungeon2/hanging_canopy_tileset.png" id="2_tiles"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sense"]
-size = Vector2(16, 20)
+size = Vector2(96, 120)
 
 [node name="WhipLadder" type="Node2D"]
 script = ExtResource("1_ladder")
@@ -14,6 +14,8 @@ visible = false
 texture = ExtResource("2_tiles")
 region_enabled = true
 region_rect = Rect2(112, 16, 16, 16)
+
+scale = Vector2(6, 6)
 
 [node name="Sense" type="Area2D" parent="."]
 collision_layer = 0

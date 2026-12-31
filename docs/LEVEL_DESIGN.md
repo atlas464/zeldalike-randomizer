@@ -57,7 +57,7 @@ Run before calling a level done. Each item names the rules it checks. For all ne
 
 Checked against `main` at `413fd87`.
 
-- **Rooms.** Each room is one screen (320x180 viewport) and one scene under `rooms/`. Existing rooms: the 13 Dungeon 1 scenes (`rooms/d1_*.tscn`), the 16 Dungeon 2 scenes (`rooms/d2_*.tscn`), and the 18 Dungeon 3 scenes (`rooms/d3_*.tscn`). The overworld is `overworld.tscn`, with twelve clock-face dungeon doors driven by `overworld_entrances.gd`.
+- **Rooms.** Each room is one screen (1920x1080 viewport) and one scene under `rooms/`. Existing rooms: the 13 Dungeon 1 scenes (`rooms/d1_*.tscn`), the 16 Dungeon 2 scenes (`rooms/d2_*.tscn`), and the 18 Dungeon 3 scenes (`rooms/d3_*.tscn`). The overworld is `overworld.tscn`, with twelve clock-face dungeon doors driven by `overworld_entrances.gd`.
 - **Room script.** `room.gd` places the hero at the arrival marker and restores the equipped item. Give each room a `Player` node and `From*` `Marker2D` nodes for arrivals.
 - **Doors.** `door.gd` (`door.tscn`) is a walk-through doorway. Set `target_scene_path`, `arrival_marker`, and `arrival_facing`. Set `required_item` to an item-table entry to keep it blocked until that entry is collected. The door checks `Game.has_item()` and never checks names.
 - **Switches.** `switch.gd` (`switch.tscn`) is smashed only by its `required_item` and reveals nodes in the `boss_key` group.

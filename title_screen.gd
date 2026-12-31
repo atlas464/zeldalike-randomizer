@@ -209,7 +209,8 @@ func _slot_label(slot: int) -> String:
 func _draw_screen() -> void:
 	_canvas.draw_rect(Rect2(Vector2.ZERO, _canvas.size), Color(0.07, 0.07, 0.1, 1))
 	var title := "ZELDALIKE"
-	PixelFont.draw_text(_canvas, Vector2((320 - PixelFont.text_width(title, 2)) / 2.0, 18), title, BORDER_COLOR, 2)
+	var view_w := _canvas.size.x
+	PixelFont.draw_text(_canvas, Vector2((view_w - PixelFont.text_width(title, 12)) / 2.0, 108), title, BORDER_COLOR, 12)
 	match _screen:
 		Screen.MAIN:
 			_draw_main()
@@ -220,7 +221,7 @@ func _draw_screen() -> void:
 		Screen.CONFIRM:
 			_draw_confirm()
 	var hint := "ARROWS SELECT  A OK  B BACK"
-	PixelFont.draw_text(_canvas, Vector2((320 - PixelFont.text_width(hint)) / 2.0, 168), hint, DIM_TEXT)
+	PixelFont.draw_text(_canvas, Vector2((view_w - PixelFont.text_width(hint)) / 2.0, 1008), hint, DIM_TEXT)
 
 
 func _draw_main() -> void:
@@ -231,36 +232,36 @@ func _draw_main() -> void:
 			enabled = false
 		if rows[i] == "LOAD GAME" and not _has_any_file():
 			enabled = false
-		_draw_row(i, rows[i], enabled, 72)
+		_draw_row(i, rows[i], enabled, 432)
 
 
 func _draw_slots(heading: String) -> void:
-	PixelFont.draw_text(_canvas, Vector2((320 - PixelFont.text_width(heading)) / 2.0, 52), heading, BORDER_COLOR)
+	PixelFont.draw_text(_canvas, Vector2((_canvas.size.x - PixelFont.text_width(heading)) / 2.0, 312), heading, BORDER_COLOR)
 	for slot in SaveData.SLOT_COUNT:
 		var status := Game.saves().slot_status(slot)
 		var enabled := true
 		if _screen == Screen.LOAD_SLOT and status != SaveData.Status.OK:
 			enabled = false
 		var color_override := BAD_COLOR if status == SaveData.Status.CORRUPT else Color(0, 0, 0, 0)
-		_draw_row(slot, _slot_label(slot), enabled, 68, color_override)
-	_draw_row(SaveData.SLOT_COUNT, "BACK", true, 68)
+		_draw_row(slot, _slot_label(slot), enabled, 408, color_override)
+	_draw_row(SaveData.SLOT_COUNT, "BACK", true, 408)
 
 
 func _draw_confirm() -> void:
 	var heading := "OVERWRITE FILE %d?" % (_pending_slot + 1)
 	if Game.saves().slot_status(_pending_slot) == SaveData.Status.CORRUPT:
 		heading = "REPLACE BAD FILE %d?" % (_pending_slot + 1)
-	PixelFont.draw_text(_canvas, Vector2((320 - PixelFont.text_width(heading)) / 2.0, 60), heading, BORDER_COLOR)
-	_draw_row(0, "NO", true, 80)
-	_draw_row(1, "YES", true, 80)
+	PixelFont.draw_text(_canvas, Vector2((_canvas.size.x - PixelFont.text_width(heading)) / 2.0, 360), heading, BORDER_COLOR)
+	_draw_row(0, "NO", true, 480)
+	_draw_row(1, "YES", true, 480)
 
 
 func _draw_row(i: int, text: String, enabled: bool, top: float, override: Color = Color(0, 0, 0, 0)) -> void:
-	var y := top + i * 14
+	var y := top + i * 84
 	var color := TEXT_COLOR if enabled else DIM_TEXT
 	if override.a > 0.0:
 		color = override if enabled or _screen == Screen.LOAD_SLOT else override
 	if i == _index:
 		color = SELECT_COLOR if enabled else DIM_TEXT
-		PixelFont.draw_text(_canvas, Vector2(88, y), ">", color)
-	PixelFont.draw_text(_canvas, Vector2(100, y), text, color)
+		PixelFont.draw_text(_canvas, Vector2(528, y), ">", color)
+	PixelFont.draw_text(_canvas, Vector2(600, y), text, color)

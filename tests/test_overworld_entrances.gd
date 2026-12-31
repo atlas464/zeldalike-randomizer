@@ -40,10 +40,10 @@ func test_overworld_has_twelve_clock_doors_with_labels() -> void:
 			angle += TAU
 		var expected := deg_to_rad(float(hour % 12) * 30.0)
 		assert_true(abs(angle - expected) < 0.08, "Door%d sits at clock hour %d" % [hour, hour])
-	assert_eq(OverworldEntrances.door_position(12), Vector2(160, 32), "hour 12 is the top of the clock")
-	assert_eq(OverworldEntrances.door_position(3), Vector2(218, 90), "hour 3 is the right of the clock")
-	assert_eq(OverworldEntrances.door_position(6), Vector2(160, 148), "hour 6 is the bottom of the clock")
-	assert_eq(OverworldEntrances.door_position(9), Vector2(102, 90), "hour 9 is the left of the clock")
+	assert_eq(OverworldEntrances.door_position(12), Vector2(960, 192), "hour 12 is the top of the clock")
+	assert_eq(OverworldEntrances.door_position(3), Vector2(1308, 540), "hour 3 is the right of the clock")
+	assert_eq(OverworldEntrances.door_position(6), Vector2(960, 888), "hour 6 is the bottom of the clock")
+	assert_eq(OverworldEntrances.door_position(9), Vector2(612, 540), "hour 9 is the left of the clock")
 
 
 func test_dungeon_1_2_and_3_doors_lead_to_their_entrances() -> void:

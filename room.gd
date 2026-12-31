@@ -14,6 +14,7 @@ func _ready() -> void:
 	if dungeon_id != "":
 		Game.current_dungeon_id = dungeon_id
 	Game.mark_room_visited(room_id if room_id != "" else scene_file_path)
+	PlaceholderTiles.apply(self)
 	if room_id.begins_with("d1_"):
 		EmberCryptLook.apply(self)
 	elif room_id.begins_with("d2_"):

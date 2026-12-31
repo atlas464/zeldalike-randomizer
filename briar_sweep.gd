@@ -5,8 +5,8 @@ extends Node2D
 var direction: Vector2 = Vector2.DOWN
 var warn_time: float = 0.7
 var active_time: float = 0.28
-var reach: float = 112.0
-var thickness: float = 16.0
+var reach: float = 672.0
+var thickness: float = 96.0
 
 var _time: float = 0.0
 var _hit: bool = false

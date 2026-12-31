@@ -98,7 +98,7 @@ func test_east_lock_wheel_opens_the_way_to_the_miniboss() -> void:
 	var wheel := scene.get_node("EastWheel") as WindWheel
 	var player := scene.get_node("Player") as Player
 	assert_false(wheel.is_spun)
-	player.global_position = wheel.global_position + Vector2(-24, 0)
+	player.global_position = wheel.global_position + Vector2(-144, 0)
 	player.facing_4 = Vector2.RIGHT
 	GaleleafFan.use(player, _fan())
 	assert_true(wheel.is_spun, "a fan gust aimed at the east wheel spins it")

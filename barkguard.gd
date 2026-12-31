@@ -4,8 +4,8 @@ extends Enemy
 ## Frontal sword hits bounce. A side or rear hit, a bash recovery, or a Vine
 ## Whip pull exposes it. Shield bash deals 1.
 
-const SPEED := 36.0
-const BASH_RANGE := 24.0
+const SPEED := 216.0
+const BASH_RANGE := 144.0
 const TELL := 0.5
 const BASH_TIME := 0.18
 const RECOVER := 0.6
@@ -45,9 +45,9 @@ func _physics_process(delta: float) -> void:
 			_sprite_node.flip_h = _facing.x > 0.0
 	if _bash > 0.0:
 		_bash -= delta
-		velocity = _facing * 70.0
+		velocity = _facing * 420.0
 		move_and_slide()
-		if not _bash_hit and player != null and global_position.distance_to(player.global_position) <= 18.0:
+		if not _bash_hit and player != null and global_position.distance_to(player.global_position) <= 108.0:
 			_bash_hit = true
 			player.take_damage(1, global_position)
 		if _bash <= 0.0:
@@ -97,7 +97,7 @@ func try_pull(player: Player) -> bool:
 		return false
 	_exposed = EXPOSE
 	var away := (global_position - player.global_position).normalized()
-	global_position = player.global_position + away * 20.0
+	global_position = player.global_position + away * 120.0
 	return true
 
 

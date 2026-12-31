@@ -11,25 +11,25 @@
 [ext_resource type="Resource" path="res://items/galeleaf_fan.tres" id="ext_10"]
 
 [sub_resource type="RectangleShape2D" id="shape_WallNorthL"]
-size = Vector2(144, 16)
+size = Vector2(864, 96)
 
 [sub_resource type="RectangleShape2D" id="shape_WallNorthR"]
-size = Vector2(144, 16)
+size = Vector2(864, 96)
 
 [sub_resource type="RectangleShape2D" id="shape_WallSouthL"]
-size = Vector2(144, 16)
+size = Vector2(864, 96)
 
 [sub_resource type="RectangleShape2D" id="shape_WallSouthR"]
-size = Vector2(144, 16)
+size = Vector2(864, 96)
 
 [sub_resource type="RectangleShape2D" id="shape_WallWestT"]
-size = Vector2(16, 58)
+size = Vector2(96, 348)
 
 [sub_resource type="RectangleShape2D" id="shape_WallWestB"]
-size = Vector2(16, 58)
+size = Vector2(96, 348)
 
 [sub_resource type="RectangleShape2D" id="shape_WallEast"]
-size = Vector2(16, 148)
+size = Vector2(96, 888)
 
 [node name="Room" type="Node2D"]
 script = ExtResource("ext_8")
@@ -38,14 +38,14 @@ dungeon_id = "dungeon_2"
 
 [node name="Floor" type="TextureRect" parent="."]
 texture_repeat = 2
-offset_right = 320.0
-offset_bottom = 180.0
+offset_right = 1920
+offset_bottom = 1080
 mouse_filter = 2
 texture = ExtResource("ext_7")
 stretch_mode = 1
 
 [node name="WallNorthL" type="StaticBody2D" parent="."]
-position = Vector2(72, 8)
+position = Vector2(432, 48)
 collision_layer = 1
 collision_mask = 0
 
@@ -54,16 +54,16 @@ shape = SubResource("shape_WallNorthL")
 
 [node name="Sprite" type="TextureRect" parent="WallNorthL"]
 texture_repeat = 2
-offset_left = -72
-offset_top = -8
-offset_right = 72
-offset_bottom = 8
+offset_left = -432
+offset_top = -48
+offset_right = 432
+offset_bottom = 48
 mouse_filter = 2
 texture = ExtResource("ext_1")
 stretch_mode = 1
 
 [node name="WallNorthR" type="StaticBody2D" parent="."]
-position = Vector2(248, 8)
+position = Vector2(1488, 48)
 collision_layer = 1
 collision_mask = 0
 
@@ -72,16 +72,16 @@ shape = SubResource("shape_WallNorthR")
 
 [node name="Sprite" type="TextureRect" parent="WallNorthR"]
 texture_repeat = 2
-offset_left = -72
-offset_top = -8
-offset_right = 72
-offset_bottom = 8
+offset_left = -432
+offset_top = -48
+offset_right = 432
+offset_bottom = 48
 mouse_filter = 2
 texture = ExtResource("ext_1")
 stretch_mode = 1
 
 [node name="WallSouthL" type="StaticBody2D" parent="."]
-position = Vector2(72, 172)
+position = Vector2(432, 1032)
 collision_layer = 1
 collision_mask = 0
 
@@ -90,16 +90,16 @@ shape = SubResource("shape_WallSouthL")
 
 [node name="Sprite" type="TextureRect" parent="WallSouthL"]
 texture_repeat = 2
-offset_left = -72
-offset_top = -8
-offset_right = 72
-offset_bottom = 8
+offset_left = -432
+offset_top = -48
+offset_right = 432
+offset_bottom = 48
 mouse_filter = 2
 texture = ExtResource("ext_1")
 stretch_mode = 1
 
 [node name="WallSouthR" type="StaticBody2D" parent="."]
-position = Vector2(248, 172)
+position = Vector2(1488, 1032)
 collision_layer = 1
 collision_mask = 0
 
@@ -108,16 +108,16 @@ shape = SubResource("shape_WallSouthR")
 
 [node name="Sprite" type="TextureRect" parent="WallSouthR"]
 texture_repeat = 2
-offset_left = -72
-offset_top = -8
-offset_right = 72
-offset_bottom = 8
+offset_left = -432
+offset_top = -48
+offset_right = 432
+offset_bottom = 48
 mouse_filter = 2
 texture = ExtResource("ext_1")
 stretch_mode = 1
 
 [node name="WallWestT" type="StaticBody2D" parent="."]
-position = Vector2(8, 45)
+position = Vector2(48, 270)
 collision_layer = 1
 collision_mask = 0
 
@@ -126,16 +126,16 @@ shape = SubResource("shape_WallWestT")
 
 [node name="Sprite" type="TextureRect" parent="WallWestT"]
 texture_repeat = 2
-offset_left = -8
-offset_top = -29
-offset_right = 8
-offset_bottom = 29
+offset_left = -48
+offset_top = -174
+offset_right = 48
+offset_bottom = 174
 mouse_filter = 2
 texture = ExtResource("ext_1")
 stretch_mode = 1
 
 [node name="WallWestB" type="StaticBody2D" parent="."]
-position = Vector2(8, 135)
+position = Vector2(48, 810)
 collision_layer = 1
 collision_mask = 0
 
@@ -144,16 +144,16 @@ shape = SubResource("shape_WallWestB")
 
 [node name="Sprite" type="TextureRect" parent="WallWestB"]
 texture_repeat = 2
-offset_left = -8
-offset_top = -29
-offset_right = 8
-offset_bottom = 29
+offset_left = -48
+offset_top = -174
+offset_right = 48
+offset_bottom = 174
 mouse_filter = 2
 texture = ExtResource("ext_1")
 stretch_mode = 1
 
 [node name="WallEast" type="StaticBody2D" parent="."]
-position = Vector2(312, 90)
+position = Vector2(1872, 540)
 collision_layer = 1
 collision_mask = 0
 
@@ -162,16 +162,16 @@ shape = SubResource("shape_WallEast")
 
 [node name="Sprite" type="TextureRect" parent="WallEast"]
 texture_repeat = 2
-offset_left = -8
-offset_top = -74
-offset_right = 8
-offset_bottom = 74
+offset_left = -48
+offset_top = -444
+offset_right = 48
+offset_bottom = 444
 mouse_filter = 2
 texture = ExtResource("ext_1")
 stretch_mode = 1
 
 [node name="DoorSouth" parent="." instance=ExtResource("ext_2")]
-position = Vector2(160, 172)
+position = Vector2(960, 1032)
 rotation = 3.141593
 target_scene_path = "res://rooms/d2_east_ascent.tscn"
 arrival_marker = "FromStairs"
@@ -183,7 +183,7 @@ dungeon_id = "dungeon_2"
 show_sprite = true
 
 [node name="DoorWest" parent="." instance=ExtResource("ext_2")]
-position = Vector2(8, 90)
+position = Vector2(48, 540)
 rotation = -1.570796
 target_scene_path = "res://rooms/d2_item_chamber.tscn"
 arrival_marker = "FromEast"
@@ -195,7 +195,7 @@ dungeon_id = "dungeon_2"
 show_sprite = true
 
 [node name="DoorNorth" parent="." instance=ExtResource("ext_2")]
-position = Vector2(160, 8)
+position = Vector2(960, 48)
 target_scene_path = "res://rooms/d2_counterweight.tscn"
 arrival_marker = "FromSouth"
 arrival_facing = Vector2(0, -1)
@@ -206,32 +206,32 @@ dungeon_id = "dungeon_2"
 show_sprite = true
 
 [node name="FromSouth" type="Marker2D" parent="."]
-position = Vector2(160, 128)
+position = Vector2(960, 768)
 
 [node name="FromWest" type="Marker2D" parent="."]
-position = Vector2(60, 90)
+position = Vector2(360, 540)
 
 [node name="FromNorth" type="Marker2D" parent="."]
-position = Vector2(160, 56)
+position = Vector2(960, 336)
 
 [node name="Barkguard" parent="." instance=ExtResource("ext_3")]
-position = Vector2(90, 80)
+position = Vector2(540, 480)
 
 [node name="Bat" parent="." instance=ExtResource("ext_4")]
-position = Vector2(220, 70)
+position = Vector2(1320, 420)
 
 [node name="ChestKey" parent="." instance=ExtResource("ext_5")]
-position = Vector2(200, 110)
+position = Vector2(1200, 660)
 chest_id = "d2_2f_landing_chest"
 
 [node name="FanFog" parent="." instance=ExtResource("ext_6")]
-position = Vector2(48, 40)
+position = Vector2(288, 240)
 flag_id = "d2_2f_landing_c2_fan"
 required_item = ExtResource("ext_10")
 
 [node name="ChestFan" parent="." instance=ExtResource("ext_5")]
-position = Vector2(48, 56)
+position = Vector2(288, 336)
 chest_id = "d2_2f_landing_c2_fan"
 
 [node name="Player" parent="." instance=ExtResource("ext_9")]
-position = Vector2(160, 128)
+position = Vector2(960, 768)

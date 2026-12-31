@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" path="res://art/dungeon3/sunbleached_sky_shrine_props.png" id="2_tex"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gap"]
-size = Vector2(32, 16)
+size = Vector2(192, 96)
 
 [node name="C2VinePost" type="StaticBody2D"]
 collision_layer = 1
@@ -17,6 +17,8 @@ design_note = "Ledge across a gap with a swing post. Vine Whip crosses it. Optio
 texture = ExtResource("2_tex")
 region_enabled = true
 region_rect = Rect2(112, 0, 16, 32)
+
+scale = Vector2(6, 6)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("RectangleShape2D_gap")

@@ -11,3 +11,5 @@ visible = false
 texture = ExtResource("2_tiles")
 region_enabled = true
 region_rect = Rect2(48, 64, 16, 16)
+
+scale = Vector2(6, 6)

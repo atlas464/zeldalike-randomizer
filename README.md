@@ -41,7 +41,7 @@ Headless save tests live in `tests/test_save.gd` and run with the suite runner f
 godot --headless --path . --script res://tests/run_tests.gd
 ```
 
-The project is set up for pixel art: a 320x180 viewport, shown in a 1280x720 window with integer scaling, and nearest-neighbor texture filtering.
+The project is set up for pixel art: a native 1920x1080 viewport with 96x96 tiles, canvas_items stretch, keep aspect, fractional scale, and nearest-neighbor texture filtering. The window opens maximized on a 1080p monitor.
 
 ## Tests
 
@@ -117,13 +117,13 @@ Keyboard bindings use physical keycodes, so they follow key position on non-QWER
 - **Items.** `use_item()` does nothing while the slot is empty. A melee item, such as the hammer, runs the sword's swing pattern from the item's own data. The bow fires an arrow, the Emberseed fires a fire seed, and the Vine Whip swings, pulls, and lashes. Other items play a use sound and emit `item_used`.
 - **Enemy AI.** The slime does not move or attack; it is a training dummy.
 - **Art.** Placeholder pixel art only, and there is no `config/icon`.
-- **Camera.** There is no `Camera2D`. The arena is exactly one screen (320x180).
+- **Camera.** There is no `Camera2D`. The arena is exactly one screen (1920x1080).
 
 ## What you will customize
 
-- **Walk speed:** the `walk_speed` export on the Player node (default 90 px/s).
+- **Walk speed:** the `walk_speed` export on the Player node (default 540 px/s).
 - **Bindings:** the Input Map, in the editor or in `project.godot`.
 - **Sprites:** edit `tools/gen_sprites.py` and rerun it, or replace the PNGs in `art/` (animation names: `idle_<dir>`, `walk_<dir>`, `attack_<dir>`, `hammer_<dir>`).
 - **Combat tuning:** `sword_damage` and `swing_duration` on the Player, `max_health` and knockback on the Enemy.
-- **Collision size:** the `CollisionShape2D` in `player.tscn` is a small 10x6 rectangle at the feet. Resize or move it to match your sprite.
+- **Collision size:** the `CollisionShape2D` in `player.tscn` is an 84x48 rectangle at the feet. Resize or move it to match your sprite.
 - **Arena:** the floor and walls in `main.tscn` are tiled `TextureRect` nodes. Replace them with a `TileMapLayer` or your own level scenes.

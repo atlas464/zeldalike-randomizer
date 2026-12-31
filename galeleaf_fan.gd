@@ -5,7 +5,7 @@ extends RefCounted
 ## Targets are found by group and data flags, never by item name.
 
 const USE_SFX := preload("res://assets/audio/sfx/sfx_use_item.ogg")
-const PUSH := 28.0
+const PUSH := 168.0
 
 
 static func use(player: Player, item: ItemData) -> void:
@@ -33,7 +33,7 @@ static func use(player: Player, item: ItemData) -> void:
 static func in_gust(origin: Vector2, dir: Vector2, point: Vector2, reach: float, half: float) -> bool:
 	var offset := point - origin
 	var along := offset.dot(dir)
-	if along < 4.0 or along > reach:
+	if along < 24.0 or along > reach:
 		return false
 	var side := offset - dir * along
 	return side.length() <= half
@@ -62,7 +62,7 @@ static func _push_enemies(tree: SceneTree, origin: Vector2, dir: Vector2, reach:
 		if enemy.has_method("receive_gust"):
 			enemy.receive_gust(dir, null)
 		else:
-			enemy.velocity = dir * 140.0
+			enemy.velocity = dir * 840.0
 			enemy.global_position += dir * PUSH
 
 
@@ -100,8 +100,8 @@ static func _spawn_streak(player: Player, dir: Vector2, reach: float) -> void:
 		return
 	var streak := Polygon2D.new()
 	streak.color = Color(0.81, 0.90, 0.96, 0.85)
-	var side := Vector2(-dir.y, dir.x) * 6.0
-	var start := player.global_position + dir * 10.0
+	var side := Vector2(-dir.y, dir.x) * 36.0
+	var start := player.global_position + dir * 60.0
 	var tip := player.global_position + dir * reach
 	streak.polygon = PackedVector2Array([start + side, tip, start - side])
 	streak.z_index = 8

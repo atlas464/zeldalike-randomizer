@@ -26,7 +26,7 @@ func _ready() -> void:
 	_pips.max_value = HP
 	_pips.value = health
 	contact_damage = 1
-	knockback_speed = 40.0
+	knockback_speed = 240.0
 
 
 func _physics_process(delta: float) -> void:
@@ -43,18 +43,18 @@ func _physics_process(delta: float) -> void:
 				_sprite_node.flip_h = _facing.x > 0.0
 			if _time <= 0.0:
 				_sprite_node.modulate = Color.WHITE
-				_lunge_target = player.global_position if player != null else global_position + _facing * 40.0
+				_lunge_target = player.global_position if player != null else global_position + _facing * 240.0
 				_phase = Phase.LUNGE
 				_time = 0.45
 				_hit = false
 		Phase.LUNGE:
-			var speed := 150.0 if health <= 6 else 110.0
+			var speed := 900.0 if health <= 6 else 660.0
 			velocity = ( _lunge_target - global_position).normalized() * speed
 			move_and_slide()
-			if not _hit and player != null and global_position.distance_to(player.global_position) <= 16.0:
+			if not _hit and player != null and global_position.distance_to(player.global_position) <= 96.0:
 				_hit = true
 				player.take_damage(1, global_position)
-			if _time <= 0.0 or global_position.distance_to(_lunge_target) < 6.0:
+			if _time <= 0.0 or global_position.distance_to(_lunge_target) < 36.0:
 				velocity = Vector2.ZERO
 				_phase = Phase.RECOVER
 				_time = 1.2
@@ -71,7 +71,7 @@ func _physics_process(delta: float) -> void:
 				_time = 0.3
 				_hit = false
 		Phase.SWEEP:
-			if not _hit and player != null and global_position.distance_to(player.global_position) <= 28.0:
+			if not _hit and player != null and global_position.distance_to(player.global_position) <= 168.0:
 				_hit = true
 				player.take_damage(1, global_position)
 			if _time <= 0.0:
@@ -91,7 +91,7 @@ func _physics_process(delta: float) -> void:
 				_time = 0.25
 				_hit = false
 		Phase.GRAB:
-			if not _hit and player != null and global_position.distance_to(player.global_position) <= 14.0:
+			if not _hit and player != null and global_position.distance_to(player.global_position) <= 84.0:
 				_hit = true
 				player.take_damage(1, global_position)
 			if _time <= 0.0:

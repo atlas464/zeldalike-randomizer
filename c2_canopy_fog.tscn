@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" path="res://art/dungeon2/hanging_canopy_props.png" id="2_tex"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
-size = Vector2(32, 32)
+size = Vector2(192, 192)
 
 [node name="C2CanopyFog" type="StaticBody2D"]
 collision_layer = 1
@@ -18,7 +18,8 @@ z_index = 2
 texture = ExtResource("2_tex")
 region_enabled = true
 region_rect = Rect2(16, 0, 16, 32)
-scale = Vector2(2, 1)
+
+scale = Vector2(12, 6)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("RectangleShape2D_body")

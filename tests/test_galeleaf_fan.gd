@@ -15,9 +15,9 @@ func test_fan_item_is_a_table_entry() -> void:
 
 
 func test_gust_cone_covers_the_facing_lane() -> void:
-	assert_true(GaleleafFan.in_gust(Vector2(100, 100), Vector2.RIGHT, Vector2(140, 100), 64.0, 16.0))
-	assert_false(GaleleafFan.in_gust(Vector2(100, 100), Vector2.RIGHT, Vector2(60, 100), 64.0, 16.0), "behind the hero is outside")
-	assert_false(GaleleafFan.in_gust(Vector2(100, 100), Vector2.RIGHT, Vector2(140, 140), 64.0, 16.0), "off the lane is outside")
+	assert_true(GaleleafFan.in_gust(Vector2(600, 600), Vector2.RIGHT, Vector2(840, 600), 384.0, 96.0))
+	assert_false(GaleleafFan.in_gust(Vector2(600, 600), Vector2.RIGHT, Vector2(360, 600), 384.0, 96.0), "behind the hero is outside")
+	assert_false(GaleleafFan.in_gust(Vector2(600, 600), Vector2.RIGHT, Vector2(840, 840), 384.0, 96.0), "off the lane is outside")
 
 
 func test_gust_pushes_an_enemy_ahead() -> void:
@@ -33,7 +33,7 @@ func test_gust_pushes_an_enemy_ahead() -> void:
 	assert_true(player != null and beetle != null, "west key room has a player and an enemy")
 	if player == null or beetle == null:
 		return
-	player.global_position = beetle.global_position + Vector2(-24, 0)
+	player.global_position = beetle.global_position + Vector2(-144, 0)
 	player.facing_4 = Vector2.RIGHT
 	var before := beetle.global_position
 	GaleleafFan.use(player, load("res://items/galeleaf_fan.tres") as ItemData)

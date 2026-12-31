@@ -246,14 +246,14 @@ Each check records its viewing spot and its taking requirement separately. Logic
 
 Checked against `main` at `274876a`.
 
-- `overworld.tscn` is one 320x180 screen (the project viewport size). It uses `overworld.gd`, which extends `room.gd`, so its `dungeon_id` falls back to `dungeon_1`.
+- `overworld.tscn` is one 1920x1080 screen (the project viewport size). It uses `overworld.gd`, which extends `room.gd`, so its `dungeon_id` falls back to `dungeon_1`.
 - The floor is tiled grass. All four edges are solid brick walls, so the player cannot leave the screen.
 - Twelve invisible walk-in doors sit on a clock face around the center. Each door has a pixel-font label: hours 1–10 read `Dungeon 1` through `Dungeon 10`, hour 11 reads `Overworld`, and hour 12 reads `Tower`. Destination data lives in `overworld_entrances.gd`.
-- Hour 1, `Door1` at (189, 40), leads to `rooms/d1_entrance.tscn` and arrives at `FromSouth`. `FromCave` at (176, 63) is where the hero lands when leaving Dungeon 1.
-- Hour 2, `Door2` at (210, 61), leads to `rooms/d2_entrance.tscn` and arrives at `FromSouth`. `FromCanopy` at (187, 74) is where the hero lands when leaving Dungeon 2.
-- Hour 3, `Door3` at (218, 90), leads to `rooms/d3_entrance.tscn` and arrives at `FromSouth`. `FromShrine` at (192, 90) is where the hero lands when leaving Dungeon 3.
+- Hour 1, `Door1` at (1134, 240), leads to `rooms/d1_entrance.tscn` and arrives at `FromSouth`. `FromCave` at (1056, 378) is where the hero lands when leaving Dungeon 1.
+- Hour 2, `Door2` at (1260, 366), leads to `rooms/d2_entrance.tscn` and arrives at `FromSouth`. `FromCanopy` at (1122, 444) is where the hero lands when leaving Dungeon 2.
+- Hour 3, `Door3` at (1308, 540), leads to `rooms/d3_entrance.tscn` and arrives at `FromSouth`. `FromShrine` at (1152, 540) is where the hero lands when leaving Dungeon 3.
 - Hours 4–12 are closed. Walking into one shows `Not built yet` and stays on the overworld. Wiring one later is a one-line `target_scene_path` change in `overworld_entrances.gd`.
-- The hero starts at (160, 90). There are no enemies, chests, shops or NPCs.
+- The hero starts at (960, 540). There are no enemies, chests, shops or NPCs.
 - `game.gd` plays `music_overworld_dark.ogg` when the scene path ends in `overworld.tscn`, and `player.gd` plays grass footsteps on that same scene. Both checks match one exact file name, so new overworld screens will need a different way to be recognized (see Implementation notes).
 - After a defeat outside a dungeon room, the current scene reloads at its default start point. On a multi-screen overworld that means the screen where the hero fell.
 

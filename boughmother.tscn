@@ -6,10 +6,10 @@
 [ext_resource type="AudioStream" path="res://assets/audio/sfx/sfx_hit_heavy.ogg" id="4_hit"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
-size = Vector2(28, 16)
+size = Vector2(168, 96)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hurt"]
-size = Vector2(36, 28)
+size = Vector2(216, 168)
 
 [node name="Boughmother" type="CharacterBody2D" groups=["enemies"]]
 collision_layer = 4
@@ -20,12 +20,14 @@ max_health = 18
 knockback_speed = 0.0
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
-position = Vector2(0, -12)
+position = Vector2(0, -72)
 sprite_frames = ExtResource("2_frames")
 animation = &"idle"
 
+scale = Vector2(6, 6)
+
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(0, 8)
+position = Vector2(0, 48)
 shape = SubResource("RectangleShape2D_body")
 
 [node name="Hurtbox" type="Area2D" parent="."]
@@ -37,7 +39,7 @@ monitoring = false
 shape = SubResource("RectangleShape2D_hurt")
 
 [node name="HealthPips" type="Node2D" parent="."]
-position = Vector2(0, -36)
+position = Vector2(0, -216)
 script = ExtResource("3_pips")
 
 [node name="HitSfx" type="AudioStreamPlayer" parent="."]

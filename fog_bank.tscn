@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://fog_bank.gd" id="1_fog"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
-size = Vector2(32, 32)
+size = Vector2(192, 192)
 
 [node name="FogBank" type="StaticBody2D"]
 collision_layer = 1
@@ -12,6 +12,8 @@ script = ExtResource("1_fog")
 
 [node name="Art" type="Sprite2D" parent="."]
 z_index = 2
+
+scale = Vector2(6, 6)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("RectangleShape2D_body")

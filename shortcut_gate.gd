@@ -17,13 +17,15 @@ var is_open: bool = false
 
 func _ready() -> void:
 	add_to_group("shortcut_gates")
-	var size := Vector2(16 * maxi(width_tiles, 1), 16 * maxi(height_tiles, 1))
+	var atlas := Vector2(16 * maxi(width_tiles, 1), 16 * maxi(height_tiles, 1))
+	var size := atlas * 6.0
 	var rect := RectangleShape2D.new()
 	rect.size = size
 	_shape.shape = rect
 	if _sprite != null:
 		_sprite.region_enabled = true
-		_sprite.region_rect = Rect2(Vector2.ZERO, size)
+		_sprite.region_rect = Rect2(Vector2.ZERO, atlas)
+		_sprite.scale = Vector2(6, 6)
 	_refresh()
 
 
@@ -66,6 +68,6 @@ func _touching_players() -> Array:
 	if scene == null:
 		return found
 	var player := scene.get_node_or_null("Player") as Node2D
-	if player != null and global_position.distance_to(player.global_position) <= 20.0:
+	if player != null and global_position.distance_to(player.global_position) <= 120.0:
 		found.append(player)
 	return found

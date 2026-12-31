@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://gust_lane.gd" id="1_lane"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
-size = Vector2(64, 16)
+size = Vector2(384, 96)
 
 [node name="GustLane" type="Area2D"]
 collision_layer = 0
@@ -12,6 +12,8 @@ script = ExtResource("1_lane")
 
 [node name="Art" type="Sprite2D" parent="."]
 z_index = -1
+
+scale = Vector2(6, 6)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("RectangleShape2D_body")
