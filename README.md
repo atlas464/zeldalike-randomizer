@@ -10,11 +10,13 @@ A Godot 4 top-down, 2D action-adventure game. Play starts on an overworld. A cas
 
 1. Install [Godot 4.6+](https://godotengine.org/download) (standard build, not .NET).
 2. Open Godot, click **Import**, and select `project.godot` in this folder.
-3. Press **F5** (Play). `title_screen.tscn` is the main scene. Continue, New Game, and Load Game pick one of three save slots. A new run starts on the overworld. Walk up into the castle to enter the dungeon.
+3. Press **F5** (Play). `title_screen.tscn` is the main scene. **Currently built:** Continue, New Game, and Load Game pick one of three save slots. A new run starts on the overworld. Walk up into the castle to enter the dungeon.
 
-Saves live under `user://saves/` as `slot_0.json` … `slot_2.json`. The pause menu can save the current slot or return to the title. Room changes also write the current slot. Each file stores run state plus `seed` and `shuffle_mode` (seed zero, `"fixed"` until the randomizer fills them in), and reserved overworld fields `overworld_screen`, `player_x`, and `player_y` for the multi-screen overworld in `docs/OVERWORLD.md`. Unknown keys are kept in `extras`. Missing or corrupt files are treated as empty or bad slots and never crash the title screen.
+**Decided by Bryce, Dec 30, 2026.** **Planned (design):** one local save file holds four profiles, switchable from the main menu. Each profile holds its unlocks plus one active or suspended run. Starting a new run ends that profile's current run and keeps the profile's unlocks. The player can delete all progress on a profile or delete the profile. Continue never loads the run where the player quit; it loads at a predetermined spawn point, such as the hero's house or the starting area, plus possibly a few others added during development. Spawn points, including their map states and how one is picked, will be decided as the map is developed. The old per-run save slots are retired. See [docs/CORRUPTION_MECHANICS.md](docs/CORRUPTION_MECHANICS.md).
 
-**Defaults that the design docs do not settle:** three save slots; autosave on every play-scene change plus a manual Save on the pause menu; Continue loads the last slot that was saved or loaded.
+**Currently built:** three save slots; profiles and the new Continue spawn points are not built yet. Saves live under `user://saves/` as `slot_0.json` … `slot_2.json`. The pause menu can save the current slot or return to the title. Room changes also write the current slot. Each file stores run state plus `seed` and `shuffle_mode` (seed zero, `"fixed"` until the randomizer fills them in), and reserved overworld fields `overworld_screen`, `player_x`, and `player_y` for the multi-screen overworld in `docs/OVERWORLD.md`. Unknown keys are kept in `extras`. Missing or corrupt files are treated as empty or bad slots and never crash the title screen.
+
+**Defaults of the current code that the design docs do not settle:** autosave on every play-scene change plus a manual Save on the pause menu; Continue loads the last slot that was saved or loaded.
 
 Headless save tests live in `tests/test_save.gd` and run with the suite runner from the headless-tests change:
 
