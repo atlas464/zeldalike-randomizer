@@ -2,6 +2,8 @@
 
 Purpose: rules and reference layouts for building dungeon levels in this randomizer. Read before any level, room, or dungeon work. Rule IDs (R1–R14) and constraint IDs (C1, C2) are stable; cite them in plans and reviews.
 
+> **Authoritative dungeon rulebook (Dec 30, 2026):** [docs/DUNGEON_RULES.md](DUNGEON_RULES.md) (`DR1`–`DR16`) is now the authoritative rulebook for dungeon scope, budgets, keys, switches, hooks, and difficulty step-up. Hard constraints `C1` and `C2` below remain in force; `R3`, `R8`, `R9`, `R13`, the open-ended "at least two optional hooks" checklist item, and the "more rooms, a longer key chain" step-up wording in earlier specs are superseded.
+
 ## Hard constraints (MUST)
 
 - **C1. Own item only.** Inside a dungeon, the critical path may require only that dungeon's own item, plus keys. Entering or reaching the dungeon can require other items, as logic decides. Small keys, the Boss Key, and switches belong to the dungeon and are not outside items.
@@ -18,32 +20,32 @@ Each rule is imperative. Rationale and sources follow in brackets.
 
 1. **R1. Build on a loop, not a dead end.** Route the return trip through new rooms or a one-way shortcut. [Avoids walking the same hallway back. S5, S13, S15]
 2. **R2. Give keys and locks real choices.** Allow the player to hold more than one small key and choose between locked doors. [A fixed order feels predetermined. S1, S3, S6, S9]
-3. **R3. Hide the critical path in a larger space.** Add optional rooms, detours, and crossing routes. [A guided path still feels like exploration. S1]
+3. **R3. Hide the critical path in a larger space.** Add optional rooms, detours, and crossing routes. [A guided path still feels like exploration. S1] **Superseded (Dec 30, 2026):** unbounded optional space caused runaway room growth in D4–D6; see `DR1` (room budget) and `DR12` (optional rooms ≤1/3 of budget) in [DUNGEON_RULES.md](DUNGEON_RULES.md).
 4. **R4. Make the dungeon item change earlier rooms.** Place obstacles the item solves before the item is found. [Getting the item reopens rooms already seen. S2, S3, S4]
 5. **R5. Teach through space: introduce, develop, twist, conclude.** Show the mechanic safely, repeat it with pressure, twist it, then test it in the boss fight. [Players learn by doing, in stages. S10, S17]
 6. **R6. Let one theme drive the dungeon.** Pick the gameplay first, then the theme and the item that interacts with it. [Rooms, puzzles, and boss share one idea. S18]
 7. **R7. Anchor navigation with a hub and landmarks.** Give the dungeon a central room to return to and distinct rooms worth remembering. [Supports the player's mental map. S3, S7, S8]
-8. **R8. Use height as a puzzle, not decoration.** Stack floors and make drops or ledges part of the route. [Makes the player treat the dungeon as a building. S1, S3, S6, S16]
-9. **R9. Let distant actions change distant rooms.** Have switches alter other rooms, and make the effect visible or audible. [The dungeon reads as one connected space. S8]
+8. **R8. Use height as a puzzle, not decoration.** Stack floors and make drops or ledges part of the route. [Makes the player treat the dungeon as a building. S1, S3, S6, S16] **Superseded (Dec 30, 2026):** extra floors must stay inside the room budget and physically interact across floors rather than acting as side annexes; see `DR3` in [DUNGEON_RULES.md](DUNGEON_RULES.md).
+9. **R9. Let distant actions change distant rooms.** Have switches alter other rooms, and make the effect visible or audible. [The dungeon reads as one connected space. S8] **Superseded (Dec 30, 2026):** stacking +1 required distant switch per dungeon inflated rooms and go-mode length; capped at 0–2 required distant switches with local puzzle switches preferred in `DR11` of [DUNGEON_RULES.md](DUNGEON_RULES.md).
 10. **R10. Reward mastery off the critical path.** Put the hardest optional puzzles and secrets beside the main route, never on it. [Rewards skilled players without blocking anyone. S6, S8]
 11. **R11. Make the boss the final exam.** Require the dungeon item and the skills the rooms taught. [Caps the dungeon with a test of what was learned. S3]
 12. **R12. Design for the dungeon's own item; treat other items as bonuses inside the dungeon.** Inside a dungeon, the critical path may require only that dungeon's own item, plus keys. Entering or reaching the dungeon can require other items, as logic decides. [Implements C1. S11]
-13. **R13. Plant visible come-back-later hooks.** Show blocked optional paths early, marked by a clear landmark. [Gives later items a reason to send the player back. Implements C2. S7, S12]
+13. **R13. Plant visible come-back-later hooks.** Show blocked optional paths early, marked by a clear landmark. [Gives later items a reason to send the player back. Implements C2. S7, S12] **Superseded (Dec 30, 2026):** hooks grew to 5–7 per dungeon and inflated check pools; capped at 2–3 C2 hooks placed in existing rooms where possible in `DR12` of [DUNGEON_RULES.md](DUNGEON_RULES.md).
 14. **R14. Pace in waves and ramp toward the boss.** Alternate combat, puzzle, and quiet rooms, then tighten into a short run of rooms before the boss door. [Builds tension toward the finale. S1, S3]
 
 ## Level build checklist
 
-Run before calling a level done. Each item names the rules it checks.
+Run before calling a level done. Each item names the rules it checks. For all new and rebuilt dungeons, also run every check in [DUNGEON_RULES.md](DUNGEON_RULES.md) (`DR1`–`DR16`), which takes precedence where rules overlap.
 
 - [ ] The dungeon has one theme and one own item, and the item's mechanic is used in rooms, puzzles, and the boss. (R6, R11)
 - [ ] Critical path walk, starting from the dungeon entrance with the player's current items: list every room and gate from entrance to boss, and name what opens each gate. Every critical-path gate inside the dungeon opens without an item, with a dungeon-local key or switch, or with the dungeon's own item. Entering or reaching the dungeon can require other items, as logic decides. (C1, R12)
 - [ ] Every obstacle that needs a different item is on an optional branch that the boss route never needs. (C2, R10)
-- [ ] At least two optional hooks for other items exist, each visible early and marked by a landmark. (R13, C2)
+- [ ] ~~At least two optional hooks for other items exist, each visible early and marked by a landmark. (R13, C2)~~ **Superseded (Dec 30, 2026):** cap at 2–3 C2 hooks, placed in existing rooms where possible (`DR12` in [DUNGEON_RULES.md](DUNGEON_RULES.md)).
 - [ ] The own item's obstacles appear before the item is found, and the item reopens them. (R4)
 - [ ] The own item is introduced safely, developed under pressure, twisted, and tested by the boss. (R5, R11)
 - [ ] Return trips use a loop or one-way shortcut, not a repeated hallway. (R1)
 - [ ] Small keys allow some choice of order or door, where the dungeon has more than one. (R2)
-- [ ] Optional rooms exist off the critical path. (R3)
+- [ ] ~~Optional rooms exist off the critical path. (R3)~~ **Superseded (Dec 30, 2026):** cap optional rooms at ≤1/3 of the dungeon's room budget (`DR1`, `DR12` in [DUNGEON_RULES.md](DUNGEON_RULES.md)).
 - [ ] There is a hub or landmark the player returns to. (R7)
 - [ ] Combat, puzzle, and quiet rooms alternate, and the rooms before the boss ramp up. (R14)
 - [ ] Every gate checks an item-table entry, never an item name. (Repo conventions)
@@ -68,6 +70,8 @@ Checked against `main` at `413fd87`.
 - **Naming.** No franchise or trademarked names in any file name. Use `sfx_` and `music_` prefixes for audio.
 
 ## Layout concepts
+
+> **Note (Dec 30, 2026):** These early layout concepts predate [DUNGEON_RULES.md](DUNGEON_RULES.md) and are kept for historical reference only.
 
 > **Placeholder:** the names and design of specific items in this section and its subsections are not final, pending Bryce's item decisions. Items already implemented in code remain implemented, but their design is also a placeholder.
 

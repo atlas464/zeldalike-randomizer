@@ -1,0 +1,14 @@
+dungeon,order,supertile_rooms,wiki_subareas,floors,small_keys,small_keys_critical,big_key,small_key_doors,big_key_doors_or_locks,checks,keys_per_room,checks_per_room,subareas_per_supertile
+Hyrule Castle/Sewers,1,21,29,castle 1F-2F, B1-B3, sewers,4,4,1,4,1,12,0.190,0.571,1.38
+Eastern Palace,2,12,29,1F, 2F,2,2,1,2,2,9,0.167,0.750,2.42
+Desert Palace,3,10,27,1F, 2F, B1,4,4,1,4,1,10,0.400,1.000,2.70
+Tower of Hera,4,6,11,1F-6F (entrance on 2F),1,1,1,1,1,7,0.167,1.167,1.83
+Castle Tower (Agahnim),5,7,18,2F-7F,4,4,0,4,0,4,0.571,0.571,2.57
+Palace of Darkness,6,14,35,1F, B1,6,6,1,6,1,15,0.429,1.071,2.50
+Swamp Palace,7,13,42,1F, B1, B2,6,6,1,6,0,16,0.462,1.231,3.23
+Skull Woods,8,9,23,B1, B2 (+overworld forest),5,4,1,5,0,11,0.556,1.222,2.56
+Thieves' Town,9,12,30,1F, B1, B2,3,2,1,3,2,11,0.250,0.917,2.50
+Ice Palace,10,21,40,1F, B1-B7,6,6,1,6,1,13,0.286,0.619,1.90
+Misery Mire,11,18,52,1F, B1, B2,6,5,1,6,3,12,0.333,0.667,2.89
+Turtle Rock,12,17,33,1F, B1-B3 (+outside ledges),6,6,1,6,2,15,0.353,0.882,1.94
+Ganon's Tower,13,26,69,B1, 1F-7F,8,8,1,8,2,31,0.308,1.192,2.65

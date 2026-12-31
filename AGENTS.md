@@ -96,7 +96,9 @@ Examples: `feat: add player 8-direction controller`, `fix: door gate checks item
 ## Docs map
 
 - [DESIGN.md](DESIGN.md): read for the high-level randomizer concept, the check → item placement convention, item-table fields, and open design questions. Current code and [docs/DUNGEON_1.md](docs/DUNGEON_1.md) are authoritative where this file is stale.
-- [docs/LEVEL_DESIGN.md](docs/LEVEL_DESIGN.md): read before any level, room, or dungeon work. Rule IDs `R1`–`R14` and constraints `C1`/`C2` live here.
+- [docs/DUNGEON_RULES.md](docs/DUNGEON_RULES.md): **authoritative dungeon design rulebook** (`DR1`–`DR16`), per-dungeon D1–D10 budgets, and open decisions for Bryce. Read before designing or rebuilding any dungeon; supersedes `R3`, `R8`, `R9`, `R13`, the open-ended "at least two optional hooks" checklist item, and the "more rooms, a longer key chain" step-up wording.
+- [docs/LEVEL_DESIGN.md](docs/LEVEL_DESIGN.md): read alongside [docs/DUNGEON_RULES.md](docs/DUNGEON_RULES.md) for hard constraints `C1`/`C2`, legacy rule IDs `R1`–`R14`, and repo conventions.
+- [docs/research/README.md](docs/research/README.md): index of the four Dec 30, 2026 design research tracks (ALTTP, dungeon theory, non-ALTTP 2D dungeons, and overworld design).
 - [docs/ITEM_DESIGN.md](docs/ITEM_DESIGN.md): read before designing, adding, or changing items. Rule IDs `I1`–`I11` and the Wildroot item set live here.
 - [docs/DUNGEON_1.md](docs/DUNGEON_1.md): read before building or changing any Dungeon 1 room, gate, chest, or check. This spec is authoritative for Dungeon 1.
 - [docs/DUNGEON_2.md](docs/DUNGEON_2.md): read before building or changing any Dungeon 2 room, gate, chest, or check.

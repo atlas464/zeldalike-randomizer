@@ -1,6 +1,6 @@
 # Enemy Design
 
-Purpose: audit of the current enemies, a proposed roster of original Wildroot enemies, a difficulty curve across dungeons, and a per-room placement plan for Dungeon 1. Read before adding or changing enemies or placing them in rooms. Rule IDs `R1`–`R14` and constraints `C1`/`C2` come from [LEVEL_DESIGN.md](LEVEL_DESIGN.md); item rules `I1`–`I11` come from [ITEM_DESIGN.md](ITEM_DESIGN.md); the Dungeon 1 rooms come from [DUNGEON_1.md](DUNGEON_1.md). Everything below the audit is **[Draft — for review]**.
+Purpose: audit of the current enemies, a proposed roster of original Wildroot enemies, a difficulty curve across dungeons, and a per-room placement plan for Dungeon 1. Read before adding or changing enemies or placing them in rooms. Dungeon design rules `DR1`–`DR16` live in [DUNGEON_RULES.md](DUNGEON_RULES.md) (superseding `R3`, `R8`, `R9`, `R13` in [LEVEL_DESIGN.md](LEVEL_DESIGN.md)); constraints `C1`/`C2` come from [LEVEL_DESIGN.md](LEVEL_DESIGN.md); item rules `I1`–`I11` come from [ITEM_DESIGN.md](ITEM_DESIGN.md); the Dungeon 1 rooms come from [DUNGEON_1.md](DUNGEON_1.md). Everything below the audit is **[Draft — for review]**.
 
 Audited against `main` at `daa2fdd`. This is design only: no game code, scenes or assets were changed.
 
@@ -219,7 +219,7 @@ The existing beetle and bat stay in the game as low-threat filler and combo part
 
 ## 3. Difficulty curve [Draft — for review]
 
-Bryce asked that each dungeon be a little harder than the one before. The curve below sets target ranges per tier for regular enemies. Mini-bosses and bosses are tuned separately.
+Bryce asked that each dungeon be a little harder than the one before. Per [DUNGEON_RULES.md](DUNGEON_RULES.md) (`DR14`, Dec 30, 2026), that step-up comes from **enemy roles and mixed groups, room hazards, tighter tells/HP/speed, puzzle depth, mechanic layering, and multi-phase mini-boss/boss complexity**—**never** from adding more rooms, longer key chains, or more required switches (**superseded (Dec 30, 2026):** the "more rooms, a longer key chain" step-up wording in the pre-`DUNGEON_RULES.md` Dungeon 2 and Dungeon 3 specs). Also per `DR10`, mini-bosses should appear *after* the dungeon's own item and test it wherever item timing allows, rather than always being sword-only fights. The curve below sets target ranges per tier for regular enemies. Mini-bosses and bosses are tuned separately.
 
 | Tier | Regular enemy HP | Contact damage | Attack damage | Move speed (px/s) | Attack or charge speed (px/s) | Tell window (s) | New demands on the player |
 | --- | --- | --- | --- | --- | --- | --- | --- |

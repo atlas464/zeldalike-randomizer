@@ -1,6 +1,6 @@
 # Item Design
 
-Purpose: rules and the chosen Wildroot item set for designing items in this randomizer. Read before designing, adding, or changing items. Rule IDs (I1–I11) are stable; cite them in plans and reviews. Constraints C1 and C2 are defined in [LEVEL_DESIGN.md](LEVEL_DESIGN.md).
+Purpose: rules and the chosen Wildroot item set for designing items in this randomizer. Read before designing, adding, or changing items. Rule IDs (I1–I11) are stable; cite them in plans and reviews. Constraints C1 and C2 are defined in [LEVEL_DESIGN.md](LEVEL_DESIGN.md); dungeon scope, hook caps, and item-timing rules live in [DUNGEON_RULES.md](DUNGEON_RULES.md) (`DR1`–`DR16`).
 
 ## Hard constraints (MUST)
 
@@ -119,7 +119,7 @@ Movement includes Vine Whip, Tide Pearl, Leaf Glider, and Mossback Mount. Transf
 
 > **Placeholder:** the names and design of specific items in this section are not final, pending Bryce's item decisions. Items already implemented in code remain implemented, but their design is also a placeholder.
 
-Every hook is optional content (C2).
+Every hook is optional content (C2). Per [DUNGEON_RULES.md](DUNGEON_RULES.md) (`DR12`, Dec 30, 2026), this table is a **catalog**, not a per-dungeon checklist: each dungeon should use only **2–3 C2 hooks** from this matrix, placed in existing hub or critical-path rooms where possible (**superseded (Dec 30, 2026):** unbounded C2 hook growth under `R13`).
 
 | Item | Optional content opened elsewhere | Combat use |
 | --- | --- | --- |
