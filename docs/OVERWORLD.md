@@ -2,6 +2,8 @@
 
 Purpose: a plan for turning the single-screen `overworld.tscn` into a multi-screen overworld that links Dungeon 1 (Ember Crypt, own item Emberseed), Dungeon 2 (Hanging Canopy), Dungeon 3 and the planned Dungeons 4 to 10. Dungeon 2 is built in code. Dungeon 3 has a spec and art direction, but `main` has no Dungeon 3 rooms; its rooms are on the unmerged `dungeon-3` branch. **Design only.** No game code, scenes or assets change with this document. Rule IDs `R1`–`R14` and constraints `C1`/`C2` come from [LEVEL_DESIGN.md](LEVEL_DESIGN.md); item rules `I1`–`I11` come from [ITEM_DESIGN.md](ITEM_DESIGN.md). Everything marked **Default** is a proposal made for this draft, not a decision by Bryce. Points marked **Decided by Bryce (Dec 27)** are settled and listed under [Decisions](#decisions-bryce-dec-27). Choices that need Bryce are collected under [Open questions for Bryce](#open-questions-for-bryce).
 
+> **Underways (draft, Dec 30, 2026):** small interiors that are neither dungeon nor overworld have their own draft rulebook, [UNDERWAYS.md](UNDERWAYS.md) (`UW1`–`UW22`).
+
 > **Draft overworld design rules (Dec 30, 2026):** see [Overworld design rules (draft, Dec 30, 2026)](#overworld-design-rules-draft-dec-30-2026) and [Rough concepts (placeholder, pending story)](#rough-concepts-placeholder-pending-story). The plan below describes one map state; where the draft rules supersede it, a **Superseded (Dec 30, 2026)** note says so. Nothing in the draft is final.
 
 > **Placeholder:** the names and design of the dungeon items mentioned above are not final, pending Bryce's item decisions. Items already implemented in code remain implemented, but their design is also a placeholder.
@@ -20,7 +22,7 @@ Purpose: a plan for turning the single-screen `overworld.tscn` into a multi-scre
 
 ## Overworld design rules (draft, Dec 30, 2026)
 
-> **Draft for review. Nothing here is final.** These rules are proposals from the Dec 30, 2026 overworld research ([research/overworld/SURVEY.md](research/overworld/SURVEY.md), [PRINCIPLES.md](research/overworld/PRINCIPLES.md), [GAP_ANALYSIS.md](research/overworld/GAP_ANALYSIS.md)) for Bryce to accept, change or reject. They are written so a real overworld build can follow once Story Bot hands down story details. Rule IDs `OW1`–`OW18` are draft IDs; the research's candidate rules `OW-1`–`OW-17` map onto them as noted. Every number marked **Default** is a proposal, not a decision. All item names are placeholders, and Dungeons 3–10 have no names yet.
+> **Draft for review. Nothing here is final.** These rules are proposals from the Dec 30, 2026 overworld research ([research/overworld/SURVEY.md](research/overworld/SURVEY.md), [PRINCIPLES.md](research/overworld/PRINCIPLES.md), [GAP_ANALYSIS.md](research/overworld/GAP_ANALYSIS.md)) for Bryce to accept, change or reject. They are written so a real overworld build can follow once Story Bot hands down story details. Rule IDs `OW1`–`OW26` are draft IDs (`OW19`–`OW26` are the item-placement rules added later on Dec 30, 2026); the research's candidate rules `OW-1`–`OW-17` map onto them as noted. Every number marked **Default** is a proposal, not a decision. All item names are placeholders, and Dungeons 3–10 have no names yet.
 
 Each rule gives an imperative statement, a one-line rationale with research evidence, and a concrete check a designer runs before calling a layout done.
 
@@ -43,12 +45,14 @@ Lay out the present, past and future versions of the 8x8 grid in one pass. Every
 #### **OW2. Make each era change routes, not only looks** *(research OW-2)*
 In every region, at least one route, bridge, terrain feature, edge or entrance differs between the present and the past, and again between the present and the future, so the same grid position plays differently in each era.
 - *Rationale:* ALTTP's two worlds "look alike but have subtle differences" in cliffs, ledges, water and buildings, and comparing them is "the game's central navigation puzzle"; ALBW's Lorule canyons make Hyrule the route between Lorule regions; Oracle of Seasons' seasons change terrain per region (PRINCIPLES 1.5).
-- *Check:* For each region, list at least one route difference per era pair (present/past, present/future). A region whose eras differ only in palette fails.
+- **Era differences visible at the spot (research OP9):** when an era changes a route, the change is visible where it happens, such as a bridge standing in the past and broken in the present, lower water, or a sealed entrance.
+- *Check:* For each region, list at least one route difference per era pair (present/past, present/future). A region whose eras differ only in palette fails. For each era route change, name what the player sees at the spot in each era.
 
 #### **OW3. Give every era-locked place a visible reason to revisit it in another era** *(research OW-3)*
 A place that is blocked, empty or unreachable in one era is open, changed or rewarded in another era, and the block is visible from a nearby screen so the player remembers it.
 - *Rationale:* Many ALTTP heart pieces need the other world, for example mirroring from a Dark World ledge onto a Light World ledge, and Oracle of Ages' past actions change the present; STORY.md notes that a place seen in more than one period can change meaning (STORY.md, World structure).
-- *Check:* List every era-locked spot with the era that opens or rewards it and the screen it is visible from. At least some checks in each state need a map-state change to reach (see OW9).
+- **Other-era views (research OP8):** **Default:** each region has at least one check that is visible in one era and taken from the same grid position, or a neighboring one, in another era. 7 of ALTTP's 24 heart pieces use the other world and the Magic Mirror, and Oracle of Ages has ledges reached by warping from the other era (ITEM_PLACEMENT 1.1, 1.3).
+- *Check:* List every era-locked spot with the era that opens or rewards it and the screen it is visible from. At least some checks in each state need a map-state change to reach (see OW9). List the other-era view checks per region (at least 1), with the viewing era and the taking era.
 
 ### Dungeons and regions
 
@@ -71,8 +75,10 @@ Every screen in every state holds a check, entrance, landmark, NPC, shortcut, re
 
 #### **OW7. Make overworld rewards worth the trip** *(research OW-8)*
 Favor heart pieces, upgrade collectibles and useful items over plain currency. **Default:** plain currency is at most 20% of a state's overworld checks, and any upgrade collectible set has a stated reward.
+- **Luck and paid rewards stay rare (research OP12):** **Default:** minigame, luck and paid checks together are at most 10% of a state's checks, and no luck check holds a progression item in logic. This is a separate cap from the 20% currency cap: currency counts checks whose reward is plain currency, while this counts checks reached through a minigame, luck or payment, whatever they hold. Shop slots count toward the paid share. ALTTP's luck-based heart pieces "can take a while", and minigames are only 2 of its 24 heart pieces (ITEM_PLACEMENT 3.4).
+- **Reward chains with a clear end (research OP13):** if a trading sequence or collectible set is used, each step names or hints at who wants the item, and the final reward is worth the chain. Link's Awakening's 14-step chain and Oracle of Ages' 12-step chain across eras end in strong rewards (**Story-dependent**).
 - *Rationale:* 15 of our 38 planned checks are currency (about 39%), while the comparison games lean on heart pieces and collectibles that buy upgrades: Link's Awakening's Secret Seashells (26 in DX), ALBW's Maiamai and Hyper Light Drifter's Gearbits (GAP_ANALYSIS gap 6). Players disliked Anodyne's card hunt as padding.
-- *Check:* For each state, compute currency checks divided by overworld checks (≤20%), and confirm every collectible set names its reward.
+- *Check:* For each state, compute currency checks divided by overworld checks (≤20%), and confirm every collectible set names its reward. Count minigame, luck and paid checks (≤10%). For each chain step, name the hint that points to the next step, and name the final reward.
 
 #### **OW8. Budget check density per screen and per state** *(new; from GAP_ANALYSIS section 1)*
 Give each state a check budget before placing checks. **Default:** 0.4–0.7 overworld checks per screen in each state (about 26–45 checks per state), no screen holds more than 3 checks, and the future is budgeted like the others even though it opens later.
@@ -81,14 +87,16 @@ Give each state a check budget before placing checks. **Default:** 0.4–0.7 ove
 
 #### **OW9. Spread gated checks across items and states** *(research OW-9)*
 No single item gates more than about a fifth of a state's overworld checks, and each state has some checks that need a map-state change to reach.
+- **Mix placement patterns (research OP11):** **Default:** each state uses at least 6 of the placement patterns in the [catalog](#placement-pattern-catalog-from-the-research), and no single pattern holds more than about a quarter of the state's gated checks. The 8 River Raft island checks are one pattern on similar islands.
 - *Rationale:* 8 of 38 planned checks sit behind the River Raft on similar lake islands, about a fifth of the overworld on one item (GAP_ANALYSIS section 4).
-- *Check:* For each gating item, compute the share of the state's checks it gates (≤ about 20%). List the checks that need another state.
+- *Check:* For each gating item, compute the share of the state's checks it gates (≤ about 20%). List the checks that need another state. Tag each gated check with a pattern; count patterns used (≥6) and the largest share (≤25%).
 
 ### Guidance
 
 #### **OW10. Plan guidance and sightlines for the whole map** *(research OW-10)*
 From the start area and each region's entry, the player can see the next goal or a blocked goal from a distance. Terrain such as forests, cliffs, buildings and water breaks sightlines so the player is not shown everything at once, and NPCs or signs hint at goals and return points.
 - *Rationale:* Oracle of Seasons lets the player see the second dungeon entrance from a dead end before reaching it, and BotW's triangle rule hides and reveals landmarks as the player moves; Ittle Dew 2 players complained about dead ends "you just can't know are dead-ends" (GAP_ANALYSIS gap 8).
+- **Per-check views:** OW10 covers sightlines across the map. The distance from which one gated check can be seen is set by OW19.
 - *Check:* For each region entry, name the goal or blocked goal visible from it and the terrain that limits the view. List the hint NPCs or signs.
 
 #### **OW11. Offer at least two routes that converge on each main goal where terrain allows** *(research OW-11)*
@@ -116,7 +124,7 @@ Every one-way glide, drop, passage or one-way trip between states ends near a lo
 ### Entrance shuffle and randomizer pacing
 
 #### **OW15. List every multi-exit passage for entrance shuffle** *(research OW-15)*
-List every cave, passage or dungeon with two or more exits, with the screen, region and state of each exit. Entrance shuffle logic treats these as connectors between regions and states.
+List every cave, passage, Underway ([UNDERWAYS.md](UNDERWAYS.md), UW13) or dungeon with two or more exits, with the screen, region and state of each exit. Entrance shuffle logic treats these as connectors between regions and states.
 - *Rationale:* ALTTPR tracks multi-exit dungeons and caves as connectors between overworld regions and separates "reached the dungeon" from "can walk around outside it"; our entrance shuffle can cross map states (CORRUPTION_MECHANICS.md, Entrance shuffle; GAP_ANALYSIS gap 10). Dungeon 5's spec already has three exterior entrances.
 - *Check:* The multi-exit table exists and covers every passage with two or more exits, including dungeon exterior links.
 
@@ -134,6 +142,102 @@ Under global shuffle the player revisits the overworld many times. **Default:** 
 Restates Dec 27 decision 3 so the rulebook is complete: a killed overworld enemy stays gone while the hero remains on the overworld, including across map states (**Default**), and respawns after the hero enters a cave or dungeon.
 - *Rationale:* Ittle Dew 2 players complained that enemies came back "because you briefly went inside a building".
 - *Check:* Confirm enemy persistence treats scrolling and state travel as staying on the overworld.
+
+### Item placement (draft, Dec 30, 2026)
+
+> **Draft for review. Nothing here is final.** This section folds the candidate placement rules OP1–OP16 from [research/overworld/ITEM_PLACEMENT.md](research/overworld/ITEM_PLACEMENT.md) into OW1–OW18. Where an OP rule overlapped an existing OW rule, it was merged into that rule instead of added again (see the merge table). Bryce asked for rules covering items the player can **see but cannot get yet** because an item, route or era is missing; this section calls those **visible-but-gated** checks. All item names are placeholders. Rules or examples that depend on story details are marked **Story-dependent**.
+
+#### How the OP rules were merged
+
+| Research rule | Where it went | Why |
+| --- | --- | --- |
+| OP1 Show the reward, not only the gate; OP2 Keep the viewing spot close | **OW19** (new) | New placement detail |
+| OP3 Several visible come-back spots per region | **OW20** (new) | Replaces the "two per region" under-explored default |
+| OP4 Each item reopens several earlier spots | **OW21** (new) | New |
+| OP5 Readable gates; OP6 Readable dead ends | **OW22** (new) | Two halves of one readability rule |
+| OP7 Hidden rewards need a tell or hint | **OW23** (new) | New |
+| OP8 Other-era views | **OW3**, extended | OW3 already asks for a visible reason to revisit in another era |
+| OP9 Era differences visible at the spot | **OW2**, extended | OW2 already requires route changes between eras |
+| OP10 Small overworld puzzles | **OW24** (new) | New |
+| OP11 Mix placement patterns | **OW9**, extended | OW9 already spreads gated checks across items |
+| OP12 Luck and paid rewards rare | **OW7**, extended | OW7 already sets the reward mix |
+| OP13 Reward chains with a clear end | **OW7**, extended | Chains and collectible sets are part of the reward mix |
+| OP14 Visible checks show their contents | **OW25** (new) | New randomizer display rule |
+| OP15 Separate seeing from taking in logic | **OW26** (new) | New |
+| OP16 List alternate solutions | **OW26** (new) | Same logic-table concern as OP15 |
+| Sightlines (OP1, OP2 viewing) | **OW10** stays the map-wide sightline rule; OW19 sets the per-check viewing distance | No duplicate sightline rule |
+
+#### Placement-pattern catalog (from the research)
+
+Use these tags when placing checks (OW9). Examples cite source games; our own placements use placeholder items only.
+
+| Tag | Pattern | What opens it |
+| --- | --- | --- |
+| P1 | Ledge view: reward on a raised ledge seen from below | Drop from above, climb, glide, or a route from the other side |
+| P2 | Across a gap or water: island, pits, chasm | Raft, swim, glide, Vine Whip swing |
+| P3 | Breakable, burnable or liftable obstacle | Bombs or equivalent, Emberseed, Burrow Form |
+| P4 | Other-era view: visible in one state, taken from the same or a neighboring position in another | Travel between states |
+| P5 | Hidden with a tell: odd bush, soft soil, lone tree, suspicious wall | Dig, dash, bombs, or a hint |
+| P6 | Small overworld puzzle: blocks, switches, drains | Solving it, sometimes with an item |
+| P7 | Minigame or skill challenge | Payment plus skill |
+| P8 | Shop slot | Currency |
+| P9 | NPC trade or trading chain | Carrying the right trade item (**Story-dependent**) |
+| P10 | Collectible set with milestone rewards | Finding enough of them |
+| P11 | Remote trigger: something elsewhere changes the reward site | Switch or event elsewhere |
+| P12 | Form change: small holes, paths behind obstacles | Burrow Form or similar |
+| P13 | Side path or loop around: seen from one side, reached by walking around | Finding the loop, sometimes an item |
+| P14 | Dungeon exit onto an overworld ledge | Progress inside the dungeon, sometimes plus a state change |
+
+#### **OW19. Show the reward, not only the gate, and keep the viewing spot close** *(research OP1, OP2)*
+For every visible-but-gated check, the reward or its container (chest, pedestal, glint) is drawn in the world and can be seen from a place the player reaches before the gate opens. **Default:** that viewing spot is on the same screen as the reward or on a neighboring screen, and terrain does not hide the reward from it.
+- *Rationale:* About 50% of ALTTP's 24 heart pieces and about 44% of the Link's Awakening remake's 32 are visible before they can be taken; ALTTP's Spectacle Rock piece is seen from the lower mountain, and Link's Awakening's Animal Village piece from the path beside it (ITEM_PLACEMENT sections 1 and 3.1). I3 says show the gate before the key; this extends it to the prize.
+- *Check:* For each gated check, name the viewing screen and confirm it is reachable before the gate opens and at most 1 screen from the reward.
+
+#### **OW20. Give every region several visible come-back spots** *(research OP3)*
+**Default:** each region in each state has at least 3 visible-but-gated checks, gated by at least 2 different items or states. A spot may layer a near reward and a far reward.
+- *Rationale:* Link's Awakening's guide groups heart pieces by the item that unlocks them, in batches of 2–6 per item; our plan has one hook per later dungeon item and a default of two come-back spots per region (ITEM_PLACEMENT gap 3).
+- *Check:* Count visible-but-gated checks and distinct gates per region and state (≥3 and ≥2).
+
+#### **OW21. Make each item reopen several earlier spots** *(research OP4)*
+**Default:** every logic-key item, dungeon or overworld, opens at least 3 overworld or Underway checks across at least 2 regions, counting all states, and at least one of them is near the start area.
+- *Rationale:* Link's Awakening unlocks heart pieces in batches per item (Power Bracelet 5, Pegasus Boots 6, Flippers 5), and ALTTP's Magic Mirror opens 7 heart pieces across the map (ITEM_PLACEMENT 3.5).
+- *Check:* For each logic-key item, list the checks it opens and confirm the counts.
+
+#### **OW22. Make every gate and dead end readable** *(research OP5, OP6)*
+Each gate type has one consistent look (for example cracked wall, burnable growth, deep water, high ledge, soft soil, fog, ice, dark), used the same way everywhere, and the look hints at the kind of item that opens it. A blocked path shows whether an item, a state or nothing blocks it; if a puzzle needs a later item, the missing piece is visible.
+- *Rationale:* Tunic's designer describes the bombable wall as a lesson: finding one tells the player "there are vulnerable walls in this world"; Ittle Dew 2 players hit "dead-ends you just can't know are dead-ends" (ITEM_PLACEMENT 3.2, 3.3).
+- *Check:* Build a gate-look table with one look per gate type. For each dead end, write what tells the player why it is blocked.
+
+#### **OW23. Give hidden rewards a tell or a hint** *(research OP7)*
+**Default:** a hidden reward has a visible tell, an audio tell, or a hint from an NPC, sign or map. At most 10% of a state's checks may be fully hidden, and none of those may hold a progression item in logic.
+- *Rationale:* Link's Awakening's Secret Seashells hide under odd bushes and dig spots, ALBW's Maiamai chirp when near, and LADXR lists hidden spots that players forget (ITEM_PLACEMENT 3.3).
+- *Check:* For each hidden check, name its tell or hint. Count fully hidden checks (≤10%).
+
+#### **OW24. Put small puzzles on the overworld** *(research OP10)*
+**Default:** each region in each state has at least one overworld puzzle (block, switch, drain, timed, state or environmental) that guards an optional check, and its solution is visible or deducible from the screen. Small puzzle interiors belong to the Underways rulebook ([UNDERWAYS.md](UNDERWAYS.md), UW6–UW8).
+- *Rationale:* ALTTP's swamp block puzzle, stake garden and Swamp Ruins drain lever, and Oracle of Ages' Maku Road block room, show small puzzles guarding optional rewards (ITEM_PLACEMENT 3.2).
+- *Check:* List overworld puzzles per region and state (≥1) and the check each guards.
+
+#### **OW25. Show what a visible check holds** *(research OP14)*
+A visible check shows the sprite of the item placed there in this seed. If an item has no sprite, it shows one neutral "unknown" sprite. A visible check never shows its vanilla contents after a shuffle.
+- *Rationale:* Archipelago's ALTTP patch draws standing overworld items with the placed item's sprite and uses one generic sprite for items from other games; LADXR draws heart pieces and seashells with the placed item's sprite (ITEM_PLACEMENT 3.6).
+- *Check:* For each visible check type, confirm the drawn sprite follows the placed item, and list items that fall back to the neutral sprite.
+
+#### **OW26. Separate seeing from taking in logic, and list every alternate solution** *(research OP15, OP16)*
+Each check records its viewing spot and its taking requirement separately. Logic uses only the taking requirement, so a check that can be seen but not taken is never treated as reachable. If a check can be taken in more than one way (another item, another era, an allowed skill skip), list every way. Skill skips stay optional (I9).
+- *Rationale:* The ALTTPR tracker marks checks "Visible/reachable but cannot obtain yet", and LADXR lists alternatives such as "Boomerang, Feather, Hookshot or Rooster" for one heart piece (ITEM_PLACEMENT 3.6).
+- *Check:* The check table has a viewing-spot column, a pattern tag and a required-logic column listing all solutions; confirm no logic rule treats visibility as reachability.
+
+#### Placement concepts (rough, placeholder, pending story)
+
+> **Not final. Story-dependent.** Examples of how the placement rules could land in the three concepts above. They use existing screens and placeholder items only, and name no new places.
+
+| Concept | Visible-but-gated idea | Rules |
+| --- | --- | --- |
+| A: Era split | The sealed past entrances (d6–d10) in the present are visible come-back spots; a reward on a past ledge is seen from the present at the same grid position (P4). | OW3, OW19, OW20 |
+| B: Interleaved | A present ledge reward is reached by a route that exists only in the past, so the player sees it early and returns after reaching the past (P4, P13). | OW3, OW21 |
+| C: Past as transit | Rewards behind present barriers (`#`) are seen from the present and reached by the past roads that replace them (P1, P4). | OW2, OW19 |
+| All | Replace some of the 8 River Raft island checks with ledge, puzzle and other-era placements so no pattern holds more than about a quarter of a state's gated checks. | OW9 |
 
 ## The current overworld
 
@@ -400,6 +504,8 @@ Check IDs follow the Dungeon 1 pattern: `ow_<screen>_<what>`. Required logic lis
 
 That is 38 overworld checks. **Superseded (Dec 30, 2026):** 38 checks cover one map state only, and 15 of them are currency. Draft rules OW7 (currency at most 20% of a state's checks, Default) and OW8 (a check budget per state, Default 0.4–0.7 checks per screen) replace this as the planning target; OW9 limits any one item to about a fifth of a state's gated checks (8 of these 38 sit behind the River Raft). Dungeon boss rewards are listed in each dungeon spec, not here.
 
+**Placement columns (draft, Dec 30, 2026):** OW26 asks for a viewing-spot column and a pattern tag beside each check, and for every alternate solution in the required-logic column. This table predates that rule.
+
 Logic notes:
 
 - **Currency in shop logic.** Shop slots need enough currency. Whether currency counts in logic is an open question. **Default:** shop slots are treated as reachable whenever the shop itself is reachable, because currency drops from pods and enemies everywhere.
@@ -447,7 +553,7 @@ The overworld items are not tied to a dungeon, so in a shuffled run they can arr
 
 ### Under-explored areas
 
-**Default:** each region keeps at least two optional spots that need a later item, so there is always a reason to come back. Draft rule OW3 extends this to map states: every era-locked place has a visible reason to revisit it in another era. DESIGN.md leaves the minimum number undecided.
+**Default:** each region keeps at least two optional spots that need a later item, so there is always a reason to come back. Draft rule OW20 raises the default to at least 3 visible-but-gated checks per region and state (**Superseded (Dec 30, 2026):** the default of two). Draft rule OW3 extends this to map states: every era-locked place has a visible reason to revisit it in another era. DESIGN.md leaves the minimum number undecided.
 
 ## Shops and healing spots
 
@@ -578,7 +684,7 @@ The present is split into pockets by cliffs and water. The prosperous past has t
 6. **Waystones.** Are four waystones enough, and should they need activation? **Superseded (Dec 30, 2026):** see decision 9 under [Decisions for Bryce](#decisions-for-bryce) and draft rule OW13.
 7. **Overworld defeat.** Should the hero restart on the screen where they fell, or at the last spring or waystone?
 8. **Castle sprite.** The current overworld shows a castle over the Dungeon 1 entrance. Should the Ember Crypt keep that look or get its own entrance art?
-9. **Under-explored minimum.** How many come-back-later spots should each region have? The default is two.
+9. **Under-explored minimum.** How many come-back-later spots should each region have? The default is two. **Superseded (Dec 30, 2026):** draft rule OW20 proposes at least 3 visible-but-gated checks per region and state.
 
 ## Needs from Story Bot
 
@@ -591,20 +697,31 @@ Nothing in the draft rules or concepts is final until these arrive:
 5. The final tower's place in the story and where it stands in the present.
 6. What the travel item and the past-only final-access item are, and how the hero reaches the future.
 7. Whether actions in the past change the present, as in Oracle of Ages.
-8. Which NPCs or hint sources exist in each era, for guidance (OW10).
+8. Which NPCs or hint sources exist in each era, for guidance (OW10) and for hints to hidden rewards (OW23).
 9. Region and place names, once Story Bot provides them. Until then the existing region names stay as placeholders.
+10. **Story-dependent placement:** whether the story supports a trading chain or collectible set (OW7), and what its steps and final reward mean.
+11. **Story-dependent Underways:** what the small interiors are in each era, and how their mouths look ([UNDERWAYS.md](UNDERWAYS.md), UW16, UW21).
 
 ## Decisions for Bryce
 
-1. **Draft rules.** Accept, change or reject OW1–OW18, and confirm the Default numbers: N = 3 screens for return and warp coverage (OW12), at most 10% unlabeled empty screens (OW6), currency at most 20% of a state's checks (OW7), 0.4–0.7 checks per screen (OW8), about a fifth per gating item (OW9), 2–3 fast-travel points per state (OW13), and the quick-dip and go-mode limits (OW17).
+Ordered by importance, so they can be asked one at a time. Nothing here is final.
+
+1. **Draft rules.** Accept, change or reject OW1–OW26 and the Underways rules UW1–UW22, including the Default numbers: N = 3 screens for return and warp coverage (OW12, UW14), at most 10% unlabeled empty screens (OW6), currency at most 20% of a state's checks (OW7, UW10), luck and paid checks at most 10% (OW7), 0.4–0.7 checks per screen (OW8), about a fifth per gating item and about a quarter per placement pattern (OW9), 2–3 fast-travel points per state (OW13), the quick-dip and go-mode limits (OW17), at least 3 visible-but-gated checks per region and state (OW20), and at least 3 checks reopened per logic-key item (OW21).
 2. **Concept.** Pick Concept A, B or C, a mix, or none, as the starting macro-layout.
 3. **Dungeon states.** Which dungeons are in the present and which are in the past (CORRUPTION_MECHANICS.md question 19), and whether any dungeon entrance is in the future.
 4. **Era differences.** Should each era change routes, or mostly looks? The draft rules assume routes (OW2).
 5. **Grid size.** Should the 8x8 grid stay per state, given three states make up to 192 screens?
-6. **Tower position.** Where the final tower stands in the present. The concepts propose D3.
-7. **Future travel.** How the hero reaches the future, and whether future warp points return the hero to the present, the past, or both.
-8. **Travel item position.** Whether using the travel item keeps the hero on the same grid position, and whether it works anywhere or only at set places (deferred).
-9. **Fast travel across states.** Whether waystones work in the past and future, or each state gets its own.
-10. **Continue spawns.** Which predetermined Continue spawn points exist, and in which map states.
-11. **Upgrade collectible.** Whether to add an upgrade collectible set (OW7), and what it rewards.
-12. **Heart pieces.** How many heart pieces make a Heart Container (existing open question 5).
+6. **Underways name.** Adopt "Underways" as the name for caves and other small interiors, or pick another (the research's runner-up is "Hideaways").
+7. **Underway checks and density.** Should Underway checks count toward the overworld check density budget (OW8), or be budgeted separately?
+8. **Visible shuffled checks.** Should a visible check show the sprite of the item placed there, with a neutral sprite otherwise (OW25)?
+9. **Cross-state Underways.** Should any Underway link two map states in vanilla, or only through entrance shuffle (UW17)?
+10. **Coupled exits.** Keep Underway exits coupled by default under entrance shuffle (UW18)?
+11. **Tower position.** Where the final tower stands in the present. The concepts propose D3.
+12. **Future travel.** How the hero reaches the future, and whether future warp points return the hero to the present, the past, or both.
+13. **Travel item position.** Whether using the travel item keeps the hero on the same grid position, and whether it works anywhere or only at set places (deferred).
+14. **Fast travel across states.** Whether waystones work in the past and future, or each state gets its own.
+15. **Mini-dungeons.** Include 4–6 room mini-dungeons, or keep Underways at 4 rooms or fewer (UW2)?
+16. **Entrance shuffle scope for services.** Should shops, healing spots and NPC houses count as Underways for entrance shuffle?
+17. **Continue spawns.** Which predetermined Continue spawn points exist, and in which map states.
+18. **Upgrade collectible.** Whether to add an upgrade collectible set or trading chain (OW7), and what it rewards.
+19. **Heart pieces.** How many heart pieces make a Heart Container (existing open question 5).
