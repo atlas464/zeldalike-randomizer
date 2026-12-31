@@ -30,6 +30,8 @@ enum State { IDLE, WALK, ATTACK }
 @export var sword_damage: int = 1
 ## How long one sword swing lasts, in seconds. The player stands still meanwhile.
 @export var swing_duration: float = 0.2
+## Test-drive the v2 hero sheet. Turn off to restore the old sprite, collision, and hitbox.
+@export var use_hero_v2: bool = true
 ## Seconds of invulnerability (with blinking) after taking a hit.
 @export var invulnerable_time: float = 0.8
 ## Initial knockback speed when hit, in pixels per second.
@@ -97,6 +99,7 @@ var _base_sword_offset: Vector2 = Vector2(11, 0)
 var _hitbox_scale: float = 1.0
 
 @onready var _sprite: AnimatedSprite2D = $AnimatedSprite2D
+@onready var _body_shape: CollisionShape2D = $CollisionShape2D
 @onready var _sword: Node2D = $Sword
 @onready var _slash: Sprite2D = $Sword/Slash
 @onready var _hitbox: Area2D = $Sword/Hitbox
@@ -106,6 +109,13 @@ var _hitbox_scale: float = 1.0
 @onready var _hammer_hitbox: Area2D = $Hammer/Hitbox
 @onready var _hammer_shape: CollisionShape2D = $Hammer/Hitbox/CollisionShape2D
 @onready var _swing_sfx: AudioStreamPlayer = $SwingSfx
+var _legacy_frames: SpriteFrames
+var _legacy_sprite_offset: Vector2 = Vector2(0, -8)
+var _legacy_body_size: Vector2 = Vector2(10, 6)
+var _legacy_body_offset: Vector2 = Vector2(0, 5)
+var _legacy_sword_size: Vector2 = Vector2(14, 20)
+var _legacy_sword_offset: Vector2 = Vector2(11, 0)
+var _legacy_swing_duration: float = 0.2
 
 
 func _ready() -> void:
@@ -116,6 +126,8 @@ func _ready() -> void:
 	_hammer.visible = false
 	_hitbox_shape.disabled = true
 	_hammer_shape.disabled = true
+	_capture_legacy_art()
+	_apply_hero_art()
 	_bind_sword()
 	_store_sword_hitbox()
 	_enter_state(state)
@@ -216,7 +228,8 @@ func attack() -> void:
 
 func _bind_sword() -> void:
 	_swing_damage = sword_damage
-	_swing_duration_now = swing_duration
+	# v2 slash is 400 ms from the json; the old sprite keeps swing_duration (0.2 s).
+	_swing_duration_now = HeroV2.slash_duration_seconds() if use_hero_v2 else swing_duration
 	_swing_animation = "attack"
 	_swing_is_sword = true
 	_swing_root = _sword
@@ -243,16 +256,24 @@ func _start_swing() -> void:
 	velocity = Vector2.ZERO
 	_attack_time_left = _swing_duration_now
 	_swing_hits.clear()
-	_swing_root.rotation = facing_4.angle()
+	if use_hero_v2 and _swing_is_sword:
+		_swing_root.rotation = 0.0
+		_apply_v2_sword_hitbox()
+	else:
+		_swing_root.rotation = facing_4.angle()
 	# Draw the swing behind the hero when facing up, in front otherwise.
 	_swing_root.z_index = -1 if facing_4 == Vector2.UP else 1
 	_swing_sprite.frame = 0
 	# The sword is drawn in the hero frames. Keep the old slash strip hidden.
 	_swing_root.visible = not _swing_is_sword
 	_slash.visible = false
-	_swing_shape.set_deferred("disabled", false)
 	_play_animation(_swing_animation)
 	_play_swing_sfx()
+	if use_hero_v2 and _swing_is_sword:
+		# Strike frames own the hitbox. Do not leave it on for the whole 400 ms.
+		_sync_v2_sword_hitbox()
+	else:
+		_swing_shape.set_deferred("disabled", false)
 
 
 func _play_swing_sfx() -> void:
@@ -286,8 +307,16 @@ func _process_attack(delta: float) -> void:
 	var duration: float = maxf(_swing_duration_now, 0.001)
 	var progress: float = clampf(1.0 - _attack_time_left / duration, 0.0, 1.0)
 	_swing_sprite.frame = mini(int(progress * _swing_sprite.hframes), _swing_sprite.hframes - 1)
-	_apply_swing_hits()
-	if _attack_time_left <= 0.0:
+	if use_hero_v2 and _swing_is_sword:
+		_sync_v2_sword_hitbox()
+	if _swing_shape == null or not _swing_shape.disabled:
+		_apply_swing_hits()
+	var slash_done := _attack_time_left <= 0.0
+	if use_hero_v2 and _swing_is_sword and _sprite != null and _sprite.sprite_frames != null:
+		# Keep ATTACK up for the whole slash, even if a frame hitch shortens the timer.
+		var last_frame := _sprite.sprite_frames.get_frame_count(_sprite.animation) - 1
+		slash_done = slash_done and (not _sprite.is_playing() or _sprite.frame >= last_frame)
+	if slash_done:
 		var input_dir: Vector2 = Input.get_vector("move_left", "move_right", "move_up", "move_down")
 		_change_state(State.WALK if input_dir != Vector2.ZERO else State.IDLE)
 
@@ -343,7 +372,7 @@ func _fire_ranged(item: ItemData) -> void:
 		return
 	var arrow := ARROW_SCENE.instantiate() as Arrow
 	host.add_child(arrow)
-	arrow.global_position = global_position + facing_4 * 12.0
+	arrow.global_position = global_position + facing_4 * (18.0 if use_hero_v2 else 12.0)
 	arrow.launch(facing_4, item)
 	Game.play_sfx(item.use_sound if item.use_sound != null else USE_ITEM_SFX)
 
@@ -355,7 +384,7 @@ func _fire_shot(item: ItemData) -> void:
 		return
 	var shot := FIRE_SHOT_SCENE.instantiate() as EmberseedProjectile
 	host.add_child(shot)
-	shot.global_position = global_position + facing_4 * 10.0
+	shot.global_position = global_position + facing_4 * (16.0 if use_hero_v2 else 10.0)
 	shot.launch(facing_4, item)
 	Game.play_sfx(item.use_sound if item.use_sound != null else USE_ITEM_SFX)
 
@@ -470,7 +499,11 @@ func _facing_name() -> String:
 func _play_animation(base: String) -> void:
 	if _sprite == null or _sprite.sprite_frames == null:
 		return
-	var anim_name: StringName = StringName("%s_%s" % [base, _facing_name()])
+	var dir := _facing_name()
+	var anim_name: StringName = StringName("%s_%s" % [base, dir])
+	if use_hero_v2 and not _sprite.sprite_frames.has_animation(anim_name):
+		anim_name = StringName("attack_%s" % dir)
+	_update_sprite_flip()
 	if _sprite.sprite_frames.has_animation(anim_name):
 		if _sprite.animation != anim_name or not _sprite.is_playing():
 			_sprite.play(anim_name)
@@ -506,6 +539,96 @@ func _store_sword_hitbox() -> void:
 	_base_sword_offset = _hitbox_shape.position
 
 
+func _capture_legacy_art() -> void:
+	if _sprite != null:
+		_legacy_frames = _sprite.sprite_frames
+		_legacy_sprite_offset = _sprite.offset
+	if _body_shape != null:
+		_legacy_body_offset = _body_shape.position
+		var body := _body_shape.shape as RectangleShape2D
+		if body != null:
+			_legacy_body_size = body.size
+	if _hitbox_shape != null:
+		_legacy_sword_offset = _hitbox_shape.position
+		var sword := _hitbox_shape.shape as RectangleShape2D
+		if sword != null:
+			_legacy_sword_size = sword.size
+	_legacy_swing_duration = swing_duration
+
+
+func _apply_hero_art() -> void:
+	if use_hero_v2:
+		if _sprite != null:
+			_sprite.sprite_frames = HeroV2.build_sprite_frames()
+			_sprite.scale = Vector2(HeroV2.SCALE, HeroV2.SCALE)
+			_sprite.offset = HeroV2.SPRITE_OFFSET
+			_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		_set_body_shape(HeroV2.BODY_SIZE, HeroV2.BODY_OFFSET)
+		_set_sword_shape(HeroV2.HITBOX_DOWN.size, HeroV2.HITBOX_DOWN.offset)
+	else:
+		if _sprite != null:
+			_sprite.sprite_frames = _legacy_frames
+			_sprite.scale = Vector2.ONE
+			_sprite.offset = _legacy_sprite_offset
+			_sprite.flip_h = false
+		_set_body_shape(_legacy_body_size, _legacy_body_offset)
+		_set_sword_shape(_legacy_sword_size, _legacy_sword_offset)
+		swing_duration = _legacy_swing_duration
+	_update_sprite_flip()
+
+
+func _set_body_shape(size: Vector2, offset: Vector2) -> void:
+	if _body_shape == null:
+		return
+	var rect := _body_shape.shape as RectangleShape2D
+	if rect == null:
+		return
+	if not rect.resource_local_to_scene:
+		rect = rect.duplicate() as RectangleShape2D
+		rect.resource_local_to_scene = true
+		_body_shape.shape = rect
+	rect.size = size
+	_body_shape.position = offset
+
+
+func _set_sword_shape(size: Vector2, offset: Vector2) -> void:
+	if _hitbox_shape == null:
+		return
+	var rect := _hitbox_shape.shape as RectangleShape2D
+	if rect == null:
+		return
+	if not rect.resource_local_to_scene:
+		rect = rect.duplicate() as RectangleShape2D
+		rect.resource_local_to_scene = true
+		_hitbox_shape.shape = rect
+	rect.size = size
+	_hitbox_shape.position = offset
+	_base_sword_size = size
+	_base_sword_offset = offset
+
+
+func _apply_v2_sword_hitbox() -> void:
+	var box: Dictionary = HeroV2.hitbox_for(facing_4)
+	_set_sword_shape(box.size, box.offset)
+	if not is_equal_approx(_hitbox_scale, 1.0):
+		var saved := _hitbox_scale
+		_hitbox_scale = 1.0
+		apply_hitbox_scale(saved)
+
+
+func _sync_v2_sword_hitbox() -> void:
+	if _sprite == null or _hitbox_shape == null:
+		return
+	var striking := HeroV2.is_strike_frame(_sprite.frame)
+	_hitbox_shape.disabled = not striking
+
+
+func _update_sprite_flip() -> void:
+	if _sprite == null:
+		return
+	_sprite.flip_h = use_hero_v2 and facing_4 == Vector2.LEFT
+
+
 ## Places the hero on a doorway arrival and faces them into the room.
 func arrive(at: Vector2, face: Vector2) -> void:
 	position = at
@@ -513,6 +636,7 @@ func arrive(at: Vector2, face: Vector2) -> void:
 		facing = face
 		facing_4 = face
 	_play_animation("idle")
+	_update_sprite_flip()
 
 
 func _unhandled_input(event: InputEvent) -> void:
