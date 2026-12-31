@@ -179,7 +179,7 @@ Rules that follow from that:
 
 ### Effect on the overworld plan
 
-[OVERWORLD.md](OVERWORLD.md) describes a single-state 8 by 8 grid, with 10 dungeon entrances and 38 overworld checks. It does not assign screens, dungeons or checks to the past or the future. Its check count and layout will need a three-state pass later. That pass has not been done here, and OVERWORLD.md is unchanged by this doc. Bryce decided on Dec 30, 2026 that dungeon entrances can require items, so reaching the past dungeons can need the travel item. (The former travel-item rule, that travel items never gate progress, was removed by Bryce on Dec 30, 2026.)
+[OVERWORLD.md](OVERWORLD.md) describes a single-state 8 by 8 grid, with 10 dungeon entrances and 38 overworld checks. It does not assign screens, dungeons or checks to the past or the future. Its check count and layout will need a three-state pass later. That pass has not been done here, and OVERWORLD.md is unchanged by this doc. **Update (Dec 30, 2026):** OVERWORLD.md now holds draft overworld design rules (`OW1`–`OW18`) and rough three-state concepts, which are proposals and not final. Bryce decided on Dec 30, 2026 that dungeon entrances can require items, so reaching the past dungeons can need the travel item. (The former travel-item rule, that travel items never gate progress, was removed by Bryce on Dec 30, 2026.)
 
 ## Vanilla progression
 
