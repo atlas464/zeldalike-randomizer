@@ -1,6 +1,6 @@
 # Caves: research and draft rulebook for connector interiors
 
-> **Note (Dec 30, 2026):** Bryce chose to keep the name "caves", rejecting "Underways" and "Hideaways". The rulebook is [docs/CAVES.md](../../CAVES.md). Its rules use the same IDs `CV1`–`CV22` as the draft rules in this research file, and the numbering matches; where wording differs, the rulebook takes precedence.
+> **Note (Dec 30, 2026):** On Dec 30, 2026, Bryce chose "Underways" as the working name for in-game reference, superseding "caves" from earlier that day. The name may change later, and an Underway need not be a literal cave. The rulebook is [docs/UNDERWAYS.md](../../UNDERWAYS.md), which uses `UW1`–`UW22`. Each of those rules corresponds to the draft rule with the same number among the `CV1`–`CV22` rules in this research file; where wording differs, the rulebook takes precedence.
 
 Research and draft rules for "caves": small interior spaces that are neither dungeons nor overworld, and that can also connect different parts of the overworld. Compiled Dec 30, 2026. The original Zelda is left out, as asked. Nothing in the repo was changed.
 
