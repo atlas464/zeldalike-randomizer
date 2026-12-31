@@ -41,7 +41,7 @@ func test_dungeon_defeat_respawns_at_the_entrance_with_full_health() -> void:
 	var emberseed := load("res://items/emberseed.tres") as ItemData
 	Game.collect_item(emberseed)
 	Game.equip(emberseed)
-	var scene: Node = await Helpers.load_scene(tree, "res://rooms/d1_west_hall.tscn")
+	var scene: Node = await Helpers.load_scene(tree, "res://rooms/d1_west_brazier.tscn")
 	assert_not_null(scene)
 	var player := scene.get_node("Player") as Player
 	player.take_damage(99)
@@ -64,7 +64,7 @@ func test_overworld_defeat_reloads_the_overworld() -> void:
 
 
 func test_respawn_after_defeat_from_a_dungeon_sets_the_entrance_arrival() -> void:
-	var scene: Node = await Helpers.load_scene(tree, "res://rooms/d1_guard_room.tscn")
+	var scene: Node = await Helpers.load_scene(tree, "res://rooms/d1_west_key.tscn")
 	var player := scene.get_node("Player") as Player
 	Game.damage_player(6)
 	Game.respawn_after_defeat(player)

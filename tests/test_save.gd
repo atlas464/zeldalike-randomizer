@@ -12,18 +12,18 @@ func test_save_and_reload_round_trip() -> void:
 	# capture_save() snapshots the live Player when one is in the current scene.
 	# Put the bow and the stored position on that hero so the round trip matches
 	# a real save. Continue still does not restore this position.
-	var scene: Node = await Helpers.load_scene(tree, "res://rooms/d1_guard_room.tscn")
-	assert_not_null(scene, "guard room loads for the save round trip")
+	var scene: Node = await Helpers.load_scene(tree, "res://rooms/d1_west_key.tscn")
+	assert_not_null(scene, "west key room loads for the save round trip")
 	var player := scene.get_node_or_null("Player") as Player if scene != null else null
-	assert_not_null(player, "guard room has a Player")
+	assert_not_null(player, "west key room has a Player")
 	var bow := load("res://items/bow.tres") as ItemData
 	if player != null:
 		player.item_slot = bow
 		player.global_position = Vector2(160.0, 120.0)
 	Game.save_seed = 42
 	Game.shuffle_mode = "local_keys"
-	Game.current_scene_path = "res://rooms/d1_guard_room.tscn"
-	Game.current_room_id = "d1_guard_room"
+	Game.current_scene_path = "res://rooms/d1_west_key.tscn"
+	Game.current_room_id = "d1_west_key"
 	Game.current_dungeon_id = "dungeon_1"
 	Game.equipped_path = "res://items/bow.tres"
 	Game.collected_paths = PackedStringArray(["res://items/bow.tres", "res://items/emberseed.tres"])
@@ -34,13 +34,13 @@ func test_save_and_reload_round_trip() -> void:
 	Game.wayfinders = {"dungeon_1": true}
 	Game.boss_keys = {"dungeon_1": true}
 	Game.unlocked_doors = {"d1_lock_1": true, "d1_lock_2": true}
-	Game.opened_chests = {"d1_guard_key1": true, "d1_map_dungeon_map": true}
-	Game.room_flags = {"d1_vine_west": true}
-	Game.visited_rooms = {"d1_entrance": true, "d1_guard_room": true}
+	Game.opened_chests = {"d1_west_key_chest": true, "d1_hub_chest": true}
+	Game.room_flags = {"d1_vine_west_key": true}
+	Game.visited_rooms = {"d1_entrance": true, "d1_west_key": true}
 	Game.player_max_health = 8
 	Game.player_health = 5
 	Game.currency = 37
-	Game._defeated = {"res://rooms/d1_guard_room.tscn#Enemy": true}
+	Game._defeated = {"res://rooms/d1_west_key.tscn#Enemy": true}
 	Game.overworld_screen = "D4"
 	Game.player_x = 160.0
 	Game.player_y = 120.0
@@ -56,8 +56,8 @@ func test_save_and_reload_round_trip() -> void:
 	assert_true(Game.load_slot(0), "load slot 0")
 	assert_eq(Game.save_seed, 42, "seed")
 	assert_eq(Game.shuffle_mode, "local_keys", "shuffle_mode")
-	assert_eq(Game.current_scene_path, "res://rooms/d1_guard_room.tscn", "scene_path")
-	assert_eq(Game.current_room_id, "d1_guard_room", "current_room_id")
+	assert_eq(Game.current_scene_path, "res://rooms/d1_west_key.tscn", "scene_path")
+	assert_eq(Game.current_room_id, "d1_west_key", "current_room_id")
 	assert_eq(Game.equipped_path, "res://items/bow.tres", "equipped_path")
 	assert_true(Game.collected_paths.has("res://items/bow.tres"), "collected bow")
 	assert_true(Game.collected_paths.has("res://items/emberseed.tres"), "collected emberseed")
@@ -70,15 +70,15 @@ func test_save_and_reload_round_trip() -> void:
 	assert_true(Game.has_boss_key("dungeon_1"), "boss key")
 	assert_true(Game.is_door_unlocked("d1_lock_1"), "lock 1")
 	assert_true(Game.is_door_unlocked("d1_lock_2"), "lock 2")
-	assert_true(Game.is_chest_opened("d1_guard_key1"), "guard chest")
-	assert_true(Game.is_chest_opened("d1_map_dungeon_map"), "map chest")
-	assert_true(Game.has_flag("d1_vine_west"), "room flag")
+	assert_true(Game.is_chest_opened("d1_west_key_chest"), "west key chest")
+	assert_true(Game.is_chest_opened("d1_hub_chest"), "hub chest")
+	assert_true(Game.has_flag("d1_vine_west_key"), "room flag")
 	assert_true(Game.is_room_visited("d1_entrance"), "visited entrance")
-	assert_true(Game.is_room_visited("d1_guard_room"), "visited guard room")
+	assert_true(Game.is_room_visited("d1_west_key"), "visited west key room")
 	assert_eq(Game.player_max_health, 8, "max health")
 	assert_eq(Game.player_health, 5, "health")
 	assert_eq(Game.currency, 37, "currency")
-	assert_true(Game._defeated.has("res://rooms/d1_guard_room.tscn#Enemy"), "defeated enemy")
+	assert_true(Game._defeated.has("res://rooms/d1_west_key.tscn#Enemy"), "defeated enemy")
 	assert_eq(Game.overworld_screen, "D4", "overworld screen")
 	assert_true(is_equal_approx(Game.player_x, 160.0), "player_x")
 	assert_true(is_equal_approx(Game.player_y, 120.0), "player_y")
@@ -180,14 +180,14 @@ func test_slots_are_independent() -> void:
 
 func test_continue_starts_at_overworld_center() -> void:
 	_prepare()
-	var scene: Node = await Helpers.load_scene(tree, "res://rooms/d1_guard_room.tscn")
-	assert_not_null(scene, "guard room loads before continue")
+	var scene: Node = await Helpers.load_scene(tree, "res://rooms/d1_west_key.tscn")
+	assert_not_null(scene, "west key room loads before continue")
 	var player := scene.get_node_or_null("Player") as Player if scene != null else null
-	assert_not_null(player, "guard room has a Player")
+	assert_not_null(player, "west key room has a Player")
 	if player != null:
 		player.global_position = Vector2(48.0, 72.0)
-	Game.current_scene_path = "res://rooms/d1_guard_room.tscn"
-	Game.current_room_id = "d1_guard_room"
+	Game.current_scene_path = "res://rooms/d1_west_key.tscn"
+	Game.current_room_id = "d1_west_key"
 	Game.player_x = 48.0
 	Game.player_y = 72.0
 	Game.currency = 19
@@ -195,7 +195,7 @@ func test_continue_starts_at_overworld_center() -> void:
 
 	var saved: Dictionary = Game.saves().read_slot(0)
 	assert_eq(int(saved["status"]), SaveData.Status.OK, "saved slot is readable")
-	assert_eq(str(saved["data"]["scene_path"]), "res://rooms/d1_guard_room.tscn", "save keeps scene_path")
+	assert_eq(str(saved["data"]["scene_path"]), "res://rooms/d1_west_key.tscn", "save keeps scene_path")
 	assert_true(is_equal_approx(float(saved["data"]["player_x"]), 48.0), "save keeps player_x")
 	assert_true(is_equal_approx(float(saved["data"]["player_y"]), 72.0), "save keeps player_y")
 

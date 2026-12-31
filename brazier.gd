@@ -15,6 +15,9 @@ signal lit_changed(is_lit: bool)
 ## Seconds the flame lasts. 0 keeps it lit until extinguish() is called.
 @export var timer_seconds: float = 0.0
 @export var start_lit: bool = false
+## When true, interact lights this brazier. Used for local circuit puzzles
+## that must be solvable before the dungeon's fire item is found.
+@export var interact_ignites: bool = false
 ## Saved flag id. Empty uses "room scene path#node name".
 @export var flag_id: String = ""
 
@@ -52,6 +55,11 @@ func get_flag_id() -> String:
 
 func _saves_state() -> bool:
 	return persistent and timer_seconds <= 0.0
+
+
+func interact(_player: Player) -> void:
+	if interact_ignites:
+		ignite()
 
 
 ## Lights the brazier. Relighting a timed brazier restarts its timer.

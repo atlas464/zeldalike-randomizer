@@ -154,12 +154,17 @@ static func _decor_for(room_id: String) -> Array:
 				_prop(Rect2(16, 16, 16, 32), Vector2(36, 28)),
 				_prop(Rect2(16, 16, 16, 32), Vector2(268, 28)),
 			]
-		"d1_guard_room":
+		"d1_west_brazier":
 			return [
-				_prop(Rect2(112, 0, 16, 16), Vector2(28, 28)),
-				_prop(Rect2(112, 0, 16, 16), Vector2(276, 136)),
+				_prop(Rect2(16, 16, 16, 32), Vector2(28, 28)),
+				_prop(Rect2(16, 16, 16, 32), Vector2(276, 28)),
 			]
-		"d1_map_alcove":
+		"d1_west_key":
+			return [
+				_prop(Rect2(112, 0, 16, 16), Vector2(40, 36)),
+				_prop(Rect2(112, 16, 16, 16), Vector2(40, 128)),
+			]
+		"d1_sw_alcove":
 			return [
 				_prop(Rect2(32, 16, 32, 16), Vector2(200, 36)),
 			]
@@ -168,10 +173,14 @@ static func _decor_for(room_id: String) -> Array:
 				_prop(Rect2(16, 16, 16, 32), Vector2(28, 28)),
 				_prop(Rect2(16, 16, 16, 32), Vector2(276, 28)),
 			]
-		"d1_west_hall":
+		"d1_item_vault":
 			return [
-				_prop(Rect2(112, 0, 16, 16), Vector2(40, 36)),
-				_prop(Rect2(112, 16, 16, 16), Vector2(40, 128)),
+				_prop(Rect2(48, 0, 16, 16), Vector2(200, 36)),
+			]
+		"d1_east_entry":
+			return [
+				_prop(Rect2(112, 0, 16, 16), Vector2(28, 28)),
+				_prop(Rect2(112, 0, 16, 16), Vector2(276, 136)),
 			]
 		"d1_miniboss":
 			return [
@@ -180,27 +189,19 @@ static func _decor_for(room_id: String) -> Array:
 				_prop(Rect2(64, 32, 16, 16), Vector2(28, 140)),
 				_prop(Rect2(64, 32, 16, 16), Vector2(276, 140)),
 			]
-		"d1_item_key_room":
+		"d1_se_vault":
 			return [
-				_prop(Rect2(48, 0, 16, 16), Vector2(200, 36)),
+				_prop(Rect2(32, 16, 32, 16), Vector2(200, 36)),
+				_prop(Rect2(112, 16, 16, 16), Vector2(48, 128)),
 			]
-		"d1_vine_gate":
-			return [
-				_prop(Rect2(16, 16, 16, 32), Vector2(280, 28)),
-			]
-		"d1_brazier_hall":
+		"d1_east_channel":
 			return [
 				_prop(Rect2(16, 16, 16, 32), Vector2(28, 28)),
 				_prop(Rect2(16, 16, 16, 32), Vector2(276, 28)),
 				_prop(Rect2(16, 16, 16, 32), Vector2(28, 120)),
 				_prop(Rect2(16, 16, 16, 32), Vector2(276, 120)),
 			]
-		"d1_wayfinder_grove":
-			return [
-				_prop(Rect2(32, 16, 32, 16), Vector2(200, 36)),
-				_prop(Rect2(112, 16, 16, 16), Vector2(48, 128)),
-			]
-		"d1_boss_key_room":
+		"d1_boss_key":
 			return [
 				_prop(Rect2(0, 16, 16, 32), Vector2(280, 112)),
 			]

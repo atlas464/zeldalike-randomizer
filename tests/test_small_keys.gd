@@ -78,53 +78,53 @@ func test_paired_door_unlocks_with_its_partner() -> void:
 	Helpers.free_node(player)
 
 
-func test_west_hall_lock_opens_and_stays_open() -> void:
-	var scene: Node = await Helpers.load_scene(tree, "res://rooms/d1_west_hall.tscn")
-	assert_not_null(scene, "west hall loads")
-	var door := scene.get_node("DoorNorth") as Door
+func test_hub_lock_opens_and_stays_open() -> void:
+	var scene: Node = await Helpers.load_scene(tree, "res://rooms/d1_central_hub.tscn")
+	assert_not_null(scene, "central hub loads")
+	var door := scene.get_node("DoorEast") as Door
 	var player := scene.get_node("Player") as Player
 	assert_true(door.is_key_locked(), "Lock 1 starts shut")
 	door._on_sense_body_entered(player)
 	await Helpers.wait_frames(tree)
-	assert_eq(tree.current_scene.scene_file_path, "res://rooms/d1_west_hall.tscn", "no key, no passage")
+	assert_eq(tree.current_scene.scene_file_path, "res://rooms/d1_central_hub.tscn", "no key, no passage")
 	Game.add_small_key()
 	await Helpers.stand_in_doorway(tree, player, door)
 	door._on_sense_body_entered(player)
 	await Helpers.wait_seconds(tree, 0.4)
 	assert_eq(Game.get_small_keys(), 0)
 	assert_true(Game.is_door_unlocked("d1_lock_1"))
-	assert_eq(tree.current_scene.scene_file_path, "res://rooms/d1_miniboss.tscn")
-	scene = await Helpers.load_scene(tree, "res://rooms/d1_west_hall.tscn")
-	door = scene.get_node("DoorNorth") as Door
+	assert_eq(tree.current_scene.scene_file_path, "res://rooms/d1_east_entry.tscn")
+	scene = await Helpers.load_scene(tree, "res://rooms/d1_central_hub.tscn")
+	door = scene.get_node("DoorEast") as Door
 	assert_false(door.is_key_locked(), "Lock 1 stays open on return")
 
 
-func test_brazier_hall_lock_2_spends_a_key_and_stays_open() -> void:
-	var scene: Node = await Helpers.load_scene(tree, "res://rooms/d1_brazier_hall.tscn")
-	assert_not_null(scene, "brazier hall loads")
-	var door := scene.get_node("DoorNorth") as Door
+func test_east_channel_lock_2_spends_a_key_and_stays_open() -> void:
+	var scene: Node = await Helpers.load_scene(tree, "res://rooms/d1_east_channel.tscn")
+	assert_not_null(scene, "east channel loads")
+	var door := scene.get_node("DoorWest") as Door
 	var player := scene.get_node("Player") as Player
 	assert_eq(door.door_id, "d1_lock_2")
 	assert_true(door.is_key_locked(), "Lock 2 starts shut")
 	door._on_sense_body_entered(player)
 	await Helpers.wait_frames(tree)
-	assert_eq(tree.current_scene.scene_file_path, "res://rooms/d1_brazier_hall.tscn", "no key, no passage")
+	assert_eq(tree.current_scene.scene_file_path, "res://rooms/d1_east_channel.tscn", "no key, no passage")
 	Game.add_small_key()
 	await Helpers.stand_in_doorway(tree, player, door)
 	door._on_sense_body_entered(player)
 	await Helpers.wait_seconds(tree, 0.4)
 	assert_eq(Game.get_small_keys(), 0)
 	assert_true(Game.is_door_unlocked("d1_lock_2"))
-	assert_eq(tree.current_scene.scene_file_path, "res://rooms/d1_boss_key_room.tscn")
-	scene = await Helpers.load_scene(tree, "res://rooms/d1_brazier_hall.tscn")
-	door = scene.get_node("DoorNorth") as Door
+	assert_eq(tree.current_scene.scene_file_path, "res://rooms/d1_boss_key.tscn")
+	scene = await Helpers.load_scene(tree, "res://rooms/d1_east_channel.tscn")
+	door = scene.get_node("DoorWest") as Door
 	assert_false(door.is_key_locked(), "Lock 2 stays open on return")
 
 
 func test_boss_door_needs_the_dungeon_boss_key() -> void:
 	var scene: Node = await Helpers.load_scene(tree, "res://rooms/d1_boss_antechamber.tscn")
 	assert_not_null(scene)
-	var door := scene.get_node("DoorNorth") as Door
+	var door := scene.get_node("DoorEast") as Door
 	var player := scene.get_node("Player") as Player
 	assert_not_null(door.required_item)
 	assert_true(door.required_item.is_boss_key)

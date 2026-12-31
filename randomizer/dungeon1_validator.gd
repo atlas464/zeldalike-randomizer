@@ -346,8 +346,6 @@ static func _alias_item_id(raw: String) -> String:
 			return Dungeon1Logic.ITEM_DUNGEON_MAP
 		"wayfinder", "d1_wayfinder":
 			return Dungeon1Logic.ITEM_WAYFINDER
-		"burrow_form", "burrowform", "burrow":
-			return Dungeon1Logic.ITEM_BURROW_FORM
 		"galeleaf_fan", "galeleaf", "galeleaf_fan_item", "fan":
 			return Dungeon1Logic.ITEM_GALELEAF_FAN
 		"vine_whip", "vinewhip", "whip":

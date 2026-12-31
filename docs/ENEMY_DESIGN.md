@@ -52,18 +52,18 @@ Shared behavior from `Enemy`: a hit flashes the sprite red and knocks it back. A
 | Coord | Room | Scene | Enemies placed now | Count |
 | --- | --- | --- | --- | --- |
 | `(1,0)` | Entrance | `rooms/d1_entrance.tscn` | none | 0 |
-| `(0,0)` | Guard Room | `rooms/d1_guard_room.tscn` | 3 beetles | 3 |
-| `(-1,0)` | Map Alcove | `rooms/d1_map_alcove.tscn` | 1 beetle | 1 |
 | `(1,1)` | Central Hub | `rooms/d1_central_hub.tscn` | 2 beetles | 2 |
-| `(0,1)` | West Hall | `rooms/d1_west_hall.tscn` | 1 bat | 1 |
-| `(0,2)` | Mini-boss Room | `rooms/d1_miniboss.tscn` | Bramble Stalker | 1 |
-| `(-1,1)` | Item Key Room | `rooms/d1_item_key_room.tscn` | none | 0 |
-| `(2,0)` | Vine Gate | `rooms/d1_vine_gate.tscn` | 2 beetles | 2 |
-| `(2,1)` | Brazier Hall | `rooms/d1_brazier_hall.tscn` | 2 beetles, 1 bat | 3 |
-| `(3,1)` | Wayfinder Grove | `rooms/d1_wayfinder_grove.tscn` | 1 bat | 1 |
-| `(2,2)` | Boss Key Room | `rooms/d1_boss_key_room.tscn` | 1 beetle | 1 |
-| `(1,2)` | Boss Antechamber | `rooms/d1_boss_antechamber.tscn` | none | 0 |
-| `(1,3)` | Boss Room | `rooms/d1_boss_room.tscn` | Briarheart | 1 |
+| `(0,1)` | West Brazier Room | `rooms/d1_west_brazier.tscn` | 2 beetles | 2 |
+| `(0,2)` | West Key Room | `rooms/d1_west_key.tscn` | 1 beetle, 1 bat | 2 |
+| `(0,0)` | SW Alcove | `rooms/d1_sw_alcove.tscn` | 1 bat | 1 |
+| `(1,2)` | North Item Vault | `rooms/d1_item_vault.tscn` | none | 0 |
+| `(2,1)` | East Entry Hall | `rooms/d1_east_entry.tscn` | 2 beetles | 2 |
+| `(3,1)` | Mini-boss Arena | `rooms/d1_miniboss.tscn` | Bramble Stalker | 1 |
+| `(3,0)` | SE Optional Vault | `rooms/d1_se_vault.tscn` | 2 bats | 2 |
+| `(3,2)` | East Channel Room | `rooms/d1_east_channel.tscn` | 2 beetles, 1 bat | 3 |
+| `(2,2)` | Boss Key Vault | `rooms/d1_boss_key.tscn` | 1 beetle | 1 |
+| `(1,3)` | Boss Antechamber | `rooms/d1_boss_antechamber.tscn` | none | 0 |
+| `(2,3)` | Boss Room | `rooms/d1_boss_room.tscn` | Briarheart | 1 |
 
 The slime is placed only in `main.tscn`, the old combat sandbox. No Dungeon 1 room uses it. The overworld (`overworld.tscn`) has no enemies.
 
@@ -280,18 +280,18 @@ This table matches the Dungeon 1 room scenes in the current build.
 | Coord | Room | Scene | Enemies in the build | Count |
 | --- | --- | --- | --- | --- |
 | `(1,0)` | Entrance | `rooms/d1_entrance.tscn` | none | 0 |
-| `(0,0)` | Guard Room | `rooms/d1_guard_room.tscn` | 3 beetles | 3 |
-| `(-1,0)` | Map Alcove | `rooms/d1_map_alcove.tscn` | 1 beetle | 1 |
 | `(1,1)` | Central Hub | `rooms/d1_central_hub.tscn` | 2 beetles | 2 |
-| `(0,1)` | West Hall | `rooms/d1_west_hall.tscn` | 1 bat | 1 |
-| `(0,2)` | Mini-boss Room | `rooms/d1_miniboss.tscn` | Bramble Stalker | 1 |
-| `(-1,1)` | Item Key Room | `rooms/d1_item_key_room.tscn` | none | 0 |
-| `(2,0)` | Vine Gate | `rooms/d1_vine_gate.tscn` | 2 beetles | 2 |
-| `(2,1)` | Brazier Hall | `rooms/d1_brazier_hall.tscn` | 2 beetles, 1 bat | 3 |
-| `(3,1)` | Wayfinder Grove | `rooms/d1_wayfinder_grove.tscn` | 1 bat | 1 |
-| `(2,2)` | Boss Key Room | `rooms/d1_boss_key_room.tscn` | 1 beetle | 1 |
-| `(1,2)` | Boss Antechamber | `rooms/d1_boss_antechamber.tscn` | none | 0 |
-| `(1,3)` | Boss Room | `rooms/d1_boss_room.tscn` | Briarheart | 1 |
+| `(0,1)` | West Brazier Room | `rooms/d1_west_brazier.tscn` | 2 beetles | 2 |
+| `(0,2)` | West Key Room | `rooms/d1_west_key.tscn` | 1 beetle, 1 bat | 2 |
+| `(0,0)` | SW Alcove | `rooms/d1_sw_alcove.tscn` | 1 bat | 1 |
+| `(1,2)` | North Item Vault | `rooms/d1_item_vault.tscn` | none | 0 |
+| `(2,1)` | East Entry Hall | `rooms/d1_east_entry.tscn` | 2 beetles | 2 |
+| `(3,1)` | Mini-boss Arena | `rooms/d1_miniboss.tscn` | Bramble Stalker | 1 |
+| `(3,0)` | SE Optional Vault | `rooms/d1_se_vault.tscn` | 2 bats | 2 |
+| `(3,2)` | East Channel Room | `rooms/d1_east_channel.tscn` | 2 beetles, 1 bat | 3 |
+| `(2,2)` | Boss Key Vault | `rooms/d1_boss_key.tscn` | 1 beetle | 1 |
+| `(1,3)` | Boss Antechamber | `rooms/d1_boss_antechamber.tscn` | none | 0 |
+| `(2,3)` | Boss Room | `rooms/d1_boss_room.tscn` | Briarheart | 1 |
 
 Totals: 14 regular enemies, matching the code (decided by Bryce on Dec 30), plus the mini-boss and the boss. **Superseded (Dec 30, 2026):** the earlier proposal of 14 → 16, accepted by Bryce on Dec 27. No room holds more than 3 regular enemies.
 

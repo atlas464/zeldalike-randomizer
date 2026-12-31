@@ -24,15 +24,15 @@ func test_burned_curtain_starts_cleared_after_reload() -> void:
 	Helpers.free_node(vine)
 
 
-func test_west_hall_vine_stays_burned_after_leaving() -> void:
-	var scene: Node = await Helpers.load_scene(tree, "res://rooms/d1_west_hall.tscn")
+func test_west_key_vine_stays_burned_after_leaving() -> void:
+	var scene: Node = await Helpers.load_scene(tree, "res://rooms/d1_west_key.tscn")
 	assert_not_null(scene)
-	var vine := scene.get_node("VineWest") as VineCurtain
-	assert_eq(vine.flag_id, "d1_vine_west")
+	var vine := scene.get_node("VineEast") as VineCurtain
+	assert_eq(vine.flag_id, "d1_vine_west_key")
 	assert_false(vine.is_burned)
 	vine.ignite()
-	assert_true(Game.has_flag("d1_vine_west"))
+	assert_true(Game.has_flag("d1_vine_west_key"))
 	scene = await Helpers.load_scene(tree, "res://rooms/d1_entrance.tscn")
-	scene = await Helpers.load_scene(tree, "res://rooms/d1_west_hall.tscn")
-	vine = scene.get_node("VineWest") as VineCurtain
+	scene = await Helpers.load_scene(tree, "res://rooms/d1_west_key.tscn")
+	vine = scene.get_node("VineEast") as VineCurtain
 	assert_true(vine.is_burned, "burned vine stays cleared on return")

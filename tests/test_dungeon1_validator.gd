@@ -10,37 +10,37 @@ var checks: int = 0
 
 
 func test_layout_matches_map_data() -> void:
-	# Copied from dungeon_map_data.gd so this headless script does not load
-	# gameplay autoloads. Keep these rows in sync with that file.
 	var map_rooms: Array[Dictionary] = [
 		{"id": "d1_entrance", "coord": Vector2i(1, 0), "chests": []},
-		{"id": "d1_guard_room", "coord": Vector2i(0, 0), "chests": ["d1_guard_key1"]},
-		{"id": "d1_map_alcove", "coord": Vector2i(-1, 0), "chests": ["d1_map_dungeon_map", "d1_c2_burrow"]},
-		{"id": "d1_central_hub", "coord": Vector2i(1, 1), "chests": ["d1_hub_optional"]},
-		{"id": "d1_west_hall", "coord": Vector2i(0, 1), "chests": ["d1_c2_galeleaf"]},
-		{"id": "d1_miniboss", "coord": Vector2i(0, 2), "chests": ["d1_miniboss_emberseed"]},
-		{"id": "d1_item_key_room", "coord": Vector2i(-1, 1), "chests": ["d1_itemkey_key2"]},
-		{"id": "d1_vine_gate", "coord": Vector2i(2, 0), "chests": []},
-		{"id": "d1_brazier_hall", "coord": Vector2i(2, 1), "chests": []},
-		{"id": "d1_wayfinder_grove", "coord": Vector2i(3, 1), "chests": ["d1_wayfinder_wayfinder"]},
-		{"id": "d1_boss_key_room", "coord": Vector2i(2, 2), "chests": ["d1_bosskey_boss_key"]},
-		{"id": "d1_boss_antechamber", "coord": Vector2i(1, 2), "chests": ["d1_c2_vinewhip"]},
-		{"id": "d1_boss_room", "coord": Vector2i(1, 3), "chests": ["d1_boss_heart"]},
+		{"id": "d1_central_hub", "coord": Vector2i(1, 1), "chests": ["d1_hub_chest", "d1_hub_c2_whip"]},
+		{"id": "d1_west_brazier", "coord": Vector2i(0, 1), "chests": []},
+		{"id": "d1_west_key", "coord": Vector2i(0, 2), "chests": ["d1_west_key_chest", "d1_west_c2_fan"]},
+		{"id": "d1_sw_alcove", "coord": Vector2i(0, 0), "chests": ["d1_sw_alcove_chest"]},
+		{"id": "d1_item_vault", "coord": Vector2i(1, 2), "chests": ["d1_item_vault_chest"]},
+		{"id": "d1_east_entry", "coord": Vector2i(2, 1), "chests": ["d1_east_entry_chest"]},
+		{"id": "d1_miniboss", "coord": Vector2i(3, 1), "chests": ["d1_miniboss_chest"]},
+		{"id": "d1_se_vault", "coord": Vector2i(3, 0), "chests": ["d1_se_vault_chest"]},
+		{"id": "d1_east_channel", "coord": Vector2i(3, 2), "chests": []},
+		{"id": "d1_boss_key", "coord": Vector2i(2, 2), "chests": ["d1_boss_key_chest"]},
+		{"id": "d1_boss_antechamber", "coord": Vector2i(1, 3), "chests": []},
+		{"id": "d1_boss_room", "coord": Vector2i(2, 3), "chests": ["d1_boss_heart"]},
 	]
 	var map_links: Array[Dictionary] = [
-		{"a": Vector2i(-1, 0), "b": Vector2i(0, 0), "kind": "open"},
-		{"a": Vector2i(0, 0), "b": Vector2i(1, 0), "kind": "open"},
-		{"a": Vector2i(1, 0), "b": Vector2i(2, 0), "kind": "open"},
 		{"a": Vector2i(1, 0), "b": Vector2i(1, 1), "kind": "open"},
-		{"a": Vector2i(-1, 1), "b": Vector2i(0, 1), "kind": "fire"},
-		{"a": Vector2i(0, 1), "b": Vector2i(1, 1), "kind": "open"},
-		{"a": Vector2i(0, 1), "b": Vector2i(0, 2), "kind": "lock"},
+		{"a": Vector2i(1, 1), "b": Vector2i(0, 1), "kind": "open"},
+		{"a": Vector2i(0, 1), "b": Vector2i(0, 0), "kind": "open"},
+		{"a": Vector2i(0, 1), "b": Vector2i(0, 2), "kind": "open"},
+		{"a": Vector2i(0, 2), "b": Vector2i(1, 2), "kind": "fire"},
 		{"a": Vector2i(1, 1), "b": Vector2i(1, 2), "kind": "open"},
-		{"a": Vector2i(1, 2), "b": Vector2i(1, 3), "kind": "boss"},
-		{"a": Vector2i(2, 0), "b": Vector2i(2, 1), "kind": "fire"},
-		{"a": Vector2i(2, 1), "b": Vector2i(3, 1), "kind": "open"},
-		{"a": Vector2i(2, 1), "b": Vector2i(2, 2), "kind": "lock"},
+		{"a": Vector2i(1, 1), "b": Vector2i(2, 1), "kind": "lock"},
+		{"a": Vector2i(2, 1), "b": Vector2i(3, 1), "kind": "fire"},
+		{"a": Vector2i(3, 1), "b": Vector2i(3, 0), "kind": "open"},
+		{"a": Vector2i(3, 1), "b": Vector2i(3, 2), "kind": "open"},
+		{"a": Vector2i(3, 2), "b": Vector2i(2, 2), "kind": "lock"},
 		{"a": Vector2i(2, 2), "b": Vector2i(1, 2), "kind": "drop"},
+		{"a": Vector2i(2, 2), "b": Vector2i(2, 1), "kind": "drop"},
+		{"a": Vector2i(1, 2), "b": Vector2i(1, 3), "kind": "fire"},
+		{"a": Vector2i(1, 3), "b": Vector2i(2, 3), "kind": "boss"},
 	]
 	_assert_eq(Dungeon1Logic.ROOMS.size(), map_rooms.size(), "room count matches map data")
 	for map_room in map_rooms:
@@ -55,12 +55,13 @@ func test_layout_matches_map_data() -> void:
 	for link in map_links:
 		_assert_true(_has_matching_gate(link), "logic has %s link %s-%s" % [link["kind"], link["a"], link["b"]])
 	_assert_eq(Dungeon1Logic.placeable_check_ids().size(), 11, "10 checks plus the boss reward are shuffleable")
-	_assert_true(Dungeon1Logic.check_by_id("d1_miniboss_emberseed").get("placeable", false), "Emberseed chest shuffles")
+	_assert_true(Dungeon1Logic.check_by_id("d1_item_vault_chest").get("placeable", false), "Emberseed chest shuffles")
 	_assert_true(Dungeon1Logic.check_by_id(Dungeon1Logic.BOSS_REWARD_CHECK).get("placeable", false), "boss reward shuffles")
 	_assert_eq(Dungeon1Logic.BOSS_REWARD_CHECK, "d1_boss_heart", "boss check id matches the room chest")
-	_assert_eq(Dungeon1Logic.check_by_id("d1_guard_key1").get("requires_items", ["x"]), [], "sword-only check lists no extra gate")
-	_assert_eq(Dungeon1Logic.check_by_id("d1_itemkey_key2").get("requires_items", []), [Dungeon1Logic.ITEM_EMBERSEED], "Item Key Room direct gate is the Emberseed")
-	_assert_eq(Dungeon1Logic.check_by_id("d1_bosskey_boss_key").get("requires_items", []), [Dungeon1Logic.ITEM_EMBERSEED], "Boss Key Room direct gate is the Emberseed")
+	_assert_eq(Dungeon1Logic.check_by_id("d1_west_key_chest").get("requires_items", ["x"]), [], "sword-only check lists no extra gate")
+	_assert_eq(Dungeon1Logic.check_by_id("d1_item_vault_chest").get("requires_items", ["x"]), [], "item vault direct gate is the local brazier")
+	_assert_eq(Dungeon1Logic.check_by_id("d1_miniboss_chest").get("requires_items", []), [Dungeon1Logic.ITEM_EMBERSEED], "mini-boss chest direct gate is the Emberseed")
+	_assert_eq(Dungeon1Logic.check_by_id("d1_boss_key_chest").get("requires_items", []), [Dungeon1Logic.ITEM_EMBERSEED], "Boss Key chest direct gate is the Emberseed")
 	_assert_eq(Dungeon1Logic.check_by_id(Dungeon1Logic.BOSS_REWARD_CHECK).get("requires_items", []), [Dungeon1Logic.ITEM_EMBERSEED], "boss reward direct gate is the Emberseed")
 
 
@@ -70,126 +71,104 @@ func test_vanilla_placement_is_beatable() -> void:
 	_assert_true(result["boss_reward_reachable"], "vanilla boss reward is reachable")
 	_assert_true(result["errors"].is_empty(), "vanilla placement has no adapter errors")
 	_assert_true(result["reachable_rooms"].has("d1_boss_room"), "vanilla search enters the boss room")
-	_assert_true(result["reachable_checks"].has("d1_guard_key1"), "vanilla guard key is reachable")
-	_assert_true(result["reachable_checks"].has("d1_miniboss_emberseed"), "vanilla Emberseed is reachable")
-	_assert_true(result["reachable_checks"].has("d1_itemkey_key2"), "vanilla Key 2 is reachable")
-	_assert_true(result["reachable_checks"].has("d1_bosskey_boss_key"), "vanilla Boss Key is reachable")
+	_assert_true(result["reachable_checks"].has("d1_west_key_chest"), "vanilla west key is reachable")
+	_assert_true(result["reachable_checks"].has("d1_item_vault_chest"), "vanilla Emberseed is reachable")
+	_assert_true(result["reachable_checks"].has("d1_east_entry_chest"), "vanilla Key 2 is reachable")
+	_assert_true(result["reachable_checks"].has("d1_boss_key_chest"), "vanilla Boss Key is reachable")
 
 
 func test_vanilla_c2_checks_stay_unreachable_without_later_items() -> void:
 	var result := Dungeon1Validator.validate(Dungeon1Logic.vanilla_placement())
 	for check_id in Dungeon1Logic.C2_CHECKS:
 		_assert_true(result["unreachable_checks"].has(check_id), "vanilla %s needs a later item" % check_id)
-	_assert_eq(result["unreachable_checks"].size(), 3, "vanilla leaves only the three C2 checks unreachable")
-	_assert_true(result["reachable_rooms"].has("d1_map_alcove"), "C2 burrow room is reachable with the sword")
-	_assert_true(result["reachable_rooms"].has("d1_west_hall"), "C2 galeleaf room is reachable with the sword")
-	_assert_true(result["reachable_rooms"].has("d1_boss_antechamber"), "C2 vine whip room is reachable with the sword")
+	_assert_eq(result["unreachable_checks"].size(), 2, "vanilla leaves only the two C2 checks unreachable")
+	_assert_true(result["reachable_rooms"].has("d1_central_hub"), "C2 whip room is reachable with the sword")
+	_assert_true(result["reachable_rooms"].has("d1_west_key"), "C2 galeleaf room is reachable with the sword")
 
 
 func test_later_items_open_c2_checks() -> void:
 	var result := Dungeon1Validator.validate(
 		Dungeon1Logic.vanilla_placement(),
-		{"starting_items": [Dungeon1Logic.ITEM_BURROW_FORM, Dungeon1Logic.ITEM_GALELEAF_FAN, Dungeon1Logic.ITEM_VINE_WHIP]}
+		{"starting_items": [Dungeon1Logic.ITEM_GALELEAF_FAN, Dungeon1Logic.ITEM_VINE_WHIP]}
 	)
 	_assert_true(result["beatable"], "vanilla stays beatable when later items are owned")
 	_assert_true(result["unreachable_checks"].is_empty(), "later items make every check reachable on vanilla")
 	var placed := Dungeon1Logic.vanilla_placement()
-	placed["d1_guard_key1"] = Dungeon1Logic.ITEM_BURROW_FORM
-	placed["d1_hub_optional"] = Dungeon1Logic.ITEM_SMALL_KEY
+	placed["d1_west_key_chest"] = Dungeon1Logic.ITEM_VINE_WHIP
+	placed["d1_hub_chest"] = Dungeon1Logic.ITEM_SMALL_KEY
 	var from_check := Dungeon1Validator.validate(placed)
-	_assert_true(from_check["reachable_checks"].has("d1_c2_burrow"), "Burrow Form found in a check opens d1_c2_burrow")
+	_assert_true(from_check["reachable_checks"].has("d1_hub_c2_whip"), "Vine Whip found in a check opens d1_hub_c2_whip")
 
 
 func test_one_way_drop_cannot_be_climbed() -> void:
 	var result := Dungeon1Validator.validate(Dungeon1Logic.vanilla_placement())
-	# Sword-only rooms include the antechamber through the hub. The Boss Key
-	# Room sits behind Lock 2, and the drop does not climb back up.
 	var start_search := Dungeon1Validator.search_reachability({}, [])
-	_assert_true(start_search["reachable_rooms"].has("d1_boss_antechamber"), "antechamber is reachable with the sword")
-	_assert_true(not start_search["reachable_rooms"].has("d1_boss_key_room"), "drop does not climb from antechamber to Boss Key Room")
-	_assert_true(result["reachable_rooms"].has("d1_boss_key_room"), "vanilla still reaches Boss Key Room through Lock 2")
+	_assert_true(start_search["reachable_rooms"].has("d1_item_vault"), "item vault is reachable with the sword")
+	_assert_true(not start_search["reachable_rooms"].has("d1_boss_key"), "drop does not climb from the item vault to the Boss Key vault")
+	_assert_true(result["reachable_rooms"].has("d1_boss_key"), "vanilla still reaches the Boss Key vault through Lock 2")
 	var drop := Dungeon1Logic.gate_by_id("d1_ledge_drop")
 	_assert_eq(drop.get("kind", ""), "drop", "ledge gate is a drop")
-	_assert_eq(drop.get("from", ""), "d1_boss_key_room", "drop starts in the Boss Key Room")
-	_assert_eq(drop.get("to", ""), "d1_boss_antechamber", "drop lands in the antechamber")
+	_assert_eq(drop.get("from", ""), "d1_boss_key", "drop starts in the Boss Key vault")
+	_assert_eq(drop.get("to", ""), "d1_item_vault", "drop lands in the item vault")
 	_assert_true(Dungeon1Logic.gate_is_one_way(drop), "drop is one-way")
 
 
 func test_local_key_shuffle_rules_hold() -> void:
 	_assert_true(Dungeon1Validator.local_key_shuffle_violations(Dungeon1Logic.vanilla_placement()).is_empty(), "vanilla placement keeps two small keys and one Boss Key")
 
-	# Emberseed may leave the mini-boss chest. Key 2 can sit there when the
-	# Emberseed is reachable with the sword.
 	var key2_in_miniboss := Dungeon1Logic.vanilla_placement()
-	key2_in_miniboss["d1_itemkey_key2"] = Dungeon1Logic.ITEM_FILLER
-	key2_in_miniboss["d1_hub_optional"] = Dungeon1Logic.ITEM_EMBERSEED
-	key2_in_miniboss["d1_miniboss_emberseed"] = Dungeon1Logic.ITEM_SMALL_KEY
-	_assert_true(Dungeon1Validator.local_key_shuffle_violations(key2_in_miniboss).is_empty(), "Key 2 in the mini-boss check still has two keys and a Boss Key")
-	_assert_true(Dungeon1Validator.validate(key2_in_miniboss)["beatable"], "Key 2 in the mini-boss check is beatable when the Emberseed is sword-reachable")
+	key2_in_miniboss["d1_east_entry_chest"] = Dungeon1Logic.ITEM_FILLER
+	key2_in_miniboss["d1_hub_chest"] = Dungeon1Logic.ITEM_EMBERSEED
+	key2_in_miniboss["d1_item_vault_chest"] = Dungeon1Logic.ITEM_SMALL_KEY
+	_assert_true(Dungeon1Validator.local_key_shuffle_violations(key2_in_miniboss).is_empty(), "Key 2 in the item vault still has two keys and a Boss Key")
+	_assert_true(Dungeon1Validator.validate(key2_in_miniboss)["beatable"], "Key 2 in the item vault is beatable")
 
 	var shuffled_reward := Dungeon1Logic.vanilla_placement()
-	shuffled_reward["d1_hub_optional"] = Dungeon1Logic.ITEM_HEART_CONTAINER
+	shuffled_reward["d1_hub_chest"] = Dungeon1Logic.ITEM_HEART_CONTAINER
 	shuffled_reward[Dungeon1Logic.BOSS_REWARD_CHECK] = Dungeon1Logic.ITEM_FILLER
 	_assert_true(Dungeon1Validator.validate(shuffled_reward)["beatable"], "boss reward can leave the boss chest")
-	_assert_true(Dungeon1Validator.validate(shuffled_reward)["reachable_checks"].has("d1_hub_optional"), "Heart Container in a sword check is reachable")
+	_assert_true(Dungeon1Validator.validate(shuffled_reward)["reachable_checks"].has("d1_hub_chest"), "Heart Container in a sword check is reachable")
 
 	var missing_key := Dungeon1Logic.vanilla_placement()
-	missing_key["d1_guard_key1"] = Dungeon1Logic.ITEM_FILLER
+	missing_key["d1_west_key_chest"] = Dungeon1Logic.ITEM_FILLER
 	_assert_true(not Dungeon1Validator.local_key_shuffle_violations(missing_key).is_empty(), "local key shuffle needs two small keys")
 
 
 func test_worst_case_key_use_can_make_a_placement_invalid() -> void:
-	# Emberseed is sword-reachable, so Lock 1 and Lock 2 are both reachable
-	# with one small key. Spending that key on Lock 2 leaves the Boss Key
-	# behind Lock 1. Opening Lock 1 first still works; worst-case key use
-	# treats the placement as unbeatable.
-	var placed := Dungeon1Logic.vanilla_placement()
-	placed["d1_hub_optional"] = Dungeon1Logic.ITEM_EMBERSEED
-	placed["d1_miniboss_emberseed"] = Dungeon1Logic.ITEM_BOSS_KEY
-	placed["d1_itemkey_key2"] = Dungeon1Logic.ITEM_FILLER
-	placed["d1_bosskey_boss_key"] = Dungeon1Logic.ITEM_FILLER
-	placed[Dungeon1Logic.BOSS_REWARD_CHECK] = Dungeon1Logic.ITEM_SMALL_KEY
-	var result := Dungeon1Validator.validate(placed)
-	_assert_true(not result["beatable"], "worst-case key use makes this placement unbeatable")
-	_assert_true(not result["boss_reward_reachable"], "a wasted key can strand the Boss Key behind Lock 1")
-	_assert_true(result["reachable_rooms"].has("d1_boss_key_room"), "Lock 2 is reachable once the Emberseed is found")
-	_assert_true(result["reachable_checks"].has("d1_miniboss_emberseed"), "some key order still opens Lock 1")
+	# Staged locks: Lock 2 sits behind Lock 1, so one key cannot open Lock 2
+	# first. A wasted first key is therefore not possible on Lock 2. A key
+	# stranded in a C2 check is the worst-case failure this layout still has.
+	var lock_2 := Dungeon1Logic.vanilla_placement()
+	lock_2["d1_east_entry_chest"] = Dungeon1Logic.ITEM_FILLER
+	lock_2["d1_west_c2_fan"] = Dungeon1Logic.ITEM_SMALL_KEY
+	var result := Dungeon1Validator.validate(lock_2)
+	_assert_true(not result["beatable"], "second key stranded in a C2 check is reported unbeatable")
+	_assert_true(not result["boss_reward_reachable"], "Lock 2 cannot open without the second key")
+	_assert_true(result["unreachable_checks"].has("d1_boss_key_chest"), "Boss Key behind Lock 2 is listed unreachable")
 
 
 func test_key_stranded_behind_its_own_lock_is_reported_unbeatable() -> void:
-	# Emberseed stays behind Lock 1. Both small keys also sit behind Lock 1,
-	# so Lock 1 never opens.
 	var stranded := Dungeon1Logic.vanilla_placement()
-	stranded["d1_guard_key1"] = Dungeon1Logic.ITEM_FILLER
-	stranded["d1_hub_optional"] = Dungeon1Logic.ITEM_FILLER
-	stranded["d1_map_dungeon_map"] = Dungeon1Logic.ITEM_FILLER
-	stranded["d1_miniboss_emberseed"] = Dungeon1Logic.ITEM_SMALL_KEY
-	stranded["d1_itemkey_key2"] = Dungeon1Logic.ITEM_SMALL_KEY
-	stranded["d1_wayfinder_wayfinder"] = Dungeon1Logic.ITEM_EMBERSEED
+	stranded["d1_west_key_chest"] = Dungeon1Logic.ITEM_FILLER
+	stranded["d1_hub_chest"] = Dungeon1Logic.ITEM_FILLER
+	stranded["d1_sw_alcove_chest"] = Dungeon1Logic.ITEM_FILLER
+	stranded["d1_item_vault_chest"] = Dungeon1Logic.ITEM_FILLER
+	stranded["d1_east_entry_chest"] = Dungeon1Logic.ITEM_SMALL_KEY
+	stranded["d1_miniboss_chest"] = Dungeon1Logic.ITEM_SMALL_KEY
+	stranded["d1_se_vault_chest"] = Dungeon1Logic.ITEM_EMBERSEED
 	var result := Dungeon1Validator.validate(stranded)
 	_assert_true(not result["beatable"], "placement stranding both keys behind Lock 1 is reported unbeatable")
 	_assert_true(not result["boss_reward_reachable"], "stranded-key placement cannot reach the boss reward")
-	_assert_true(result["unreachable_checks"].has("d1_miniboss_emberseed"), "key behind Lock 1 is listed unreachable")
+	_assert_true(result["unreachable_checks"].has("d1_east_entry_chest"), "key behind Lock 1 is listed unreachable")
 	_assert_true(result["unreachable_checks"].has(Dungeon1Logic.BOSS_REWARD_CHECK), "boss reward is listed unreachable when a key is stranded")
 
-	# The only small key sits in the mini-boss chest, which Lock 1 guards.
 	var one_key := Dungeon1Logic.vanilla_placement()
-	one_key["d1_guard_key1"] = Dungeon1Logic.ITEM_FILLER
-	one_key["d1_miniboss_emberseed"] = Dungeon1Logic.ITEM_SMALL_KEY
-	one_key["d1_itemkey_key2"] = Dungeon1Logic.ITEM_EMBERSEED
+	one_key["d1_west_key_chest"] = Dungeon1Logic.ITEM_FILLER
+	one_key["d1_east_entry_chest"] = Dungeon1Logic.ITEM_SMALL_KEY
+	one_key["d1_item_vault_chest"] = Dungeon1Logic.ITEM_EMBERSEED
 	var one_result := Dungeon1Validator.validate(one_key)
 	_assert_true(not one_result["beatable"], "the only key stranded behind Lock 1 is reported unbeatable")
-	_assert_true(one_result["unreachable_checks"].has("d1_miniboss_emberseed"), "stranded mini-boss key is listed unreachable")
-
-	# Boss Key stays behind Lock 2. The second small key sits in a C2 check,
-	# so Lock 2 never opens without the Galeleaf Fan.
-	var lock_2 := Dungeon1Logic.vanilla_placement()
-	lock_2["d1_itemkey_key2"] = Dungeon1Logic.ITEM_FILLER
-	lock_2["d1_c2_galeleaf"] = Dungeon1Logic.ITEM_SMALL_KEY
-	var lock_2_result := Dungeon1Validator.validate(lock_2)
-	_assert_true(not lock_2_result["beatable"], "second key stranded in a C2 check is reported unbeatable")
-	_assert_true(lock_2_result["unreachable_checks"].has("d1_bosskey_boss_key"), "Boss Key behind Lock 2 is listed unreachable")
-	_assert_true(lock_2_result["unreachable_checks"].has(Dungeon1Logic.BOSS_REWARD_CHECK), "boss reward is unreachable when Lock 2 cannot open")
+	_assert_true(one_result["unreachable_checks"].has("d1_east_entry_chest"), "stranded east-entry key is listed unreachable")
 
 
 func test_placement_adapter_accepts_item_data_and_aliases() -> void:
@@ -199,16 +178,16 @@ func test_placement_adapter_accepts_item_data_and_aliases() -> void:
 	var dungeon_map := load("res://items/dungeon_map.tres") as ItemData
 	var wayfinder := load("res://items/wayfinder.tres") as ItemData
 	var placement := {
-		"d1_guard_key1": small_key,
-		"d1_map_dungeon_map": dungeon_map,
-		"d1_hub_optional": {"item_id": "filler"},
-		"d1_miniboss_emberseed": emberseed,
-		"d1_itemkey_key2": "res://items/small_key.tres",
-		"d1_wayfinder_wayfinder": wayfinder,
-		"d1_bosskey_boss_key": boss_key,
-		"d1_c2_burrow": "optional bonus",
-		"d1_c2_galeleaf": "Currency Shard",
-		"d1_c2_vinewhip": "",
+		"d1_west_key_chest": small_key,
+		"d1_hub_chest": dungeon_map,
+		"d1_hub_c2_whip": {"item_id": "filler"},
+		"d1_item_vault_chest": emberseed,
+		"d1_east_entry_chest": "res://items/small_key.tres",
+		"d1_sw_alcove_chest": wayfinder,
+		"d1_boss_key_chest": boss_key,
+		"d1_west_c2_fan": "optional bonus",
+		"d1_miniboss_chest": "Currency Shard",
+		"d1_se_vault_chest": "",
 		"d1_boss_heart": load("res://items/heart_container.tres"),
 	}
 	var result := Dungeon1Validator.validate(placement)

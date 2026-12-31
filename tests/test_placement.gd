@@ -13,8 +13,8 @@ func test_vanilla_table_matches_room_scenes() -> void:
 	assert_not_null(table, "Game loaded a placement table")
 	if table == null:
 		return
-	assert_true(table.has_check("d1_guard_key1"), "table lists d1_guard_key1")
-	assert_true(table.has_check("d1_miniboss_emberseed"), "table lists d1_miniboss_emberseed")
+	assert_true(table.has_check("d1_west_key_chest"), "table lists d1_west_key_chest")
+	assert_true(table.has_check("d1_item_vault_chest"), "table lists d1_item_vault_chest")
 	assert_true(table.has_check("d1_boss_heart"), "table lists the boss reward check")
 	assert_eq(table.check_ids().size(), 28, "table has the current seed-zero checks")
 	assert_true(table.has_check("d2_guard_key1"), "table lists d2_guard_key1")
@@ -38,13 +38,13 @@ func test_room_chests_read_from_table() -> void:
 func test_table_overrides_scene_item() -> void:
 	var table := PlacementTable.new()
 	table.placements = {
-		"d1_guard_key1": load("res://items/emberseed.tres"),
+		"d1_west_key_chest": load("res://items/emberseed.tres"),
 	}
 	Game.set_placement_table(table)
-	var room: Node = await Helpers.load_scene(tree, "res://rooms/d1_guard_room.tscn")
+	var room: Node = await Helpers.load_scene(tree, "res://rooms/d1_west_key.tscn")
 	assert_not_null(room)
-	var chest := _chest_with_id(room, "d1_guard_key1")
-	assert_not_null(chest, "guard room has d1_guard_key1")
+	var chest := _chest_with_id(room, "d1_west_key_chest")
+	assert_not_null(chest, "west key room has d1_west_key_chest")
 	if chest != null:
 		assert_true(
 			Game.same_item(chest.item, load("res://items/emberseed.tres") as ItemData),
@@ -57,10 +57,10 @@ func test_missing_entry_is_an_error() -> void:
 	var table := PlacementTable.new()
 	table.placements = {}
 	Game.set_placement_table(table)
-	var room: Node = await Helpers.load_scene(tree, "res://rooms/d1_guard_room.tscn")
+	var room: Node = await Helpers.load_scene(tree, "res://rooms/d1_west_key.tscn")
 	assert_not_null(room)
-	var chest := _chest_with_id(room, "d1_guard_key1")
-	assert_not_null(chest, "guard room chest exists")
+	var chest := _chest_with_id(room, "d1_west_key_chest")
+	assert_not_null(chest, "west key room chest exists")
 	if chest != null:
 		assert_true(chest.item == null, "missing table entry leaves the chest empty")
 
@@ -81,22 +81,22 @@ func test_miniboss_and_boss_rewards_use_table() -> void:
 	Game.load_vanilla_placements()
 	var miniboss: Node = await Helpers.load_scene(tree, "res://rooms/d1_miniboss.tscn")
 	assert_not_null(miniboss)
-	var ember_chest := _chest_with_id(miniboss, "d1_miniboss_emberseed")
+	var ember_chest := _chest_with_id(miniboss, "d1_miniboss_chest")
 	assert_not_null(ember_chest, "mini-boss reward chest exists")
 	if ember_chest != null:
 		assert_true(
-			Game.same_item(ember_chest.item, load("res://items/emberseed.tres") as ItemData),
+			Game.same_item(ember_chest.item, load("res://items/currency_shard.tres") as ItemData),
 			"mini-boss reward reads its table entry"
 		)
 
 	var table := PlacementTable.new()
 	table.placements = {
-		"d1_miniboss_emberseed": load("res://items/wayfinder.tres"),
+		"d1_miniboss_chest": load("res://items/wayfinder.tres"),
 		"d1_boss_heart": load("res://items/small_key.tres"),
 	}
 	Game.set_placement_table(table)
 	miniboss = await Helpers.load_scene(tree, "res://rooms/d1_miniboss.tscn")
-	ember_chest = _chest_with_id(miniboss, "d1_miniboss_emberseed")
+	ember_chest = _chest_with_id(miniboss, "d1_miniboss_chest")
 	if ember_chest != null:
 		assert_true(
 			Game.same_item(ember_chest.item, load("res://items/wayfinder.tres") as ItemData),
@@ -118,12 +118,12 @@ func test_miniboss_and_boss_rewards_use_table() -> void:
 func test_opening_chest_grants_placed_item() -> void:
 	var table := PlacementTable.new()
 	table.placements = {
-		"d1_guard_key1": load("res://items/dungeon_map.tres"),
+		"d1_west_key_chest": load("res://items/dungeon_map.tres"),
 	}
 	Game.set_placement_table(table)
-	var room: Node = await Helpers.load_scene(tree, "res://rooms/d1_guard_room.tscn")
+	var room: Node = await Helpers.load_scene(tree, "res://rooms/d1_west_key.tscn")
 	assert_not_null(room)
-	var chest := _chest_with_id(room, "d1_guard_key1")
+	var chest := _chest_with_id(room, "d1_west_key_chest")
 	var player := room.get_node_or_null("Player") as Player if room != null else null
 	assert_true(chest != null and player != null, "guard room chest and player exist")
 	if chest != null and player != null:
@@ -131,7 +131,7 @@ func test_opening_chest_grants_placed_item() -> void:
 		Helpers.dismiss_overlay()
 		assert_true(Game.has_dungeon_map("dungeon_1"), "opening the chest grants the placed map")
 		assert_eq(Game.get_small_keys("dungeon_1"), 0, "opening the chest does not grant a scene key")
-		assert_true(Game.is_chest_opened("d1_guard_key1"), "opened state is saved by check id")
+		assert_true(Game.is_chest_opened("d1_west_key_chest"), "opened state is saved by check id")
 	Game.load_vanilla_placements()
 
 

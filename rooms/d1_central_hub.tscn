@@ -1,14 +1,17 @@
-[gd_scene load_steps=17 format=3]
-
-[ext_resource type="Script" path="res://room.gd" id="ext_1"]
-[ext_resource type="Texture2D" path="res://art/dungeon_floor.png" id="ext_2"]
-[ext_resource type="Texture2D" path="res://art/wall_brick.png" id="ext_3"]
-[ext_resource type="PackedScene" path="res://door.tscn" id="ext_4"]
-[ext_resource type="PackedScene" path="res://player.tscn" id="ext_5"]
-[ext_resource type="PackedScene" path="res://beetle.tscn" id="ext_6"]
-[ext_resource type="PackedScene" path="res://breakable_pod.tscn" id="ext_7"]
-[ext_resource type="Resource" path="res://items/currency_shard.tres" id="ext_8"]
-[ext_resource type="PackedScene" path="res://chest.tscn" id="ext_9"]
+[gd_scene load_steps=22 format=3]
+[ext_resource type="Script" path="res://room.gd" id="ext_12"]
+[ext_resource type="Texture2D" path="res://art/wall_brick.png" id="ext_1"]
+[ext_resource type="PackedScene" path="res://door.tscn" id="ext_2"]
+[ext_resource type="PackedScene" path="res://beetle.tscn" id="ext_3"]
+[ext_resource type="PackedScene" path="res://brazier.tscn" id="ext_4"]
+[ext_resource type="PackedScene" path="res://lit_gate.tscn" id="ext_5"]
+[ext_resource type="PackedScene" path="res://chest.tscn" id="ext_6"]
+[ext_resource type="PackedScene" path="res://c2_vine_post.tscn" id="ext_7"]
+[ext_resource type="Resource" path="res://items/vine_whip.tres" id="ext_8"]
+[ext_resource type="Script" path="res://channel_link.gd" id="ext_9"]
+[ext_resource type="Script" path="res://channel_receiver.gd" id="ext_10"]
+[ext_resource type="Texture2D" path="res://art/dungeon_floor.png" id="ext_11"]
+[ext_resource type="PackedScene" path="res://player.tscn" id="ext_13"]
 
 [sub_resource type="RectangleShape2D" id="shape_WallNorthL"]
 size = Vector2(144, 16)
@@ -28,11 +31,14 @@ size = Vector2(16, 58)
 [sub_resource type="RectangleShape2D" id="shape_WallWestB"]
 size = Vector2(16, 58)
 
-[sub_resource type="RectangleShape2D" id="shape_WallEast"]
-size = Vector2(16, 148)
+[sub_resource type="RectangleShape2D" id="shape_WallEastT"]
+size = Vector2(16, 58)
+
+[sub_resource type="RectangleShape2D" id="shape_WallEastB"]
+size = Vector2(16, 58)
 
 [node name="Room" type="Node2D"]
-script = ExtResource("ext_1")
+script = ExtResource("ext_12")
 room_id = "d1_central_hub"
 
 [node name="Floor" type="TextureRect" parent="."]
@@ -40,7 +46,7 @@ texture_repeat = 2
 offset_right = 320.0
 offset_bottom = 180.0
 mouse_filter = 2
-texture = ExtResource("ext_2")
+texture = ExtResource("ext_11")
 stretch_mode = 1
 
 [node name="WallNorthL" type="StaticBody2D" parent="."]
@@ -58,7 +64,7 @@ offset_top = -8
 offset_right = 72
 offset_bottom = 8
 mouse_filter = 2
-texture = ExtResource("ext_3")
+texture = ExtResource("ext_1")
 stretch_mode = 1
 
 [node name="WallNorthR" type="StaticBody2D" parent="."]
@@ -76,7 +82,7 @@ offset_top = -8
 offset_right = 72
 offset_bottom = 8
 mouse_filter = 2
-texture = ExtResource("ext_3")
+texture = ExtResource("ext_1")
 stretch_mode = 1
 
 [node name="WallSouthL" type="StaticBody2D" parent="."]
@@ -94,7 +100,7 @@ offset_top = -8
 offset_right = 72
 offset_bottom = 8
 mouse_filter = 2
-texture = ExtResource("ext_3")
+texture = ExtResource("ext_1")
 stretch_mode = 1
 
 [node name="WallSouthR" type="StaticBody2D" parent="."]
@@ -112,7 +118,7 @@ offset_top = -8
 offset_right = 72
 offset_bottom = 8
 mouse_filter = 2
-texture = ExtResource("ext_3")
+texture = ExtResource("ext_1")
 stretch_mode = 1
 
 [node name="WallWestT" type="StaticBody2D" parent="."]
@@ -130,7 +136,7 @@ offset_top = -29
 offset_right = 8
 offset_bottom = 29
 mouse_filter = 2
-texture = ExtResource("ext_3")
+texture = ExtResource("ext_1")
 stretch_mode = 1
 
 [node name="WallWestB" type="StaticBody2D" parent="."]
@@ -148,28 +154,46 @@ offset_top = -29
 offset_right = 8
 offset_bottom = 29
 mouse_filter = 2
-texture = ExtResource("ext_3")
+texture = ExtResource("ext_1")
 stretch_mode = 1
 
-[node name="WallEast" type="StaticBody2D" parent="."]
-position = Vector2(312, 90)
+[node name="WallEastT" type="StaticBody2D" parent="."]
+position = Vector2(312, 45)
 collision_layer = 1
 collision_mask = 0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="WallEast"]
-shape = SubResource("shape_WallEast")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WallEastT"]
+shape = SubResource("shape_WallEastT")
 
-[node name="Sprite" type="TextureRect" parent="WallEast"]
+[node name="Sprite" type="TextureRect" parent="WallEastT"]
 texture_repeat = 2
 offset_left = -8
-offset_top = -74
+offset_top = -29
 offset_right = 8
-offset_bottom = 74
+offset_bottom = 29
 mouse_filter = 2
-texture = ExtResource("ext_3")
+texture = ExtResource("ext_1")
 stretch_mode = 1
 
-[node name="DoorSouth" parent="." instance=ExtResource("ext_4")]
+[node name="WallEastB" type="StaticBody2D" parent="."]
+position = Vector2(312, 135)
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WallEastB"]
+shape = SubResource("shape_WallEastB")
+
+[node name="Sprite" type="TextureRect" parent="WallEastB"]
+texture_repeat = 2
+offset_left = -8
+offset_top = -29
+offset_right = 8
+offset_bottom = 29
+mouse_filter = 2
+texture = ExtResource("ext_1")
+stretch_mode = 1
+
+[node name="DoorSouth" parent="." instance=ExtResource("ext_2")]
 position = Vector2(160, 172)
 rotation = 3.141593
 target_scene_path = "res://rooms/d1_entrance.tscn"
@@ -177,20 +201,32 @@ arrival_marker = "FromNorth"
 arrival_facing = Vector2(0, 1)
 show_sprite = false
 
-[node name="DoorWest" parent="." instance=ExtResource("ext_4")]
+[node name="DoorWest" parent="." instance=ExtResource("ext_2")]
 position = Vector2(8, 90)
 rotation = -1.570796
-target_scene_path = "res://rooms/d1_west_hall.tscn"
+target_scene_path = "res://rooms/d1_west_brazier.tscn"
 arrival_marker = "FromEast"
 arrival_facing = Vector2(-1, 0)
 show_sprite = false
 
-[node name="DoorNorth" parent="." instance=ExtResource("ext_4")]
+[node name="DoorNorth" parent="." instance=ExtResource("ext_2")]
 position = Vector2(160, 8)
-target_scene_path = "res://rooms/d1_boss_antechamber.tscn"
+target_scene_path = "res://rooms/d1_item_vault.tscn"
 arrival_marker = "FromSouth"
 arrival_facing = Vector2(0, -1)
 show_sprite = false
+
+[node name="DoorEast" parent="." instance=ExtResource("ext_2")]
+position = Vector2(312, 90)
+rotation = 1.570796
+target_scene_path = "res://rooms/d1_east_entry.tscn"
+arrival_marker = "FromWest"
+arrival_facing = Vector2(1, 0)
+requires_small_key = true
+door_id = "d1_lock_1"
+paired_door_id = "d1_lock_1_east"
+dungeon_id = "dungeon_1"
+show_sprite = true
 
 [node name="FromSouth" type="Marker2D" parent="."]
 position = Vector2(160, 128)
@@ -201,18 +237,54 @@ position = Vector2(60, 90)
 [node name="FromNorth" type="Marker2D" parent="."]
 position = Vector2(160, 56)
 
-[node name="BeetleA" parent="." instance=ExtResource("ext_6")]
-position = Vector2(80, 80)
+[node name="FromEast" type="Marker2D" parent="."]
+position = Vector2(260, 90)
 
-[node name="BeetleB" parent="." instance=ExtResource("ext_6")]
+[node name="BeetleA" parent="." instance=ExtResource("ext_3")]
+position = Vector2(80, 70)
+
+[node name="BeetleB" parent="." instance=ExtResource("ext_3")]
 position = Vector2(240, 110)
 
-[node name="Pod" parent="." instance=ExtResource("ext_7")]
-position = Vector2(200, 140)
+[node name="HubBrazier" parent="." instance=ExtResource("ext_4")]
+position = Vector2(160, 90)
+flag_id = "d1_hub_brazier"
+interact_ignites = true
 
-[node name="ChestOptional" parent="." instance=ExtResource("ext_9")]
-position = Vector2(160, 70)
-chest_id = "d1_hub_optional"
+[node name="NorthGate" parent="." instance=ExtResource("ext_5")]
+position = Vector2(160, 24)
+flag_id = "d1_hub_north_gate"
+braziers = Array[NodePath]([NodePath("../HubBrazier")])
+width_tiles = 2
+height_tiles = 1
 
-[node name="Player" parent="." instance=ExtResource("ext_5")]
+[node name="ChestMap" parent="." instance=ExtResource("ext_6")]
+position = Vector2(200, 60)
+chest_id = "d1_hub_chest"
+
+[node name="WhipPost" parent="." instance=ExtResource("ext_7")]
+position = Vector2(48, 140)
+flag_id = "d1_c2_vinewhip"
+required_item = ExtResource("ext_8")
+
+[node name="CollisionShape2D" parent="WhipPost"]
+disabled = false
+
+[node name="ChestWhip" parent="." instance=ExtResource("ext_6")]
+position = Vector2(36, 154)
+chest_id = "d1_hub_c2_whip"
+
+[node name="ChannelLink" type="Node" parent="."]
+script = ExtResource("ext_9")
+source_path = NodePath("../HubBrazier")
+flag_id = "d1_channel_hub"
+gate_paths = Array[NodePath]([NodePath("../NorthGate")])
+
+[node name="WestChannel" type="Node" parent="."]
+script = ExtResource("ext_10")
+flag_id = "d1_channel_west"
+gate_paths = Array[NodePath]([NodePath("../NorthGate")])
+brazier_paths = Array[NodePath]([NodePath("../HubBrazier")])
+
+[node name="Player" parent="." instance=ExtResource("ext_13")]
 position = Vector2(160, 128)

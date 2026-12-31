@@ -40,12 +40,12 @@ func test_opened_chest_stays_open_and_gives_nothing() -> void:
 	Helpers.free_node(player)
 
 
-func test_guard_room_key_chest_opens_once() -> void:
-	var scene: Node = await Helpers.load_scene(tree, "res://rooms/d1_guard_room.tscn")
+func test_west_key_chest_opens_once() -> void:
+	var scene: Node = await Helpers.load_scene(tree, "res://rooms/d1_west_key.tscn")
 	assert_not_null(scene)
 	var chest := scene.get_node("ChestKey") as Chest
 	var player := scene.get_node("Player") as Player
-	assert_eq(chest.chest_id, "d1_guard_key1")
+	assert_eq(chest.chest_id, "d1_west_key_chest")
 	assert_false(chest.is_open)
 	chest.interact(player)
 	Helpers.dismiss_overlay()
@@ -54,7 +54,7 @@ func test_guard_room_key_chest_opens_once() -> void:
 	chest.interact(player)
 	Helpers.dismiss_overlay()
 	assert_eq(Game.get_small_keys(), 1)
-	scene = await Helpers.load_scene(tree, "res://rooms/d1_guard_room.tscn")
+	scene = await Helpers.load_scene(tree, "res://rooms/d1_west_key.tscn")
 	chest = scene.get_node("ChestKey") as Chest
 	player = scene.get_node("Player") as Player
 	assert_true(chest.is_open, "opened chest stays open after leaving the room")
@@ -64,11 +64,11 @@ func test_guard_room_key_chest_opens_once() -> void:
 
 
 func test_boss_key_chest_grants_the_dungeon_boss_key() -> void:
-	var scene: Node = await Helpers.load_scene(tree, "res://rooms/d1_boss_key_room.tscn")
+	var scene: Node = await Helpers.load_scene(tree, "res://rooms/d1_boss_key.tscn")
 	assert_not_null(scene)
 	var chest := scene.get_node("ChestBossKey") as Chest
 	var player := scene.get_node("Player") as Player
-	assert_eq(chest.chest_id, "d1_bosskey_boss_key")
+	assert_eq(chest.chest_id, "d1_boss_key_chest")
 	chest.interact(player)
 	Helpers.dismiss_overlay()
 	assert_true(Game.has_boss_key("dungeon_1"))
@@ -76,7 +76,7 @@ func test_boss_key_chest_grants_the_dungeon_boss_key() -> void:
 	chest.interact(player)
 	Helpers.dismiss_overlay()
 	assert_true(Game.has_boss_key("dungeon_1"))
-	scene = await Helpers.load_scene(tree, "res://rooms/d1_boss_key_room.tscn")
+	scene = await Helpers.load_scene(tree, "res://rooms/d1_boss_key.tscn")
 	chest = scene.get_node("ChestBossKey") as Chest
 	player = scene.get_node("Player") as Player
 	assert_true(chest.is_open, "Boss Key chest stays open after leaving")

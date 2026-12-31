@@ -70,25 +70,18 @@ func test_opened_lit_gate_stays_open_after_reload() -> void:
 	Helpers.free_node(gate)
 
 
-func test_brazier_hall_gate_opens_when_all_three_braziers_are_lit() -> void:
-	var scene: Node = await Helpers.load_scene(tree, "res://rooms/d1_brazier_hall.tscn")
+func test_hub_north_gate_opens_when_the_hub_brazier_is_lit() -> void:
+	var scene: Node = await Helpers.load_scene(tree, "res://rooms/d1_central_hub.tscn")
 	assert_not_null(scene)
 	var gate := scene.get_node("NorthGate") as LitGate
-	var a := scene.get_node("BrazierA") as Brazier
-	var b := scene.get_node("BrazierB") as Brazier
-	var c := scene.get_node("BrazierC") as Brazier
-	assert_false(a.persistent)
-	assert_true(a.timer_seconds > 0.0, "Brazier Hall uses timed braziers")
+	var brazier := scene.get_node("HubBrazier") as Brazier
+	assert_true(brazier.interact_ignites, "hub brazier is a local circuit puzzle")
 	assert_false(gate.is_open)
-	a.ignite()
-	b.ignite()
-	await Helpers.wait_frames(tree)
-	assert_false(gate.is_open, "two of three braziers leave the gate shut")
-	c.ignite()
+	brazier.ignite()
 	await Helpers.wait_frames(tree)
 	assert_true(gate.is_open)
-	assert_true(Game.has_flag("d1_brazier_hall_gate"))
+	assert_true(Game.has_flag("d1_hub_north_gate"))
 	scene = await Helpers.load_scene(tree, "res://rooms/d1_entrance.tscn")
-	scene = await Helpers.load_scene(tree, "res://rooms/d1_brazier_hall.tscn")
+	scene = await Helpers.load_scene(tree, "res://rooms/d1_central_hub.tscn")
 	gate = scene.get_node("NorthGate") as LitGate
-	assert_true(gate.is_open, "opened gate stays open even after the timed braziers go out")
+	assert_true(gate.is_open, "opened hub gate stays open")

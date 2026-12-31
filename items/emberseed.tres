@@ -7,7 +7,7 @@
 script = ExtResource("1_item")
 item_name = "Emberseed"
 unlocks = "Straight fire shot. Burns vine curtains, lights braziers, breaks pods, and burns foes. Dungeon 1 exam item."
-dependency_notes = "Behind Lock 1 (one small key). Required for every Emberseed gate in Dungeon 1 and for the Dungeon 1 boss. Later dungeons may reuse braziers and vines as optional hooks."
+dependency_notes = "Found in the North Item Vault after the hub brazier circuit. Required for every Emberseed gate in Dungeon 1 and for the Dungeon 1 boss. Later dungeons may reuse braziers and vines as optional hooks."
 projectile_speed = 170.0
 projectile_texture = ExtResource("2_icon")
 fire_projectile = true
