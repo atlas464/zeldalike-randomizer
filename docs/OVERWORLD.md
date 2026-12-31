@@ -2,7 +2,7 @@
 
 Purpose: a plan for turning the single-screen `overworld.tscn` into a multi-screen overworld that links Dungeon 1 (Ember Crypt, own item Emberseed), Dungeon 2 (Hanging Canopy), Dungeon 3 and the planned Dungeons 4 to 10. Dungeon 2 is built in code. Dungeon 3 has a spec and art direction, but `main` has no Dungeon 3 rooms; its rooms are on the unmerged `dungeon-3` branch. **Design only.** No game code, scenes or assets change with this document. Rule IDs `R1`–`R14` and constraints `C1`/`C2` come from [LEVEL_DESIGN.md](LEVEL_DESIGN.md); item rules `I1`–`I11` come from [ITEM_DESIGN.md](ITEM_DESIGN.md). Everything marked **Default** is a proposal made for this draft, not a decision by Bryce. Points marked **Decided by Bryce (Dec 27)** are settled and listed under [Decisions](#decisions-bryce-dec-27). Choices that need Bryce are collected under [Open questions for Bryce](#open-questions-for-bryce).
 
-> **Underways (draft, Dec 30, 2026):** small interiors that are neither dungeon nor overworld have their own draft rulebook, [UNDERWAYS.md](UNDERWAYS.md) (`UW1`–`UW22`).
+> **Caves (draft, Dec 30, 2026):** small interiors that are neither dungeon nor overworld have their own draft rulebook, [CAVES.md](CAVES.md) (`CV1`–`CV22`).
 
 > **Draft overworld design rules (Dec 30, 2026):** see [Overworld design rules (draft, Dec 30, 2026)](#overworld-design-rules-draft-dec-30-2026) and [Rough concepts (placeholder, pending story)](#rough-concepts-placeholder-pending-story). The plan below describes one map state; where the draft rules supersede it, a **Superseded (Dec 30, 2026)** note says so. Nothing in the draft is final.
 
@@ -124,7 +124,7 @@ Every one-way glide, drop, passage or one-way trip between states ends near a lo
 ### Entrance shuffle and randomizer pacing
 
 #### **OW15. List every multi-exit passage for entrance shuffle** *(research OW-15)*
-List every cave, passage, Underway ([UNDERWAYS.md](UNDERWAYS.md), UW13) or dungeon with two or more exits, with the screen, region and state of each exit. Entrance shuffle logic treats these as connectors between regions and states.
+List every passage, cave ([CAVES.md](CAVES.md), CV13) or dungeon with two or more exits, with the screen, region and state of each exit. Entrance shuffle logic treats these as connectors between regions and states.
 - *Rationale:* ALTTPR tracks multi-exit dungeons and caves as connectors between overworld regions and separates "reached the dungeon" from "can walk around outside it"; our entrance shuffle can cross map states (CORRUPTION_MECHANICS.md, Entrance shuffle; GAP_ANALYSIS gap 10). Dungeon 5's spec already has three exterior entrances.
 - *Check:* The multi-exit table exists and covers every passage with two or more exits, including dungeon exterior links.
 
@@ -199,7 +199,7 @@ For every visible-but-gated check, the reward or its container (chest, pedestal,
 - *Check:* Count visible-but-gated checks and distinct gates per region and state (≥3 and ≥2).
 
 #### **OW21. Make each item reopen several earlier spots** *(research OP4)*
-**Default:** every logic-key item, dungeon or overworld, opens at least 3 overworld or Underway checks across at least 2 regions, counting all states, and at least one of them is near the start area.
+**Default:** every logic-key item, dungeon or overworld, opens at least 3 overworld or cave checks across at least 2 regions, counting all states, and at least one of them is near the start area.
 - *Rationale:* Link's Awakening unlocks heart pieces in batches per item (Power Bracelet 5, Pegasus Boots 6, Flippers 5), and ALTTP's Magic Mirror opens 7 heart pieces across the map (ITEM_PLACEMENT 3.5).
 - *Check:* For each logic-key item, list the checks it opens and confirm the counts.
 
@@ -214,7 +214,7 @@ Each gate type has one consistent look (for example cracked wall, burnable growt
 - *Check:* For each hidden check, name its tell or hint. Count fully hidden checks (≤10%).
 
 #### **OW24. Put small puzzles on the overworld** *(research OP10)*
-**Default:** each region in each state has at least one overworld puzzle (block, switch, drain, timed, state or environmental) that guards an optional check, and its solution is visible or deducible from the screen. Small puzzle interiors belong to the Underways rulebook ([UNDERWAYS.md](UNDERWAYS.md), UW6–UW8).
+**Default:** each region in each state has at least one overworld puzzle (block, switch, drain, timed, state or environmental) that guards an optional check, and its solution is visible or deducible from the screen. Small puzzle interiors belong to the cave rulebook ([CAVES.md](CAVES.md), CV6–CV8).
 - *Rationale:* ALTTP's swamp block puzzle, stake garden and Swamp Ruins drain lever, and Oracle of Ages' Maku Road block room, show small puzzles guarding optional rewards (ITEM_PLACEMENT 3.2).
 - *Check:* List overworld puzzles per region and state (≥1) and the check each guards.
 
@@ -700,28 +700,28 @@ Nothing in the draft rules or concepts is final until these arrive:
 8. Which NPCs or hint sources exist in each era, for guidance (OW10) and for hints to hidden rewards (OW23).
 9. Region and place names, once Story Bot provides them. Until then the existing region names stay as placeholders.
 10. **Story-dependent placement:** whether the story supports a trading chain or collectible set (OW7), and what its steps and final reward mean.
-11. **Story-dependent Underways:** what the small interiors are in each era, and how their mouths look ([UNDERWAYS.md](UNDERWAYS.md), UW16, UW21).
+11. **Story-dependent caves:** what the small interiors are in each era, and how their mouths look ([CAVES.md](CAVES.md), CV16, CV21).
 
 ## Decisions for Bryce
 
 Ordered by importance, so they can be asked one at a time. Nothing here is final.
 
-1. **Draft rules.** Accept, change or reject OW1–OW26 and the Underways rules UW1–UW22, including the Default numbers: N = 3 screens for return and warp coverage (OW12, UW14), at most 10% unlabeled empty screens (OW6), currency at most 20% of a state's checks (OW7, UW10), luck and paid checks at most 10% (OW7), 0.4–0.7 checks per screen (OW8), about a fifth per gating item and about a quarter per placement pattern (OW9), 2–3 fast-travel points per state (OW13), the quick-dip and go-mode limits (OW17), at least 3 visible-but-gated checks per region and state (OW20), and at least 3 checks reopened per logic-key item (OW21).
+1. **Draft rules.** Accept, change or reject OW1–OW26 and the cave rules CV1–CV22, including the Default numbers: N = 3 screens for return and warp coverage (OW12, CV14), at most 10% unlabeled empty screens (OW6), currency at most 20% of a state's checks (OW7, CV10), luck and paid checks at most 10% (OW7), 0.4–0.7 checks per screen (OW8), about a fifth per gating item and about a quarter per placement pattern (OW9), 2–3 fast-travel points per state (OW13), the quick-dip and go-mode limits (OW17), at least 3 visible-but-gated checks per region and state (OW20), and at least 3 checks reopened per logic-key item (OW21).
 2. **Concept.** Pick Concept A, B or C, a mix, or none, as the starting macro-layout.
 3. **Dungeon states.** Which dungeons are in the present and which are in the past (CORRUPTION_MECHANICS.md question 19), and whether any dungeon entrance is in the future.
 4. **Era differences.** Should each era change routes, or mostly looks? The draft rules assume routes (OW2).
 5. **Grid size.** Should the 8x8 grid stay per state, given three states make up to 192 screens?
-6. **Underways name.** Adopt "Underways" as the name for caves and other small interiors, or pick another (the research's runner-up is "Hideaways").
-7. **Underway checks and density.** Should Underway checks count toward the overworld check density budget (OW8), or be budgeted separately?
+6. **Cave name (decided by Bryce, Dec 30, 2026).** Bryce chose "caves" on Dec 30, 2026, rejecting "Underways" and "Hideaways". "Caves" is just a name; a cave need not be a literal cave.
+7. **Cave checks and density.** Should cave checks count toward the overworld check density budget (OW8), or be budgeted separately?
 8. **Visible shuffled checks.** Should a visible check show the sprite of the item placed there, with a neutral sprite otherwise (OW25)?
-9. **Cross-state Underways.** Should any Underway link two map states in vanilla, or only through entrance shuffle (UW17)?
-10. **Coupled exits.** Keep Underway exits coupled by default under entrance shuffle (UW18)?
+9. **Cross-state caves.** Should any cave link two map states in vanilla, or only through entrance shuffle (CV17)?
+10. **Coupled exits.** Keep cave exits coupled by default under entrance shuffle (CV18)?
 11. **Tower position.** Where the final tower stands in the present. The concepts propose D3.
 12. **Future travel.** How the hero reaches the future, and whether future warp points return the hero to the present, the past, or both.
 13. **Travel item position.** Whether using the travel item keeps the hero on the same grid position, and whether it works anywhere or only at set places (deferred).
 14. **Fast travel across states.** Whether waystones work in the past and future, or each state gets its own.
-15. **Mini-dungeons.** Include 4–6 room mini-dungeons, or keep Underways at 4 rooms or fewer (UW2)?
-16. **Entrance shuffle scope for services.** Should shops, healing spots and NPC houses count as Underways for entrance shuffle?
+15. **Mini-dungeons.** Include 4–6 room mini-dungeons, or keep caves at 4 rooms or fewer (CV2)?
+16. **Entrance shuffle scope for services.** Should shops, healing spots and NPC houses count as caves for entrance shuffle?
 17. **Continue spawns.** Which predetermined Continue spawn points exist, and in which map states.
 18. **Upgrade collectible.** Whether to add an upgrade collectible set or trading chain (OW7), and what it rewards.
 19. **Heart pieces.** How many heart pieces make a Heart Container (existing open question 5).

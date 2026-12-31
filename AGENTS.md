@@ -107,7 +107,7 @@ Examples: `feat: add player 8-direction controller`, `fix: door gate checks item
 - [docs/DUNGEON_5.md](docs/DUNGEON_5.md): read before building or changing any Dungeon 5 room, gate, chest, or check.
 - [docs/DUNGEON_6.md](docs/DUNGEON_6.md): read before building or changing any Dungeon 6 room, gate, chest, or check.
 - [docs/DUNGEON_SCOPE_COMPARISON.md](docs/DUNGEON_SCOPE_COMPARISON.md): D1–D6 scope comparison, budget validation, and before/after redesign summary.
-- [docs/OVERWORLD.md](docs/OVERWORLD.md): read before planning or building overworld screens, dungeon entrances, or overworld checks, including the draft overworld design rules (`OW1`–`OW26`, with item placement, Dec 30, 2026, not final) and rough three-state concepts. See also [docs/UNDERWAYS.md](docs/UNDERWAYS.md), the draft rulebook for small interiors (`UW1`–`UW22`).
+- [docs/OVERWORLD.md](docs/OVERWORLD.md): read before planning or building overworld screens, dungeon entrances, or overworld checks, including the draft overworld design rules (`OW1`–`OW26`, with item placement, Dec 30, 2026, not final) and rough three-state concepts. See also [docs/CAVES.md](docs/CAVES.md), the draft rulebook for small interiors (`CV1`–`CV22`).
 - [docs/ENEMY_DESIGN.md](docs/ENEMY_DESIGN.md): read before adding or changing enemies or placing them in rooms.
 - [docs/art/THEMES.md](docs/art/THEMES.md): read when reviewing Dungeon 1 or Dungeon 2 visual direction.
 - [docs/art/dungeon3/THEMES_D3.md](docs/art/dungeon3/THEMES_D3.md): read when reviewing Dungeon 3 visual direction. Take A (Sunbleached Sky Shrine) is the chosen direction.
