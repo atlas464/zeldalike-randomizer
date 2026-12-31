@@ -15,7 +15,7 @@ Purpose: the build spec for Dungeon 1 of the Wildroot set. Read before building 
 - **Small keys:** Key 1 opens Lock 1, Key 2 opens Lock 2. Small keys are interchangeable and dungeon-local.
 - **Shuffle modes:** the logic below supports both **local key shuffle** (small keys and the Boss Key stay inside Dungeon 1) and **global shuffle** (any check can hold any item). The Dungeon 1 validator (`randomizer/dungeon1_validator.gd`) models both; the game does not shuffle items yet.
 - **Constraints verified:**
-  - **C1:** the critical path needs only the sword and the Emberseed, plus dungeon-local keys.
+  - **C1:** inside the dungeon, the critical path may require only the Emberseed, plus dungeon-local keys. Entering or reaching the dungeon can require other items, as logic decides.
   - **C2:** three optional hooks for later Wildroot items (Burrow Form, Galeleaf Fan, Vine Whip). None is on the critical path.
 
 ## Progression and critical path
@@ -24,7 +24,7 @@ Purpose: the build spec for Dungeon 1 of the Wildroot set. Read before building 
 
 ### Critical path walk (C1, R12)
 
-Start with the sword only.
+Start at the dungeon entrance with the player's current items.
 
 1. Enter `(1,0)` Entrance from the south. The north door to `(1,1)` is open.
 2. Go west to `(0,0)` Guard Room. Open chest `d1_guard_key1` (Key 1).
@@ -118,9 +118,9 @@ Totals: 13 rooms. Enemies are 0–3 per room plus the mini-boss and boss.
 
 | Check ID | Room | Vanilla contents | Required logic |
 | --- | --- | --- | --- |
-| `d1_guard_key1` | `(0,0)` | Key 1 | Sword only |
-| `d1_map_dungeon_map` | `(-1,0)` | Dungeon Map | Sword only |
-| `d1_hub_optional` | `(1,1)` | Optional check | Sword only |
+| `d1_guard_key1` | `(0,0)` | Key 1 | No direct gate |
+| `d1_map_dungeon_map` | `(-1,0)` | Dungeon Map | No direct gate |
+| `d1_hub_optional` | `(1,1)` | Optional check | No direct gate |
 | `d1_miniboss_emberseed` | `(0,2)` | Emberseed | Lock 1 (small key) |
 | `d1_itemkey_key2` | `(-1,1)` | Key 2 | Emberseed |
 | `d1_wayfinder_wayfinder` | `(3,1)` | Wayfinder | Emberseed |
@@ -132,7 +132,7 @@ Totals: 13 rooms. Enemies are 0–3 per room plus the mini-boss and boss.
 
 Required logic lists only each check's direct gate (decided Dec 27, 2026). The Item Key Room and Wayfinder Grove need the Emberseed, not Lock 1. Reachability assumes worst-case small-key use: the player can spend keys on any reachable door, in any order.
 
-The three C2 checks sit in rooms reachable with the sword, so a player who returns with the later item can take them at any time. They are never required (C2).
+The three C2 checks sit in rooms that are reachable from the dungeon entrance without keys or dungeon items, so a player who returns with the later item can take them at any time. They are never required (C2).
 
 Every item check in this pool is shuffleable, including the mini-boss chest and the boss reward (decided Dec 27, 2026). Nothing is pinned to its vanilla check. Under shuffle, the Emberseed can land in any check that is reachable without the Emberseed. That settles where the Emberseed goes if Key 2 takes the mini-boss check: the Emberseed may leave that chest.
 
@@ -185,7 +185,7 @@ Every item check in this pool is shuffleable, including the mini-boss chest and 
   - The vine hazards snuff the braziers. The Emberseed burns the hazards away and relights the braziers.
   - An Emberseed hit on the exposed core briefly stuns the boss, giving a window to finish it.
 - **Defeat:** drops a Heart Container (+1 max health). That reward is final unless Bryce changes it (decided Dec 27, 2026).
-- **Sword-only note:** the boss cannot be beaten without the Emberseed, so the Boss Room must never be reachable without it (C1).
+- **Boss requirement note:** the boss cannot be beaten without the Emberseed, so the Boss Room must never be reachable without it (C1).
 
 ## First-pass UI and HUD rules [Draft — for review]
 

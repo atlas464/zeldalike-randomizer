@@ -23,7 +23,7 @@ Dungeon 3 has no name yet. Bryce deferred names for Dungeons 3 to 10 (Dec 27, 20
 - **Shuffle modes:** the logic below supports both **local key shuffle** (small keys and the Boss Key stay inside Dungeon 3) and **global shuffle** (any check can hold any item). The Dungeon 3 validator (`randomizer/dungeon3_validator.gd`) on the unmerged `dungeon-3` branch models both; the game does not shuffle items yet.
 - **Per-dungeon items:** the Galeleaf Fan, Dungeon Map, Wayfinder, small keys, and Boss Key belong to Dungeon 3 (`dungeon_id` `dungeon_3`). The Galeleaf Fan auto-equips on pickup, as the Emberseed and Vine Whip do.
 - **Constraints verified:**
-  - **C1:** the critical path needs only the sword and the Galeleaf Fan, plus dungeon-local keys, the Gale Switch, and the Vane Wheel. The Emberseed and Vine Whip are never required.
+  - **C1:** inside the dungeon, the critical path may require only the Galeleaf Fan, plus dungeon-local keys, the Gale Switch, and the Vane Wheel. Entering or reaching the dungeon can require other items, as logic decides. The Emberseed and Vine Whip are never required inside Dungeon 3.
   - **C2:** two optional hooks for earlier items (Emberseed, Vine Whip) and two optional hooks for later Wildroot items (Tide Pearl, Thornbloom Bow). None is on the critical path.
 - **Difficulty:** Dungeon 3 is a deliberate step up from Dungeon 2. See [Difficulty step-up vs Dungeon 2](#difficulty-step-up-vs-dungeon-2).
 - **Map image:** [art/dungeon3_map.png](art/dungeon3_map.png).
@@ -35,7 +35,7 @@ Dungeon 3 has no name yet. Bryce deferred names for Dungeons 3 to 10 (Dec 27, 20
 
 ### Critical path walk (C1, R12)
 
-Start with the sword only.
+Start at the dungeon entrance with the player's current items.
 
 1. Enter `(1,0)` Entrance from the south, from E2 on the overworld. The north door to `(1,1)` is open.
 2. Go west to `(0,0)` Guard Court. Fight 1 Barkguard and 2 beetles. Open chest `d3_guard_key1` (Key 1).
@@ -213,7 +213,7 @@ All regular enemies deal 1 damage for now (decided by Bryce, Dec 27).
 
 With the normal placement, a player can't softlock:
 
-1. **Before the fan:** Key 1 (Guard Court, sword only) is the only small key reachable, and Lock 1 is the only reachable lock. Locks 2 and 3 sit behind the fog bank east of the Gale Hub. Key 1 can only open Lock 1 or be held. Holding it gets the player nowhere, so it always ends up in Lock 1.
+1. **Before the fan:** Key 1 (Guard Court, no direct gate) is the only small key reachable, and Lock 1 is the only reachable lock. Locks 2 and 3 sit behind the fog bank east of the Gale Hub. Key 1 can only open Lock 1 or be held. Holding it gets the player nowhere, so it always ends up in Lock 1.
 2. **Lock 1 gives the Galeleaf Fan.** With the fan, Key 2 (Wheel Nook) and Key 3 (Sail Walk) are both reachable without opening any lock. The player holds 2 keys, and only Lock 2 and Lock 3 remain, so either order works.
 3. **Lock 2** gives the Boss Key. **Lock 3** gives the Gale Switch. The Vane Wheel needs only the fan. The Boss Door opens once all three are done.
 4. **Two-way antechamber door:** the Boss Antechamber connects both ways with the Vane Chamber, so arriving early, before the bridge is turned or the seal is open, never traps the player. The player can walk back south to `(1,2)` and out to Split Court.
@@ -222,9 +222,9 @@ With the normal placement, a player can't softlock:
 
 | Check ID | Room | Vanilla contents | Required logic |
 | --- | --- | --- | --- |
-| `d3_guard_key1` | `(0,0)` | Key 1 | Sword only |
-| `d3_map_dungeon_map` | `(-1,0)` | Dungeon Map | Sword only |
-| `d3_wheel_optional` | `(2,0)` | Optional check | Sword only |
+| `d3_guard_key1` | `(0,0)` | Key 1 | No direct gate |
+| `d3_map_dungeon_map` | `(-1,0)` | Dungeon Map | No direct gate |
+| `d3_wheel_optional` | `(2,0)` | Optional check | No direct gate |
 | `d3_miniboss_galeleaf_fan` | `(0,2)` | Galeleaf Fan | Lock 1 (small key) |
 | `d3_wheelnook_key2` | `(-1,1)` | Key 2 | Galeleaf Fan |
 | `d3_sail_key3` | `(2,1)` | Key 3 | Galeleaf Fan |
@@ -243,7 +243,7 @@ With the normal placement, a player can't softlock:
 
 Required logic lists only each check's direct gate (decided Dec 27, 2026). Reachability assumes worst-case small-key use. Every item check in this pool is shuffleable, including the mini-boss chest and the boss reward. The Gale Switch and the Vane Wheel are not items and do not shuffle.
 
-The sword-only C2 checks sit in rooms reachable with the sword, so a player who returns with the other item can take them at any time. The upper-terrace C2 checks need a lock and the Galeleaf Fan as well. None is ever required (C2).
+The other C2 checks sit in rooms that are reachable from the dungeon entrance without keys or dungeon items, so a player who returns with the other item can take them at any time. The upper-terrace C2 checks need a lock and the Galeleaf Fan as well. None is ever required (C2).
 
 **Why the Vane Chamber wheel cannot be bypassed:** the wind wheel on the west door of `(2,2)` is the only way into `(1,2)`. The south and west walls of `(1,2)` are solid. `(1,3)` can only be reached through `(1,2)`, so the two-way door between them gives no early way in. Split Court is reached only through the fog bank east of `(1,1)`, which needs the Galeleaf Fan. So the Vane Wheel stays unreachable until the player has the fan, and no small key opens that door. Lock 1 is the only lock reachable before the fan.
 
@@ -251,7 +251,7 @@ Worst-case key walk for the 3-key layout, checked for the vanilla placement and 
 
 1. **Before the Galeleaf Fan.** The only reachable lock is Lock 1. A small key can only be spent there or saved.
 2. **Vanilla placement** (fan behind Lock 1; keys in `(0,0)`, `(-1,1)`, and `(2,1)`; Boss Key behind Lock 2): beatable in all 6 orders.
-3. **Local shuffle, fan moved to a sword-only check** (`(1,1)` hub), keys in their vanilla places: beatable in all 6 orders.
+3. **Local shuffle, fan moved to a check with no direct gate** (`(1,1)` hub), keys in their vanilla places: beatable in all 6 orders.
 4. **Local shuffle, fan in the `(-1,0)` Map Alcove, Boss Key still behind Lock 2, keys in their vanilla places:** beatable in all 6 orders.
 5. **Local shuffle, fan behind Lock 1, Key 1 moved behind Lock 2, a small key still reachable early in `(0,0)`:** beatable in all 6 orders.
 6. **Global shuffle, all 3 small keys and the Boss Key outside Dungeon 3,** fan in its vanilla chest: beatable in all 6 orders.
@@ -265,7 +265,7 @@ Worst-case key walk for the 3-key layout, checked for the vanilla placement and 
 
 Under this rule, a small key can never count toward the lock it sits behind, so the generator never places a key where a wrong-order spend could strand the player. When all 3 keys are reachable before any lock is opened, the player can open the three locks in any order. **No separate softlock check is needed;** this rule replaces the earlier wasted-key rule.
 
-The rule rejects every failing placement the earlier model found. Those all had a small key behind Lock 2 or Lock 3 with the fan outside Lock 1, for example: fan in the `(-1,0)` Map Alcove, one key in `(0,0)`, one behind Lock 2, and one behind Lock 3. There the player could take the one free key, spend it on Lock 1, and be left with the other two keys locked behind Lock 2 and Lock 3. The vanilla placement passes the rule: Lock 1 needs Key 1 (sword only), and Lock 2 and Lock 3 need the fan plus Key 1, Key 2, and Key 3, which are all reachable without opening Lock 2 or Lock 3.
+The rule rejects every failing placement the earlier model found. Those all had a small key behind Lock 2 or Lock 3 with the fan outside Lock 1, for example: fan in the `(-1,0)` Map Alcove, one key in `(0,0)`, one behind Lock 2, and one behind Lock 3. There the player could take the one free key, spend it on Lock 1, and be left with the other two keys locked behind Lock 2 and Lock 3. The vanilla placement passes the rule: Lock 1 needs Key 1 (no direct gate), and Lock 2 and Lock 3 need the fan plus Key 1, Key 2, and Key 3, which are all reachable without opening Lock 2 or Lock 3.
 
 The simpler "all 3 keys for every locked check" version, with no exception for Lock 1, would reject the vanilla placement. Key 2 and Key 3 need the fan, so they can't be counted toward the lock the fan sits behind. That is why Lock 1 keeps the 1-key exception while the fan is behind it.
 
@@ -328,7 +328,7 @@ The simpler "all 3 keys for every locked check" version, with no exception for L
   - Dives and shots are faster. The boss beats its wings and reverses both gust lanes (tell: banners flip), which can push the player into a dive path.
   - Both wheels jam in turn. The player grounds the boss and strikes in shorter windows.
 - **Defeat:** drops a Heart Container (+1 max health). The Dungeon 3 progression reward is planned and not implemented yet.
-- **Sword-only note:** the boss cannot be grounded without the Galeleaf Fan, so the Boss Room must never be reachable without it (C1). The Emberseed and Vine Whip are not needed.
+- **Boss requirement note:** the boss cannot be grounded without the Galeleaf Fan, so the Boss Room must never be reachable without it (C1). The Emberseed and Vine Whip are not needed.
 
 ## First-pass UI and HUD rules [Draft — for review]
 

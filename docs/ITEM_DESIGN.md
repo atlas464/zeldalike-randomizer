@@ -4,8 +4,8 @@ Purpose: rules and the chosen Wildroot item set for designing items in this rand
 
 ## Hard constraints (MUST)
 
-- **C1. Own item only.** The only item required to finish a dungeon is that dungeon's own item. Each dungeon item below is its dungeon's required item.
-- **C2. Other dungeon items are optional only.** Items from other dungeons may open only optional content in another dungeon: shortcuts, secrets, heart pieces, alternate routes. **Decided by Bryce, Dec 30, 2026:** overworld items are exempt from C2, and no limit is placed on what they can gate for now. C1 still applies to every dungeon.
+- **C1. Own item only.** Inside a dungeon, the critical path may require only that dungeon's own item, plus keys. Entering or reaching the dungeon can require other items, as logic decides. Each dungeon item below is its dungeon's required item.
+- **C2. Other dungeon items are optional only.** Items from other dungeons may open only optional content in another dungeon: shortcuts, secrets, heart pieces, alternate routes. **Decided by Bryce, Dec 30, 2026:** overworld items are exempt from C2, and no limit is placed on what they can gate for now. C1 still applies inside every dungeon.
 
 ## Rules
 
@@ -20,7 +20,7 @@ Each rule is imperative. Rationale and sources follow in brackets.
 7. **I7. Treat items as logic keys, and list what each one unlocks.** [Randomizer logic needs clear item-to-gate rules. S10, S11]
 8. **I8. Avoid soft-locks.** [One-way paths, irreversible states and lost items can strand a player. S12, S13]
 9. **I9. Allow intended sequence breaks only through skill, never required.** [Optional skips reward mastery without breaking logic. S2, S11]
-10. **I10. Each dungeon requires only its own item (C1).** [Keeps every dungeon finishable with a sword and its own item. Level design C1]
+10. **I10. Inside a dungeon, the critical path may require only that dungeon's own item, plus keys (C1).** Entering or reaching the dungeon can require other items, as logic decides. [Level design C1]
 11. **I11. Use dungeon items in other dungeons only for optional content (C2).** Overworld items are exempt for now. [Keeps shuffled runs fair and rewards returning later. Level design C2]
 
 ## Item build checklist
@@ -31,7 +31,7 @@ Run before calling an item done. Each item names the rules it checks.
 - [ ] Its targets are visually distinct, and the obstacle it solves is shown before the item is found. (I3, I5)
 - [ ] It is distinct from every other item in the set. (I6)
 - [ ] Any combination with another item is optional, never required. (I4)
-- [ ] If it is a dungeon item, its dungeon can be finished with only a sword and this item. Walk the critical path from a sword-only start. (C1, I10)
+- [ ] If it is a dungeon item, the critical path inside its dungeon may require only this item, plus keys. Entering or reaching the dungeon can require other items, as logic decides. Walk the critical path from the dungeon entrance with the player's current items. (C1, I10)
 - [ ] If it is a dungeon item, every use of this item in another dungeon opens only optional content. Overworld items are exempt from C2, with no limit on what they can gate for now. (C2, I11)
 - [ ] It cannot strand the player: no one-way travel without a way back, no irreversible state, no lost companion. (I8)
 - [ ] Any sequence break it enables is skill-based and never required. (I9)

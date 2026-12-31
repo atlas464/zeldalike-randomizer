@@ -35,7 +35,7 @@ Checked against `main` at `413fd87`.
 2. **Later items send the player back** to earlier areas (DESIGN.md, Retroactive Progression; R13). Every earlier region shows blocked optional spots with clear landmarks.
 3. **No soft-locks** (I8): every one-way route has a way back, and no optional area traps the player.
 
-**Removed by Bryce (Dec 30, 2026):** the former goal that every dungeon entrance is reachable on foot with the sword. Dungeon entrances may now sit behind items; seed logic decides what is reachable.
+**Changed by Bryce (Dec 30, 2026):** dungeon entrances may sit behind items; seed logic decides what is reachable.
 
 ## Screen grid
 
@@ -230,24 +230,24 @@ The current overworld has no enemies. The enemy roster ([ENEMY_DESIGN.md](ENEMY_
 
 > **Placeholder:** the names and design of specific items in this section are not final, pending Bryce's item decisions. Items already implemented in code remain implemented, but their design is also a placeholder.
 
-Check IDs follow the Dungeon 1 pattern: `ow_<screen>_<what>`. Required logic lists only each check's direct gate. "Sword" means no item is needed. Dungeon-local keys never appear in overworld logic. Every overworld item check is shuffleable by default (decided Dec 27, 2026).
+Check IDs follow the Dungeon 1 pattern: `ow_<screen>_<what>`. Required logic lists only each check's direct gate. "No direct gate" means the check itself needs no item. Dungeon-local keys never appear in overworld logic. Every overworld item check is shuffleable by default (decided Dec 27, 2026).
 
 | Check ID | Screen | Default seed-zero contents | Required logic |
 | --- | --- | --- | --- |
-| `ow_crypt_approach_cache` | D3 | Currency | Sword |
-| `ow_west_meadow_cache` | C3 | Currency | Sword |
-| `ow_hamlet_gift` | B4 | Heart piece | Sword |
-| `ow_pasture_mount` | B3 | Mossback Mount | Sword |
-| `ow_lake_shore_raft` | F3 | River Raft | Sword |
-| `ow_hamlet_chime` | B4 | Waystone Chime | Sword |
-| `ow_west_peak_glider` | A1 | Leaf Glider | Sword |
-| `ow_west_woods_mask` | A3 | Wildspeak Mask | Sword |
-| `ow_north_woods_cache` | C2 | Currency | Sword |
-| `ow_south_clearing_cache` | C8 | Heart piece | Sword |
-| `ow_east_beach_cache` | H6 | Currency | Sword |
-| `ow_hamlet_shop_1` | B4 | Shop slot | Sword + currency |
-| `ow_hamlet_shop_2` | B4 | Shop slot | Sword + currency |
-| `ow_east_beach_shop_1` | H6 | Shop slot | Sword + currency |
+| `ow_crypt_approach_cache` | D3 | Currency | No direct gate |
+| `ow_west_meadow_cache` | C3 | Currency | No direct gate |
+| `ow_hamlet_gift` | B4 | Heart piece | No direct gate |
+| `ow_pasture_mount` | B3 | Mossback Mount | No direct gate |
+| `ow_lake_shore_raft` | F3 | River Raft | No direct gate |
+| `ow_hamlet_chime` | B4 | Waystone Chime | No direct gate |
+| `ow_west_peak_glider` | A1 | Leaf Glider | No direct gate |
+| `ow_west_woods_mask` | A3 | Wildspeak Mask | No direct gate |
+| `ow_north_woods_cache` | C2 | Currency | No direct gate |
+| `ow_south_clearing_cache` | C8 | Heart piece | No direct gate |
+| `ow_east_beach_cache` | H6 | Currency | No direct gate |
+| `ow_hamlet_shop_1` | B4 | Shop slot | Currency only |
+| `ow_hamlet_shop_2` | B4 | Shop slot | Currency only |
+| `ow_east_beach_shop_1` | H6 | Shop slot | Currency only |
 | `ow_orchard_ledge` | C4 | Heart piece | Vine Whip |
 | `ow_crypt_fog_hollow` | D3 | Currency | Galeleaf Fan |
 | `ow_south_meadow_pool` | C5 | Heart piece | Tide Pearl |
@@ -277,11 +277,11 @@ That is 38 overworld checks. Dungeon boss rewards are listed in each dungeon spe
 
 Logic notes:
 
-- **Currency in shop logic.** Shop slots need enough currency. Whether currency counts in logic is an open question. **Default:** shop slots are treated as reachable with the sword, because currency drops from pods and enemies everywhere.
+- **Currency in shop logic.** Shop slots need enough currency. Whether currency counts in logic is an open question. **Default:** shop slots are treated as reachable whenever the shop itself is reachable, because currency drops from pods and enemies everywhere.
 - **Heartseed Relic** never appears in any requirement.
 - **Waystone Chime**: whether it appears in any requirement is decided by logic.
 - **Heart pieces.** How many heart pieces make a Heart Container is not decided. **Default:** heart pieces are ordinary optional checks.
-- **Global shuffle.** Any overworld check may hold any item. Logic must confirm that every dungeon entrance and every required check stays reachable for each seed. Dungeon entrances are no longer guaranteed to be reachable with the sword alone (rule removed by Bryce, Dec 30, 2026).
+- **Global shuffle.** Any overworld check may hold any item. Logic must confirm that every dungeon entrance and every required check stays reachable for each seed. Entering or reaching the dungeon can require other items, as logic decides.
 - **Local shuffle.** Overworld checks join the global pool only. **Default:** in local key shuffle, overworld checks may hold anything except dungeon-local small keys and Boss Keys, which stay in their own dungeon.
 
 ## Retroactive progression
@@ -290,7 +290,7 @@ Logic notes:
 
 DESIGN.md asks that late-game items list at least one retroactive unlock of earlier areas, and that the fixed playthrough leave areas under-explored so the randomizer can send players back. The two hard rules still apply:
 
-- **C1.** A dungeon only requires its own item to complete. No retroactive hook is ever on a critical path.
+- **C1.** Inside a dungeon, the critical path may require only that dungeon's own item, plus keys. Entering or reaching the dungeon can require other items, as logic decides. No retroactive hook is ever on a critical path inside a dungeon.
 - **C2.** Later dungeon items unlock optional content in earlier areas. Overworld items are exempt from C2 for now (Decided by Bryce, Dec 30, 2026).
 
 ### Later dungeon items opening earlier overworld areas

@@ -18,7 +18,7 @@ Purpose: the build spec for Dungeon 2 of the Wildroot set. Read before building 
 - **Shuffle modes:** the logic below supports both **local key shuffle** (small keys and the Boss Key stay inside Dungeon 2) and **global shuffle** (any check can hold any item). The Dungeon 2 validator (`randomizer/dungeon2_validator.gd`) models both; the game does not shuffle items yet.
 - **Per-dungeon items:** the Vine Whip, Dungeon Map, Wayfinder, small keys, and Boss Key belong to Dungeon 2 (`dungeon_id` `dungeon_2`). The Vine Whip auto-equips on pickup, as the Emberseed does.
 - **Constraints verified:**
-  - **C1:** the critical path needs only the sword and the Vine Whip, plus dungeon-local keys and the Canopy Switch. The Emberseed is never required.
+  - **C1:** inside the dungeon, the critical path may require only the Vine Whip, plus dungeon-local keys and the Canopy Switch. Entering or reaching the dungeon can require other items, as logic decides. The Emberseed is never required inside Dungeon 2.
   - **C2:** one optional hook for an earlier item (Emberseed) and three optional hooks for later Wildroot items (Galeleaf Fan, Tide Pearl, Thornbloom Bow). None is on the critical path.
 - **Difficulty:** Dungeon 2 is a deliberate step up from Dungeon 1. See [Difficulty step-up vs Dungeon 1](#difficulty-step-up-vs-dungeon-1).
 - **Map image:** [art/dungeon2_map.png](art/dungeon2_map.png).
@@ -29,7 +29,7 @@ Purpose: the build spec for Dungeon 2 of the Wildroot set. Read before building 
 
 ### Critical path walk (C1, R12)
 
-Start with the sword only.
+Start at the dungeon entrance with the player's current items.
 
 1. Enter `(1,0)` Entrance from the south. The north door to `(1,1)` is open.
 2. Go west to `(0,0)` Root Guard. Fight 2 beetles and 1 bat. Open chest `d2_guard_key1` (Key 1).
@@ -163,10 +163,10 @@ Totals: 18 rooms. Enemies are 0–3 per room plus the mini-boss and boss.
 
 | Check ID | Room | Vanilla contents | Required logic |
 | --- | --- | --- | --- |
-| `d2_guard_key1` | `(0,0)` | Key 1 | Sword only |
-| `d2_map_dungeon_map` | `(-1,0)` | Dungeon Map | Sword only |
-| `d2_hub_optional` | `(1,1)` | Optional check | Sword only |
-| `d2_branch_optional` | `(2,0)` | Optional check | Sword only |
+| `d2_guard_key1` | `(0,0)` | Key 1 | No direct gate |
+| `d2_map_dungeon_map` | `(-1,0)` | Dungeon Map | No direct gate |
+| `d2_hub_optional` | `(1,1)` | Optional check | No direct gate |
+| `d2_branch_optional` | `(2,0)` | Optional check | No direct gate |
 | `d2_miniboss_vine_whip` | `(0,2)` | Vine Whip | Lock 1 (small key) |
 | `d2_swingnook_key2` | `(-1,1)` | Key 2 | Vine Whip |
 | `d2_bridge_key3` | `(2,1)` | Key 3 | Vine Whip |
@@ -182,7 +182,7 @@ Totals: 18 rooms. Enemies are 0–3 per room plus the mini-boss and boss.
 
 Required logic lists only each check's direct gate (decided Dec 27, 2026). Reachability assumes worst-case small-key use. Every item check in this pool is shuffleable, including the mini-boss chest and the boss reward. The Canopy Switch is not an item and does not shuffle.
 
-The sword-only C2 checks sit in rooms reachable with the sword, so a player who returns with the other item can take them at any time. The upper-floor C2 checks need Lock 3 and the Vine Whip as well. None is ever required (C2).
+The other C2 checks sit in rooms that are reachable from the dungeon entrance without keys or dungeon items, so a player who returns with the other item can take them at any time. The upper-floor C2 checks need Lock 3 and the Vine Whip as well. None is ever required (C2).
 
 ### Retroactive progression (C2, R13)
 
@@ -241,7 +241,7 @@ The sword-only C2 checks sit in rooms reachable with the sword, so a player who 
   - Sweeps and lashes are faster. The boss pulls the player toward the island with grasping vines (tell: vines creep along the floor), which can drag the player into a gap.
   - Both side branches retract in turn. The player pulls seed pods and strikes the core in shorter windows.
 - **Defeat:** drops a Heart Container (+1 max health). The Dungeon 2 progression reward is planned and not implemented yet.
-- **Sword-only note:** the boss cannot be beaten without the Vine Whip, so the Boss Room must never be reachable without it (C1). The Emberseed is not needed.
+- **Boss requirement note:** the boss cannot be beaten without the Vine Whip, so the Boss Room must never be reachable without it (C1). The Emberseed is not needed.
 
 ## First-pass UI and HUD rules [Draft — for review]
 

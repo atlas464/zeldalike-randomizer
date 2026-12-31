@@ -4,12 +4,13 @@ Purpose: rules and reference layouts for building dungeon levels in this randomi
 
 ## Hard constraints (MUST)
 
-- **C1. Own item only.** The only item required to finish a dungeon is that dungeon's own item. No other item may be a hard requirement anywhere on the critical path. Small keys, the Boss Key, and switches belong to the dungeon and are not outside items.
-  - Check: walk the critical path assuming the player enters with only a sword. Every gate must open with the sword, a dungeon-local key or switch, or the dungeon's own item.
+- **C1. Own item only.** Inside a dungeon, the critical path may require only that dungeon's own item, plus keys. Entering or reaching the dungeon can require other items, as logic decides. Small keys, the Boss Key, and switches belong to the dungeon and are not outside items.
+  - Check: the validator starts from the dungeon entrance with the player's current items. Every critical-path gate inside the dungeon must open without an item, with a dungeon-local key or switch, or with the dungeon's own item.
+  - **Changed by Bryce, Dec 30, 2026:** C1 applies once the player enters the dungeon; other items can lock access to the dungeon itself.
 - **C2. Other items are optional only.** Items from other dungeons may interact with a dungeon only through optional content: shortcuts, secrets, heart pieces, alternate routes. A hook must never be needed to reach or beat the boss.
   - Check: every obstacle that needs a different item sits on an optional branch.
   - This applies to items from earlier dungeons too, because a shuffled run can hand them to the player later.
-  - **Decided by Bryce, Dec 30, 2026:** C2's optional-only limit applies to dungeon items used in other dungeons. Overworld items are exempt from C2, and no limit is placed on what they can gate for now. They can be required; for example, all present-era items are needed before the past opens. C1 still applies: finishing a dungeon requires only that dungeon's own item.
+  - **Decided by Bryce, Dec 30, 2026:** C2's optional-only limit applies to dungeon items used in other dungeons. Overworld items are exempt from C2, and no limit is placed on what they can gate for now. They can be required; for example, all present-era items are needed before the past opens. C1 still applies. Inside a dungeon, the critical path may require only that dungeon's own item, plus keys. Entering or reaching the dungeon can require other items, as logic decides.
 
 ## Rules
 
@@ -26,7 +27,7 @@ Each rule is imperative. Rationale and sources follow in brackets.
 9. **R9. Let distant actions change distant rooms.** Have switches alter other rooms, and make the effect visible or audible. [The dungeon reads as one connected space. S8]
 10. **R10. Reward mastery off the critical path.** Put the hardest optional puzzles and secrets beside the main route, never on it. [Rewards skilled players without blocking anyone. S6, S8]
 11. **R11. Make the boss the final exam.** Require the dungeon item and the skills the rooms taught. [Caps the dungeon with a test of what was learned. S3]
-12. **R12. Design for the core kit; treat other items as bonuses.** Build the critical path for the sword plus the dungeon's own item. [Implements C1. S11]
+12. **R12. Design for the dungeon's own item; treat other items as bonuses inside the dungeon.** Inside a dungeon, the critical path may require only that dungeon's own item, plus keys. Entering or reaching the dungeon can require other items, as logic decides. [Implements C1. S11]
 13. **R13. Plant visible come-back-later hooks.** Show blocked optional paths early, marked by a clear landmark. [Gives later items a reason to send the player back. Implements C2. S7, S12]
 14. **R14. Pace in waves and ramp toward the boss.** Alternate combat, puzzle, and quiet rooms, then tighten into a short run of rooms before the boss door. [Builds tension toward the finale. S1, S3]
 
@@ -35,7 +36,7 @@ Each rule is imperative. Rationale and sources follow in brackets.
 Run before calling a level done. Each item names the rules it checks.
 
 - [ ] The dungeon has one theme and one own item, and the item's mechanic is used in rooms, puzzles, and the boss. (R6, R11)
-- [ ] Critical path walk, sword-only start: list every room and gate from entrance to boss, and name what opens each gate. Every gate opens with the sword, a dungeon-local key or switch, or the own item. (C1, R12)
+- [ ] Critical path walk, starting from the dungeon entrance with the player's current items: list every room and gate from entrance to boss, and name what opens each gate. Every critical-path gate inside the dungeon opens without an item, with a dungeon-local key or switch, or with the dungeon's own item. Entering or reaching the dungeon can require other items, as logic decides. (C1, R12)
 - [ ] Every obstacle that needs a different item is on an optional branch that the boss route never needs. (C2, R10)
 - [ ] At least two optional hooks for other items exist, each visible early and marked by a landmark. (R13, C2)
 - [ ] The own item's obstacles appear before the item is found, and the item reopens them. (R4)
@@ -81,7 +82,7 @@ Assumed seed-zero order: A, B, C, D. All names are original. Solid arrows are th
 - **Own item location:** A4, plain chest.
 - **Boss:** Cinder Warden. Shrugs off the sword; the Ember Rod cracks its shell. Arena braziers must be lit to expose it.
 - **Teaching arc:** introduce the brazier gate at A1; develop lighting under beetle pressure at A5; twist by burning thorns at A6 and timed braziers at A7; conclude in the boss.
-- **Sword-only path:** A1 to A2 and A3 for keys, A4 for the Ember Rod, A5 to light the gate, loop to A1, A6 for the big key, A7, boss.
+- **Critical path:** A1 to A2 and A3 for keys, A4 for the Ember Rod, A5 to light the gate, loop to A1, A6 for the big key, A7, boss.
 - **Hooks (optional):** A2 grapple post over a pit to a heart piece (Grapple Hook). A5 lava vent quenched for a rupee cache (Zephyr Fan). A6 frost-sealed alcove with a heart piece (Frost Lantern).
 - **Rules exercised:** R1, R2, R3, R4, R5, R6, R11, R12, R13.
 - **Suggested first build:** reuses the sword, item slot, slimes (3 HP), and health pips; smallest loop.
@@ -108,7 +109,7 @@ flowchart TD
 - **Own item location:** B3, behind the first locked door.
 - **Boss:** Tide Maw. Dives and surfaces across a channel; the hook pulls it onto the bank for sword hits.
 - **Teaching arc:** introduce the post at B1 with no way across; develop the short crossing at B4; twist with a moving-platform crossing at B6; conclude by hooking the boss.
-- **Sword-only path:** B1 to B2 for key 1, B3 for the hook, B4, hook to B5 for key 2, B6 for the big key, one-way drain from B7 back to B1, big key door, boss.
+- **Critical path:** B1 to B2 for key 1, B3 for the hook, B4, hook to B5 for key 2, B6 for the big key, one-way drain from B7 back to B1, big key door, boss.
 - **Hooks (optional):** B2 vine curtain to a secret chest (Ember Rod). B4 wind wheel drains a side pool (Zephyr Fan). B5 waterfall frozen into a shortcut (Frost Lantern).
 - **Rules exercised:** R1, R3, R4, R5, R7, R8, R11, R12, R13.
 
@@ -134,7 +135,7 @@ flowchart TD
 - **Boss:** Storm Roc. Circles out of sword reach; the fan grounds it for sword hits.
 - **Teaching arc:** introduce the wheel and fog at C1; develop by spinning the wheel at C4; twist by clearing fog while bats attack at C5; conclude by grounding the boss.
 - **Verticality:** stacked floors; the drop chute from C6 is the loop back to the base.
-- **Sword-only path:** C1 to C2 for key 1, C3 for the fan, C4, C5 for key 2, C6 for the big key, drop to C1, C7, boss.
+- **Critical path:** C1 to C2 for key 1, C3 for the fan, C4, C5 for key 2, C6 for the big key, drop to C1, C7, boss.
 - **Hooks (optional):** C2 dark braziers open a storeroom (Ember Rod). C4 ledge switch drops a ladder (Grapple Hook). C5 steam jet frozen to reach a heart piece (Frost Lantern).
 - **Rules exercised:** R1, R4, R5, R7, R8, R9, R11, R12, R13, R14.
 
@@ -159,7 +160,7 @@ flowchart TD
 - **Own item location:** D3, behind key 1.
 - **Boss:** Rime Colossus. Shielded by flowing water; freezing the pool locks it in place for sword damage.
 - **Teaching arc:** introduce the pool at D1; develop with a short freeze at D4; twist with sliding blocks frozen in place at D5; conclude by freezing the boss.
-- **Sword-only path:** D1 to D2 for key 1, D3 for the lantern, D4, D5 for key 2, D6 for the big key, slide back to D1, freeze the pool, big key door, boss.
+- **Critical path:** D1 to D2 for key 1, D3 for the lantern, D4, D5 for key 2, D6 for the big key, slide back to D1, freeze the pool, big key door, boss.
 - **Hooks (optional):** D2 ice wall to a heart piece (Ember Rod). D4 frozen chest pulled across a gap (Grapple Hook). D5 buried floor switch uncovered (Zephyr Fan).
 - **Rules exercised:** R1, R4, R5, R7, R9, R10, R11, R12, R13.
 
