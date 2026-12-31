@@ -29,10 +29,11 @@ Checked against `main` at `413fd87`.
 
 ## Design goals
 
-1. **Every dungeon entrance is reachable on foot with the sword.** No dungeon entrance sits behind an overworld item or another dungeon's item. This keeps C1 true in shuffled runs, where the player may visit dungeons in any order.
-2. **No limit is placed on what overworld items can gate for now (Decided by Bryce, Dec 30, 2026).** They can be required; for example, all present-era items, including the present's overworld items, are needed before the past opens. They can still open optional areas, heart pieces, caches and shortcuts. **Superseded (Dec 30, 2026):** the earlier goal that overworld items open only optional content.
-3. **Later items send the player back** to earlier areas (DESIGN.md, Retroactive Progression; R13). Every earlier region shows blocked optional spots with clear landmarks.
-4. **No soft-locks** (I8): every one-way route has a way back, and no optional area traps the player.
+1. **No limit is placed on what overworld items can gate for now (Decided by Bryce, Dec 30, 2026).** They can be required; for example, all present-era items, including the present's overworld items, are needed before the past opens. They can still open optional areas, heart pieces, caches and shortcuts. **Superseded (Dec 30, 2026):** the earlier goal that overworld items open only optional content.
+2. **Later items send the player back** to earlier areas (DESIGN.md, Retroactive Progression; R13). Every earlier region shows blocked optional spots with clear landmarks.
+3. **No soft-locks** (I8): every one-way route has a way back, and no optional area traps the player.
+
+**Removed by Bryce (Dec 30, 2026):** the former goal that every dungeon entrance is reachable on foot with the sword. Dungeon entrances may now sit behind items; seed logic decides what is reachable.
 
 ## Screen grid
 
@@ -270,7 +271,7 @@ Logic notes:
 - **Heartseed Relic** never appears in any requirement.
 - **Waystone Chime** never appears in any requirement.
 - **Heart pieces.** How many heart pieces make a Heart Container is not decided. **Default:** heart pieces are ordinary optional checks.
-- **Global shuffle.** Any overworld check may hold any item. Because every dungeon entrance is reachable with the sword, an overworld item placed on a dungeon check never blocks access to a dungeon, and a dungeon item placed on an overworld check is reachable by the logic above.
+- **Global shuffle.** Any overworld check may hold any item. Logic must confirm that every dungeon entrance and every required check stays reachable for each seed. Dungeon entrances are no longer guaranteed to be reachable with the sword alone (rule removed by Bryce, Dec 30, 2026).
 - **Local shuffle.** Overworld checks join the global pool only. **Default:** in local key shuffle, overworld checks may hold anything except dungeon-local small keys and Boss Keys, which stay in their own dungeon.
 
 ## Retroactive progression
@@ -327,7 +328,6 @@ The overworld items are not tied to a dungeon, so in a shuffled run they can arr
 
 ## Travel and fast travel
 
-- **Walking** is always enough to reach every dungeon entrance and every required route.
 - **Mossback Mount** runs faster on open ground and crosses shallow bogs. On firm ground it is a speed convenience only.
 - **River Raft** travels between docks: F3, E4, E5, G6 and the island docks. Every dock connects both ways.
 - **Leaf Glider** makes one-way glides from high ground to lower ground, which work as shortcuts. Every landing has a walking way back (I8).
