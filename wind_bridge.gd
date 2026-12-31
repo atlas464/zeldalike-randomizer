@@ -31,3 +31,27 @@ func refresh() -> void:
 		_art.region_enabled = true
 		_art.region_rect = Rect2(48, 96, 16, 16) if turned else Rect2(16, 96, 16, 16)
 		_art.visible = true
+		if block != null and block.shape is RectangleShape2D:
+			var size := (block.shape as RectangleShape2D).size
+			_art.visible = false
+			var holder := get_node_or_null("Span") as Node2D
+			if holder == null:
+				holder = Node2D.new()
+				holder.name = "Span"
+				add_child(holder)
+			else:
+				for child in holder.get_children():
+					holder.remove_child(child)
+					child.queue_free()
+			var x := -size.x * 0.5
+			while x < size.x * 0.5:
+				var w := minf(16.0, size.x * 0.5 - x)
+				var tile := Sprite2D.new()
+				tile.texture = TILES
+				tile.region_enabled = true
+				tile.region_rect = Rect2(_art.region_rect.position, Vector2(w, size.y))
+				tile.centered = false
+				tile.position = Vector2(x, -size.y * 0.5)
+				tile.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+				holder.add_child(tile)
+				x += w

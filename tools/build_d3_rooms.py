@@ -770,6 +770,11 @@ def build():
     r.wall("BridgeBlock", 160, 70, 48, 16)
     r.instance("Bridge", "res://wind_bridge.tscn", 160, 70, ['block_path = NodePath("../BridgeBlock/CollisionShape2D")'])
     r.instance("Seal", "res://wind_seal.tscn", 160, 40)
+    # Permanent sides keep the player on the central route through both gates.
+    r.wall("BridgeGapL", 76, 70, 120, 16)
+    r.wall("BridgeGapR", 244, 70, 120, 16)
+    r.wall("SealWallL", 80, 40, 128, 16)
+    r.wall("SealWallR", 240, 40, 128, 16)
     r.marker("FromSouth", 160, 128)
     r.marker("FromNorth", 160, 56)
     r.marker("FromWest", 60, 90)

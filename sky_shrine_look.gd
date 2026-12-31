@@ -58,6 +58,11 @@ static func _paint_walls(room: Node2D) -> void:
 		var size := (shape_node.shape as RectangleShape2D).size
 		var top_left := body.position + shape_node.position - size * 0.5
 		var cell := Vector2i(1, 1) if body.position.y < 20.0 else Vector2i(0, 1)
+		if str(room.get("room_id")) == "d3_boss_antechamber":
+			if body.name == "BridgeBlock":
+				continue
+			if body.name in ["BridgeGapL", "BridgeGapR"]:
+				cell = Vector2i(0, 4)
 		_fill_wall(holder, top_left, size, cell)
 
 
@@ -154,8 +159,8 @@ static func _decor_for(room_id: String) -> Array:
 			]
 		"d3_boss_antechamber":
 			return [
-				_prop(Rect2(64, 0, 16, 32), Vector2(40, 36), true),
-				_prop(Rect2(64, 0, 16, 32), Vector2(264, 36), true),
+				_prop(Rect2(64, 0, 16, 32), Vector2(88, 112), true),
+				_prop(Rect2(64, 0, 16, 32), Vector2(216, 112), true),
 			]
 		_:
 			return [
