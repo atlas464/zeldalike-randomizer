@@ -1,15 +1,15 @@
 [gd_scene load_steps=17 format=3]
 [ext_resource type="Script" path="res://room.gd" id="ext_10"]
-[ext_resource type="Texture2D" path="res://art/dungeon_floor.png" id="ext_11"]
 [ext_resource type="Texture2D" path="res://art/wall_brick.png" id="ext_1"]
-[ext_resource type="PackedScene" path="res://door.tscn" id="ext_2"]
-[ext_resource type="PackedScene" path="res://thorn_gap.tscn" id="ext_3"]
-[ext_resource type="PackedScene" path="res://canopy_switch.tscn" id="ext_4"]
-[ext_resource type="PackedScene" path="res://whip_ladder.tscn" id="ext_5"]
-[ext_resource type="PackedScene" path="res://breakable_pod.tscn" id="ext_6"]
-[ext_resource type="PackedScene" path="res://beetle.tscn" id="ext_7"]
-[ext_resource type="PackedScene" path="res://lashvine.tscn" id="ext_8"]
-[ext_resource type="PackedScene" path="res://player.tscn" id="ext_9"]
+[ext_resource type="Resource" path="res://items/vine_whip.tres" id="ext_2"]
+[ext_resource type="PackedScene" path="res://door.tscn" id="ext_3"]
+[ext_resource type="PackedScene" path="res://bat.tscn" id="ext_4"]
+[ext_resource type="PackedScene" path="res://lashvine.tscn" id="ext_5"]
+[ext_resource type="PackedScene" path="res://thorn_gap.tscn" id="ext_6"]
+[ext_resource type="PackedScene" path="res://swing_anchor.tscn" id="ext_7"]
+[ext_resource type="PackedScene" path="res://chest.tscn" id="ext_8"]
+[ext_resource type="Texture2D" path="res://art/dungeon_floor.png" id="ext_9"]
+[ext_resource type="PackedScene" path="res://player.tscn" id="ext_11"]
 
 [sub_resource type="RectangleShape2D" id="shape_WallNorth"]
 size = Vector2(320, 16)
@@ -28,7 +28,7 @@ size = Vector2(16, 148)
 
 [node name="Room" type="Node2D"]
 script = ExtResource("ext_10")
-room_id = "d2_switch_bough"
+room_id = "d2_far_east"
 dungeon_id = "dungeon_2"
 
 [node name="Floor" type="TextureRect" parent="."]
@@ -36,7 +36,7 @@ texture_repeat = 2
 offset_right = 320.0
 offset_bottom = 180.0
 mouse_filter = 2
-texture = ExtResource("ext_11")
+texture = ExtResource("ext_9")
 stretch_mode = 1
 
 [node name="WallNorth" type="StaticBody2D" parent="."]
@@ -129,48 +129,48 @@ mouse_filter = 2
 texture = ExtResource("ext_1")
 stretch_mode = 1
 
-[node name="DoorWest" parent="." instance=ExtResource("ext_2")]
+[node name="DoorWest" parent="." instance=ExtResource("ext_3")]
 position = Vector2(8, 90)
 rotation = -1.570796
-target_scene_path = "res://rooms/d2_split_landing.tscn"
+target_scene_path = "res://rooms/d2_east_ascent.tscn"
 arrival_marker = "FromEast"
 arrival_facing = Vector2(-1, 0)
-requires_small_key = true
-door_id = "d2_lock_3"
-dungeon_id = "dungeon_2"
+required_item = ExtResource("ext_2")
+show_sprite = true
 
 [node name="FromWest" type="Marker2D" parent="."]
-position = Vector2(48, 90)
+position = Vector2(60, 90)
 
-[node name="FromNorth" type="Marker2D" parent="."]
-position = Vector2(48, 56)
+[node name="BatA" parent="." instance=ExtResource("ext_4")]
+position = Vector2(100, 60)
 
-[node name="Gap" parent="." instance=ExtResource("ext_3")]
-position = Vector2(168, 90)
-size = Vector2(40, 148)
+[node name="BatB" parent="." instance=ExtResource("ext_4")]
+position = Vector2(220, 60)
 
-[node name="CanopySwitch" parent="." instance=ExtResource("ext_4")]
-position = Vector2(196, 90)
+[node name="Lashvine" parent="." instance=ExtResource("ext_5")]
+position = Vector2(160, 110)
 
-[node name="Ladder" parent="." instance=ExtResource("ext_5")]
-position = Vector2(48, 28)
-target_scene_path = "res://rooms/d2_crown_perch.tscn"
-arrival_marker = "FromSouth"
-arrival_facing = Vector2(0, -1)
-flag_id = "d2_ladder_down"
+[node name="GapA" parent="." instance=ExtResource("ext_6")]
+position = Vector2(100, 90)
+size = Vector2(28, 36)
 
-[node name="PodA" parent="." instance=ExtResource("ext_6")]
-position = Vector2(48, 132)
+[node name="GapB" parent="." instance=ExtResource("ext_6")]
+position = Vector2(200, 90)
+size = Vector2(28, 36)
 
-[node name="BeetleA" parent="." instance=ExtResource("ext_7")]
-position = Vector2(80, 70)
+[node name="SwingA" parent="." instance=ExtResource("ext_7")]
+position = Vector2(100, 90)
+near_landing = Vector2(-20, 0)
+far_landing = Vector2(20, 0)
 
-[node name="BeetleB" parent="." instance=ExtResource("ext_7")]
-position = Vector2(100, 120)
+[node name="SwingB" parent="." instance=ExtResource("ext_7")]
+position = Vector2(200, 90)
+near_landing = Vector2(-20, 0)
+far_landing = Vector2(20, 0)
 
-[node name="Lashvine" parent="." instance=ExtResource("ext_8")]
-position = Vector2(230, 70)
+[node name="Chest" parent="." instance=ExtResource("ext_8")]
+position = Vector2(260, 120)
+chest_id = "d2_far_east_chest"
 
-[node name="Player" parent="." instance=ExtResource("ext_9")]
-position = Vector2(48, 90)
-
+[node name="Player" parent="." instance=ExtResource("ext_11")]
+position = Vector2(160, 128)

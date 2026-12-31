@@ -4,7 +4,7 @@ See [AGENTS.md](AGENTS.md) for project rules and [DESIGN.md](DESIGN.md) for the 
 
 > **Placeholder:** the names and design of specific items mentioned in this introduction are not final, pending Bryce's item decisions. Items already implemented in code remain implemented, but their design is also a placeholder.
 
-A Godot 4 top-down, 2D action-adventure game. Play starts on an overworld. A castle door leads into Dungeon 1, Ember Crypt (13 rooms), whose own item is the Emberseed, and a canopy door on the same screen leads into Dungeon 2, Hanging Canopy (18 rooms), whose own item is the Vine Whip. `main.tscn` is still the old combat sandbox. The art is generated placeholder pixel art (see `tools/gen_sprites.py`).
+A Godot 4 top-down, 2D action-adventure game. Play starts on an overworld. A castle door leads into Dungeon 1, Ember Crypt (13 rooms), whose own item is the Emberseed, and a canopy door on the same screen leads into Dungeon 2, Hanging Canopy (16 rooms), whose own item is the Vine Whip. `main.tscn` is still the old combat sandbox. The art is generated placeholder pixel art (see `tools/gen_sprites.py`).
 
 ## Build status
 
@@ -13,13 +13,13 @@ This is the single source of truth for what is built on `main`. "Rooms built" co
 | Dungeon | Rooms built | Enemies and bosses built | Art applied | Overworld entrance |
 | --- | --- | --- | --- | --- |
 | [Dungeon 1: Ember Crypt](docs/DUNGEON_1.md) | 13 | 4 cave bats, 10 beetles; mini-boss: Bramble Stalker; boss: Briarheart | Yes: room and enemy art | Castle door `DoorCave` on D4 |
-| [Dungeon 2: Hanging Canopy](docs/DUNGEON_2.md) | 18 | 6 Barkguards, 6 Lashvines, 7 beetles, 3 cave bats; mini-boss: Canopy Snapper; boss: Boughmother | Yes: room and enemy art | Test entrance `DoorCanopy` on D4 |
+| [Dungeon 2: Hanging Canopy](docs/DUNGEON_2.md) | 16 | 6 Barkguards, 5 Lashvines, 4 beetles, 6 cave bats; mini-boss: Canopy Snapper; boss: Boughmother | Yes: room and enemy art | Test entrance `DoorCanopy` on D4 |
 | [Dungeon 3](docs/DUNGEON_3.md) | 0 | None on `main` | No: art assets exist but are not applied to any rooms on `main` | None on `main` |
 | [Dungeon 4](docs/DUNGEON_4.md) | 0 | None on `main` | No: layout spec only | None on `main` |
 | [Dungeon 5](docs/DUNGEON_5.md) | 0 | None on `main` | No: layout spec only | None on `main` |
 | [Dungeon 6](docs/DUNGEON_6.md) | 0 | None on `main` | No: layout spec only | None on `main` |
 
-Dungeons 1–6 were redesigned on Dec 30, 2026 under [docs/DUNGEON_RULES.md](docs/DUNGEON_RULES.md) (see [docs/DUNGEON_SCOPE_COMPARISON.md](docs/DUNGEON_SCOPE_COMPARISON.md)). Dungeon 1 on `main` matches that redesign. Dungeon 2 on `main` and Dungeon 3 on the unmerged `dungeon-3` branch still predate it and need a rebuild.
+Dungeons 1–6 were redesigned on Dec 30, 2026 under [docs/DUNGEON_RULES.md](docs/DUNGEON_RULES.md) (see [docs/DUNGEON_SCOPE_COMPARISON.md](docs/DUNGEON_SCOPE_COMPARISON.md)). Dungeons 1 and 2 on `main` match that redesign. Dungeon 3 on the unmerged `dungeon-3` branch still predates it and needs a rebuild.
 
 Other docs should link to this table rather than repeat build status.
 
@@ -87,7 +87,7 @@ Keyboard bindings use physical keycodes, so they follow key position on non-QWER
 - `player.gd`: player controller (`CharacterBody2D`).
 - `player.tscn`: player scene.
 - `overworld.tscn`: the overworld, where a new run starts. `main.tscn` is the old combat sandbox.
-- `rooms/`: the 31 dungeon rooms, 13 in Dungeon 1 (`d1_*.tscn`) and 18 in Dungeon 2 (`d2_*.tscn`). Dungeon 2 is built in code. Dungeon 3 has a spec and art direction, but `main` has no Dungeon 3 rooms; its rooms are on the unmerged `dungeon-3` branch.
+- `rooms/`: the 29 dungeon rooms, 13 in Dungeon 1 (`d1_*.tscn`) and 16 in Dungeon 2 (`d2_*.tscn`). Dungeon 3 has a spec and art direction, but `main` has no Dungeon 3 rooms; its rooms are on the unmerged `dungeon-3` branch.
 - `item_data.gd` / `items/`: the item data table. `items/` holds 15 entries: `items/hammer.tres`, `items/bow.tres`, `items/boss_key.tres`, `items/emberseed.tres`, `items/vine_whip.tres`, `items/small_key.tres`, `items/dungeon_map.tres`, `items/wayfinder.tres`, `items/d2_small_key.tres`, `items/d2_dungeon_map.tres`, `items/d2_wayfinder.tres`, `items/d2_boss_key.tres`, `items/heart_container.tres`, `items/heart_drop.tres`, `items/currency_shard.tres`.
 - `chest.gd` / `chest.tscn`: a chest that gives its item to the player's item slot.
 - `enemy.gd` / `enemy.tscn`: slime test enemy with 3 health.

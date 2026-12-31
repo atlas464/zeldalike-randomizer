@@ -71,7 +71,7 @@ The slime is placed only in `main.tscn`, the old combat sandbox. No Dungeon 1 ro
 
 ### 1.5 Dungeon 2 current enemies
 
-Dungeon 2, Hanging Canopy, is built on `main`. Its 18 rooms place 6 Barkguards, 6 Lashvines, 7 beetles and 3 bats (22 regular enemies), plus the Canopy Snapper in `rooms/d2_miniboss.tscn` and Boughmother in `rooms/d2_boss_room.tscn`. The room scenes do not override these enemies' HP or contact damage.
+Dungeon 2, Hanging Canopy, is built on `main`. Its 16 rooms place 6 Barkguards, 5 Lashvines, 4 beetles and 6 bats (21 regular enemies), plus the Canopy Snapper in `rooms/d2_miniboss.tscn` and Boughmother in `rooms/d2_boss_room.tscn`. The room scenes do not override these enemies' HP or contact damage.
 
 | Enemy | File | Role | HP | Contact damage | Movement | Attacks | Sword | Emberseed | Vine Whip |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |

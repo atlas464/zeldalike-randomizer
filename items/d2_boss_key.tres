@@ -7,7 +7,7 @@
 script = ExtResource("1_item")
 item_name = "Boss Key"
 unlocks = "Opens the door into the boss room."
-dependency_notes = "Behind Lock 2 and the Vine Whip. Opens the Dungeon 2 boss door and stays open."
+dependency_notes = "Behind Lock 1, Lock 3, and the Vine Whip. Opens the Dungeon 2 boss door and stays open."
 melee_swing = false
 icon = ExtResource("2_icon")
 equippable = false

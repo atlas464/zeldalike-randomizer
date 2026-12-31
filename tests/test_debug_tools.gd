@@ -6,7 +6,7 @@ const Helpers := preload("res://tests/helpers.gd")
 
 func test_room_discovery_lists_dungeon_rooms_and_overworld() -> void:
 	var rooms := DebugCatalog.discover_rooms()
-	assert_true(rooms.size() >= 32, "expected dungeon rooms plus the overworld")
+	assert_true(rooms.size() >= 30, "expected dungeon rooms plus the overworld")
 	var paths: Dictionary = {}
 	var groups: Dictionary = {}
 	for room in rooms:

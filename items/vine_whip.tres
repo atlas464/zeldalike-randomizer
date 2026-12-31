@@ -7,7 +7,7 @@
 script = ExtResource("1_item")
 item_name = "Vine Whip"
 unlocks = "Swings from branches and posts, pulls rings, ladders, and shields, and lashes at mid range."
-dependency_notes = "Behind Lock 1. Required for every Vine Whip gate in Dungeon 2 and for the Dungeon 2 boss. Opens the optional Dungeon 1 Vine Whip check."
+dependency_notes = "Found in the 2F Item Chamber after Lock 1 and Lock 2. Required for every Vine Whip gate in Dungeon 2, the Counterweight Switch, and the Dungeon 2 boss. Opens the optional Dungeon 1 Vine Whip check."
 equippable = true
 dungeon_id = "dungeon_2"
 vine_whip = true

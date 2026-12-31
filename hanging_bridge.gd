@@ -1,7 +1,7 @@
 class_name HangingBridge
 extends Node2D
-## Hanging bridge in the Boss Antechamber. Starts lowered over a gap and
-## rises when the Canopy Switch is pulled. The raised state stays.
+## Hanging bridge over a gap. Starts raised, then lowers when the
+## Counterweight Switch is pulled. The lowered state stays.
 
 @export var gap_path: NodePath
 @export var block_path: NodePath

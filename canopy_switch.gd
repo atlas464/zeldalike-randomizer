@@ -1,6 +1,6 @@
 class_name CanopySwitch
 extends Node2D
-## Canopy Switch ring. The Vine Whip pulls it from across the gap.
+## Counterweight Switch ring. The Vine Whip pulls it from across the gap.
 ## Pulled state is saved on Game.canopy_switch_pulled and stays pulled.
 
 const PULL_SFX := preload("res://assets/audio/sfx/sfx_interact.ogg")

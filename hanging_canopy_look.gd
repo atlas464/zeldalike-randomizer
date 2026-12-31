@@ -155,7 +155,7 @@ static func _decor_for(room_id: String) -> Array:
 				_prop(Rect2(96, 0, 16, 16), Vector2(48, 120), true),
 				_prop(Rect2(96, 0, 16, 16), Vector2(256, 120), true),
 			]
-		"d2_canopy_hub":
+		"d2_hub":
 			return [
 				_prop(Rect2(112, 0, 16, 16), Vector2(148, 36), true),
 				_prop(Rect2(96, 0, 16, 16), Vector2(40, 128), true),

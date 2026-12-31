@@ -110,10 +110,21 @@ class Room:
     def door(self, direction, target, marker, facing, **extra):
         self.open_dirs.add(direction)
         x, y, rot, _default_marker, _default_facing = DOOR_POSE[direction]
+        self.door_at(
+            "Door%s" % {"N": "North", "S": "South", "W": "West", "E": "East"}[direction],
+            x,
+            y,
+            rot,
+            target,
+            marker,
+            facing,
+            **extra,
+        )
+
+    def door_at(self, name, x, y, rot, target, marker, facing, **extra):
         door = self.res("PackedScene", "res://door.tscn")
         lines = [
-            '[node name="Door%s" parent="." instance=ExtResource("%s")]'
-            % ({"N": "North", "S": "South", "W": "West", "E": "East"}[direction], door),
+            '[node name="%s" parent="." instance=ExtResource("%s")]' % (name, door),
             "position = %s" % vec(x, y),
         ]
         if rot:
@@ -265,6 +276,32 @@ def build_from_spec(spec: dict):
         marker = info.get("marker") or DOOR_POSE[direction][3]
         facing = info.get("facing") or DOOR_POSE[direction][4]
         room.door(direction, info["target"], marker, facing, **extra)
+
+    for extra_door in spec.get("extra_doors", []):
+        extra = dict(extra_door.get("extra", {}))
+        if extra_door.get("item"):
+            extra["required_item"] = 'ExtResource("%s")' % room.res("Resource", extra_door["item"])
+            extra["show_sprite"] = True
+        if extra_door.get("lock"):
+            extra["requires_small_key"] = True
+            extra["door_id"] = extra_door.get("door_id", "")
+            extra["paired_door_id"] = extra_door.get("paired", "")
+            extra["dungeon_id"] = spec["dungeon_id"]
+            extra["show_sprite"] = True
+        if extra_door.get("boss"):
+            extra["required_item"] = 'ExtResource("%s")' % room.res("Resource", extra_door["item"])
+            extra["dungeon_id"] = spec["dungeon_id"]
+            extra["show_sprite"] = True
+        room.door_at(
+            extra_door.get("name", "DoorExtra"),
+            extra_door.get("x", 160),
+            extra_door.get("y", 40),
+            extra_door.get("rot", 0.0),
+            extra_door["target"],
+            extra_door.get("marker", "FromSouth"),
+            extra_door.get("facing", (0, -1)),
+            **extra,
+        )
 
     add_standard_markers(room, dirs)
     for name, pos in spec.get("markers", {}).items():

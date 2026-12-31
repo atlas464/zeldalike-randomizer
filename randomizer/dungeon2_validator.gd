@@ -3,8 +3,8 @@ extends RefCounted
 ## Reachability search and seed validator for Dungeon 2.
 ##
 ## Every check is a shuffle slot, including the Vine Whip chest and the boss
-## reward. Small-key locks branch under worst-case key use. The Canopy Switch
-## is pulled once Switch Bough is reached with the Vine Whip.
+## reward. Small-key locks branch under worst-case key use. The Counterweight
+## Switch is pulled once the Counterweight Room is reached with the Vine Whip.
 
 
 static func validate(placement: Dictionary, options: Dictionary = {}) -> Dictionary:
@@ -15,7 +15,7 @@ static func validate(placement: Dictionary, options: Dictionary = {}) -> Diction
 	for check_id in Dungeon2Logic.all_check_ids():
 		if not search["reachable_checks"].has(check_id):
 			unreachable.append(check_id)
-	var boss_ok: bool = search["reachable_checks"].has(Dungeon2Logic.BOSS_REWARD_CHECK)
+	var boss_ok: bool = bool(search.get("worst_case_boss", false))
 	return {
 		"beatable": boss_ok,
 		"boss_reward_reachable": boss_ok,
@@ -34,6 +34,8 @@ static func search_reachability(placement: Dictionary, starting_items: Array = [
 	var reachable_checks: Dictionary = {}
 	var reachable_rooms: Dictionary = {}
 	var collected_items: Dictionary = {}
+	var worst_case_boss := true
+	var saw_terminal := false
 	while not stack.is_empty():
 		var state: Dictionary = stack.pop_back()
 		state = _expand_and_collect(state, placement)
@@ -45,21 +47,29 @@ static func search_reachability(placement: Dictionary, starting_items: Array = [
 		_union_into(reachable_checks, state["collected"])
 		_union_into(collected_items, state["items"])
 		var remaining := _remaining_keys(state)
-		if remaining <= 0:
-			continue
-		for gate in Dungeon2Logic.GATES:
-			if str(gate["kind"]) != "lock":
-				continue
-			var lock_id := str(gate["id"])
-			if state["opened_locks"].has(lock_id):
-				continue
-			if not _lock_is_reachable(state, gate):
-				continue
-			stack.append(_open_lock(state, lock_id))
+		var branched := false
+		if remaining > 0:
+			for gate in Dungeon2Logic.GATES:
+				if str(gate["kind"]) != "lock":
+					continue
+				var lock_id := str(gate["id"])
+				if state["opened_locks"].has(lock_id):
+					continue
+				if not _lock_is_reachable(state, gate):
+					continue
+				stack.append(_open_lock(state, lock_id))
+				branched = true
+		if not branched:
+			saw_terminal = true
+			if not state["collected"].has(Dungeon2Logic.BOSS_REWARD_CHECK):
+				worst_case_boss = false
+	if not saw_terminal:
+		worst_case_boss = false
 	return {
 		"reachable_checks": reachable_checks,
 		"reachable_rooms": reachable_rooms,
 		"collected_items": collected_items,
+		"worst_case_boss": worst_case_boss,
 	}
 
 
@@ -157,7 +167,7 @@ static func _expand_and_collect(state: Dictionary, placement: Dictionary) -> Dic
 	while progressed:
 		progressed = false
 		next["rooms"] = _flood_rooms(next)
-		if next["rooms"].has("d2_switch_bough") and next["items"].has(Dungeon2Logic.ITEM_VINE_WHIP):
+		if next["rooms"].has("d2_counterweight") and next["items"].has(Dungeon2Logic.ITEM_VINE_WHIP):
 			if not next["items"].has(Dungeon2Logic.ITEM_CANOPY_SWITCH):
 				next["items"][Dungeon2Logic.ITEM_CANOPY_SWITCH] = true
 				progressed = true
@@ -200,8 +210,13 @@ static func _can_traverse(state: Dictionary, gate: Dictionary, from_room: String
 			return true
 		"whip", "ladder":
 			return state["items"].has(Dungeon2Logic.ITEM_VINE_WHIP)
+		"switch_whip":
+			return (
+				state["items"].has(Dungeon2Logic.ITEM_VINE_WHIP)
+				and state["items"].has(Dungeon2Logic.ITEM_CANOPY_SWITCH)
+			)
 		"boss":
-			return state["items"].has(Dungeon2Logic.ITEM_BOSS_KEY) and state["items"].has(Dungeon2Logic.ITEM_CANOPY_SWITCH)
+			return state["items"].has(Dungeon2Logic.ITEM_BOSS_KEY)
 		"lock":
 			return state["opened_locks"].has(str(gate["id"]))
 		_:

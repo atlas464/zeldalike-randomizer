@@ -16,9 +16,9 @@ func test_vanilla_table_matches_room_scenes() -> void:
 	assert_true(table.has_check("d1_west_key_chest"), "table lists d1_west_key_chest")
 	assert_true(table.has_check("d1_item_vault_chest"), "table lists d1_item_vault_chest")
 	assert_true(table.has_check("d1_boss_heart"), "table lists the boss reward check")
-	assert_eq(table.check_ids().size(), 28, "table has the current seed-zero checks")
-	assert_true(table.has_check("d2_guard_key1"), "table lists d2_guard_key1")
-	assert_true(table.has_check("d2_miniboss_vine_whip"), "table lists d2_miniboss_vine_whip")
+	assert_eq(table.check_ids().size(), 25, "table has the current seed-zero checks")
+	assert_true(table.has_check("d2_se_key_chest"), "table lists d2_se_key_chest")
+	assert_true(table.has_check("d2_item_chamber_chest"), "table lists d2_item_chamber_chest")
 	assert_true(table.has_check("d2_boss_heart"), "table lists the Dungeon 2 boss reward")
 	assert_true(table.has_check("sandbox_hammer"), "table lists the sandbox chest")
 	for check_id in table.check_ids():
