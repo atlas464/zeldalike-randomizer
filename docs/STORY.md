@@ -72,7 +72,7 @@ Game mechanics belong in [CORRUPTION_MECHANICS.md](CORRUPTION_MECHANICS.md).
 
 **Per docs/CORRUPTION_MECHANICS.md (9a65fee); Decided by Bryce, Dec 30, 2026.** The future opens permanently. This story beat happens only once. The hero makes a first visit to the ruined future during that same run. After he completes that visit, the future becomes part of the reshuffled world. The future is opened by the story itself, not chosen as a form of corruption.
 
-**Deferred:** one item check cannot be reached on the first playthrough. What that check holds, and whether any item is also involved in the antagonist's flight, are still undecided. Neither is a requirement for the true ending.
+There is no item check that is unreachable on the first playthrough (Decided by Bryce, Dec 30, 2026). The future opens through the antagonist's flight, and collecting all corruption points is the only true-ending requirement.
 
 ### 5. The true ending
 
@@ -128,17 +128,16 @@ Leave these open until Bryce answers.
 
 ### Items and endings
 
-4. **Deferred:** what does the check that cannot be reached on the first playthrough hold? Is an item involved in the antagonist's flight to the future, and if so, what is it?
-5. Is the true ending good or bad? How does it play out, and what does the world look like afterward?
-6. Unconfirmed idea: a twist in which the hero becomes the villain of the past. Bryce is not sold on this.
+4. Is the true ending good or bad? How does it play out, and what does the world look like afterward?
+5. Unconfirmed idea: a twist in which the hero becomes the villain of the past. Bryce is not sold on this.
 
 ### Progression
 
-7. **Required:** why, in the story, does the antagonist flee to the future, opening it, after the second randomized clear?
-8. Is the prosperous past exactly 100 years ago, when the antagonist acted, or another earlier time?
-9. What is the final tower's place in the story, and why does the antagonist wait there?
-10. What does the hero learn during his first visit to the past, given that he starts out fighting symptoms rather than the cause?
-11. What are the travel item and the item from the past that opens the final tower, and what do they mean in the story? Deferred by Bryce.
+6. **Required:** why, in the story, does the antagonist flee to the future, opening it, after the second randomized clear?
+7. Is the prosperous past exactly 100 years ago, when the antagonist acted, or another earlier time?
+8. What is the final tower's place in the story, and why does the antagonist wait there?
+9. What does the hero learn during his first visit to the past, given that he starts out fighting symptoms rather than the cause?
+10. What are the travel item and the item from the past that opens the final tower, and what do they mean in the story? Deferred by Bryce.
 
 ## Build suggestions (for Bryce)
 

@@ -2,7 +2,7 @@
 
 Purpose: visual theme samples for Dungeon 1 and Dungeon 2, for review. Design only; no game code or existing art is changed. Each dungeon shows four aspects, with three different takes on each (24 samples), plus a palette, a tiles-and-props sheet, and an enemy and boss sheet as supporting material.
 
-All samples are top-down, classic 16-bit pixel art in one shared style: dark outlines, detailed pixel shading, and a small hero in a green tunic for scale. They are mood and direction references, not final in-game sprites.
+All samples are top-down, classic 16-bit pixel art in one shared style: dark outlines, detailed pixel shading, and a small placeholder figure for scale. That figure is not the hero design; the only hero reference is [hero/concept/hero_base_cel_vigil.jpg](hero/concept/hero_base_cel_vigil.jpg) (Decided by Bryce, Dec 30, 2026). They are mood and direction references, not final in-game sprites.
 
 ## Chosen directions
 

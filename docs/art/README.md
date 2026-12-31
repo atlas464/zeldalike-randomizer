@@ -15,9 +15,8 @@ Start here for any visual work. This file says what each art file is for and how
 | [../../art/dungeon2/README.md](../../art/dungeon2/README.md) | Hanging Canopy starter assets, laid out the same way. |
 | [../../art/dungeon3/README.md](../../art/dungeon3/README.md) | Sunbleached Sky Shrine starter assets, laid out the same way, plus idle sprites for the Gustwing, Rootbound Husk, Vane Sentinel and Stormcrown Roc. |
 | [hero/concept/hero_base_cel_vigil.jpg](hero/concept/hero_base_cel_vigil.jpg) | **Current hero concept** (`docs/art/hero/concept/hero_base_cel_vigil.jpg`). **Decided by Bryce, Dec 30, 2026.** The only visual reference for the hero; see [../CHARACTERS.md](../CHARACTERS.md). |
-| [hero/sprite/SPRITES.md](hero/sprite/SPRITES.md) | Superseded hero sprite sheet (Sand and Teal): every animation with its row, frame count, fps, loop and mirroring, plus the frames that still need polish. |
+| [hero/sprite/SPRITES.md](hero/sprite/SPRITES.md) | Old placeholder hero sprite sheet (superseded design, still loaded by the game until it is redrawn from [hero/concept/hero_base_cel_vigil.jpg](hero/concept/hero_base_cel_vigil.jpg)): every animation with its row, frame count, fps, loop and mirroring. Not a design reference. |
 | [hero/sprite/SPRITE_RESEARCH.md](hero/sprite/SPRITE_RESEARCH.md) | Background research on sprite-sheet conventions. Reference only. |
-| [hero/round3/](hero/round3/) | Superseded hero concept variants, including Variant D (Sand and Teal). Replaced by [hero/concept/hero_base_cel_vigil.jpg](hero/concept/hero_base_cel_vigil.jpg) (**Decided by Bryce, Dec 30, 2026**). |
 
 ## Shared specs
 
