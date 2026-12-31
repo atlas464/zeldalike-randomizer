@@ -9,7 +9,9 @@ const BLOW_SFX := preload("res://assets/audio/sfx/sfx_interact.ogg")
 
 ## Saved flag. Empty uses "room scene path#node name".
 @export var flag_id: String = ""
-## Gust must come from this direction (the loft side). Zero accepts any gust.
+## Direction the gust must be travelling (compared with the gust's travel
+## direction, not the side it starts from), so LEFT accepts a gust blowing
+## left. Zero accepts any gust.
 @export var required_from: Vector2 = Vector2.LEFT
 ## Where the block sits after it is blown clear.
 @export var cleared_position: Vector2 = Vector2(288, 540)

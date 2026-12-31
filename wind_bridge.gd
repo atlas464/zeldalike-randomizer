@@ -2,6 +2,10 @@ class_name WindBridge
 extends Node2D
 ## Wind bridge in the Boss Antechamber. Starts turned aside and turns into
 ## place when the Gale Switch is spun. The turned state stays.
+##
+## Not placed in any room yet: the rebuilt D3 does not use it, but
+## docs/DUNGEON_3.md still plans wind bridges (R02, R12, the 2F Sanctum).
+## Kept for that work; tests/test_wind_mechanics.gd spawns it directly.
 
 @export var gap_path: NodePath
 @export var block_path: NodePath
