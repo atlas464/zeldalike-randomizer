@@ -1,237 +1,197 @@
 # Dungeon 1: Ember Crypt
 
-**Build status:** built on `main` (13 rooms); see [README Build status](../README.md#build-status).
+**Build status:** built on `main` (13 rooms); see [README Build status](../README.md#build-status). Redesigned Dec 30, 2026 under [DUNGEON_RULES.md](DUNGEON_RULES.md); the code predates this redesign and needs a rebuild.
 
-> Predates docs/DUNGEON_RULES.md; to be rebuilt under the new rules.
+Purpose: authoritative mechanical layout spec for Dungeon 1 under `DR1`–`DR16`, `C1`/`C2` ([LEVEL_DESIGN.md](LEVEL_DESIGN.md)), and `I1`–`I11` ([ITEM_DESIGN.md](ITEM_DESIGN.md)).
 
-Purpose: the build spec for Dungeon 1 of the Wildroot set. Read before building or changing any Dungeon 1 room, gate, chest, or check. Rule IDs `R1`–`R14` and constraints `C1`/`C2` come from [LEVEL_DESIGN.md](LEVEL_DESIGN.md); item rules `I1`–`I11` come from [ITEM_DESIGN.md](ITEM_DESIGN.md). Sections marked **[Draft — for review]** are first passes and are not final.
+> **Placeholder:** Emberseed (and every other dungeon item named in this spec) is a placeholder: not final, pending Bryce's item decisions.
+
+---
 
 ## Overview
 
-> **Placeholder:** the names and design of specific items in this section are not final, pending Bryce's item decisions. Items already implemented in code remain implemented, but their design is also a placeholder.
+- **Label:** Dungeon 1: Ember Crypt (existing visual/art reference: [art/THEMES.md](art/THEMES.md), [art/README.md](art/README.md)).
+- **Archetype (`DR13`):** Guided hub-and-spoke, single floor.
+- **Rooms (`DR1`, `DR3`):** **13 rooms** on **1 floor** (1F). **2 optional rooms** (15.4%, ≤33.3% per `DR12`).
+- **Own item (`DR9`):** **Emberseed** (*Placeholder: not final, pending Bryce's item decisions*) — fires a straight-line flame projectile that lights braziers, burns vine curtains, melts ice, and burns foes. Acquired **early-mid (~30% of critical path)** in `R06 North Item Vault` via a local brazier puzzle (no mini-boss gate).
+- **Keys & Boss Key (`DR4`, `DR5`):** **2 small keys** (0.15/room, intro tier) + **1 Boss Key** (opens the **Boss Door** between `R12` and `R13`).
+- **Checks (`DR2`):** **10 shuffleable checks** + boss reward (Heart Container; final unless Bryce changes it). Density: **0.77 checks/room**.
+- **Required distant switches (`DR11`):** **0** (local in-room braziers and linked floor channels only).
+- **C2 hooks (`DR12`):** **2** (Vine Whip, Galeleaf Fan), both inside existing rooms.
+- **Constraints:** **C1** (only Emberseed + local keys required inside the dungeon; entrance access may require other items), **C2** (other dungeon items open optional checks only), every check shuffleable by default, worst-case small-key logic, all enemies deal 1 damage.
+- **§6 Defaults applied:** `#4` room budget cap (12–14 for D1). No non-check optional alcoves, no surplus keys, and standard Boss Door role for the Boss Key.
 
-- **Dungeon:** Dungeon 1, Ember Crypt, Wildroot set. 13 rooms on a grid. Coordinates `(x,y)`: `x` grows east, `y` grows north. The name Ember Crypt is accepted (Bryce, Dec 27, 2026). Emberseed is the dungeon's own item.
-- **Own item: Emberseed.** A fire seed shot in a straight line. It lights braziers, burns vine curtains, thaws ice, and burns foes. (I1, I2) The dungeon name is Ember Crypt; Emberseed is the item.
-- **Dungeon Map:** reveals the full 13-room grid on the pause screen.
-- **Wayfinder:** the compass-equivalent. It marks unopened chests and the boss room on the Dungeon Map.
-- **Small keys:** Key 1 opens Lock 1, Key 2 opens Lock 2. Small keys are interchangeable and dungeon-local.
-- **Shuffle modes:** the logic below supports both **local key shuffle** (small keys and the Boss Key stay inside Dungeon 1) and **global shuffle** (any check can hold any item). The Dungeon 1 validator (`randomizer/dungeon1_validator.gd`) models both; the game does not shuffle items yet.
-- **Constraints verified:**
-  - **C1:** inside the dungeon, the critical path may require only the Emberseed, plus dungeon-local keys. Entering or reaching the dungeon can require other items, as logic decides.
-  - **C2:** three optional hooks for later Wildroot items (Burrow Form, Galeleaf Fan, Vine Whip). None is on the critical path.
+---
 
-## Progression and critical path
+## Signature Macro-Gimmick (`DR8`)
 
-> **Placeholder:** the names and design of specific items in this section and its subsections are not final, pending Bryce's item decisions. Items already implemented in code remain implemented, but their design is also a placeholder.
+**Linked channel circuit:** lighting a brazier in `R02 Central Hub` (or an adjacent channel room) transmits fire along recessed floor channels into connected rooms, clearing shared vine barriers and lighting dark alcoves across room boundaries.
 
-### Critical path walk (C1, R12)
+**Local puzzle types (4):**
+1. Local brazier lighting (introduce: straight-line shot onto an unlit brazier).
+2. Vine-curtain burning (develop: clear blocked doorways and hidden alcoves).
+3. Linked floor-channel routing (twist: light a hub/east brazier to transmit fire through a wall channel to open a remote barrier).
+4. Timed/combat brazier clearing (conclude: burn thorn cover during the mini-boss and boss fights).
 
-Start at the dungeon entrance with the player's current items.
+---
 
-1. Enter `(1,0)` Entrance from the south. The north door to `(1,1)` is open.
-2. Go west to `(0,0)` Guard Room. Open chest `d1_guard_key1` (Key 1).
-3. Go west to `(-1,0)` Map Alcove. Open chest `d1_map_dungeon_map` (Dungeon Map). Optional.
-4. Return to `(1,0)`, go north to `(1,1)` Central Hub. Open chest `d1_hub_optional` (optional check). Optional.
-5. Go west to `(0,1)` West Hall. See the vine curtain on the west door to `(-1,1)` (preview).
-6. Use Key 1 on **Lock 1**, the north door from `(0,1)` to `(0,2)`.
-7. Defeat the mini-boss in `(0,2)`. Chest `d1_miniboss_emberseed` appears: **Emberseed**.
-8. Return to `(0,1)`. Burn the west vine curtain with the Emberseed and enter `(-1,1)` Item Key Room. Open chest `d1_itemkey_key2` (Key 2).
-9. Go to `(2,0)` Vine Gate. Burn the north vine curtain and enter `(2,1)` Brazier Hall.
-10. Optional: go east to `(3,1)` Wayfinder Grove. Open chest `d1_wayfinder_wayfinder` (Wayfinder).
-11. Use Key 2 on **Lock 2**, the north door from `(2,1)` to `(2,2)`.
-12. In `(2,2)` Boss Key Room, open chest `d1_bosskey_boss_key` (Boss Key).
-13. Take the **one-way ledge drop** west from `(2,2)` into `(1,2)` Boss Antechamber.
-14. Use the Boss Key on the **Boss Door**, the north door from `(1,2)` to `(1,3)`.
-15. Defeat the boss in `(1,3)`. It drops a Heart Container.
+## Full Dungeon Map (1F — 13 Rooms)
 
-Steps 3, 4, and 10 are optional checks; the route works without them. If a shuffle moves Key 1 or Key 2, the player searches the reachable checks listed under Randomizer logic.
+### ASCII Grid (1F)
 
-### Emberseed teaching arc (R5, R11)
+Legend: `===` open door | `=[K1]=` small-key lock | `=[BK]=` Boss Key door | `=[I]=` Emberseed gate | `--v` / `<--` one-way drop | `<~>` unlockable shortcut (from marked side). Coordinates are `(x,y)` with North up.
 
-| Step | Room(s) | What the player learns |
-| --- | --- | --- |
-| Preview (R4, I3) | `(2,0)` north door, `(-1,1)` east door | Unlit braziers and vine curtains are visible before the Emberseed is found. |
-| Safe intro | `(-1,1)` Item Key Room | Burn the vine curtain and light a brazier with no enemies present to reach Key 2. |
-| Develop | `(2,0)` and `(2,1)` Brazier Hall | Burn vines, then light timed braziers while 2–3 enemies apply pressure. |
-| Twist | `(2,2)` Boss Key Room | Combine braziers and vines in a new order, with one enemy. |
-| Final exam | `(1,3)` Boss | The boss is beaten with the Emberseed and the skills above. |
+```text
+y=3                    [R12 (1,3) Boss Antechamber] ==[BK]== [R13 (2,3) Boss Room]
+                                    ||
+                                   [I]
+                                    ||
+y=2  [R04 (0,2) West Key] <~[I]~ [R06 (1,2) Item Vault] <--(drop)-- [R11 (2,2) Boss Key] ==[K2]== [R10 (3,2) East Channel]
+              ||                          ||                                  ^                             ||
+             open                   open (brazier)                      (shortcut S)                       open
+              ||                          ||                                  v                             ||
+y=1  [R03 (0,1) West Brazier] === [R02 (1,1) Central Hub] ==[K1]== [R07 (2,1) East Entry] ===[I]=== [R08 (3,1) Mini-Boss]
+              ||                          ||                                                                ||
+             open                        open                                                              open
+              ||                          ||                                                                ||
+y=0  [R05 (0,0) SW Alcove*]       [R01 (1,0) Entrance]                                              [R09 (3,0) SE Vault*]
 
-## Room connections
-
-> **Placeholder:** the names and design of specific items in this section are not final, pending Bryce's item decisions. Items already implemented in code remain implemented, but their design is also a placeholder.
-
-```mermaid
-flowchart TB
-  MAP["(-1,0) Map Alcove"] --- GR["(0,0) Guard Room"]
-  GR --- EN["(1,0) Entrance"]
-  EN --- VG["(2,0) Vine Gate"]
-  EN --- HUB["(1,1) Central Hub"]
-  IK["(-1,1) Item Key Room"] -. Emberseed .-> WH["(0,1) West Hall"]
-  WH --- HUB
-  WH -- Lock 1 --> MB["(0,2) Mini-boss"]
-  HUB --- BA["(1,2) Boss Antechamber"]
-  BA -- Boss Door --> BOSS["(1,3) Boss"]
-  VG -. Emberseed .-> BH["(2,1) Brazier Hall"]
-  BH --- WG["(3,1) Wayfinder Grove"]
-  BH -- Lock 2 --> BK["(2,2) Boss Key"]
-  BK -. one-way drop .-> BA
-  EXT(["Overworld"]) --> EN
+* Optional room (R05, R09).
 ```
 
-Solid lines are open doorways. Dashed lines are gated or one-way.
+### Mermaid Graph (All 13 Rooms)
 
-## Room-by-room specification
+```mermaid
+graph TD
+  R01["R01 (1,0) Entrance"] ---|open| R02["R02 (1,1) Central Hub"]
+  R02 ---|open| R03["R03 (0,1) West Brazier Room"]
+  R03 ---|open| R05["R05 (0,0) SW Alcove (opt)"]
+  R03 ---|open| R04["R04 (0,2) West Key Room"]
+  R04 -.->|shortcut: Emberseed| R06["R06 (1,2) North Item Vault"]
+  R02 ---|open: hub brazier| R06
+  R02 ---|Lock 1: Small Key| R07["R07 (2,1) East Entry Hall"]
+  R07 ---|Emberseed gate| R08["R08 (3,1) Mini-Boss Arena"]
+  R08 ---|open| R09["R09 (3,0) SE Optional Vault (opt)"]
+  R08 ---|open| R10["R10 (3,2) East Channel Room"]
+  R10 ---|Lock 2: Small Key| R11["R11 (2,2) Boss Key Vault"]
+  R11 -->|one-way drop W| R06
+  R11 -.->|shortcut gate S| R07
+  R06 ---|Emberseed gate| R12["R12 (1,3) Boss Antechamber"]
+  R12 ---|Boss Door: Boss Key| R13["R13 (2,3) Boss Room"]
+```
 
-> **Placeholder:** the names and design of specific items in this section and its subsections are not final, pending Bryce's item decisions. Items already implemented in code remain implemented, but their design is also a placeholder.
+---
 
-Each room is one screen and one scene under `rooms/`, following the repo conventions in `LEVEL_DESIGN.md`. Enemy types are placeholders until enemies are chosen; counts are what matters. Pods (`O`) break into a random drop from a money/health pool.
+## Critical Path & Item Timing (`DR6`, `DR9`)
 
-| Coord | Room | Doors and gates | Enemies | Pods | Chests (ID: vanilla contents) | C2 hooks / notes |
+- **Hub & goal preview (`DR6`):** `R02 Central Hub` has 4 exits (S, W, N, E) and a central brazier-channel basin landmark. From `R02` looking North, the player sees the sealed `R06 Item Vault` channel and the north vine-curtain leading toward the Boss Wing.
+- **Vanilla critical path (10 beats):**
+  1. `R01 Entrance` → `R02 Central Hub` (Dungeon Map; see vine obstacles and Lock 1).
+  2. `R02` → `R03 West Brazier Room` → `R04 West Key Room` (**Small Key 1**).
+  3. Return to `R02` → solve hub brazier circuit → `R06 North Item Vault` (**Emberseed**, **~30% in**).
+  4. Reopen `R02` East via **Lock 1** → `R07 East Entry Hall` (**Small Key 2**).
+  5. Burn vine barrier → `R08 Mini-Boss Arena` (defeat **Bramble Stalker** using Emberseed + sword).
+  6. `R08` → `R10 East Channel Room` (linked channel puzzle) → **Lock 2** → `R11 Boss Key Vault` (**Boss Key**).
+  7. Take one-way drop West from `R11` → `R06` (2 rooms to Boss Door, ≤3 per `DR5`), plus unlock South shortcut `R11 → R07`.
+  8. `R06` → burn North barrier → `R12 Boss Antechamber` → **Boss Door** → `R13 Boss Room` (**Briarheart**).
+- **Pre-item obstacles (`DR9`):** Player passes **3 visible Emberseed obstacles** before pickup: vine barrier on `R04→R06`, vine barrier on `R06→R12`, and unlit channel braziers in `R02`/`R03`. Getting Emberseed reopens **2 return routes** (`R04→R06` loop, `R06→R12` Boss Wing) and **1 optional cache** (`R09 SE Vault` behind `R08`).
+
+---
+
+## Keys, Locks & Worst-Case Logic (`DR4`, `DR5`, `DR15`)
+
+- **Small keys:** 2 interchangeable dungeon-local keys (`d1_west_key_chest`, `d1_east_entry_chest`).
+- **Staged lock structure (`DR15`):**
+  - **Lock 1** (`R02 → R07`) gates the entire East Wing.
+  - **Lock 2** (`R10 → R11`) sits strictly *inside* the East Wing behind Lock 1. Because Lock 2 is unreachable until Lock 1 is open, a player can never waste Key 1 on Lock 2 before opening Lock 1.
+- **Worst-case key cost:**
+  - **0 keys:** 6 of 10 checks
+  - **1 key:** 3 of 10 checks (`R07`, `R08`, `R09`)
+  - **2 keys (all keys):** **1 of 10 checks** (10%: `d1_boss_key_chest`)
+- **Boss Key return (`DR5`):** `R11` → one-way drop W → `R06` → N → `R12` Boss Door (**2 rooms**, ≤3).
+
+---
+
+## Room-by-Room Table (13 Rooms)
+
+| ID | Coords | Functional Name | Connections | Regular Enemies | Checks | Mechanical Beat |
 | --- | --- | --- | --- | --- | --- | --- |
-| `(1,0)` | Entrance | South: overworld. West: `(0,0)` open. East: `(2,0)` open. North: `(1,1)` open (old lock removed). | 0 | 2 | none | Hub landmark (R7). Quiet room (R14). |
-| `(0,0)` | Guard Room | East: `(1,0)` open. West: `(-1,0)` open. | 3 | 4 (corners) | `d1_guard_key1`: Key 1 | First combat room. |
-| `(-1,0)` | Map Alcove | East: `(0,0)` open. | 1 | 0 | `d1_map_dungeon_map`: Dungeon Map. `d1_c2_burrow`: optional bonus, behind Burrow Form. | Burrow Form soft-soil patch (C2, R13). |
-| `(1,1)` | Central Hub | South: `(1,0)`. West: `(0,1)`. North: `(1,2)`. All open. | 2 | 1 | `d1_hub_optional`: optional check | Central landmark (R7). |
-| `(0,1)` | West Hall | East: `(1,1)` open. West: `(-1,1)` Emberseed vine curtain. North: `(0,2)` **Lock 1**. | 1 | 0 | `d1_c2_galeleaf`: optional bonus, inside the fog alcove, behind Galeleaf Fan. | Galeleaf Fan fog alcove (C2). Shows Lock 1 and the vine preview. |
-| `(0,2)` | Mini-boss Room | South: `(0,1)` **Lock 1**. | Mini-boss (1) | 2 | `d1_miniboss_emberseed`: Emberseed. Appears when the mini-boss is defeated. | Doors seal during the fight. |
-| `(-1,1)` | Item Key Room | East: `(0,1)` Emberseed vine curtain. | 0 | 2 | `d1_itemkey_key2`: Key 2 | Safe Emberseed intro: one brazier and the vine curtain. |
-| `(2,0)` | Vine Gate | West: `(1,0)` open. North: `(2,1)` Emberseed vine curtain and unlit brazier. | 2 | 1 | none | Emberseed preview (R4). |
-| `(2,1)` | Brazier Hall | South: `(2,0)` Emberseed gate. East: `(3,1)` open. North: `(2,2)` **Lock 2**. | 3 | 1 | none | Develop: timed braziers under enemy pressure. |
-| `(3,1)` | Wayfinder Grove | West: `(2,1)` open. | 1 | 0 | `d1_wayfinder_wayfinder`: Wayfinder | Optional side room (R3). |
-| `(2,2)` | Boss Key Room | South: `(2,1)` **Lock 2**. West: one-way ledge drop to `(1,2)`. | 1 | 1 | `d1_bosskey_boss_key`: Boss Key | Emberseed twist. The drop cannot be climbed back up. |
-| `(1,2)` | Boss Antechamber | South: `(1,1)` open. North: `(1,3)` **Boss Door**. East: landing of the one-way drop from `(2,2)`. | 0 | 2 | `d1_c2_vinewhip`: optional bonus, across the gap, behind Vine Whip. | Quiet room before the boss (R14). Vine Whip gap and post (C2). |
-| `(1,3)` | Boss Room | South: `(1,2)` **Boss Door**. | Boss (1) | 0 | Boss drop: Heart Container | Final exam (R11). |
+| `R01` | `(1,0)` | Entrance | N: `R02` (open) | 0 | — | Safe entry; shows recessed floor channel leading North. |
+| `R02` | `(1,1)` | Central Hub | S: `R01`, W: `R03`, N: `R06` (brazier), E: `R07` (Lock 1) | 2 Beetles | `d1_hub_chest`, `d1_hub_c2_whip` | Central landmark basin; previews N goal; C2 Vine Whip post. |
+| `R03` | `(0,1)` | West Brazier Room | E: `R02`, S: `R05`, N: `R04` | 2 Beetles | — | Introduces floor-channel link and local switch gate. |
+| `R04` | `(0,2)` | West Key Room | S: `R03`, E: `R06` (Emberseed shortcut) | 1 Beetle, 1 Cave Bat | `d1_west_key_chest`, `d1_west_c2_fan` | Combat-clear key chest; C2 Galeleaf Fan wind-wheel; burnable return loop. |
+| `R05` | `(0,0)` | Southwest Alcove *(opt)* | N: `R03` | 1 Cave Bat | `d1_sw_alcove_chest` | Quick-dip optional alcove with simple switch chest. |
+| `R06` | `(1,2)` | North Item Vault | S: `R02`, W: `R04` (shortcut), E: `R11` (drop-in), N: `R12` (Emberseed) | 0 | `d1_item_vault_chest` | Safe intro room for Emberseed; immediate target brazier + North vine gate. |
+| `R07` | `(2,1)` | East Entry Hall | W: `R02` (Lock 1), N: `R11` (shortcut), E: `R08` (Emberseed) | 2 Beetles | `d1_east_entry_chest` | Develops straight-line Emberseed shot across gap onto brazier. |
+| `R08` | `(3,1)` | East Mini-Boss Arena | W: `R07` (Emberseed), S: `R09`, N: `R10` | Mini-boss: Bramble Stalker (1) | `d1_miniboss_chest` | Doors seal; Emberseed burns thorn cover to open charge lane. |
+| `R09` | `(3,0)` | Southeast Optional Vault *(opt)* | N: `R08` | 2 Cave Bats | `d1_se_vault_chest` | Optional mastery brazier-timing puzzle. |
+| `R10` | `(3,2)` | East Channel Room | S: `R08`, W: `R11` (Lock 2) | 2 Beetles, 1 Cave Bat | — | Twist: light linked channel brazier to clear barrier protecting Lock 2. |
+| `R11` | `(2,2)` | Boss Key Vault | E: `R10` (Lock 2), W: `R06` (one-way drop), S: `R07` (shortcut) | 1 Beetle | `d1_boss_key_chest` | Boss Key pickup; opens one-way drop W to `R06` and shortcut S to `R07`. |
+| `R12` | `(1,3)` | Boss Antechamber | S: `R06` (Emberseed), E: `R13` (Boss Door) | 0 | — | Safe breather room + refills; Boss Door East. |
+| `R13` | `(2,3)` | Boss Room | W: `R12` (Boss Door) | Boss: Briarheart (1) | Boss reward (Heart Container) | Final exam: burn vine armor + stun exposed core in phase 2. |
 
-Totals: 13 rooms. Enemies are 0–3 per room plus the mini-boss and boss.
+*Regular enemy total: 14 (10 Beetles, 4 Cave Bats; 0–3 per room; all deal 1 damage).*
 
-### Gate rules
+---
 
-- **Lock 1 and Lock 2** are small-key doors. Opening one spends one small key. An opened lock stays open for the rest of the run.
-- **Emberseed gates** are vine curtains, alone or with a brazier. They stay burned or lit once solved.
-- **Boss Door** needs the Boss Key and stays open once opened.
-- **One-way ledge drop** `(2,2) -> (1,2)`: the player can drop west from `(2,2)` but cannot climb back. It is a shortcut, never a gate (R1, R8).
-- Every gate checks data (an item-table entry, a key count, or a saved door state), never an item name.
+## Check Pool (10 Shuffleable Checks + Boss Reward)
 
-## Randomizer logic and check pool
+| Check ID | Room | Vanilla Item *(Placeholder)* | Direct Gate | Worst-Case Keys | Quick Dip? | C2? |
+| --- | --- | --- | --- | --- | --- | --- |
+| `d1_hub_chest` | `R02` | Dungeon Map | None | 0 | Yes | — |
+| `d1_hub_c2_whip` | `R02` | Currency Shard | Vine Whip | 0 | — | Yes |
+| `d1_sw_alcove_chest` | `R05` | Wayfinder | None | 0 | Yes | — |
+| `d1_west_key_chest` | `R04` | Small Key 1 | None | 0 | Yes | — |
+| `d1_west_c2_fan` | `R04` | Currency Shard | Galeleaf Fan | 0 | — | Yes |
+| `d1_item_vault_chest` | `R06` | Emberseed | None (local brazier) | 0 | Yes | — |
+| `d1_east_entry_chest` | `R07` | Small Key 2 | Lock 1 | 1 | — | — |
+| `d1_miniboss_chest` | `R08` | Currency Shard | Lock 1 + Emberseed | 1 | — | — |
+| `d1_se_vault_chest` | `R09` | Currency Shard | Lock 1 + Emberseed | 1 | — | — |
+| `d1_boss_key_chest` | `R11` | Boss Key | Lock 1 + Lock 2 + Emberseed | 2 | — | — |
+| *Boss reward* | `R13` | Heart Container | Emberseed + Boss Key | 0 (via `R06→R12`) | — | — |
 
-> **Placeholder:** the names and design of specific items in this section and its subsections are not final, pending Bryce's item decisions. Items already implemented in code remain implemented, but their design is also a placeholder.
+---
 
-10 checks plus the boss reward.
+## Encounters & Difficulty Baseline (`DR10`, `DR14`)
 
-| Check ID | Room | Vanilla contents | Required logic |
+- **Mini-boss — Bramble Stalker (8 HP, 1 damage):** Placed *after* Emberseed in `R08`. Revised so its arena begins with thorn barriers blocking its charge lane; burning them with Emberseed forces a straight charge, exposing its rear to sword hits.
+- **Boss — Briarheart (12 HP, 1 damage, 2 phases):** Stationary core behind vine armor. Emberseed burns armor for 6 s; in phase 2, Emberseed stuns the exposed core for 0.8 s while avoiding root sweeps and vine hazards.
+- **Difficulty baseline (`DR14`):** Intro tier — 1-step local puzzles, single-role regular enemies (Beetle 3 HP, Cave Bat 2 HP), 0 floor pits, 2-phase boss.
+
+---
+
+## Loops, Shortcuts & Randomizer Pacing (`DR7`, `DR16`)
+
+- **Graph loops:** 15 edges, 13 rooms → `15 - 13 + 1 = 3` loops (≥2): (1) `R02→R03→R04→R06→R02`, (2) `R02→R07→R08→R10→R11→R06→R02`, (3) `R07→R08→R10→R11→R07`.
+- **Shortcuts:** `R04→R06` burnable loop, `R11→R06` one-way drop, `R11→R07` unlockable gate. No dead-end backtrack exceeds 1 room.
+- **Quick-dip checks (`DR16`):** **4 checks** within 2–3 rooms of Entrance/Hub (`d1_hub_chest`, `d1_sw_alcove_chest`, `d1_west_key_chest`, `d1_item_vault_chest`).
+- **Go-mode run (`DR16`):** `R01 → R02 → R06 → R12 → R13` = **5 rooms** (≤8). All unlocked doors, lit channels, and shortcuts persist across re-entries.
+
+---
+
+## DR Compliance Checklist
+
+| Rule | Target | This Spec | Pass |
 | --- | --- | --- | --- |
-| `d1_guard_key1` | `(0,0)` | Key 1 | No direct gate |
-| `d1_map_dungeon_map` | `(-1,0)` | Dungeon Map | No direct gate |
-| `d1_hub_optional` | `(1,1)` | Optional check | No direct gate |
-| `d1_miniboss_emberseed` | `(0,2)` | Emberseed | Lock 1 (small key) |
-| `d1_itemkey_key2` | `(-1,1)` | Key 2 | Emberseed |
-| `d1_wayfinder_wayfinder` | `(3,1)` | Wayfinder | Emberseed |
-| `d1_bosskey_boss_key` | `(2,2)` | Boss Key | Emberseed + Lock 2 (small key) |
-| `d1_c2_burrow` | `(-1,0)` | Optional bonus | Burrow Form |
-| `d1_c2_galeleaf` | `(0,1)` | Optional bonus | Galeleaf Fan |
-| `d1_c2_vinewhip` | `(1,2)` | Optional bonus | Vine Whip |
-| Boss reward | `(1,3)` | Heart Container | Boss Key + Emberseed |
+| `DR1` Rooms | 12–14 | 13 | Yes |
+| `DR2` Checks | 9–12; 0.65–0.90/rm | 10; 0.77/rm | Yes |
+| `DR3` Floors | 1 | 1 | Yes |
+| `DR4` Small keys | 2 (intro) | 2 (0.15/rm) | Yes |
+| `DR5` Boss Key | Return ≤3 rms | Boss Door; 2-rm drop return | Yes |
+| `DR6` Hub & preview | ≥3 exits, landmark, preview | `R02` (4 exits, basin, N preview) | Yes |
+| `DR7` Loops | ≥2 loops, ≤2-rm dead ends | 3 loops, max 1-rm dead end | Yes |
+| `DR8` Macro-gimmick | Physical + ≥4 puzzle types | Linked channel circuit + 4 types | Yes |
+| `DR9` Item timing | Varied; ≥3 seen, ≥2 return | Early-mid (~30%), 3 seen, 2 return | Yes |
+| `DR10` Mini-boss | Tests own item | Bramble Stalker after Emberseed | Yes |
+| `DR11` Distant switches | 0–1 (D1: 0) | 0 | Yes |
+| `DR12` Optional & C2 | ≤1/3 opt; 2–3 C2 | 2/13 (15.4%) opt; 2 C2 in existing | Yes |
+| `DR13` Skeleton | Distinct archetype | Guided hub-and-spoke | Yes |
+| `DR14` Difficulty | Baseline intro levers | 1-step, 2–3 HP foes, 2-phase boss | Yes |
+| `DR15` Worst-case keys | Quantified, staged | 1/10 checks need all 2 keys | Yes |
+| `DR16` Dip & go-mode | ≥3 dips, ≤8 go-mode | 4 quick dips, 5-rm go-mode | Yes |
 
-Required logic lists only each check's direct gate (decided Dec 27, 2026). The Item Key Room and Wayfinder Grove need the Emberseed, not Lock 1. Reachability assumes worst-case small-key use: the player can spend keys on any reachable door, in any order.
+---
 
-The three C2 checks sit in rooms that are reachable from the dungeon entrance without keys or dungeon items, so a player who returns with the later item can take them at any time. They are never required (C2).
+## Superseded Design (pre-Dec 30, 2026)
 
-Every item check in this pool is shuffleable, including the mini-boss chest and the boss reward (decided Dec 27, 2026). Nothing is pinned to its vanilla check. Under shuffle, the Emberseed can land in any check that is reachable without the Emberseed. That settles where the Emberseed goes if Key 2 takes the mini-boss check: the Emberseed may leave that chest.
-
-### Local key shuffle
-
-- Small keys and the Boss Key stay inside Dungeon 1. Every Dungeon 1 item check is still shuffleable, including the Emberseed, the mini-boss chest, and the boss reward.
-- Placement must stay completable under worst-case small-key use. A key or the Boss Key may sit in any Dungeon 1 check whose direct gate can be met without that item already being required to open the door that holds it.
-- **No soft-lock:** the seed must remain beatable if the player spends keys on any reachable lock, in any order. (I8)
-- The two locks are in a fixed order in the vanilla layout, so the player does not choose between locked doors (R2). This is an accepted simplification for Dungeon 1. Logic still cannot assume the player opens Lock 1 before any other reachable door.
-
-### Global shuffle
-
-- Any check may hold any item, subject to the full seed logic across all dungeons. Every item check is shuffleable, including the boss reward.
-- Sphere-zero checks are early checks that can hold items for anywhere in the seed.
-- A check behind a small-key lock is reachable only when a small key for that lock is reachable. If small keys shuffle globally, the logic must count reachable small keys across the seed, under worst-case key use.
-- The Emberseed can land in any check that is reachable without the Emberseed.
-- C2 checks count in logic only once their later item is reachable.
-- Dungeon Map and Wayfinder are never required for logic; they only help the player.
-
-## First-pass mini-boss behavior [Draft — for review]
-
-> **Placeholder:** the names and design of specific items in this section are not final, pending Bryce's item decisions. Items already implemented in code remain implemented, but their design is also a placeholder.
-
-**Bramble Stalker.** A low, armored thorn beast that guards the Emberseed chest in `(0,2)`. It is fought with the **sword only**, because the Emberseed has not been found yet. It teaches spacing and timing.
-
-- **HP:** 8. Each sword hit deals 1.
-- **Armor:** the front and sides deflect sword hits with a flash and no damage. Only the rear takes damage.
-- **Move 1, armored charge:** it paws the ground and flashes for about 0.8 s, then charges in a straight line toward where the player stood. If it hits a wall it is stunned for about 1.5 s with its rear exposed.
-- **Move 2, thorn spin:** it crouches and glows for about 0.5 s, then spins in place, throwing a short ring of thorns. After the spin it pauses for about 1 s, rear exposed.
-- **Pattern:** alternate the two moves. Below half HP, charges are slightly faster.
-- **Contact:** touching it damages the player. Sword hits during a charge are deflected.
-- **Room:** the doors seal when the fight starts and reopen when it ends. The 2 pods stay available for recovery.
-- **Defeat:** the Emberseed chest `d1_miniboss_emberseed` appears in the center of the room.
-
-## First-pass boss behavior [Draft — for review]
-
-> **Placeholder:** the names and design of specific items in this section are not final, pending Bryce's item decisions. Items already implemented in code remain implemented, but their design is also a placeholder.
-
-**Briarheart.** A massive root beast wrapped in vine armor, with a glowing core. It is the final exam for the Emberseed (R11).
-
-- **HP:** 12. Each sword or Emberseed hit on the exposed core deals 1. The armored body takes no damage from the sword.
-- **Room:** 2 braziers, one on each side. Lighting both with the Emberseed burns away the vine armor.
-- **Phase 1 (12 to 7 HP):**
-  - Vine armor covers the core. Sword hits bounce off.
-  - The boss uses slow root sweeps across the floor, telegraphed by roots rising from the ground.
-  - The player either hits the vine shell directly with an Emberseed, or lights both braziers. Either way the armor burns off for about 6 s and the core is exposed to sword or Emberseed hits.
-  - When the armor grows back, the player repeats.
-- **Phase 2 (6 to 0 HP):**
-  - Sweeps are faster, and the boss sends out 1–2 vine hazards that creep across the floor.
-  - The vine hazards snuff the braziers. The Emberseed burns the hazards away and relights the braziers.
-  - An Emberseed hit on the exposed core briefly stuns the boss, giving a window to finish it.
-- **Defeat:** drops a Heart Container (+1 max health). That reward is final unless Bryce changes it (decided Dec 27, 2026).
-- **Boss requirement note:** the boss cannot be beaten without the Emberseed, so the Boss Room must never be reachable without it (C1).
-
-## First-pass UI and HUD rules [Draft — for review]
-
-Starting point: the layout conventions of classic 16-bit top-down action games. The current HUD and pause menu need a full overhaul.
-
-### In-game HUD (top bar)
-
-- A thin bar across the top of the screen. It never covers the center of the playfield.
-- **Top-left:** the equipped item frame (the item used by `use_item`), then the small-key count, then the currency count.
-- **Top-right:** the heart row. Each heart shows full, half, or empty. The row grows as max health grows.
-- Show the Boss Key icon in the top-left group once it is collected.
-- Keep it minimal: icons and numbers, no sentences.
-
-### Pause screen (two panels)
-
-- **Left panel: equipment and dungeon items.**
-  - A grid of collected usable items. The player selects one to equip it into the `use_item` slot. The equipped item is highlighted.
-  - A separate Dungeon Items row shows the **Dungeon Map**, **Wayfinder**, **Boss Key**, and the **small-key count**. Items not yet collected show as empty slots.
-- **Right panel: Dungeon Map grid.**
-  - Before the Dungeon Map is collected, show only rooms the player has visited, or nothing.
-  - Once the Dungeon Map is collected, show all 13 rooms and highlight the current room.
-  - Once the Wayfinder is collected, add markers for unopened chests in rooms that still have checks, and a boss marker on `(1,3)`. This helps randomizer players see what is left.
-  - The grid follows the room coordinates in this spec.
-
-### General UI rules
-
-1. **U1. Use one pixel font and one palette everywhere.** [Consistent look; readable at small sizes.]
-2. **U2. Support controller and keyboard for every menu.** [Either input must work fully.]
-3. **U3. Pause and unpause instantly, with no animation delay.** [Players check the map often.]
-4. **U4. Give clear feedback on pickup, key spend, and damage.** [A sound, flash, or counter change confirms each event.]
-5. **U5. Avoid text walls; prefer icons and short labels.** [Keeps play moving.]
-6. **U6. Never place HUD elements over the center of the playfield.** [The player must see enemies and hazards.]
-
-## Build order for missing systems
-
-> **Placeholder:** the names and design of specific items in this section are not final, pending Bryce's item decisions. Items already implemented in code remain implemented, but their design is also a placeholder.
-
-Build these before the 13 room scenes. Each is a separate change for review.
-
-1. **Small keys and persistent doors.** Add a small-key count and a saved set of opened doors. Lock 1 and Lock 2 spend a key and stay open.
-2. **Chest ID persistence and multi-item pickup.** Give each chest a unique ID and save opened state by ID, not by item. Let chests give keys, currency, maps, and duplicate items, and open even when the item slot is full.
-3. **Player health, damage, currency, and breakable pods.** Track hearts and currency, handle damage and defeat, and add pods that drop from a random money/health pool.
-4. **Emberseed, vine curtains, and braziers.** Add the straight-line fire projectile, burnable vine curtains, and braziers, including timed braziers.
-5. **One-way ledge drop.** Add a drop that moves the player from `(2,2)` to `(1,2)` and cannot be climbed back.
-6. **HUD, pause map and Wayfinder UI, and C2 hook placeholders.** Rebuild the HUD and pause screen to the rules above, and add placeholder props for the Burrow Form soil, Galeleaf Fan fog, and Vine Whip gap and post.
-
-Then build the 13 room scenes, the mini-boss, and the boss, and run the critical path walk above in Godot 4.6.
+The previous built spec on `main` had 13 rooms (1 floor), 2 small keys, 10 checks + boss reward, 0 distant switches, and 3 C2 hooks (Burrow Form, Galeleaf Fan, Vine Whip). It placed Bramble Stalker *before* Emberseed in `(0,2)` (making it sword-only) and had no cross-room macro-gimmick.

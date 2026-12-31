@@ -103,6 +103,10 @@ Examples: `feat: add player 8-direction controller`, `fix: door gate checks item
 - [docs/DUNGEON_1.md](docs/DUNGEON_1.md): read before building or changing any Dungeon 1 room, gate, chest, or check. This spec is authoritative for Dungeon 1.
 - [docs/DUNGEON_2.md](docs/DUNGEON_2.md): read before building or changing any Dungeon 2 room, gate, chest, or check.
 - [docs/DUNGEON_3.md](docs/DUNGEON_3.md): read before building or changing any Dungeon 3 room, gate, chest, or check.
+- [docs/DUNGEON_4.md](docs/DUNGEON_4.md): read before building or changing any Dungeon 4 room, gate, chest, or check.
+- [docs/DUNGEON_5.md](docs/DUNGEON_5.md): read before building or changing any Dungeon 5 room, gate, chest, or check.
+- [docs/DUNGEON_6.md](docs/DUNGEON_6.md): read before building or changing any Dungeon 6 room, gate, chest, or check.
+- [docs/DUNGEON_SCOPE_COMPARISON.md](docs/DUNGEON_SCOPE_COMPARISON.md): D1–D6 scope comparison, budget validation, and before/after redesign summary.
 - [docs/OVERWORLD.md](docs/OVERWORLD.md): read before planning or building overworld screens, dungeon entrances, or overworld checks.
 - [docs/ENEMY_DESIGN.md](docs/ENEMY_DESIGN.md): read before adding or changing enemies or placing them in rooms.
 - [docs/art/THEMES.md](docs/art/THEMES.md): read when reviewing Dungeon 1 or Dungeon 2 visual direction.

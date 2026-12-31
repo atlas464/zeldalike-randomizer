@@ -15,8 +15,11 @@ This is the single source of truth for what is built on `main`. "Rooms built" co
 | [Dungeon 1: Ember Crypt](docs/DUNGEON_1.md) | 13 | 3 cave bats, 11 beetles; mini-boss: Bramble Stalker; boss: Briarheart | Yes: room and enemy art | Castle door `DoorCave` on D4 |
 | [Dungeon 2: Hanging Canopy](docs/DUNGEON_2.md) | 18 | 6 Barkguards, 6 Lashvines, 7 beetles, 3 cave bats; mini-boss: Canopy Snapper; boss: Boughmother | Yes: room and enemy art | Test entrance `DoorCanopy` on D4 |
 | [Dungeon 3](docs/DUNGEON_3.md) | 0 | None on `main` | No: art assets exist but are not applied to any rooms on `main` | None on `main` |
+| [Dungeon 4](docs/DUNGEON_4.md) | 0 | None on `main` | No: layout spec only | None on `main` |
+| [Dungeon 5](docs/DUNGEON_5.md) | 0 | None on `main` | No: layout spec only | None on `main` |
+| [Dungeon 6](docs/DUNGEON_6.md) | 0 | None on `main` | No: layout spec only | None on `main` |
 
-Dungeon 3 has a spec and art only; its build is on the unmerged `dungeon-3` branch, not on `main`.
+Dungeons 1–6 were redesigned on Dec 30, 2026 under [docs/DUNGEON_RULES.md](docs/DUNGEON_RULES.md) (see [docs/DUNGEON_SCOPE_COMPARISON.md](docs/DUNGEON_SCOPE_COMPARISON.md)). The built rooms for Dungeon 1 and Dungeon 2 on `main` (and Dungeon 3 on the unmerged `dungeon-3` branch) predate that redesign and need a rebuild.
 
 Other docs should link to this table rather than repeat build status.
 
