@@ -15,6 +15,31 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
+      - name: Identify Git LFS assets for tests
+        id: lfs-key
+        run: python3 .github/lfs-assets.py --cache-key
+
+      - name: Restore cached Git LFS assets
+        id: lfs-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: .git/lfs/objects
+          key: lfs-v1-${{ steps.lfs-key.outputs.key }}
+          restore-keys: |
+            lfs-v1-
+
+      - name: Download Git LFS assets
+        run: python3 .github/lfs-assets.py
+
+      # Save before running tests so a test failure does not cause another download.
+      - name: Save Git LFS assets to cache
+        continue-on-error: true
+        if: steps.lfs-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: .git/lfs/objects
+          key: lfs-v1-${{ steps.lfs-key.outputs.key }}
+
       - name: Install Godot ${{ env.GODOT_VERSION }}
         run: |
           set -euo pipefail

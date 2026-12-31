@@ -124,6 +124,7 @@ Git keeps every committed version of a file forever, even after it is replaced o
 - [docs/art/THEMES.md](docs/art/THEMES.md): read when reviewing Dungeon 1 or Dungeon 2 visual direction.
 - [docs/art/dungeon3/THEMES_D3.md](docs/art/dungeon3/THEMES_D3.md): read when reviewing Dungeon 3 visual direction. Take A (Sunbleached Sky Shrine) is the chosen direction.
 - [docs/art/README.md](docs/art/README.md): read before any art, sprite, tileset, or visual-style work. It indexes the art direction guides, starter assets, and hero sprite sheet, and lists the steps for applying them.
+- [docs/art/SPRITE_CRAFT_GUIDE.md](docs/art/SPRITE_CRAFT_GUIDE.md): read before making or animating any sprite sheet. Research on frame counts, timing, walk cycles, readable sword swings and production pipelines. Owned by Story Bot. Its recommended standard is a proposal, not decided.
 - [assets/audio/README.md](assets/audio/README.md): read before adding or replacing sound effects or music.
 - [docs/DEBUG_TOOLS.md](docs/DEBUG_TOOLS.md): read before changing the debug menu, warp tools, or the debug flag.
 - [docs/STORY.md](docs/STORY.md): read before writing or changing any story, lore, or narrative content. Owned by Story Bot. Draft content is not final.
