@@ -89,7 +89,7 @@ Examples: `feat: add player 8-direction controller`, `fix: door gate checks item
 
 - Grok agents handle all work on the repo, including dependency-graph and seed-validator reasoning. Confirm seed logic with headless tests. Bryce's own playtesting backs this up.
 - Always read this file at the start of a session. Also read `README.md`, `DESIGN.md`, and every file under `docs/` before starting work.
-- Do not edit spec or design docs (`DESIGN.md`, `docs/*`) unless Bryce asks. List proposed doc changes for him instead.
+- Do not edit spec or design docs (`DESIGN.md`, `docs/*`) unless Bryce asks, with one exception: agents (Coding Bot, Grok Build) may and must update factual build-status statements in any doc when their work lands, including what exists in code, room counts, built enemies and bosses, file paths, and resolved-by-build notes. Do not change design intent, rules, or open design decisions unless Bryce asks; list those proposed changes for him instead.
 - Grok Build cloud agents working on Bryce's repos run from his `atlas464` account and push directly to `main` without pull requests. Bryce reverts anything he doesn't want. Once the three-branch model is restored, follow that model.
 - When uncertain about a design decision, stop and ask rather than inventing logic.
 
@@ -134,6 +134,23 @@ Rules:
 - Any new persistent state (for example Dungeon 2's Canopy Switch) must be a `Game` field captured by the save, with a save/load test.
 - Every room in a new dungeon must set its own `dungeon_id`. `room.gd` defaults to `"dungeon_1"`.
 - Continue after save-and-quit does not restore the saved scene or pixel position. **Planned (design):** it loads at a predetermined spawn point, such as the hero's house or the starting area, plus possibly a few others added during development. **Currently built:** it starts the player at the default spawn in the center of the overworld grid. Predetermined continue points are not built yet.
+
+## When a dungeon, enemy, item or system lands
+
+Before the work lands, check each doc below, update affected factual build status, and skip sections the change does not affect:
+
+- [ ] **Dungeon spec** (or the relevant enemy, item, or system spec): update its build status and factual details. For each open question the build answered, add "Built as: …", not "approved"; the decision is still Bryce's.
+- [ ] **[README Build status](README.md#build-status)**: update the single source of truth from the code.
+- [ ] **[docs/OVERWORLD.md](docs/OVERWORLD.md)**: update dungeon entrances and whether each dungeon is planned or built.
+- [ ] **[docs/ENEMY_DESIGN.md](docs/ENEMY_DESIGN.md)**: update the current enemy audit.
+- [ ] **[docs/art/README.md](docs/art/README.md)**: update which art exists and which art is applied in the game.
+- [ ] **Repo conventions** in [docs/LEVEL_DESIGN.md](docs/LEVEL_DESIGN.md#repo-conventions) and [docs/ITEM_DESIGN.md](docs/ITEM_DESIGN.md#repo-conventions): update the factual descriptions of existing files and implemented features.
+- [ ] **Docs map** in this file: add an entry for every new doc.
+- [ ] **Stale code comments**: list them, with file and line, for Coding Bot.
+
+Item entries stay marked as placeholders until Bryce decides on items. Send story changes to Story Bot; [docs/STORY.md](docs/STORY.md) is owned by Story Bot.
+
+Every implementation brief for Grok Build must include this checklist.
 
 ## Debug tools
 

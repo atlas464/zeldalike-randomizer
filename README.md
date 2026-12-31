@@ -6,6 +6,20 @@ See [AGENTS.md](AGENTS.md) for project rules and [DESIGN.md](DESIGN.md) for the 
 
 A Godot 4 top-down, 2D action-adventure game. Play starts on an overworld. A castle door leads into Dungeon 1, Ember Crypt (13 rooms), whose own item is the Emberseed, and a canopy door on the same screen leads into Dungeon 2, Hanging Canopy (18 rooms), whose own item is the Vine Whip. `main.tscn` is still the old combat sandbox. The art is generated placeholder pixel art (see `tools/gen_sprites.py`).
 
+## Build status
+
+This is the single source of truth for what is built on `main`. "Rooms built" counts `rooms/dN_*.tscn` on `main`.
+
+| Dungeon | Rooms built | Enemies and bosses built | Art applied | Overworld entrance |
+| --- | --- | --- | --- | --- |
+| [Dungeon 1: Ember Crypt](docs/DUNGEON_1.md) | 13 | 3 cave bats, 11 beetles; mini-boss: Bramble Stalker; boss: Briarheart | Yes: room and enemy art | Castle door `DoorCave` on D4 |
+| [Dungeon 2: Hanging Canopy](docs/DUNGEON_2.md) | 18 | 6 Barkguards, 6 Lashvines, 7 beetles, 3 cave bats; mini-boss: Canopy Snapper; boss: Boughmother | Yes: room and enemy art | Test entrance `DoorCanopy` on D4 |
+| [Dungeon 3](docs/DUNGEON_3.md) | 0 | None on `main` | No: art assets exist but are not applied to any rooms on `main` | None on `main` |
+
+Dungeon 3 has a spec and art only; its build is on the unmerged `dungeon-3` branch, not on `main`.
+
+Other docs should link to this table rather than repeat build status.
+
 ## Open and run
 
 1. Install [Godot 4.6+](https://godotengine.org/download) (standard build, not .NET).

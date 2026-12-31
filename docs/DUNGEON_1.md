@@ -1,5 +1,7 @@
 # Dungeon 1: Ember Crypt
 
+**Build status:** built on `main` (13 rooms); see [README Build status](../README.md#build-status).
+
 Purpose: the build spec for Dungeon 1 of the Wildroot set. Read before building or changing any Dungeon 1 room, gate, chest, or check. Rule IDs `R1`–`R14` and constraints `C1`/`C2` come from [LEVEL_DESIGN.md](LEVEL_DESIGN.md); item rules `I1`–`I11` come from [ITEM_DESIGN.md](ITEM_DESIGN.md). Sections marked **[Draft — for review]** are first passes and are not final.
 
 ## Overview
