@@ -4,6 +4,8 @@ Purpose: the build spec for Dungeon 2 of the Wildroot set. Read before building 
 
 ## Overview
 
+> **Placeholder:** the names and design of specific items in this section are not final, pending Bryce's item decisions. Items already implemented in code remain implemented, but their design is also a placeholder.
+
 - **Dungeon:** Dungeon 2, **Hanging Canopy**, Wildroot set. The name is accepted (Bryce, Dec 27, 2026). 18 rooms on a grid, two of them on an upper floor. Coordinates `(x,y)`: `x` grows east, `y` grows north. Upper-floor rooms carry the suffix `U`. Vine Whip is the dungeon's own item.
 - **Theme:** a ruined canopy walkway strung between giant trees, split by deep gaps. Swing branches and vine posts cross the gaps, hanging bridges link the platforms, and thorn beds grow at the bottom of the gaps. (R6)
 - **Own item: Vine Whip.** Swings the player from branches and posts across gaps, pulls items, switches, and shields toward the player, and lashes enemies at mid range. (I1, I2)
@@ -20,6 +22,8 @@ Purpose: the build spec for Dungeon 2 of the Wildroot set. Read before building 
 - **Map image:** [art/dungeon2_map.png](art/dungeon2_map.png).
 
 ## Progression and critical path
+
+> **Placeholder:** the names and design of specific items in this section and its subsections are not final, pending Bryce's item decisions. Items already implemented in code remain implemented, but their design is also a placeholder.
 
 ### Critical path walk (C1, R12)
 
@@ -80,6 +84,8 @@ Enemy counts stay low: no room holds more than 3 regular enemies. The step up co
 
 ## Room connections
 
+> **Placeholder:** the names and design of specific items in this section are not final, pending Bryce's item decisions. Items already implemented in code remain implemented, but their design is also a placeholder.
+
 ```mermaid
 flowchart TB
   MAP["(-1,0) Map Alcove"] --- GR["(0,0) Root Guard"]
@@ -107,6 +113,8 @@ flowchart TB
 Solid lines are open doorways. Dashed lines are gated, one-way, or remote effects. `(2,3)` holds two floors: the Boss Key Loft below and the High Bough above.
 
 ## Room-by-room specification
+
+> **Placeholder:** the names and design of specific items in this section and its subsections are not final, pending Bryce's item decisions. Items already implemented in code remain implemented, but their design is also a placeholder.
 
 Each room is one screen and one scene under `rooms/`, following the repo conventions in `LEVEL_DESIGN.md`. Suggested scene names use the `d2_` prefix, for example `rooms/d2_entrance.tscn`. Enemy names Barkguard and Lashvine are proposals from the parallel enemy roster draft; beetles and bats are the existing enemies. Counts are what matters. Pods (`O`) break into a random drop from a money/health pool.
 
@@ -146,6 +154,8 @@ Totals: 18 rooms. Enemies are 0–3 per room plus the mini-boss and boss.
 - Every gate checks data (an item-table entry, a key count, a switch state, or a saved door state), never an item name.
 
 ## Randomizer logic and check pool
+
+> **Placeholder:** the names and design of specific items in this section and its subsections are not final, pending Bryce's item decisions. Items already implemented in code remain implemented, but their design is also a placeholder.
 
 15 checks plus the boss reward.
 
@@ -196,6 +206,8 @@ The sword-only C2 checks sit in rooms reachable with the sword, so a player who 
 
 ## First-pass mini-boss behavior [Draft — for review]
 
+> **Placeholder:** the names and design of specific items in this section are not final, pending Bryce's item decisions. Items already implemented in code remain implemented, but their design is also a placeholder.
+
 **Canopy Snapper.** A long, bark-plated vine serpent that hangs from the canopy in `(0,2)` and guards the Vine Whip chest. It is fought with the **sword only**, because the Vine Whip has not been found yet. It teaches reading tells and striking during recovery.
 
 - **HP:** 12. Each sword hit deals 1. The plated head deflects sword hits with a flash; the neck and body take damage.
@@ -208,6 +220,8 @@ The sword-only C2 checks sit in rooms reachable with the sword, so a player who 
 - **Defeat:** the Vine Whip chest `d2_miniboss_vine_whip` appears in the center of the room.
 
 ## First-pass boss behavior [Draft — for review]
+
+> **Placeholder:** the names and design of specific items in this section are not final, pending Bryce's item decisions. Items already implemented in code remain implemented, but their design is also a placeholder.
 
 **Boughmother.** A huge flowering tree spirit rooted on a central island, with a glowing seed core. The arena is split by gaps into the island and two side platforms with swing branches. It is the final exam for the Vine Whip (R11).
 
@@ -261,6 +275,8 @@ Starting point: the layout conventions of classic 16-bit top-down action games. 
 
 ## Build order for missing systems
 
+> **Placeholder:** the names and design of specific items in this section are not final, pending Bryce's item decisions. Items already implemented in code remain implemented, but their design is also a placeholder.
+
 The Dungeon 1 systems (small keys, persistent doors, chest IDs, health, pods, one-way drops, HUD, pause map, and Wayfinder) are already built. Build these before the 18 room scenes. Each is a separate change for review.
 
 1. **Vine Whip swing.** Add the Vine Whip item entry, swing branches and vine posts, and gap crossings with fixed landing points. Check that swing arcs cannot drop the player into a gap.
@@ -279,7 +295,4 @@ Then build the 18 room scenes, the mini-boss, and the boss, and run the critical
 
 ## Open questions for Bryce [Draft — for review]
 
-1. **Upper floor:** is a second floor for the two optional rooms `(3,3)` and `(2,3) U` welcome, or should Dungeon 2 stay on one floor?
-2. **Canopy Switch:** should the bridge to the Boss Door need the switch in the east wing, or should the Boss Key alone open the way?
-3. **Enemy names:** Barkguard and Lashvine come from the parallel enemy roster draft. Keep them once that roster is reviewed?
-4. **Difficulty:** are 3 small keys, 18 rooms, and the boss at 18 HP with 3 phases the right step up from Dungeon 1?
+**Resolved by the build:** the upper floor (`d2_crown_perch` and `d2_high_bough`, reached from `d2_switch_bough` by a whip ladder), the Canopy Switch that gates the bridge, the Barkguard and Lashvine under those names, and the difficulty (3 small keys, 18 rooms, Boughmother with 18 HP and 3 phases) are all built.

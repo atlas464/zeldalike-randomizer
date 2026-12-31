@@ -4,6 +4,8 @@ Purpose: the build spec for Dungeon 1 of the Wildroot set. Read before building 
 
 ## Overview
 
+> **Placeholder:** the names and design of specific items in this section are not final, pending Bryce's item decisions. Items already implemented in code remain implemented, but their design is also a placeholder.
+
 - **Dungeon:** Dungeon 1, Ember Crypt, Wildroot set. 13 rooms on a grid. Coordinates `(x,y)`: `x` grows east, `y` grows north. The name Ember Crypt is accepted (Bryce, Dec 27, 2026). Emberseed is the dungeon's own item.
 - **Own item: Emberseed.** A fire seed shot in a straight line. It lights braziers, burns vine curtains, thaws ice, and burns foes. (I1, I2) The dungeon name is Ember Crypt; Emberseed is the item.
 - **Dungeon Map:** reveals the full 13-room grid on the pause screen.
@@ -15,6 +17,8 @@ Purpose: the build spec for Dungeon 1 of the Wildroot set. Read before building 
   - **C2:** three optional hooks for later Wildroot items (Burrow Form, Galeleaf Fan, Vine Whip). None is on the critical path.
 
 ## Progression and critical path
+
+> **Placeholder:** the names and design of specific items in this section and its subsections are not final, pending Bryce's item decisions. Items already implemented in code remain implemented, but their design is also a placeholder.
 
 ### Critical path walk (C1, R12)
 
@@ -50,6 +54,8 @@ Steps 3, 4, and 10 are optional checks; the route works without them. If a shuff
 
 ## Room connections
 
+> **Placeholder:** the names and design of specific items in this section are not final, pending Bryce's item decisions. Items already implemented in code remain implemented, but their design is also a placeholder.
+
 ```mermaid
 flowchart TB
   MAP["(-1,0) Map Alcove"] --- GR["(0,0) Guard Room"]
@@ -71,6 +77,8 @@ flowchart TB
 Solid lines are open doorways. Dashed lines are gated or one-way.
 
 ## Room-by-room specification
+
+> **Placeholder:** the names and design of specific items in this section and its subsections are not final, pending Bryce's item decisions. Items already implemented in code remain implemented, but their design is also a placeholder.
 
 Each room is one screen and one scene under `rooms/`, following the repo conventions in `LEVEL_DESIGN.md`. Enemy types are placeholders until enemies are chosen; counts are what matters. Pods (`O`) break into a random drop from a money/health pool.
 
@@ -101,6 +109,8 @@ Totals: 13 rooms. Enemies are 0–3 per room plus the mini-boss and boss.
 - Every gate checks data (an item-table entry, a key count, or a saved door state), never an item name.
 
 ## Randomizer logic and check pool
+
+> **Placeholder:** the names and design of specific items in this section and its subsections are not final, pending Bryce's item decisions. Items already implemented in code remain implemented, but their design is also a placeholder.
 
 10 checks plus the boss reward.
 
@@ -142,6 +152,8 @@ Every item check in this pool is shuffleable, including the mini-boss chest and 
 
 ## First-pass mini-boss behavior [Draft — for review]
 
+> **Placeholder:** the names and design of specific items in this section are not final, pending Bryce's item decisions. Items already implemented in code remain implemented, but their design is also a placeholder.
+
 **Bramble Stalker.** A low, armored thorn beast that guards the Emberseed chest in `(0,2)`. It is fought with the **sword only**, because the Emberseed has not been found yet. It teaches spacing and timing.
 
 - **HP:** 8. Each sword hit deals 1.
@@ -154,6 +166,8 @@ Every item check in this pool is shuffleable, including the mini-boss chest and 
 - **Defeat:** the Emberseed chest `d1_miniboss_emberseed` appears in the center of the room.
 
 ## First-pass boss behavior [Draft — for review]
+
+> **Placeholder:** the names and design of specific items in this section are not final, pending Bryce's item decisions. Items already implemented in code remain implemented, but their design is also a placeholder.
 
 **Briarheart.** A massive root beast wrapped in vine armor, with a glowing core. It is the final exam for the Emberseed (R11).
 
@@ -204,6 +218,8 @@ Starting point: the layout conventions of classic 16-bit top-down action games. 
 6. **U6. Never place HUD elements over the center of the playfield.** [The player must see enemies and hazards.]
 
 ## Build order for missing systems
+
+> **Placeholder:** the names and design of specific items in this section are not final, pending Bryce's item decisions. Items already implemented in code remain implemented, but their design is also a placeholder.
 
 Build these before the 13 room scenes. Each is a separate change for review.
 

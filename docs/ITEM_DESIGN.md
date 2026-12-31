@@ -42,6 +42,8 @@ Run before calling an item done. Each item names the rules it checks.
 
 ## Repo conventions
 
+> **Placeholder:** the names and design of specific items in this section are not final, pending Bryce's item decisions. Items already implemented in code remain implemented, but their design is also a placeholder.
+
 Checked against `main` at `413fd87`.
 
 - **Items as data.** Per `AGENTS.md`, every key item is an `ItemData` resource in `items/` (`item_data.gd`), with name, what it enables, and dependency notes. Seed-zero location lives on the check in `placements/vanilla.tres`. Never hardcode "if player has X" in room scripts; gate through the item table. Existing entries: `items/hammer.tres`, `items/bow.tres`, `items/boss_key.tres`, `items/emberseed.tres`, `items/vine_whip.tres`, `items/small_key.tres`, `items/dungeon_map.tres`, `items/wayfinder.tres`, `items/d2_small_key.tres`, `items/d2_dungeon_map.tres`, `items/d2_wayfinder.tres`, `items/d2_boss_key.tres`, `items/heart_container.tres`, `items/heart_drop.tres`, `items/currency_shard.tres`.
@@ -58,12 +60,16 @@ Checked against `main` at `413fd87`.
 
 ## Wildroot item set
 
+> **Placeholder:** the names and design of specific items in this section and its subsections are not final, pending Bryce's item decisions. Items already implemented in code remain implemented, but their design is also a placeholder.
+
 - **Theme:** natural and elemental. Plants, fire, wind, water, beasts, and spirits. Items are grown or found in nature.
 - **Travel:** glide, raft, mount, waystone, and swimming.
 - **Count:** 16 items, 10 dungeon items and 6 overworld items.
 - **Dungeon order:** assumed seed-zero order, Dungeon 1 to Dungeon 10. Each dungeon item is that dungeon's required item (C1).
 
 ### Balance
+
+> **Placeholder:** the names and design of specific items in this section are not final, pending Bryce's item decisions. Items already implemented in code remain implemented, but their design is also a placeholder.
 
 | Group | Count |
 | --- | --- |
@@ -81,6 +87,8 @@ Movement includes Vine Whip, Tide Pearl, Leaf Glider, and Mossback Mount. Transf
 
 ### Dungeon items
 
+> **Placeholder:** the names and design of specific items in this section are not final, pending Bryce's item decisions. Items already implemented in code remain implemented, but their design is also a placeholder.
+
 | Item | Dungeon | Category | What it does | Teaching | C2 hooks | Combat use | Randomizer logic |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Emberseed | Dungeon 1 | Range | Fires a seed of flame in a straight line that lights braziers, burns vines and thaws ice. | An unlit brazier in view; then a vine curtain; then ice. | Burns vines and melts ice in optional rooms of other dungeons. | Burns foes. | Logic key. Teach the straight shot and its range on the first use. |
@@ -96,16 +104,20 @@ Movement includes Vine Whip, Tide Pearl, Leaf Glider, and Mossback Mount. Transf
 
 ### Overworld items
 
+> **Placeholder:** the names and design of specific items in this section are not final, pending Bryce's item decisions. Items already implemented in code remain implemented, but their design is also a placeholder.
+
 | Item | Where | Category | What it does | Teaching | C2 hooks | Combat use | Randomizer logic |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Leaf Glider | Overworld | Movement, travel | Glides from heights across gaps and to lower areas. | A cliff above a safe meadow. | Reaches optional high ledges. | None. | Travel option. One-way glides; check landings. |
 | River Raft | Overworld | Travel | Rides rivers and lakes between docks. | A dock beside the start. | Reaches island optional areas. | None. | Travel option. Keep docks connected both ways. |
 | Mossback Mount | Overworld | Movement, travel | A mount that runs faster, crosses shallow bogs, and charges through foes. | A short open field. | Crosses bogs to optional areas. | Charge attack. | Travel convenience. Not a logic key unless a bog is the only route. |
-| Waystone Chime | Overworld | Travel | Warps between activated waystones. | Two waystones close together. | Returns to optional areas quickly. | None. | Fast travel. Never required. |
+| Waystone Chime | Overworld | Travel | Warps between activated waystones. | Two waystones close together. | Returns to optional areas quickly. | None. | Fast travel. Whether it's required is decided by logic. |
 | Heartseed Relic | Overworld | Resource, Risk-reward | Trades a permanent heart pip for a powerful bloom burst that clears a room. | A relic beside a healing spring. | Clears optional guarded caches quickly. | Screen-clearing burst. | Never a logic key. The trade is optional and must not drop health below survival. |
 | Wildspeak Mask | Overworld | Perception, Transformation | Lets the player understand and calm wild creatures, opening creature-guarded optional paths. | A shy creature blocking a side path. | Calms guardians of optional caches. | Avoids fights. | Logic key. No limit is placed on what it can gate for now (Decided by Bryce, Dec 30, 2026). |
 
 ## Cross-dungeon C2 hook matrix
+
+> **Placeholder:** the names and design of specific items in this section are not final, pending Bryce's item decisions. Items already implemented in code remain implemented, but their design is also a placeholder.
 
 Every hook is optional content (C2).
 

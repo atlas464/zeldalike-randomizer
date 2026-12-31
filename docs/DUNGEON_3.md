@@ -6,7 +6,10 @@ Dungeon 3 has no name yet. Bryce deferred names for Dungeons 3 to 10 (Dec 27, 20
 
 ## Overview
 
+> **Placeholder:** the names and design of specific items in this section are not final, pending Bryce's item decisions. Items already implemented in code remain implemented, but their design is also a placeholder.
+
 - **Dungeon:** Dungeon 3 (unnamed), Wildroot set. 22 rooms on a grid: 19 on the main floor and 3 on an upper terrace. Coordinates `(x,y)`: `x` grows east, `y` grows north. Upper-terrace rooms carry the suffix `U`. Galeleaf Fan is the dungeon's own item.
+- **Implementation status:** this is a spec. Dungeon 3 has art direction, but `main` has no Dungeon 3 rooms; its rooms are on the unmerged `dungeon-3` branch.
 - **Overworld entrance:** **E2, Gale Heights**, North region, on the 8 by 8 overworld grid ([OVERWORLD.md](OVERWORLD.md)). The entrance is on the south wall of `(1,0)`.
 - **Theme:** a wind-scoured highland sanctuary of stone terraces, built around the old wind engines of a ruined sky temple. Wind wheels drive lifts, shutters, and bridges. Fog banks fill the lower courts, cloth sails and banners show which way the wind blows, and light stone blocks slide along the floor. (R6)
 - **Own item: Galeleaf Fan.** Blows a gust of wind in the facing direction. It spins wind wheels, clears fog, pushes light blocks and objects, pushes enemies back, and deflects light projectiles. (I1, I2)
@@ -15,7 +18,7 @@ Dungeon 3 has no name yet. Bryce deferred names for Dungeons 3 to 10 (Dec 27, 20
 - **Small keys:** Key 1, Key 2, and Key 3. Key 1 opens Lock 1. Key 2 and Key 3 open Lock 2 and Lock 3 in either order, like Dungeon 2. Small keys are interchangeable and dungeon-local. Bryce cut Dungeon 3 from 4 small keys to 3 (Dec 29, 2026).
 - **Gale Switch:** a dungeon-local wind wheel in `(3,2)` that turns the wind bridge in `(1,3)`. It is spun with the Galeleaf Fan. It is not an item and never shuffles.
 - **Vane Wheel:** a dungeon-local wind wheel in `(1,2)` Vane Chamber that opens the wind seal in `(1,3)`. It is spun with the Galeleaf Fan. It is not an item and never shuffles.
-- **Shuffle modes:** the game offers both **local key shuffle** (small keys and the Boss Key stay inside Dungeon 3) and **global shuffle** (any check can hold any item). Both are supported by the logic below.
+- **Shuffle modes:** the logic below supports both **local key shuffle** (small keys and the Boss Key stay inside Dungeon 3) and **global shuffle** (any check can hold any item). The Dungeon 3 validator (`randomizer/dungeon3_validator.gd`) on the unmerged `dungeon-3` branch models both; the game does not shuffle items yet.
 - **Per-dungeon items:** the Galeleaf Fan, Dungeon Map, Wayfinder, small keys, and Boss Key belong to Dungeon 3 (`dungeon_id` `dungeon_3`). The Galeleaf Fan auto-equips on pickup, as the Emberseed and Vine Whip do.
 - **Constraints verified:**
   - **C1:** the critical path needs only the sword and the Galeleaf Fan, plus dungeon-local keys, the Gale Switch, and the Vane Wheel. The Emberseed and Vine Whip are never required.
@@ -25,6 +28,8 @@ Dungeon 3 has no name yet. Bryce deferred names for Dungeons 3 to 10 (Dec 27, 20
 - **Visual style:** **take A, Sunbleached Sky Shrine**, chosen by Bryce on Dec 29, 2026. Takes B and C are rejected alternatives. See [art/dungeon3/THEMES_D3.md](art/dungeon3/THEMES_D3.md).
 
 ## Progression and critical path
+
+> **Placeholder:** the names and design of specific items in this section and its subsections are not final, pending Bryce's item decisions. Items already implemented in code remain implemented, but their design is also a placeholder.
 
 ### Critical path walk (C1, R12)
 
@@ -48,7 +53,7 @@ Start with the sword only.
 16. From `(2,2)`, spin the west wind wheel with the Galeleaf Fan and enter `(1,2)` Vane Chamber. Spin the **Vane Wheel** with the Galeleaf Fan. The wind seal in `(1,3)` opens (R9).
 17. From `(1,2)` Vane Chamber, go north through the open doorway into `(1,3)` Boss Antechamber. The doorway is two-way and is the only way into the antechamber. The west wall of `(2,3)` is solid, so the Boss Key Loft has no way into `(1,3)`.
 18. Cross the turned wind bridge, pass the open wind seal, and use the Boss Key on the **Boss Door**, the north door from `(1,3)` to `(1,4)`.
-19. Defeat the boss in `(1,4)`. It drops a Heart Container and the Dungeon 3 progression reward.
+19. Defeat the boss in `(1,4)`. It drops a Heart Container. The Dungeon 3 progression reward is planned and not implemented yet.
 
 Steps 3, 4, 11, and 12 are optional checks; the route works without them. If a shuffle moves Key 1, Key 2, or Key 3, the player searches the reachable checks listed under Randomizer logic.
 
@@ -87,6 +92,8 @@ Enemy counts stay low: no room holds more than 3 regular enemies. The step up co
 
 ## Room connections
 
+> **Placeholder:** the names and design of specific items in this section are not final, pending Bryce's item decisions. Items already implemented in code remain implemented, but their design is also a placeholder.
+
 ```mermaid
 flowchart TB
   MAP["(-1,0) Map Alcove"] --- GC["(0,0) Guard Court"]
@@ -119,6 +126,8 @@ Solid lines are open doorways. Dashed lines are gated or remote effects. `(2,3)`
 
 ## Room-by-room specification
 
+> **Placeholder:** the names and design of specific items in this section and its subsections are not final, pending Bryce's item decisions. Items already implemented in code remain implemented, but their design is also a placeholder.
+
 Each room is one screen and one scene under `rooms/`, following the repo conventions in `LEVEL_DESIGN.md`. Suggested scene names use the `d3_` prefix, for example `rooms/d3_entrance.tscn`. Every Dungeon 3 room sets `dungeon_id` to `dungeon_3`. The Rootbound Husk comes from the enemy roster draft; Gustwing, Vane Sentinel, and Stormcrown Roc are new proposals in this spec. Beetles, bats, Barkguards, and Lashvines are existing enemies. Counts are what matters. Pods (`O`) break into a random drop from a money/health pool.
 
 Gust lanes are floor strips with a steady wind. A player standing in one is pushed slowly along it and takes no damage. A gust lane never pushes the player off a ledge or into a pit, and it never blocks the way back (I8). Wind wheels have pale sail blades so they read as Galeleaf Fan targets, and fog banks have a slow swirl (I5). Light blocks slide one tile per gust and stop against walls, plates, or other blocks. A block can always be pushed back, so a block never strands the player.
@@ -146,7 +155,7 @@ Gust lanes are floor strips with a steady wind. A player standing in one is push
 | `(4,3)` | Cloud Loft (upper floor) | West: `(3,3)` open. | 1 Gustwing | 0 | `d3_c2_tidepearl`: optional bonus, in a deep pool, behind Tide Pearl. | Upper terrace (R8). Tide Pearl pool (C2). |
 | `(2,3) U` | Spire Loft (upper floor) | Down: lift to `(2,3)` Boss Key Loft. | 1 Lashvine | 0 | `d3_c2_thornbloom`: optional bonus, behind a wooden shutter pinned by Thornbloom Bow. | Upper floor above the Boss Key Loft (R8). Thornbloom Bow shutter (C2). |
 | `(1,3)` | Boss Antechamber | South: `(1,2)` open, two-way. West: `(0,3)` open. North: `(1,4)` **Boss Door**, reached across the wind bridge and through the wind seal. East: solid wall. | 0 | 2 | none | Quiet room before the boss (R14). The bridge starts turned aside and the seal starts closed. |
-| `(1,4)` | Boss Room | South: `(1,3)` **Boss Door**. | Boss (1) | 0 | Boss drop: Heart Container + Dungeon 3 progression reward | Final exam (R11). |
+| `(1,4)` | Boss Room | South: `(1,3)` **Boss Door**. | Boss (1) | 0 | Boss drop: Heart Container (the Dungeon 3 progression reward is planned, not implemented yet) | Final exam (R11). |
 
 Totals: 22 rooms. Enemies are 0–3 per room plus the mini-boss and boss. Regular enemies: 27.
 
@@ -168,6 +177,8 @@ Totals: 22 rooms. Enemies are 0–3 per room plus the mini-boss and boss. Regula
 - Every gate checks data (an item-table entry, a key count, a switch state, or a saved door state), never an item name.
 
 ## Enemies
+
+> **Placeholder:** the names and design of specific items in this section and its subsections are not final, pending Bryce's item decisions. Items already implemented in code remain implemented, but their design is also a placeholder.
 
 All regular enemies deal 1 damage for now (decided by Bryce, Dec 27).
 
@@ -191,6 +202,8 @@ All regular enemies deal 1 damage for now (decided by Bryce, Dec 27).
 - **Use:** a moving ranged-lane threat that pairs with the Rootbound Husk, which holds the floor while the Gustwing works the air.
 
 ## Randomizer logic and check pool
+
+> **Placeholder:** the names and design of specific items in this section and its subsections are not final, pending Bryce's item decisions. Items already implemented in code remain implemented, but their design is also a placeholder.
 
 > **Current focus: baseline design logic (Bryce, Dec 29, 2026).** Randomizer seed-checking rules are deferred. Bryce will review all the logic later, along with planned level changes. The shuffle analysis below is a first pass for reference, not a spec to build against yet. The vanilla layout is the design target, and it is verified under [Vanilla key walk](#vanilla-key-walk).
 
@@ -224,9 +237,9 @@ With the normal placement, a player can't softlock:
 | `d3_c2_vinewhip` | `(2,0)` | Optional bonus | Vine Whip |
 | `d3_c2_tidepearl` | `(4,3)` | Optional bonus | Galeleaf Fan + Lock 3 + Tide Pearl |
 | `d3_c2_thornbloom` | `(2,3) U` | Optional bonus | Galeleaf Fan + Lock 2 + Thornbloom Bow |
-| Boss reward | `(1,4)` | Heart Container + progression reward | Galeleaf Fan + Gale Switch + Vane Wheel + Boss Key |
+| Boss reward | `(1,4)` | Heart Container (progression reward planned, not implemented yet) | Galeleaf Fan + Gale Switch + Vane Wheel + Boss Key |
 
-Required logic lists only each check's direct gate (as in Dungeon 2). Reachability assumes worst-case small-key use. Every item check in this pool is shuffleable, including the mini-boss chest and the boss reward. The Gale Switch and the Vane Wheel are not items and do not shuffle.
+Required logic lists only each check's direct gate (decided Dec 27, 2026). Reachability assumes worst-case small-key use. Every item check in this pool is shuffleable, including the mini-boss chest and the boss reward. The Gale Switch and the Vane Wheel are not items and do not shuffle.
 
 The sword-only C2 checks sit in rooms reachable with the sword, so a player who returns with the other item can take them at any time. The upper-terrace C2 checks need a lock and the Galeleaf Fan as well. None is ever required (C2).
 
@@ -279,6 +292,8 @@ The simpler "all 3 keys for every locked check" version, with no exception for L
 
 ## First-pass mini-boss behavior [Draft — for review]
 
+> **Placeholder:** the names and design of specific items in this section are not final, pending Bryce's item decisions. Items already implemented in code remain implemented, but their design is also a placeholder.
+
 **Vane Sentinel.** A tall stone guardian built around a spinning wind vane, standing in `(0,2)` and guarding the Galeleaf Fan chest. It is fought with the **sword only**, because the Galeleaf Fan has not been found yet. It teaches reading tells and striking during recovery.
 
 - **HP:** 16. Each sword hit deals 1. The vane blades deflect sword hits from the front while they spin; the back and the pauses take damage.
@@ -292,6 +307,8 @@ The simpler "all 3 keys for every locked check" version, with no exception for L
 - **Defeat:** the Galeleaf Fan chest `d3_miniboss_galeleaf_fan` appears in the center of the room.
 
 ## First-pass boss behavior [Draft — for review]
+
+> **Placeholder:** the names and design of specific items in this section are not final, pending Bryce's item decisions. Items already implemented in code remain implemented, but their design is also a placeholder.
 
 **Stormcrown Roc.** A huge storm bird nested on a high stone perch at the top of the arena, with a crown of crackling feathers. Gust lanes cross the floor. It is the final exam for the Galeleaf Fan (R11).
 
@@ -308,7 +325,7 @@ The simpler "all 3 keys for every locked check" version, with no exception for L
 - **Phase 3 (8 to 0 HP):**
   - Dives and shots are faster. The boss beats its wings and reverses both gust lanes (tell: banners flip), which can push the player into a dive path.
   - Both wheels jam in turn. The player grounds the boss and strikes in shorter windows.
-- **Defeat:** drops a Heart Container (+1 max health) and the Dungeon 3 progression reward.
+- **Defeat:** drops a Heart Container (+1 max health). The Dungeon 3 progression reward is planned and not implemented yet.
 - **Sword-only note:** the boss cannot be grounded without the Galeleaf Fan, so the Boss Room must never be reachable without it (C1). The Emberseed and Vine Whip are not needed.
 
 ## First-pass UI and HUD rules [Draft — for review]
@@ -345,6 +362,8 @@ Starting point: the layout conventions of classic 16-bit top-down action games. 
 
 ## Build order for missing systems
 
+> **Placeholder:** the names and design of specific items in this section are not final, pending Bryce's item decisions. Items already implemented in code remain implemented, but their design is also a placeholder.
+
 The Dungeon 1 and Dungeon 2 systems (small keys, persistent doors, chest IDs, health, pods, one-way drops, upper floors, HUD, pause map, and Wayfinder) are already built. Build these before the 22 room scenes. Each is a separate change for review.
 
 1. **Galeleaf Fan gust.** Add the Galeleaf Fan item entry and a gust in the facing direction that pushes enemies and light objects and deflects light projectiles.
@@ -354,7 +373,7 @@ The Dungeon 1 and Dungeon 2 systems (small keys, persistent doors, chest IDs, he
 5. **Gust lanes.** Add gust lanes that push without damage.
 6. **New enemies and C2 hook placeholders.** Add the Gustwing, the Vane Sentinel, and the Stormcrown Roc, and placeholder props for the Emberseed vine curtain, Vine Whip post, Tide Pearl pool, and Thornbloom Bow shutter.
 
-Then build the 22 room scenes, and run the critical path walk above in Godot 4.6.
+Then build the 22 room scenes, the mini-boss, and the boss, and run the critical path walk above in Godot 4.6.
 
 ## Open questions for Bryce [Draft — for review]
 

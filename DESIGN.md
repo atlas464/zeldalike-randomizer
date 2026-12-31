@@ -25,6 +25,8 @@ Seed-zero contents live on the check table (`placements/vanilla.tres`), not on t
 
 ## Item Table
 
+> **Placeholder:** the names and design of specific items in this section are not final, pending Bryce's item decisions. Items already implemented in code remain implemented, but their design is also a placeholder.
+
 Every key item is defined as data in a single table (Resource, JSON, or Godot Resource). Each entry has two fields besides its name. Where the item sits in seed zero is a property of the check that holds it, not of the item.
 
 | Item | What it enables | Dependency notes |
@@ -77,6 +79,8 @@ TODO: Define how filler chests are tagged in map data.
 - Dungeon layouts: fixed vs randomized.
 
 ## Decided
+
+> **Placeholder:** the names and design of specific items in this section are not final, pending Bryce's item decisions. Items already implemented in code remain implemented, but their design is also a placeholder.
 
 - **Dec 27, 2026:** placement is keyed check → item. Each check has a unique stable name, holds its vanilla item, and carries its access logic. Items do not store where they live.
 - **Dec 27, 2026:** Continue after save-and-quit does not restore the saved position. For now it always starts the player at the default spawn in the center of the overworld grid. Later, Bryce will define predetermined continue points so players can save-warp, for example save and quit inside a dungeon and continue outside it. Not built yet.

@@ -6,6 +6,8 @@ Audited against `main` at `daa2fdd`. This is design only: no game code, scenes o
 
 ## Units and baselines
 
+> **Placeholder:** the names and design of specific items in this section are not final, pending Bryce's item decisions. Items already implemented in code remain implemented, but their design is also a placeholder.
+
 - **Damage and health** are in half-heart units, the same as the code. The hero starts with 6 half-hearts (3 hearts).
 - **Sword:** 1 damage per swing (`player.gd`, `sword_damage = 1`).
 - **Emberseed:** a straight-line fire shot. Speed 170 px/s, range 96 px, burst radius 12 px, 1 fire damage, 0.35 s cooldown (`items/emberseed.tres`). The shot passes its item entry as the damage source, so enemies can tell a fire hit from a sword hit (`emberseed_projectile.gd`).
@@ -14,6 +16,8 @@ Audited against `main` at `daa2fdd`. This is design only: no game code, scenes o
 - **Enemy memory:** a defeated enemy is saved by `room scene#node name` (`Game.mark_defeated`), so it stays gone when the room reloads. Mini-boss and boss doors seal during their fights (`fight_room.gd`).
 
 ## 1. Current enemy audit
+
+> **Placeholder:** the names and design of specific items in this section and its subsections are not final, pending Bryce's item decisions. Items already implemented in code remain implemented, but their design is also a placeholder.
 
 ### 1.1 Summary
 
@@ -65,14 +69,43 @@ The slime is placed only in `main.tscn`, the old combat sandbox. No Dungeon 1 ro
 
 **Why rooms feel safe now:** the 14 regular enemies in Dungeon 1 are all beetles and bats. None of them chases, aims or attacks. They move slowly (the beetle at 28 px/s, under a third of the hero's speed) or drift in place, and they ignore the player. The only threat is bumping into one. Danger has to come from enemies that act on the player.
 
-### 1.5 Respawning
+### 1.5 Dungeon 2 current enemies
+
+Dungeon 2, Hanging Canopy, is built on `main`. Its 18 rooms place 6 Barkguards, 6 Lashvines, 7 beetles and 3 bats (22 regular enemies), plus the Canopy Snapper in `rooms/d2_miniboss.tscn` and Boughmother in `rooms/d2_boss_room.tscn`. The room scenes do not override these enemies' HP or contact damage.
+
+| Enemy | File | Role | HP | Contact damage | Movement | Attacks | Sword | Emberseed | Vine Whip |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Barkguard | `barkguard.gd` / `barkguard.tscn` | Dungeon 2 shield blocker | 4 | 1 | Walks toward the hero at 36 px/s, always facing them. | Shield bash (1) | Front deflects unless it is recovering or exposed; side and rear hits deal damage. | Front hit is deflected unless recovering or exposed; otherwise exposes it for 3 s without dealing damage. | Can damage it from the front. A pull moves it to 20 px from the hero and exposes it for 3 s. |
+| Lashvine | `lashvine.gd` / `lashvine.tscn` | Dungeon 2 rooted reach attacker | 5 | 1 | Stationary, no knockback. | Vine lash (1) | Normal damage | At least 2 damage; interrupts it into recovery. | Normal damage |
+| Canopy Snapper | `canopy_snapper.gd` / `canopy_snapper.tscn` | Dungeon 2 mini-boss | 12 | 1 | Lunges toward the hero at 110 px/s, or 150 px/s at 6 HP or less. | Lunge and sweep; grabs from 6 HP or less (1 each) | Frontal hits are deflected; other hits deal damage. | No damage | No damage |
+| Boughmother | `boughmother.gd` / `boughmother.tscn` | Dungeon 2 boss | 18 | 1 | Stationary, no knockback. | Close-range hit; from phase 2 also a wider hit and branch retraction; phase 3 also pulls the hero | Only while the core is open | Only while the core is open | Pulling a seed pod opens the core for 5 s. At 12 HP or less, a whip hit on the open core opens it for 6.5 s. |
+
+- **Barkguard:** starts its bash when the hero is within 24 px. The tell lasts 0.5 s, the bash 0.18 s (moving at 70 px/s), and recovery 0.6 s.
+- **Lashvine:** strikes along the nearest cardinal direction toward the hero when the hero is within 64 px. The tell lasts 0.5 s, the lash 0.25 s, and recovery 0.8 s.
+- **Canopy Snapper:** alternates lunges and sweeps. A lunge is warned for 0.6 s (0.45 s at 6 HP or less), lasts up to 0.45 s, and is followed by 1.2 s of recovery. A sweep is warned for 0.5 s, hits within 28 px over 0.3 s, and is followed by 1.0 s of recovery. At 6 HP or less, each choice of next attack has a 34% chance of a grab: it disappears, tracks the hero for 0.8 s, appears there and grabs for 0.25 s.
+- **Boughmother:** ignores all hits while its core is closed. It attacks every 1.8 s in phase 1 (18 to 13 HP), every 1.4 s in phase 2 (12 to 7 HP), and every 1.1 s in phase 3 (6 to 0 HP). Each attack deals 1 within 36 px. From phase 2 it also deals 1 within 90 px and retracts a swing branch for 2.4 s. In phase 3 it pulls the hero toward it at 28 px/s for 0.7 s, unless the hero is hopping. If the core is closed during an attack, the boss-room seed pods reset.
+
+### 1.6 Dungeon 3 enemies (planned)
+
+**Planned, not on `main`.** These come from [DUNGEON_3.md](DUNGEON_3.md). The spec's Dungeon 3 also reuses the beetle, cave bat, Barkguard and Lashvine.
+
+| Planned enemy | Planned role | Planned HP | Planned behavior |
+| --- | --- | --- | --- |
+| Rootbound Husk | Dungeon 3 regular, heavy bruiser | 6 | Slam shockwave with a 28 px radius. A Galeleaf Fan gust staggers it (optional). |
+| Gustwing | Dungeon 3 regular, wind-lane flier | 5 | Glides back and forth along a fixed wind lane at 55 px/s and dives when the hero is ahead in the lane. Contact and dive deal 1. It flashes for 0.45 s before diving, then climbs back over 0.8 s. A Galeleaf Fan gust pushes it off its lane and stuns it for 1.0 s. |
+| Vane Sentinel | Dungeon 3 mini-boss | 16 | Fought with the sword only. Spinning vane blades deflect front hits; its back and pauses take damage. Three phases; gust clap, vane sweep, and a spinning charge in the last phase. Attacks and contact deal 1. |
+| Stormcrown Roc | Dungeon 3 boss | 24 | Sword hits reach it only when a Galeleaf Fan gust on a side wheel grounds it. Three phases; feather shots, pecks and sweeps, then dives and summoned Gustwings. |
+
+### 1.7 Respawning
 
 - **Dungeons (current code):** a defeated enemy is saved and stays gone for the rest of the run.
 - **Overworld (decided by Bryce on Dec 27):** an overworld enemy the player kills stays gone as long as the player remains on the overworld. Overworld enemies respawn when the player enters a cave or dungeon and comes back out to the overworld.
 
 ## 2. Proposed roster [Draft — for review]
 
-Eight original enemies. Names describe the creature and follow the Wildroot theme of plants, fire, wind, water, beasts and spirits. Later-dungeon enemies are kept generic so they fit the Dungeon 2 spec being written separately.
+> **Placeholder:** the names and design of specific items in this section and its subsections are not final, pending Bryce's item decisions. Items already implemented in code remain implemented, but their design is also a placeholder.
+
+Eight original enemies. Names describe the creature and follow the Wildroot theme of plants, fire, wind, water, beasts and spirits. Later-dungeon enemies are kept generic; this roster draft was written before the Dungeon 2 spec ([DUNGEON_2.md](DUNGEON_2.md)) and the Dungeon 2 build, which now exist.
 
 Design rules for the roster:
 
@@ -211,9 +244,11 @@ Randomizer note: in a global shuffle the player may reach a later dungeon early,
 
 ## 4. Dungeon 1 placement plan [Draft — for review]
 
+> **Placeholder:** the names and design of specific items in this section and its subsections are not final, pending Bryce's item decisions. Items already implemented in code remain implemented, but their design is also a placeholder.
+
 ### 4.1 Approach: more danger without more enemies
 
-Bryce earlier asked for low enemy counts, and now wants rooms to feel more dangerous. **This plan keeps counts low and gets the extra danger from enemy variety, combos and room hazards instead of raw numbers.** The total of regular enemies goes from 14 to 16. What changes is that most of them now aim, shoot, lunge or steal flames, and rooms add hazards such as thorn patches and spore vents.
+Bryce earlier asked for low enemy counts, and now wants rooms to feel more dangerous. **This plan keeps counts low and gets the extra danger from enemy variety, combos and room hazards instead of raw numbers.** The current count is 14 regular enemies, and Bryce set the count to 14 on Dec 30. The room-by-room table below records the current build. This earlier draft's general ideas for raising danger, such as varied enemies and room hazards, are not in that build.
 
 Room hazards proposed (not enemies):
 
@@ -240,23 +275,25 @@ R14 asks to alternate combat, puzzle and quiet rooms, then tighten into a short 
 
 ### 4.3 Room by room
 
-| Coord | Room | Now | Proposed | Count now → proposed | Why it is more dangerous |
-| --- | --- | --- | --- | --- | --- |
-| `(1,0)` | Entrance | none | none | 0 → 0 | Stays quiet (R14). |
-| `(0,0)` | Guard Room | 3 beetles | 1 beetle, 2 Thornlings | 3 → 3 | Two lunging enemies that aim at the player, with a beetle crossing their lanes. First lesson in tells. |
-| `(-1,0)` | Map Alcove | 1 beetle | 1 Sporepod behind the cork divider | 1 → 1 | A ranged shot down the narrow passage to the chest, so the player must time the approach. |
-| `(1,1)` | Central Hub | 2 beetles | 1 beetle, 1 Thornling | 2 → 2 | The hub stays a landmark but is no longer free to cross. |
-| `(0,1)` | West Hall | 1 bat | 1 bat, 1 Sporepod near Lock 1 | 1 → 2 | The Sporepod covers the approach to Lock 1 and the vine curtain preview. |
-| `(0,2)` | Mini-boss Room | Bramble Stalker | Bramble Stalker, plus 2 timed thorn patches on the side lanes | 1 → 1 | The patches shrink the safe space for dodging charges. Sword-only fight unchanged (C1). |
-| `(-1,1)` | Item Key Room | none | none | 0 → 0 | Safe Emberseed intro stays safe (R5). |
-| `(2,0)` | Vine Gate | 2 beetles | 1 Thornling, 1 Sporepod, plus 1 burnable bramble patch | 2 → 2 | A lunger and a shooter together, with a hazard the Emberseed can clear once found. |
-| `(2,1)` | Brazier Hall | 2 beetles, 1 bat | 1 beetle, 1 Sporepod, 1 Cinder Moth | 3 → 3 | The moth threatens the 6 s timed braziers while the Sporepod pressures from range. Develop step under real pressure (R5). |
-| `(3,1)` | Wayfinder Grove | 1 bat | 1 Cinder Moth, 1 Thornling | 1 → 2 | Optional side room, a little harder to reward the detour (R3, R10). |
-| `(2,2)` | Boss Key Room | 1 beetle | 1 Cinder Moth, plus 1 spore vent | 1 → 1 | The moth snuffs lit braziers during the twist puzzle, and the vent punishes standing still. |
-| `(1,2)` | Boss Antechamber | none | none, plus 1 healing pod pair kept | 0 → 0 | Quiet room before the boss door (R14). |
-| `(1,3)` | Boss Room | Briarheart | Briarheart, unchanged | 1 → 1 | Final exam stays as built. |
+This table matches the Dungeon 1 room scenes in the current build.
 
-Totals: regular enemies 14 → 16 (accepted by Bryce on Dec 27), plus the mini-boss and the boss. No room holds more than 3 regular enemies.
+| Coord | Room | Scene | Enemies in the build | Count |
+| --- | --- | --- | --- | --- |
+| `(1,0)` | Entrance | `rooms/d1_entrance.tscn` | none | 0 |
+| `(0,0)` | Guard Room | `rooms/d1_guard_room.tscn` | 3 beetles | 3 |
+| `(-1,0)` | Map Alcove | `rooms/d1_map_alcove.tscn` | 1 beetle | 1 |
+| `(1,1)` | Central Hub | `rooms/d1_central_hub.tscn` | 2 beetles | 2 |
+| `(0,1)` | West Hall | `rooms/d1_west_hall.tscn` | 1 bat | 1 |
+| `(0,2)` | Mini-boss Room | `rooms/d1_miniboss.tscn` | Bramble Stalker | 1 |
+| `(-1,1)` | Item Key Room | `rooms/d1_item_key_room.tscn` | none | 0 |
+| `(2,0)` | Vine Gate | `rooms/d1_vine_gate.tscn` | 2 beetles | 2 |
+| `(2,1)` | Brazier Hall | `rooms/d1_brazier_hall.tscn` | 2 beetles, 1 bat | 3 |
+| `(3,1)` | Wayfinder Grove | `rooms/d1_wayfinder_grove.tscn` | 1 bat | 1 |
+| `(2,2)` | Boss Key Room | `rooms/d1_boss_key_room.tscn` | 1 beetle | 1 |
+| `(1,2)` | Boss Antechamber | `rooms/d1_boss_antechamber.tscn` | none | 0 |
+| `(1,3)` | Boss Room | `rooms/d1_boss_room.tscn` | Briarheart | 1 |
+
+Totals: 14 regular enemies, matching the code (decided by Bryce on Dec 30), plus the mini-boss and the boss. **Superseded (Dec 30, 2026):** the earlier proposal of 14 → 16, accepted by Bryce on Dec 27. No room holds more than 3 regular enemies.
 
 ### 4.4 Checks
 
@@ -270,7 +307,7 @@ Totals: regular enemies 14 → 16 (accepted by Bryce on Dec 27), plus the mini-b
 ### Decided by Bryce (Dec 27)
 
 1. **Damage:** for now every regular enemy deals 1 damage per hit, everywhere: Dungeon 1, the overworld and Dungeon 2. Bryce will fine-tune damage later. Difficulty rises through HP, speed, tell windows, defenses and combos instead.
-2. **Dungeon 1 count:** 16 regular enemies across Dungeon 1 is accepted.
+2. **Dungeon 1 count:** 14 regular enemies across Dungeon 1, matching the code (decided by Bryce on Dec 30). **Superseded (Dec 30, 2026):** 16 regular enemies, accepted by Bryce on Dec 27.
 3. **Overworld respawn:** an overworld enemy the player kills stays gone while the player remains on the overworld. Overworld enemies respawn when the player enters a cave or dungeon and comes back out.
 
 ### Open questions for Bryce

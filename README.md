@@ -2,6 +2,8 @@ See [AGENTS.md](AGENTS.md) for project rules and [DESIGN.md](DESIGN.md) for the 
 
 # zeldalike
 
+> **Placeholder:** the names and design of specific items mentioned in this introduction are not final, pending Bryce's item decisions. Items already implemented in code remain implemented, but their design is also a placeholder.
+
 A Godot 4 top-down, 2D action-adventure game. Play starts on an overworld. A castle door leads into Dungeon 1, Ember Crypt (13 rooms), whose own item is the Emberseed, and a canopy door on the same screen leads into Dungeon 2, Hanging Canopy (18 rooms), whose own item is the Vine Whip. `main.tscn` is still the old combat sandbox. The art is generated placeholder pixel art (see `tools/gen_sprites.py`).
 
 ## Open and run
@@ -66,7 +68,7 @@ Keyboard bindings use physical keycodes, so they follow key position on non-QWER
 - `player.gd`: player controller (`CharacterBody2D`).
 - `player.tscn`: player scene.
 - `overworld.tscn`: the overworld, where a new run starts. `main.tscn` is the old combat sandbox.
-- `rooms/`: the 31 dungeon rooms, 13 in Dungeon 1 (`d1_*.tscn`) and 18 in Dungeon 2 (`d2_*.tscn`).
+- `rooms/`: the 31 dungeon rooms, 13 in Dungeon 1 (`d1_*.tscn`) and 18 in Dungeon 2 (`d2_*.tscn`). Dungeon 2 is built in code. Dungeon 3 has a spec and art direction, but `main` has no Dungeon 3 rooms; its rooms are on the unmerged `dungeon-3` branch.
 - `item_data.gd` / `items/`: the item data table. `items/` holds 15 entries: `items/hammer.tres`, `items/bow.tres`, `items/boss_key.tres`, `items/emberseed.tres`, `items/vine_whip.tres`, `items/small_key.tres`, `items/dungeon_map.tres`, `items/wayfinder.tres`, `items/d2_small_key.tres`, `items/d2_dungeon_map.tres`, `items/d2_wayfinder.tres`, `items/d2_boss_key.tres`, `items/heart_container.tres`, `items/heart_drop.tres`, `items/currency_shard.tres`.
 - `chest.gd` / `chest.tscn`: a chest that gives its item to the player's item slot.
 - `enemy.gd` / `enemy.tscn`: slime test enemy with 3 health.
@@ -75,6 +77,8 @@ Keyboard bindings use physical keycodes, so they follow key position on non-QWER
 - `tools/gen_sprites.py`: regenerates everything in `art/` (`python3 tools/gen_sprites.py`, needs Pillow).
 
 ## What is implemented
+
+> **Placeholder:** the names and design of specific items in this section are not final, pending Bryce's item decisions. Items already implemented in code remain implemented, but their design is also a placeholder.
 
 - 8-direction movement with `Input.get_vector()`. Diagonal movement is not faster.
 - A state machine (`IDLE`, `WALK`, `ATTACK`) with enter/exit handlers and a `state_changed` signal.
@@ -87,6 +91,8 @@ Keyboard bindings use physical keycodes, so they follow key position on non-QWER
 - Wall and obstacle collision in the test arena.
 
 ## What is stubbed
+
+> **Placeholder:** the names and design of specific items in this section are not final, pending Bryce's item decisions. Items already implemented in code remain implemented, but their design is also a placeholder.
 
 - **Interact.** Pressing the action checks a short ray in the facing direction and calls `interact` on whatever it hits (the chest). It also emits `interacted(facing)`.
 - **Items.** `use_item()` does nothing while the slot is empty. A melee item, such as the hammer, runs the sword's swing pattern from the item's own data. The bow fires an arrow, the Emberseed fires a fire seed, and the Vine Whip swings, pulls, and lashes. Other items play a use sound and emit `item_used`.

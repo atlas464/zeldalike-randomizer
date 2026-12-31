@@ -81,7 +81,7 @@ Examples: `feat: add player 8-direction controller`, `fix: door gate checks item
 - **Decided (Dec 27, 2026):** seed-zero / vanilla placement is keyed check → item. Each check has a unique stable name, holds its vanilla item, and carries its own access logic. Items do not store where they live. See Checks and chest placement.
 - **Decided (Dec 27, 2026):** every item check is shuffleable by default, in current and future dungeons and the overworld. An exception exists only if Bryce explicitly calls one out.
 - **Decided (Dec 27, 2026):** reachability assumes worst-case small-key use. Required logic lists only each check's direct gate.
-- **Decided (Dec 27, 2026):** Continue after save-and-quit does not restore the saved position. For now it always starts the player at the default spawn in the center of the overworld grid. Later, Bryce will define a set of predetermined continue points so players can save-warp, for example save and quit inside a dungeon and continue outside it. Not built yet.
+- **Decided (Dec 27, 2026):** Continue after save-and-quit does not restore the saved position. For now it always starts the player at the default spawn in the center of the overworld grid. Later, Bryce will define a set of predetermined continue points so players can save-warp, for example save and quit inside a dungeon and continue outside it. Not built yet. **Placeholder:** Continue spawn points are not final.
 - **Decided (Dec 27, 2026):** Dungeon 1 is **Ember Crypt** and Dungeon 2 is **Hanging Canopy**. Emberseed is the Dungeon 1 item, not the dungeon name.
 - **Decided (Dec 27, 2026):** the Dungeon 1 progression reward is the Heart Container, a max-life increase. That reward is final unless Bryce changes it.
 
@@ -96,8 +96,8 @@ Examples: `feat: add player 8-direction controller`, `fix: door gate checks item
 ## Docs map
 
 - [DESIGN.md](DESIGN.md): read for the high-level randomizer concept, the check → item placement convention, item-table fields, and open design questions. Current code and [docs/DUNGEON_1.md](docs/DUNGEON_1.md) are authoritative where this file is stale.
-- [docs/LEVEL_DESIGN.md](docs/LEVEL_DESIGN.md): read before any level, room, or dungeon work. Rule IDs `R1`–`R14` and constraints `C1`/`C2` live here. Current code and [docs/DUNGEON_1.md](docs/DUNGEON_1.md) are authoritative where the Repo conventions section is stale.
-- [docs/ITEM_DESIGN.md](docs/ITEM_DESIGN.md): read before designing, adding, or changing items. Rule IDs `I1`–`I11` and the Wildroot item set live here. Current code and [docs/DUNGEON_1.md](docs/DUNGEON_1.md) are authoritative where the Repo conventions section is stale.
+- [docs/LEVEL_DESIGN.md](docs/LEVEL_DESIGN.md): read before any level, room, or dungeon work. Rule IDs `R1`–`R14` and constraints `C1`/`C2` live here.
+- [docs/ITEM_DESIGN.md](docs/ITEM_DESIGN.md): read before designing, adding, or changing items. Rule IDs `I1`–`I11` and the Wildroot item set live here.
 - [docs/DUNGEON_1.md](docs/DUNGEON_1.md): read before building or changing any Dungeon 1 room, gate, chest, or check. This spec is authoritative for Dungeon 1.
 - [docs/DUNGEON_2.md](docs/DUNGEON_2.md): read before building or changing any Dungeon 2 room, gate, chest, or check.
 - [docs/DUNGEON_3.md](docs/DUNGEON_3.md): read before building or changing any Dungeon 3 room, gate, chest, or check.

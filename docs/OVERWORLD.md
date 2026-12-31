@@ -1,6 +1,8 @@
 # Overworld Plan
 
-Purpose: a plan for turning the single-screen `overworld.tscn` into a multi-screen overworld that links Dungeon 1 (Ember Crypt, own item Emberseed) and the planned Dungeons 2 to 10. **Design only.** No game code, scenes or assets change with this document. Rule IDs `R1`–`R14` and constraints `C1`/`C2` come from [LEVEL_DESIGN.md](LEVEL_DESIGN.md); item rules `I1`–`I11` come from [ITEM_DESIGN.md](ITEM_DESIGN.md). Everything marked **Default** is a proposal made for this draft, not a decision by Bryce. Points marked **Decided by Bryce (Dec 27)** are settled and listed under [Decisions](#decisions-bryce-dec-27). Choices that need Bryce are collected under [Open questions for Bryce](#open-questions-for-bryce).
+Purpose: a plan for turning the single-screen `overworld.tscn` into a multi-screen overworld that links Dungeon 1 (Ember Crypt, own item Emberseed), Dungeon 2 (Hanging Canopy), Dungeon 3 and the planned Dungeons 4 to 10. Dungeon 2 is built in code. Dungeon 3 has a spec and art direction, but `main` has no Dungeon 3 rooms; its rooms are on the unmerged `dungeon-3` branch. **Design only.** No game code, scenes or assets change with this document. Rule IDs `R1`–`R14` and constraints `C1`/`C2` come from [LEVEL_DESIGN.md](LEVEL_DESIGN.md); item rules `I1`–`I11` come from [ITEM_DESIGN.md](ITEM_DESIGN.md). Everything marked **Default** is a proposal made for this draft, not a decision by Bryce. Points marked **Decided by Bryce (Dec 27)** are settled and listed under [Decisions](#decisions-bryce-dec-27). Choices that need Bryce are collected under [Open questions for Bryce](#open-questions-for-bryce).
+
+> **Placeholder:** the names and design of the dungeon items mentioned above are not final, pending Bryce's item decisions. Items already implemented in code remain implemented, but their design is also a placeholder.
 
 ## Decisions (Bryce, Dec 27)
 
@@ -36,6 +38,8 @@ Checked against `main` at `413fd87`.
 **Removed by Bryce (Dec 30, 2026):** the former goal that every dungeon entrance is reachable on foot with the sword. Dungeon entrances may now sit behind items; seed logic decides what is reachable.
 
 ## Screen grid
+
+> **Placeholder:** the names and design of specific items in this section and its subsections are not final, pending Bryce's item decisions. Items already implemented in code remain implemented, but their design is also a placeholder.
 
 **Decided by Bryce (Dec 27):** an 8 by 8 grid, 64 screens, kept for now. Bryce expects it will be too small later, and the overworld will be finalized later. Each one is a 320x180 screen like the current overworld. Columns are A to H from west to east. Rows are 1 to 8 from north to south. The current overworld becomes screen **D4, Ember Clearing**, kept as it is except that its walls open where a neighboring screen exists.
 
@@ -159,24 +163,26 @@ Legend: `D1`–`D10` dungeon entrance. `^` high ground with a glider launch or l
 
 ### Dungeon placement
 
+> **Placeholder:** the names and design of specific items in this section are not final, pending Bryce's item decisions. Items already implemented in code remain implemented, but their design is also a placeholder.
+
 **Default** placements. Dungeon 1's entrance and a test Dungeon 2 entrance both exist on the current overworld today. Dungeon 1 is **Ember Crypt** and Dungeon 2 is **Hanging Canopy** (accepted by Bryce, Dec 27, 2026). Names for Dungeons 3 to 10 are deferred by Bryce (Dec 27), so they are listed by number and own item.
 
-| Dungeon | Own item | Screen | Region | Reachable on foot from the start |
+| Dungeon | Own item | Screen | Region | Entrance requirement |
 | --- | --- | --- | --- | --- |
-| 1, Ember Crypt | Emberseed | D4 | Center | Yes, it is the start screen |
-| 2, Hanging Canopy | Vine Whip | **C2, North Woods (Default)** | North | Yes |
-| 3 | Galeleaf Fan | E2 | North | Yes |
-| 4 | Tide Pearl | E7 | South | Yes |
-| 5 | Barkhide Shell | E8 | South | Yes |
-| 6 | Frostbloom Lantern | E1 | Northeast highlands | Yes |
-| 7 | Thornbloom Bow | A5 | West | Yes |
-| 8 | Burrow Form | A2 | West | Yes |
-| 9 | Beastcall Whistle | A6 | Southwest | Yes |
-| 10 | Mosslight Spores | D1 | North highlands | Yes |
+| 1, Ember Crypt | Emberseed | D4 | Center | Decided by logic / TBD |
+| 2, Hanging Canopy | Vine Whip | **C2, North Woods (Default)** | North | Decided by logic / TBD |
+| 3 | Galeleaf Fan | E2 | North | Decided by logic / TBD |
+| 4 | Tide Pearl | E7 | South | Decided by logic / TBD |
+| 5 | Barkhide Shell | E8 | South | Decided by logic / TBD |
+| 6 | Frostbloom Lantern | E1 | Northeast highlands | Decided by logic / TBD |
+| 7 | Thornbloom Bow | A5 | West | Decided by logic / TBD |
+| 8 | Burrow Form | A2 | West | Decided by logic / TBD |
+| 9 | Beastcall Whistle | A6 | Southwest | Decided by logic / TBD |
+| 10 | Mosslight Spores | D1 | North highlands | Decided by logic / TBD |
 
 **Dungeon 2.** LEVEL_DESIGN.md describes its second layout concept, L-B, as a flooded vault, but that concept belongs to an older item set (Grapple Hook). ITEM_DESIGN.md makes Vine Whip the Dungeon 2 item: it swings from branches and posts. The Dungeon 2 spec ([DUNGEON_2.md](DUNGEON_2.md)) names it Hanging Canopy, a ruined walkway strung between giant trees, and does not place its overworld entrance. **Default:** Hanging Canopy sits at **C2, North Woods**, a forest screen two screens north and one west of the start, which suits a vine and branch theme and puts the second seed-zero dungeon close to the first. Its entrance location is an open question. For now the game has a test Dungeon 2 entrance on the current overworld screen (D4), at (72, 68), not at C2.
 
-The seed-zero order runs outward from the center: D1 in the center, D2 and D3 to the north, D4 and D5 to the south, D6 in the northeast, D7 to D9 in the west and southwest, and D10 at the northern summit. Because every entrance is open from the start, the order is only a suggestion for seed zero.
+The seed-zero order runs outward from the center: D1 in the center, D2 and D3 to the north, D4 and D5 to the south, D6 in the northeast, D7 to D9 in the west and southwest, and D10 at the northern summit. This order is only a suggestion for seed zero.
 
 ## Movement between screens
 
@@ -194,6 +200,8 @@ The current overworld has no enemies. The enemy roster ([ENEMY_DESIGN.md](ENEMY_
 
 ## Overworld items and the optional areas they gate
 
+> **Placeholder:** the names and design of specific items in this section are not final, pending Bryce's item decisions. Items already implemented in code remain implemented, but their design is also a placeholder.
+
 **Decided by Bryce, Dec 30, 2026:** no limit is placed on what overworld items can gate for now. They can be required; for example, all present-era items, including the present's overworld items, are needed before the past opens. The table below lists the optional areas the current plan gives them. **Superseded (Dec 30, 2026):** the earlier rule that all six overworld items open optional content only.
 
 | Item | Optional area it opens | Screens | Way back (I8) |
@@ -205,7 +213,7 @@ The current overworld has no enemies. The enemy roster ([ENEMY_DESIGN.md](ENEMY_
 | Heartseed Relic | Nothing by itself. Never a logic key | Found on G8 | Not applicable |
 | Wildspeak Mask | Creature-guarded groves | B2, A7 | The calmed guardian stays calm, and the path stays open both ways |
 
-**Default:** the Mossback Mount is a logic key only for the optional bog checks. No bog is the only route to a dungeon or to required progress, which follows the ITEM_DESIGN.md note "Not a logic key unless a bog is the only route."
+**Default:** the current plan uses the Mossback Mount for the optional bog checks. Whether it is required to reach a dungeon or for other progress is decided by logic.
 
 **Default seed-zero homes of the overworld items** (ITEM_DESIGN.md lists them only as "Overworld"):
 
@@ -219,6 +227,8 @@ The current overworld has no enemies. The enemy roster ([ENEMY_DESIGN.md](ENEMY_
 | Wildspeak Mask | `ow_west_woods_mask`, a chest on A3 on the forest path before the B2 guardian | The player sees the guardian first (I3) |
 
 ## Overworld checks for the randomizer
+
+> **Placeholder:** the names and design of specific items in this section are not final, pending Bryce's item decisions. Items already implemented in code remain implemented, but their design is also a placeholder.
 
 Check IDs follow the Dungeon 1 pattern: `ow_<screen>_<what>`. Required logic lists only each check's direct gate. "Sword" means no item is needed. Dungeon-local keys never appear in overworld logic. Every overworld item check is shuffleable by default (decided Dec 27, 2026).
 
@@ -269,12 +279,14 @@ Logic notes:
 
 - **Currency in shop logic.** Shop slots need enough currency. Whether currency counts in logic is an open question. **Default:** shop slots are treated as reachable with the sword, because currency drops from pods and enemies everywhere.
 - **Heartseed Relic** never appears in any requirement.
-- **Waystone Chime** never appears in any requirement.
+- **Waystone Chime**: whether it appears in any requirement is decided by logic.
 - **Heart pieces.** How many heart pieces make a Heart Container is not decided. **Default:** heart pieces are ordinary optional checks.
 - **Global shuffle.** Any overworld check may hold any item. Logic must confirm that every dungeon entrance and every required check stays reachable for each seed. Dungeon entrances are no longer guaranteed to be reachable with the sword alone (rule removed by Bryce, Dec 30, 2026).
 - **Local shuffle.** Overworld checks join the global pool only. **Default:** in local key shuffle, overworld checks may hold anything except dungeon-local small keys and Boss Keys, which stay in their own dungeon.
 
 ## Retroactive progression
+
+> **Placeholder:** the names and design of specific items in this section and its subsections are not final, pending Bryce's item decisions. Items already implemented in code remain implemented, but their design is also a placeholder.
 
 DESIGN.md asks that late-game items list at least one retroactive unlock of earlier areas, and that the fixed playthrough leave areas under-explored so the randomizer can send players back. The two hard rules still apply:
 
@@ -314,6 +326,8 @@ The overworld items are not tied to a dungeon, so in a shuffled run they can arr
 
 ## Shops and healing spots
 
+> **Placeholder:** the names and design of specific items in this section are not final, pending Bryce's item decisions. Items already implemented in code remain implemented, but their design is also a placeholder.
+
 | Place | Screen | Type | Notes |
 | --- | --- | --- | --- |
 | Hamlet shop | B4 | Shop | **Default:** two shop slots. Sells healing and currency items in seed zero. |
@@ -328,10 +342,12 @@ The overworld items are not tied to a dungeon, so in a shuffled run they can arr
 
 ## Travel and fast travel
 
+> **Placeholder:** the names and design of specific items in this section are not final, pending Bryce's item decisions. Items already implemented in code remain implemented, but their design is also a placeholder.
+
 - **Mossback Mount** runs faster on open ground and crosses shallow bogs. On firm ground it is a speed convenience only.
 - **River Raft** travels between docks: F3, E4, E5, G6 and the island docks. Every dock connects both ways.
 - **Leaf Glider** makes one-way glides from high ground to lower ground, which work as shortcuts. Every landing has a walking way back (I8).
-- **Waystone Chime** warps between activated waystones. **Default** waystones: D4 Ember Clearing, B1 High Pass, D1 Summit Shrine, D7 South Gate. A waystone activates when the player touches it. Fast travel is never required.
+- **Waystone Chime** warps between activated waystones. **Default** waystones: D4 Ember Clearing, B1 High Pass, D1 Summit Shrine, D7 South Gate. A waystone activates when the player touches it. Whether fast travel is required is decided by logic.
 - **Tide Pearl** (Dungeon 4) lets the player swim, which can open optional water shortcuts. **Default:** swimming is not needed for any route the raft serves.
 
 ## Implementation notes (for later, not part of this design task)
@@ -343,8 +359,10 @@ The overworld items are not tied to a dungeon, so in a shuffled run they can arr
 
 ## Open questions for Bryce
 
+> **Placeholder:** the names and design of specific items in this section are not final, pending Bryce's item decisions. Items already implemented in code remain implemented, but their design is also a placeholder.
+
 1. **Dungeon 2 entrance.** The default is C2, North Woods. Should Hanging Canopy go there, or somewhere else?
-2. **Dungeon entrances and items.** This plan leaves every dungeon entrance open from the start. Do you agree, or should seed zero gate some entrances, knowing that shuffled runs would then need those gates removed?
+2. **Dungeon entrances and items.** Which dungeon entrances, if any, should require items? The entrance requirements are not decided yet.
 3. **Seed-zero homes of the six overworld items.** Are the defaults in the table above right?
 4. **Currency in shop logic.** Once shop slots are randomized, does currency count in logic?
 5. **Heart pieces.** How many heart pieces make a Heart Container?

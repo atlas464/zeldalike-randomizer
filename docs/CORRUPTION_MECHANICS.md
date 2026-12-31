@@ -12,6 +12,8 @@ Purpose: the mechanics side of the story's resets, corruption points and cross-r
 
 ## What is decided
 
+> **Placeholder:** the names and design of specific items in this section are not final, pending Bryce's item decisions. Items already implemented in code remain implemented, but their design is also a placeholder.
+
 These points come from Bryce, as recorded in [STORY.md](STORY.md) and the design docs. Everything else in this doc is a proposal.
 
 | Point | Source |
@@ -20,7 +22,7 @@ These points come from Bryce, as recorded in [STORY.md](STORY.md) and the design
 | The first journey is the vanilla playthrough, at corruption tier 0. | Decided by Bryce, Dec 30, 2026 (first pass) |
 | The vanilla run ends with a climb up a tower to the final boss, the antagonist. The boss is not truly beaten. As a last act, the antagonist resets the timeline. The hero keeps his memory, and the world is reshuffled. This is the in-story reason for the randomizer. The antagonist triggers the reset; the hero does not. | Decided by Bryce, Dec 30, 2026 (first pass) |
 | Every item has a standard vanilla location, and those locations are story canon. Once items are shuffled, the story only acknowledges that they have been displaced. Where a shuffled item lands never carries story meaning. | Decided by Bryce, Dec 30, 2026 |
-| Corruption is point-based. Vanilla (tier 0) is the base game with no randomization. Clearing vanilla earns 1 corruption point. The player spends points à la carte on individual shuffles: Boss Key shuffle, small key shuffle, boss shuffle, entrance shuffle, and dungeon item shuffle (Dungeon Maps and Wayfinders). There is no forced order; for example, the player can take entrance shuffle without boss shuffle. | Decided by Bryce, Dec 30, 2026 |
+| Corruption is point-based. Vanilla (tier 0) is the base game with no randomization. Clearing vanilla earns 1 corruption point. The player spends points à la carte on individual shuffles: Boss Key shuffle, small key shuffle, boss shuffle, entrance shuffle, dungeon item shuffle (Dungeon Maps and Wayfinders), and shop shuffle. There is no forced order; for example, the player can take entrance shuffle without boss shuffle. | Decided by Bryce, Dec 30, 2026 |
 | There are 6 corruption points, one per shuffle: Boss Key shuffle, small key shuffle, boss shuffle, entrance shuffle, dungeon item shuffle and shop shuffle. The future is not a spendable corruption point; it unlocks once, permanently, on a run with exactly 2 points spent (the second randomized run), when the antagonist flees into the future after the final boss is beaten. | Decided by Bryce, Dec 30, 2026 |
 | A **profile** tracks progress across runs. After the player beats the game, the antagonist resets the timeline and sends the hero back. Collecting all corruption points is the only requirement for the true ending. | Decided by Bryce, Dec 30, 2026 |
 | Certain content needs a minimum level of corruption. At maximum corruption, the world reflects the full extent of the antagonist's power. | Decided by Bryce, Dec 30, 2026 |
@@ -58,6 +60,8 @@ That reset is the in-story reason for the randomizer. In game terms:
 
 ## Corruption points
 
+> **Placeholder:** the names and design of specific items in this section and its subsections are not final, pending Bryce's item decisions. Items already implemented in code remain implemented, but their design is also a placeholder.
+
 ### Earning and spending
 
 **Decided by Bryce, Dec 30, 2026:**
@@ -90,7 +94,7 @@ The six shuffles are independent. Taking small key shuffle does not require Boss
 
 - **Point count:** **Decided by Bryce, Dec 30, 2026 (evening call):** every option costs exactly 1 point. **Decided by Bryce, Dec 30, 2026:** there are **6 points** in total, one per shuffle: Boss Key shuffle, small key shuffle, boss shuffle, entrance shuffle, dungeon item shuffle and shop shuffle. Collecting all 6 points leads to the true ending. **Superseded (Dec 30, 2026):** the earlier count of 7 points, which added the future to the six shuffles.
 - **Progression count:** clearing vanilla earns point 1. Each clear of a run with every earned point spent earns one more, up to 6. Runs that spend all earned points therefore start with 0, 1, 2, 3, 4 and 5 points and end with 1, 2, 3, 4, 5 and 6. All 6 points are collected after 6 such clears: the vanilla run and 5 randomized runs. The second randomized run, with 2 points spent, unlocks the future and earns point 3. Runs with fewer points spent do not advance this count.
-- **Permanent or per run:** superseded by free reallocation at the start of each run (decided above).
+- **Permanent or per run:** points can be reallocated freely at the start of each run (decided above). **Superseded (Dec 30, 2026):** the earlier question of whether shuffles were permanent or per run.
 - **Randomized run with no points spent:** **Decided by Bryce, Dec 30, 2026 (evening call):** a randomized run can start with zero points spent. It is a plain item shuffle with every key kept in its own dungeon.
 - **Runs below the player's max:** **Decided by Bryce, Dec 30, 2026 (evening call):** any run with fewer points spent than the player has earned, including a vanilla replay or a zero-point run, earns nothing and unlocks nothing. It is just a way to play the randomizer. Only a clear with every earned point spent earns a new point.
 
@@ -112,9 +116,9 @@ Notes:
 
 - A new profile starts at tier 0. **Proposal:** before the first reset, only tier 0 is offered.
 - After vanilla, the player has 1 corruption point and can start a randomized run.
-- **Decided by Bryce, Dec 30, 2026 (afternoon call):** at the start of each new run, the player can reallocate all points freely. **Proposal:** the player can also replay vanilla, which uses no points.
+- **Decided by Bryce, Dec 30, 2026 (afternoon call):** at the start of each new run, the player can reallocate all points freely. **Decided by Bryce, Dec 30, 2026:** the player can also replay vanilla, which uses no points; vanilla replays earn and unlock nothing (see question 27).
 - **Proposal:** the active shuffles are fixed for the whole run and saved with it.
-- Whether the player can refund spent points and spend them differently is open (see question 36).
+- **Decided by Bryce, Dec 30, 2026:** at the start of every new run, the player can move their points to any options they like. Spent points are not locked in (see Free reallocation under [Earning and spending](#earning-and-spending), and resolved questions 35 and 36).
 - **Note:** Bryce is open to an optional in-game console with commands that unlock corruption options for players who want them. That is non-standard and separate from the intended path.
 
 **Superseded (Dec 30, 2026):** the earlier rule that tiers opened one at a time, building on each other, where beating tier N offered tier N+1 at the reset and the player chose to raise the tier or replay the same tier with no progression. An even earlier draft let the player freely pick any unlocked tier.
@@ -143,6 +147,8 @@ Rules that follow from that:
 **Superseded (Dec 30, 2026):** the earlier alternative unlock options, which made the enemy randomizer available from the first reset or when the player first reached the end of the fixed ladder.
 
 ## Map states
+
+> **Placeholder:** the names and design of specific items in this section and its subsections are not final, pending Bryce's item decisions. Items already implemented in code remain implemented, but their design is also a placeholder.
 
 **Decided by Bryce, Dec 30, 2026:** the overworld is tripled through map states. The present, the past and the future are three states of the same grid, not separate worlds. This is like the split between the Light World and the Dark World in *A Link to the Past*, where one map has two versions, extended here to three versions.
 
@@ -177,6 +183,8 @@ Rules that follow from that:
 
 ## Vanilla progression
 
+> **Placeholder:** the names and design of specific items in this section are not final, pending Bryce's item decisions. Items already implemented in code remain implemented, but their design is also a placeholder.
+
 **Decided by Bryce, Dec 30, 2026.** The vanilla clear is one journey from the present to the past and back, within a single run:
 
 1. **Present:** the hero collects all the present-era items. This earns the **travel item** (placeholder), which reaches the past.
@@ -203,16 +211,18 @@ The following table shows the proposed choices at the reset.
 | Run just beaten | Choices at the reset (Proposal) | Ending |
 | --- | --- | --- |
 | First vanilla run (tier 0) | Start the first randomized run, with or without spending the 1 point, or replay vanilla. | No real ending. The antagonist resets the timeline. |
-| Randomized run, before all corruption points are collected | Spend points on any shuffles not yet owned and start another randomized run, start another randomized run without spending new points, or replay vanilla. | No real ending. The antagonist resets the timeline. |
-| Randomized run with all corruption points collected | Start another randomized run with the collected shuffles, or replay vanilla. | **Decided by Bryce, Dec 30, 2026:** collecting all corruption points is the only requirement for the true ending. No separate ending item is needed (see question 28). |
+| Randomized run, before all corruption points are collected | Reallocate all earned points freely and start another randomized run, spending all, some or none of them, or replay vanilla. | No real ending. The antagonist resets the timeline. |
+| Randomized run with all corruption points collected | Reallocate all earned points freely and start another randomized run, or replay vanilla. | **Decided by Bryce, Dec 30, 2026:** collecting all corruption points is the only requirement for the true ending. No separate ending item is needed (see question 28). |
 
 **Superseded (Dec 30, 2026):** the earlier reset choice between raising the corruption tier and replaying the same tier with no progression, and the rule that the true ending happened only on the highest tier.
 
 The reset is still caused by the antagonist, not the hero. The player chooses the next run's shuffles after the antagonist sends the hero back.
 
-Open points: whether spent shuffles stay on or can be toggled, whether points can be refunded, and what a replay keeps. These are listed under [Open questions for Bryce](#open-questions-for-bryce-draft--for-review). The saved profile fields are proposed under [Proposed profile save](#proposed-profile-save-draft--for-review).
+**Decided by Bryce, Dec 30, 2026:** at the start of every new run, the player can freely reallocate all earned points among any options (resolved questions 35 and 36). Any run with fewer points spent than the player has earned, including a vanilla replay, earns nothing and unlocks nothing (resolved question 27). See [Open questions for Bryce](#open-questions-for-bryce-draft--for-review). The saved profile fields are proposed under [Proposed profile save](#proposed-profile-save-draft--for-review).
 
 ## Progression across runs [Draft — for review]
+
+> **Placeholder:** the names and design of specific items in this section and its subsections are not final, pending Bryce's item decisions. Items already implemented in code remain implemented, but their design is also a placeholder.
 
 STORY.md separates two kinds of time change. The antagonist causes the reset between runs. The hero visits the prosperous past using an item. This doc keeps that distinction.
 
@@ -223,7 +233,7 @@ STORY.md separates two kinds of time change. The antagonist causes the reset bet
 | 1. Vanilla run: present | Tier 0. The hero collects all the present-era items and earns the **travel item** (placeholder). | None within the run |
 | 2. Vanilla run: past | Bryce, Dec 30, 2026 (first pass): the travel item goes one way only, from the present to the past, and the hero returns from the past to the present through fixed return points in the past, with no item needed. Details are deferred (see question 20). Completing all the past dungeons unlocks the **past-only final-access item** (placeholder). | None within the run |
 | 3. Vanilla run: final dungeon | The past-only final-access item opens the final dungeon and the final boss back in the present. The antagonist resets the timeline. This completes the vanilla clear and earns 1 corruption point. The player can start a randomized run or replay vanilla. | `vanilla_cleared`, `points_earned` |
-| 4. Randomized runs | The world is reshuffled with the shuffles the player chose, in any order. Run 2 is the first randomized run, and beating it is a story beat. After each clear before the true ending, the antagonist resets the timeline. **Proposal:** each randomized clear earns 1 more corruption point. The true ending stays locked until all corruption points are collected. | `points_earned`, `points_allocation`, `shuffles_active`, `randomized_clears` |
+| 4. Randomized runs | The world is reshuffled with the shuffles the player chose, in any order. Run 2 is the first randomized run, and beating it is a story beat. After each clear before the true ending, the antagonist resets the timeline. **Decided by Bryce, Dec 30, 2026:** clearing a randomized run earns 1 more corruption point only if every earned point was spent on that run, up to 6 points (see resolved question 34). Any run with fewer points spent than the player has earned, including a vanilla replay or a zero-point run, earns nothing and unlocks nothing (see resolved question 27). The true ending stays locked until all corruption points are collected. | `points_earned`, `points_allocation`, `shuffles_active`, `randomized_clears` |
 | 5. The flight opens the future | **Decided by Bryce, Dec 30, 2026:** Beating the final boss on the second randomized run (run 3, exactly 2 corruption points spent) makes the antagonist flee into the future. The antagonist's flight into the future opens the future permanently. This is followed by a vanilla-style first visit to the future in the same run. Beating that portion adds the future to the randomized item pool from run 4. | `future_unlocked` |
 | 6. Former separate flight stage | **Superseded (Dec 30, 2026):** this separate later stage, in which the hero found the reset-stopping item in the check that cannot be reached on the first playthrough and the antagonist then fled into the future. The flight is merged into stage 5. | None |
 | 7. True ending | **Decided by Bryce, Dec 30, 2026:** collecting all corruption points is the only requirement for the true ending. No separate ending item is needed. The true ending happens in the future (first pass) and unlocks Enemizer. **Superseded (Dec 30, 2026):** the earlier version in which the hero needed the reset-stopping item and the true-ending item. | `true_ending_reached`, `enemizer_unlocked` |
@@ -259,6 +269,8 @@ STORY.md separates two kinds of time change. The antagonist causes the reset bet
 **Unreachable check: dropped by Bryce (Dec 30, 2026).** There is no check that is unreachable on the first playthrough. **Superseded:** the earlier idea of a check behind a gate closed on the first playthrough, whose item let the hero follow the antagonist to the future.
 
 ## Boss shuffle
+
+> **Placeholder:** the names and design of specific items in this section are not final, pending Bryce's item decisions. Items already implemented in code remain implemented, but their design is also a placeholder.
 
 Boss shuffle is one of the six shuffles a player can spend a corruption point on. The player can take it independently of the other five.
 
@@ -306,6 +318,8 @@ The logic rules for entrance shuffle are deferred, together with the seed-checki
 
 ## Saves and cross-run progress [Draft — for review]
 
+> **Placeholder:** the names and design of specific items in this section and its subsections are not final, pending Bryce's item decisions. Items already implemented in code remain implemented, but their design is also a placeholder.
+
 ### Current state
 
 Checked against `main` at `a2cd50f`.
@@ -317,7 +331,7 @@ Checked against `main` at `a2cd50f`.
 
 ### Proposed profile save [Draft — for review]
 
-**Decided by Bryce, Dec 30, 2026 (afternoon call):** the local save file holds **four profiles**. The main menu has an option to switch profiles. Each profile holds everything that profile has unlocked, plus at most one run, which is either active or suspended. A profile can only have one run going at a time. This replaces the idea of several per-run save slots per profile. Starting a new run ends the current one. A profile's progress can be wiped, or the profile deleted. Continue loads the run at a predetermined spawn point, not where the player quit.
+**Decided by Bryce, Dec 30, 2026 (afternoon call):** the local save file holds **four profiles**. The main menu has an option to switch profiles. Each profile holds everything that profile has unlocked, plus at most one run, which is either active or suspended. A profile can only have one run going at a time. This replaces the idea of several per-run save slots per profile. Starting a new run ends the current one. A profile's progress can be wiped, or the profile deleted. Continue loads the run at a predetermined spawn point, not where the player quit. **Placeholder:** Continue spawn points will be decided as the map is developed.
 
 **Decided by Bryce, Dec 30, 2026:** the old per-run save slots are retired. Each profile holds its unlocks and one active or suspended run.
 
@@ -353,7 +367,8 @@ Each profile's run data would also need the run's settings. **Proposal:** keep `
   "small_key_shuffle": false,
   "boss_shuffle": false,
   "entrance_shuffle": false,
-  "dungeon_item_shuffle": false
+  "dungeon_item_shuffle": false,
+  "shop_shuffle": false
 }
 ```
 
@@ -364,12 +379,14 @@ In vanilla, every flag is false and Enemizer is off. A randomized run with every
 Rules:
 
 - **Decided by Bryce, Dec 30, 2026:** the old per-run save slots are retired. One local save file holds four profiles, and each profile holds one active or suspended run (see question 25).
-- **Superseded (Dec 30, 2026):** the earlier draft stated as a rule that the meta save is shared by all three slots, and that deleting or overwriting a slot never changes it. Starting a new run ends only that profile's current run and keeps the profile's unlocks.
-- **Proposal:** a vanilla replay earns no corruption point. Whether a randomized run in which the player spends no new points earns a point, and exactly what any replay keeps, are open (see question 27).
+- Starting a new run ends only that profile's current run and keeps the profile's unlocks. **Superseded (Dec 30, 2026):** the earlier draft stated as a rule that the meta save is shared by all three slots, and that deleting or overwriting a slot never changes it.
+- **Decided by Bryce, Dec 30, 2026:** a clear earns a new corruption point only if every earned point was spent on that run (resolved question 34). Any run with fewer points spent than the player has earned, including a vanilla replay or a zero-point run, earns nothing and unlocks nothing (resolved question 27). The profile keeps its existing progress and unlocks.
 - **Proposal:** profile progress is written when it is earned, such as at a clear and the choice that follows, or when the future unlocks, not only when the player saves.
 - **Proposal:** a missing or corrupt profile reads as the defaults, the way missing slots are handled now.
 
 ## Story consistency
+
+> **Placeholder:** the names and design of specific items in this section are not final, pending Bryce's item decisions. Items already implemented in code remain implemented, but their design is also a placeholder.
 
 This draft follows [STORY.md](STORY.md), which Story Bot synced on Dec 30, 2026 (`aa843a5`):
 
@@ -384,12 +401,14 @@ Story Bot owns STORY.md. Points where a proposal could touch the story are liste
 
 ## Open questions for Bryce [Draft — for review]
 
+> **Placeholder:** the names and design of specific items in this section are not final, pending Bryce's item decisions. Items already implemented in code remain implemented, but their design is also a placeholder.
+
 > **Priority: the future, the story and corruption points**
 >
 > - **(a) What unlocks the future (resolved by Bryce, Dec 30, 2026):** Beating the final boss on the second randomized run (run 3, exactly 2 corruption points spent) makes the antagonist flee into the future. The antagonist's flight into the future opens the future permanently. This is followed by a vanilla-style first visit to the future in the same run. The future joins the randomized pool from run 4. See question 8.
 > - **(b) [STORY.md](STORY.md) (resolved Dec 30, 2026):** Story Bot synced it with this doc on Dec 30, 2026 (`aa843a5`). See question 24.
 >
-> - **(c) Corruption points:** how later corruption points are earned (question 34), whether purchased shuffles are permanent or toggled per run (question 35), and the future unlock, which costs no point (resolved by Bryce, Dec 30, 2026; question 33).
+> - **(c) Corruption points (resolved by Bryce, Dec 30, 2026):** a new point is earned only by clearing a run with every earned point spent (question 34); points can be reallocated freely at the start of every new run (questions 35 and 36); and the future unlock costs no point (question 33).
 
 1. **Corruption points (resolved by Bryce, Dec 30, 2026):** corruption is point-based. Vanilla (tier 0) has no randomization, and clearing it earns 1 corruption point. Points are spent à la carte on Boss Key shuffle, small key shuffle, boss shuffle, entrance shuffle, dungeon item shuffle and shop shuffle, in any order. **Decided by Bryce, Dec 30, 2026:** there are 6 points, one per shuffle, and collecting all 6 unlocks the true ending. The future is not a spendable corruption point. It unlocks automatically as part of the story, once and permanently, and needs no point. **Superseded (Dec 30, 2026):** the earlier decision that the future becomes its own spendable corruption option once unlocked. **Superseded (Dec 30, 2026):** the earlier questions about the number of tiers and the fixed ladders, both the original proposed ladder with shop slots as its own step and Bryce's revised five-step ladder.
 2. **Shop slots (resolved by Bryce, Dec 30, 2026):** shop shuffle is its own corruption point. In logic, a shop slot only requires reaching the shop; there are no additional requirements beyond getting there, so price and money are not logic requirements. Shop slots are part of the general randomized pool, with nothing else special about them. Shops are set up with vanilla prices; when shop shuffle is active, prices are randomized in a range of 2 to 300 money. Confirmed by Bryce: the range is 2 up to 300, so a randomized price can be as low as two single units of money (currency name not yet decided).
@@ -413,10 +432,10 @@ Story Bot owns STORY.md. Points where a proposal could touch the story are liste
 20. **Travel between map states:** does the travel item keep the hero on the same grid position and work anywhere, or only at set places? How does the hero reach the future map state once it unlocks? **Bryce, Dec 30, 2026 (first pass):** the travel item works one way only, from the present to the past. Getting back from the past to the present uses fixed travel points in the past, with no item needed. The future will probably use a similar mechanic, either from the present or from the past, with similar warp points once the future is unlocked. Bryce leans toward a future item that travels one way from the present to the future, which serves the randomizer better, but also likes the idea of one-way travel from the past to the future. Undecided. The fixed travel spots, from the past back to the present and any from the present into the past, will be placed as the map is created, not predefined. **Deferred by Bryce (Dec 30, 2026):** all questions about travel between the past, present and future will be decided as the map is created and as the travel items are developed.
 21. **Travel items and existing rules:** the former travel-item rule (travel items never gate progress) was removed by Bryce on Dec 30, 2026. Bryce also removed the overworld goal that every dungeon entrance is reachable on foot with the sword (Dec 30, 2026), so the time travel item can gate the past dungeons. **Deferred by Bryce (Dec 30, 2026):** all questions about travel between the past, present and future will be decided as the map is created and as the travel items are developed.
 22. **First playthrough and the past:** **Decided by Bryce (Dec 30, 2026):** the story requires visiting the past on the first journey in the vanilla game. The earlier reconciliation note is resolved: under [Time and memory](STORY.md#time-and-memory) in STORY.md, the antagonist does not know the hero when the game starts, and both characters keep the memories made from then on through every reset, whichever time period they are in (**Decided by Bryce, Dec 30, 2026**). **Still open (story):** what the hero learns in the past.
-23. **Map state on Continue (resolved by Bryce, Dec 30, 2026):** Continue after save and quit never returns the hero to where they quit. It loads at a predetermined spawn point, such as the hero's house or the starting area, plus possibly a few others added during development. Spawn points, including their map states and how one is picked, will be decided as the map is developed.
+23. **Map state on Continue (resolved by Bryce, Dec 30, 2026):** Continue after save and quit never returns the hero to where they quit. It loads at a predetermined spawn point, such as the hero's house or the starting area, plus possibly a few others added during development. Spawn points, including their map states and how one is picked, will be decided as the map is developed. **Placeholder:** Continue spawn points are not final.
 24. **STORY.md update (resolved Dec 30, 2026):** Story Bot synced STORY.md with this doc on Dec 30, 2026 (`aa843a5`). It now uses the single-run vanilla journey and corruption points, and it records the antagonist's flight as what opens the future and collecting all corruption points as the only requirement for the true ending. **Decided by Bryce, Dec 30, 2026:** STORY.md also records the new memory rule: the antagonist does not know the hero when the game starts, and both characters keep the memories made from then on through every reset (see [Time and memory](STORY.md#time-and-memory) and question 22). Enemizer is intentionally absent from STORY.md because it is solely a mechanics topic. Travel details remain deferred (question 20).
 25. **Profiles and save slots (resolved by Bryce, Dec 30, 2026):** one local save file with four profiles, switchable from the main menu. Each profile holds its unlocks and one active or suspended run. Starting a new run ends the current one. **Decided by Bryce, Dec 30, 2026:** the old per-run save slots are retired.
-26. **Lowering corruption (superseded Dec 30, 2026):** with the point-based system, this question is replaced by whether purchased shuffles can be turned off per run (question 35) and whether spent points can be refunded (question 36). **Superseded (Dec 30, 2026):** the earlier question asked whether the player could choose a lower tier.
+26. **Lowering corruption (superseded Dec 30, 2026):** points can be reallocated freely at the start of every new run, which resolves both turning shuffles on or off per run (question 35) and refunding spent points (question 36). **Superseded (Dec 30, 2026):** the earlier question asked whether the player could choose a lower tier.
 27. **Replays and runs below max (resolved by Bryce, Dec 30, 2026):** vanilla replays earn nothing. Any run with fewer points spent than the player has earned does not earn or unlock anything; it is just a way to play the randomizer. Randomized replays always generate a new seed; old seeds are never reused.
 28. **True-ending requirements (resolved by Bryce, Dec 30, 2026):** **Decided by Bryce, Dec 30, 2026:** collecting all corruption points is the only requirement for the true ending. **Superseded (Dec 30, 2026):** the deferred questions about whether the reset-stopping item and the true-ending item were also needed and when they had to be collected, and the question of whether every shuffle must be active on that run.
 29. **All points without the true ending (superseded Dec 30, 2026):** **Decided by Bryce, Dec 30, 2026:** collecting all corruption points is the only requirement for the true ending. **Superseded (Dec 30, 2026):** the deferred question about what happens if the player beats the game with all corruption points but without both ending items, since that case no longer arises.
