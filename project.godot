@@ -22,6 +22,7 @@ Hud="*res://hud.tscn"
 HeldItemOverlay="*res://held_item_overlay.tscn"
 DebugMode="*res://debug_mode.tscn"
 DebugTools="*res://debug_tools.tscn"
+HitboxDebug="*res://hitbox_debug.gd"
 
 [display]
 
