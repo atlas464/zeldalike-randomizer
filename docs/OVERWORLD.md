@@ -2,6 +2,8 @@
 
 Purpose: a plan for turning the single-screen `overworld.tscn` into a multi-screen overworld that links Dungeon 1 (Ember Crypt, own item Emberseed), Dungeon 2 (Hanging Canopy), Dungeon 3 and the planned Dungeons 4 to 10. Dungeon 2 is built in code. Dungeon 3 has a spec and art direction, but `main` has no Dungeon 3 rooms; its rooms are on the unmerged `dungeon-3` branch. **Design only.** No game code, scenes or assets change with this document. Rule IDs `R1`–`R14` and constraints `C1`/`C2` come from [LEVEL_DESIGN.md](LEVEL_DESIGN.md); item rules `I1`–`I11` come from [ITEM_DESIGN.md](ITEM_DESIGN.md). Everything marked **Default** is a proposal made for this draft, not a decision by Bryce. Points marked **Decided by Bryce (Dec 27)** are settled and listed under [Decisions](#decisions-bryce-dec-27). Choices that need Bryce are collected under [Open questions for Bryce](#open-questions-for-bryce).
 
+> **Draft overworld design rules (Dec 30, 2026):** see [Overworld design rules (draft, Dec 30, 2026)](#overworld-design-rules-draft-dec-30-2026) and [Rough concepts (placeholder, pending story)](#rough-concepts-placeholder-pending-story). The plan below describes one map state; where the draft rules supersede it, a **Superseded (Dec 30, 2026)** note says so. Nothing in the draft is final.
+
 > **Placeholder:** the names and design of the dungeon items mentioned above are not final, pending Bryce's item decisions. Items already implemented in code remain implemented, but their design is also a placeholder.
 
 ## Decisions (Bryce, Dec 27)
@@ -15,6 +17,123 @@ Purpose: a plan for turning the single-screen `overworld.tscn` into a multi-scre
 | 5 | Names for Dungeons 3 to 10 are deferred. | [Dungeon placement](#dungeon-placement) |
 | 6 | Shop items will be in the randomizer pool eventually. The first goal is a working vanilla playthrough, so shop randomization comes after that. | [Shops and healing spots](#shops-and-healing-spots) |
 | 7 | Dungeon 1 is named **Ember Crypt** and Dungeon 2 is named **Hanging Canopy** (accepted Dec 27, 2026). | [Dungeon placement](#dungeon-placement) |
+
+## Overworld design rules (draft, Dec 30, 2026)
+
+> **Draft for review. Nothing here is final.** These rules are proposals from the Dec 30, 2026 overworld research ([research/overworld/SURVEY.md](research/overworld/SURVEY.md), [PRINCIPLES.md](research/overworld/PRINCIPLES.md), [GAP_ANALYSIS.md](research/overworld/GAP_ANALYSIS.md)) for Bryce to accept, change or reject. They are written so a real overworld build can follow once Story Bot hands down story details. Rule IDs `OW1`–`OW18` are draft IDs; the research's candidate rules `OW-1`–`OW-17` map onto them as noted. Every number marked **Default** is a proposal, not a decision. All item names are placeholders, and Dungeons 3–10 have no names yet.
+
+Each rule gives an imperative statement, a one-line rationale with research evidence, and a concrete check a designer runs before calling a layout done.
+
+### Standing decisions these rules respect
+
+- **Grid (Dec 27, 2026):** the overworld is 8 by 8 for now, and screens scroll.
+- **Three map states (Dec 30, 2026):** present, past and future are three states of the same grid, up to 192 screens ([CORRUPTION_MECHANICS.md](CORRUPTION_MECHANICS.md#map-states)). The future unlocks permanently at the end of the second randomized run (run 3). The final dungeon is the tower in the present.
+- **Travel so far (first pass):** the travel item goes one way, present to past, and fixed return points in the past lead back to the present. The future gets similar warp points. Exact travel details and spots are deferred.
+- **Entrances and items (Dec 30, 2026):** dungeon entrances can require items, as logic decides. C1 applies only inside a dungeon. The removed sword-only, on-foot reachability rule is not reintroduced here.
+- **Shuffle:** every item check is shuffleable. There is no limit on what overworld items can gate. Shop slots are in the pool. Entrance shuffle covers all entrances, including the final dungeon, and can cross map states; it requires the future to be unlocked.
+- **Enemies (Dec 27, 2026):** a killed overworld enemy stays gone until the hero enters a cave or dungeon; all regular enemies deal 1 damage.
+
+### Map states and eras
+
+#### **OW1. Design all three map states together** *(research OW-1)*
+Lay out the present, past and future versions of the 8x8 grid in one pass. Every screen position gets a row for each state listing its routes, edges, checks, entrances, return or warp points and role (region, connector or landmark).
+- *Rationale:* ALTTP designs its Light and Dark Worlds as one map with two versions, and Oracle of Ages ships separate past and present maps of Labrynna; our plan covers one state only, and the three-state pass "has not been done" (GAP_ANALYSIS gap 1).
+- *Check:* The layout has three grids, and every one of the 64 positions has an entry for each state. No state is left as "same as present" without saying so.
+
+#### **OW2. Make each era change routes, not only looks** *(research OW-2)*
+In every region, at least one route, bridge, terrain feature, edge or entrance differs between the present and the past, and again between the present and the future, so the same grid position plays differently in each era.
+- *Rationale:* ALTTP's two worlds "look alike but have subtle differences" in cliffs, ledges, water and buildings, and comparing them is "the game's central navigation puzzle"; ALBW's Lorule canyons make Hyrule the route between Lorule regions; Oracle of Seasons' seasons change terrain per region (PRINCIPLES 1.5).
+- *Check:* For each region, list at least one route difference per era pair (present/past, present/future). A region whose eras differ only in palette fails.
+
+#### **OW3. Give every era-locked place a visible reason to revisit it in another era** *(research OW-3)*
+A place that is blocked, empty or unreachable in one era is open, changed or rewarded in another era, and the block is visible from a nearby screen so the player remembers it.
+- *Rationale:* Many ALTTP heart pieces need the other world, for example mirroring from a Dark World ledge onto a Light World ledge, and Oracle of Ages' past actions change the present; STORY.md notes that a place seen in more than one period can change meaning (STORY.md, World structure).
+- *Check:* List every era-locked spot with the era that opens or rewards it and the screen it is visible from. At least some checks in each state need a map-state change to reach (see OW9).
+
+### Dungeons and regions
+
+#### **OW4. Assign every dungeon, including the final tower, to a map state, and state its vanilla entrance requirement** *(research OW-4, OW-5)*
+Each dungeon entrance belongs to one state (present, past or future). Its vanilla entrance requirement is written down: open, or the item, event or map-state travel it needs. Requirements may use overworld items, dungeon items or travel between states, as logic decides. The tower is in the present.
+- *Rationale:* Oracle of Ages splits dungeon entrances between eras, and in Link's Awakening most entrances are opened by an overworld key or event, so reaching a dungeon is itself an overworld puzzle; our placement table leaves every requirement "Decided by logic / TBD" and names no state (GAP_ANALYSIS gap 3).
+- *Check:* The placement table has a state column and a vanilla requirement column with no "TBD" left for the vanilla seed. The past dungeons named in vanilla progression (CORRUPTION_MECHANICS.md, Vanilla progression) are listed.
+
+#### **OW5. Give each region an identity: one landmark, one terrain rule, one signature secret** *(research OW-6)*
+Every region in every state has one landmark visible from at least one neighboring screen, one terrain rule that shapes how the hero moves there (for example water crossed only by raft, bogs crossed only by mount, high ledges left only by gliding), and one signature secret.
+- *Rationale:* Link's Awakening's guide notes that landmarks such as "the beach, castle moat and waterfall are easy to spot from nearby screens", and Blossom Tales II is praised because "each area feels like it has its own unique visual identity"; our regions have names only (GAP_ANALYSIS gap 7). Landmark looks per era are placeholders until Story Bot provides them.
+- *Check:* A region table lists, per region and state, the landmark and the screens it is visible from, the terrain rule, and the signature secret.
+
+### Screens, rewards and checks
+
+#### **OW6. Keep empty screens rare, and label connectors** *(research OW-7)*
+Every screen in every state holds a check, entrance, landmark, NPC, shortcut, return or warp point, or a deliberate connector role, and connector screens are labeled as connectors. **Default:** at most 10% of a state's screens are unlabeled empty, and no two unlabeled empty screens touch.
+- *Rationale:* 21 of 64 screens (about a third) in the current plan list nothing, including blank south and southwest corners such as A8, B8, C7, F7, F8 and D8, while some empty roads and shores work as connectors (GAP_ANALYSIS gap 5).
+- *Check:* Count unlabeled screens per state (≤10%) and confirm each connector screen carries the connector label.
+
+#### **OW7. Make overworld rewards worth the trip** *(research OW-8)*
+Favor heart pieces, upgrade collectibles and useful items over plain currency. **Default:** plain currency is at most 20% of a state's overworld checks, and any upgrade collectible set has a stated reward.
+- *Rationale:* 15 of our 38 planned checks are currency (about 39%), while the comparison games lean on heart pieces and collectibles that buy upgrades: Link's Awakening's Secret Seashells (26 in DX), ALBW's Maiamai and Hyper Light Drifter's Gearbits (GAP_ANALYSIS gap 6). Players disliked Anodyne's card hunt as padding.
+- *Check:* For each state, compute currency checks divided by overworld checks (≤20%), and confirm every collectible set names its reward.
+
+#### **OW8. Budget check density per screen and per state** *(new; from GAP_ANALYSIS section 1)*
+Give each state a check budget before placing checks. **Default:** 0.4–0.7 overworld checks per screen in each state (about 26–45 checks per state), no screen holds more than 3 checks, and the future is budgeted like the others even though it opens later.
+- *Rationale:* Our 38 checks on 64 screens are about 0.6 per screen, close to or above Link's Awakening DX (about 0.3) and the Oracles (about 0.2–0.3), but spreading the same 38 over 192 screens would drop to about 0.2 (SURVEY section 3).
+- *Check:* Report checks, checks per screen and the busiest screen for each state, and confirm each is inside the budget.
+
+#### **OW9. Spread gated checks across items and states** *(research OW-9)*
+No single item gates more than about a fifth of a state's overworld checks, and each state has some checks that need a map-state change to reach.
+- *Rationale:* 8 of 38 planned checks sit behind the River Raft on similar lake islands, about a fifth of the overworld on one item (GAP_ANALYSIS section 4).
+- *Check:* For each gating item, compute the share of the state's checks it gates (≤ about 20%). List the checks that need another state.
+
+### Guidance
+
+#### **OW10. Plan guidance and sightlines for the whole map** *(research OW-10)*
+From the start area and each region's entry, the player can see the next goal or a blocked goal from a distance. Terrain such as forests, cliffs, buildings and water breaks sightlines so the player is not shown everything at once, and NPCs or signs hint at goals and return points.
+- *Rationale:* Oracle of Seasons lets the player see the second dungeon entrance from a dead end before reaching it, and BotW's triangle rule hides and reveals landmarks as the player moves; Ittle Dew 2 players complained about dead ends "you just can't know are dead-ends" (GAP_ANALYSIS gap 8).
+- *Check:* For each region entry, name the goal or blocked goal visible from it and the terrain that limits the view. List the hint NPCs or signs.
+
+#### **OW11. Offer at least two routes that converge on each main goal where terrain allows** *(research OW-11)*
+Each dungeon entrance and each main goal can be reached by at least two routes that meet there, counting routes through another era.
+- *Rationale:* In Oracle of Seasons' Woods of Winter two routes form a loop and both lead to the same progression item, which "will create a strong sense of exploration while still funneling a player towards game progression"; players disliked Minish Cap and Blossom Tales II for fully fixed paths.
+- *Check:* For each dungeon entrance, trace two routes to it, or note why terrain allows only one.
+
+### Travel between states and fast travel
+
+#### **OW12. Cover the past and future with return points and warp points** *(research OW-12)*
+Place fixed return points in the past, and warp points in the future, so every reachable past or future screen is within **N** screens of one. **Default:** N = 3, counted along walkable screens in that state.
+- *Rationale:* Travel to the past is one way, and ALTTPR's Inverted mode had to change terrain so reversed one-way portals still left everything reachable; the Oracles randomizer added dormant portals "in order to prevent softlocks" (PRINCIPLES 3.1, 3.3; I8).
+- *Check:* For every reachable screen in the past and in the future, measure the walking distance to the nearest return or warp point (≤ N).
+
+#### **OW13. Scale fast travel to three states** *(research OW-13)*
+Put at least one fast-travel point in each major region, and make sure each state has usable fast-travel points, or state why it does not. **Default:** 2–3 fast-travel points per state.
+- *Rationale:* The current plan has 4 waystones for the whole map, against ALTTP's 8 flute spots, Minish Cap's 8 Wind Crests and ALBW's 22 weather vanes, and three states make up to 192 screens (GAP_ANALYSIS gap 9).
+- *Check:* Count fast-travel points per state and per major region; each state has at least one, or a written reason.
+
+#### **OW14. Put loops or fast travel before long one-way paths** *(research OW-14)*
+Every one-way glide, drop, passage or one-way trip between states ends near a loop back, a return point or a travel point.
+- *Rationale:* Oracle of Seasons' analysis advises to "seriously consider warp points or introduce a fast-travel ability before the player accesses one-way paths", and Oracle of Ages players complained about repeating the same puzzles to get back.
+- *Check:* For each one-way path, name the loop, return point or travel point within N screens of its end (OW12).
+
+### Entrance shuffle and randomizer pacing
+
+#### **OW15. List every multi-exit passage for entrance shuffle** *(research OW-15)*
+List every cave, passage or dungeon with two or more exits, with the screen, region and state of each exit. Entrance shuffle logic treats these as connectors between regions and states.
+- *Rationale:* ALTTPR tracks multi-exit dungeons and caves as connectors between overworld regions and separates "reached the dungeon" from "can walk around outside it"; our entrance shuffle can cross map states (CORRUPTION_MECHANICS.md, Entrance shuffle; GAP_ANALYSIS gap 10). Dungeon 5's spec already has three exterior entrances.
+- *Check:* The multi-exit table exists and covers every passage with two or more exits, including dungeon exterior links.
+
+#### **OW16. Guarantee a way back after any entrance-shuffle landing** *(research OW-16)*
+Wherever a shuffled entrance can drop the hero, including across states, the hero can reach a return point, warp point or travel point, or walk back out, with the items logic assumes at that point.
+- *Rationale:* ALTTPR players describe crossed-world entrance shuffle as volatile because of chains of one-way connectors, and the Oracles randomizer notes a Crescent Island soft-lock from combining the raft with a time portal (PRINCIPLES 3.2, 3.3; I8).
+- *Check:* For each exit that a shuffled entrance can lead to, trace a way back to the present start area or a travel point.
+
+#### **OW17. Make the overworld friendly to quick dips and go-mode** *(new; overworld counterpart of DR16)*
+Under global shuffle the player revisits the overworld many times. **Default:** each state reachable at the start of a sphere has at least 3 overworld checks within 3 screens of the start, a Continue spawn or a return or warp point; and once the hero holds the items for a dungeon, the trip from the nearest travel point or state arrival to its entrance is at most 6 screens, with no repeated puzzle on the way.
+- *Rationale:* DR16 sets quick dips and a go-mode limit inside dungeons, and Oracle of Ages players complained about going "through the same warps/cave grinding (puzzles)" to reach known places.
+- *Check:* Count the nearby checks per arrival point (≥3 within 3 screens). Trace each dungeon approach in go-mode (≤6 screens).
+
+#### **OW18. Keep killed overworld enemies gone until the hero leaves the overworld** *(research OW-17; already decided)*
+Restates Dec 27 decision 3 so the rulebook is complete: a killed overworld enemy stays gone while the hero remains on the overworld, including across map states (**Default**), and respawns after the hero enters a cave or dungeon.
+- *Rationale:* Ittle Dew 2 players complained that enemies came back "because you briefly went inside a building".
+- *Check:* Confirm enemy persistence treats scrolling and state travel as staying on the overworld.
 
 ## The current overworld
 
@@ -42,6 +161,8 @@ Checked against `main` at `413fd87`.
 > **Placeholder:** the names and design of specific items in this section and its subsections are not final, pending Bryce's item decisions. Items already implemented in code remain implemented, but their design is also a placeholder.
 
 **Decided by Bryce (Dec 27):** an 8 by 8 grid, 64 screens, kept for now. Bryce expects it will be too small later, and the overworld will be finalized later. Each one is a 320x180 screen like the current overworld. Columns are A to H from west to east. Rows are 1 to 8 from north to south. The current overworld becomes screen **D4, Ember Clearing**, kept as it is except that its walls open where a neighboring screen exists.
+
+**Superseded (Dec 30, 2026):** this grid, its ASCII map and its screen list describe a single map state. The overworld is three states of the same grid (present, past and future; CORRUPTION_MECHANICS.md, Map states), and draft rule OW1 asks for all three to be laid out together. The grid below is kept as the present-state starting point.
 
 ![Overworld grid](art/overworld_grid.png)
 
@@ -161,11 +282,15 @@ Legend: `D1`–`D10` dungeon entrance. `^` high ground with a glider launch or l
 | G8 | Heartseed Isle | Lake | Island with a healing spring. **Default** seed-zero home of the Heartseed Relic, `ow_heartseed_isle_relic`. |
 | H8 | Sunken Grotto | Lake | Island grotto. Optional check `ow_sunken_grotto`. |
 
+**Superseded (Dec 30, 2026):** 21 of these 64 screens list no check, dungeon, shop, spring or waystone. Draft rule OW6 asks that every screen hold something or be labeled a connector, with at most 10% unlabeled empty screens per state (Default).
+
 ### Dungeon placement
 
 > **Placeholder:** the names and design of specific items in this section are not final, pending Bryce's item decisions. Items already implemented in code remain implemented, but their design is also a placeholder.
 
 **Default** placements. Dungeon 1's entrance and a test Dungeon 2 entrance both exist on the current overworld today. Dungeon 1 is **Ember Crypt** and Dungeon 2 is **Hanging Canopy** (accepted by Bryce, Dec 27, 2026). Names for Dungeons 3 to 10 are deferred by Bryce (Dec 27), so they are listed by number and own item.
+
+**Superseded (Dec 30, 2026):** this table places every dungeon on one map state and leaves every entrance requirement "Decided by logic / TBD". Draft rule OW4 asks for a map state and a stated vanilla entrance requirement for each dungeon, including the final tower in the present. Dungeon entrances can require items, as logic decides (Bryce, Dec 30, 2026).
 
 | Dungeon | Own item | Screen | Region | Entrance requirement |
 | --- | --- | --- | --- | --- |
@@ -273,7 +398,7 @@ Check IDs follow the Dungeon 1 pattern: `ow_<screen>_<what>`. Required logic lis
 | `ow_old_growth_mask` | B2 | Heart piece | Wildspeak Mask |
 | `ow_wild_thicket_mask` | A7 | Currency | Wildspeak Mask |
 
-That is 38 overworld checks. Dungeon boss rewards are listed in each dungeon spec, not here.
+That is 38 overworld checks. **Superseded (Dec 30, 2026):** 38 checks cover one map state only, and 15 of them are currency. Draft rules OW7 (currency at most 20% of a state's checks, Default) and OW8 (a check budget per state, Default 0.4–0.7 checks per screen) replace this as the planning target; OW9 limits any one item to about a fifth of a state's gated checks (8 of these 38 sit behind the River Raft). Dungeon boss rewards are listed in each dungeon spec, not here.
 
 Logic notes:
 
@@ -322,7 +447,7 @@ The overworld items are not tied to a dungeon, so in a shuffled run they can arr
 
 ### Under-explored areas
 
-**Default:** each region keeps at least two optional spots that need a later item, so there is always a reason to come back. DESIGN.md leaves the minimum number undecided.
+**Default:** each region keeps at least two optional spots that need a later item, so there is always a reason to come back. Draft rule OW3 extends this to map states: every era-locked place has a visible reason to revisit it in another era. DESIGN.md leaves the minimum number undecided.
 
 ## Shops and healing spots
 
@@ -347,8 +472,92 @@ The overworld items are not tied to a dungeon, so in a shuffled run they can arr
 - **Mossback Mount** runs faster on open ground and crosses shallow bogs. On firm ground it is a speed convenience only.
 - **River Raft** travels between docks: F3, E4, E5, G6 and the island docks. Every dock connects both ways.
 - **Leaf Glider** makes one-way glides from high ground to lower ground, which work as shortcuts. Every landing has a walking way back (I8).
-- **Waystone Chime** warps between activated waystones. **Default** waystones: D4 Ember Clearing, B1 High Pass, D1 Summit Shrine, D7 South Gate. A waystone activates when the player touches it. Whether fast travel is required is decided by logic.
+- **Waystone Chime** warps between activated waystones. **Default** waystones: D4 Ember Clearing, B1 High Pass, D1 Summit Shrine, D7 South Gate. A waystone activates when the player touches it. Whether fast travel is required is decided by logic. **Superseded (Dec 30, 2026):** four waystones cover one map state. Draft rule OW13 scales fast travel to three states, with at least one fast-travel point in each major region and usable points in each state (Default 2–3 per state). Travel between states (the one-way travel item, fixed return points in the past, and future warp points) is covered by OW12 and OW14.
 - **Tide Pearl** (Dungeon 4) lets the player swim, which can open optional water shortcuts. **Default:** swimming is not needed for any route the raft serves.
+
+## Rough concepts (placeholder, pending story)
+
+> **Not final. Placeholder, pending story.** Three alternative macro-layouts for the three-state 8x8, sketched to test the draft rules above. They reuse the existing screen positions and region names from the [Screen grid](#screen-grid) only as a starting point; nothing here assigns final places, names or looks. For the sketch, the small Northeast region is drawn as part of the Highlands and Lake. Visual style comes from Story Bot later, so no style notes are given. Dungeons 3–10 are shown by number only. All item names are placeholders.
+
+Legend for all grids: `D1`–`D10` dungeon entrance in that state; `d4`, `d6`–`d10` a sealed or ruined entrance visible in that state but entered in another (OW3); `TW` the final tower (present only); `S` new-game start (D4); `r` fixed return point (past to present); `w` future warp point; `f` fast-travel point; `=` connector screen; `~` water; `#` blocked terrain (cliff, ruin or chasm); other letters are region screens: `C` Center, `N` North, `H` Highlands, `W` West, `L` Lake, `S` South (region), `E` Southwest, `K` Southeast. The tower position (D3, one screen north of the start) is a proposal only.
+
+### Concept A: Era split by progression
+
+The present holds the early dungeons, the past holds the later ones, and the future adds no dungeon of its own. This follows the vanilla spine: present items, then the past, then the tower in the present.
+
+```
+   Present                         Past                            Future
+     A   B   C   D   E   F   G   H    A   B   C   D   E   F   G   H    A   B   C   D   E   F   G   H
+1    H   f   H d10  d6   H   H   H    H   f   H D10  D6   H   H   H    H   H   H d10  d6   H   H   w
+2   d8   W  D2   =  D3   L   L   L   D8   W   C   =   N   L   L   L    W   W   C   N   N   L   L   #
+3    W   W   C  TW   C   L   L   L    W   W   C   f   C   L   L   L    #   W   C   C   C   L   L   L
+4    W   W   C   S   C   ~   L   L    W   W   C   C   C   L   L   L    W   W   C   C   C   ~   L   L
+5   d7   =   S   =   S   ~   L   L   D7   =   r   S   S   L   L   L    #   E   S   S   S   ~   L   w
+6   d9   E   S   S   S   ~   L   K   D9   E   S   S   S   L   L   K    #   #   S   S   S   ~   L   K
+7    E   E   S   f  D4   S   K   K    E   E   S   S   S   S   K   K    E   E   S   S  d4   S   K   #
+8    E   E   S   S  D5   L   L   L    E   r   S   S   S   L   L   L    #   #   S   =   S   L   L   L
+```
+
+- **Dungeon states (vanilla proposal):** present D1 (D4), D2 (C2), D3 (E2), D4 (E7), D5 (E8) and the tower (D3); past D6 (E1), D7 (A5), D8 (A2), D9 (A6), D10 (D1). The past entrances show as sealed entrances in the present, and the past summit shrine (D10) is visible in the future as a ruin.
+- **How routes differ by era:** in the past the lake is lower, so the east islands join the mainland and the lake stops being raft-only. In the future the west and southwest edges are cut by collapsed cliffs (`#`), and Dungeon 4's entrance is a ruin.
+- **Travel:** past return points at C5 and B8; future warp points at H1 and H5; fast-travel points at B1 and D7 in the present and B1 and D3 in the past.
+- **Rough checks:** present about 38, past about 34, future about 28 (about 100 total).
+- **Needs from Story Bot:** which dungeons belong to the prosperous past; what the tower is in the story and where it stands; whether the future has settlements or only ruins.
+
+### Concept B: Interleaved regions
+
+Regions alternate between eras, so the hero switches states more often, and a dungeon in one era can be reached by a route through another era.
+
+```
+   Present                         Past                            Future
+     A   B   C   D   E   F   G   H    A   B   C   D   E   F   G   H    A   B   C   D   E   F   G   H
+1    H   f   H d10  D6   H   H   H    H   f   # D10   H   H   H   H    H   w   H d10   H   H   H   H
+2   d8   W  D2   =  D3   L   L   L   D8   W   C   #   N   L   L   L    W   W   C   N   N   L   L   #
+3    W   W   C  TW   C   L   L   L    W   W   C   C   C   L   L   L    W   W   C   C   C   L   L   L
+4    W   W   C   S   C   ~   L   L    W   W   C   C   C   L   L   L    W   W   C   C   C   ~   L   L
+5   d7   =   S   =   S   ~   L   L   D7   =   S   r   S   L   L   L    #   E   S   S   S   ~   L   w
+6   d9   E   S   S   S   ~   L   K   D9   E   S   S   S   L   L   K    #   #   S   S   S   ~   L   K
+7    E   E   S   f  D4   S   K   K    E   E   S   S   S   S   K   K    E   E   S   S   S   S   K   K
+8    E   E   S   S  D5   L   L   L    E   r   S   S   S   L   L   L    #   #   S   =   S   L   L   L
+```
+
+- **Dungeon states (vanilla proposal):** present D1 (D4), D2 (C2), D3 (E2), D4 (E7), D5 (E8), D6 (E1) and the tower (D3); past D7 (A5), D8 (A2), D9 (A6), D10 (D1). In this sketch the west and southwest lean on the past, while the center, north, lake and south stay present-focused.
+- **How routes differ by era:** in the past the north approach (D2) is blocked by a cliff (`#`) while the west opens, so the way to the past west dungeons runs through the southwest; the lake is lower in the past, as in Concept A. The future keeps the present's shape but breaks the southwest edge.
+- **Travel:** past return points at D5 and B8; future warp points at B1 and H5.
+- **Rough checks:** present about 36, past about 36, future about 30 (about 102 total).
+- **Needs from Story Bot:** which regions thrived in the past and which fell first; whether any region exists in only one era (as Oracle of Ages' Deku Forest is past only).
+
+### Concept C: The past as a transit layer
+
+The present is split into pockets by cliffs and water. The prosperous past has the bridges and roads that link those pockets, so the past is how the hero crosses the map, and the future breaks those links again in some places.
+
+```
+   Present                         Past                            Future
+     A   B   C   D   E   F   G   H    A   B   C   D   E   F   G   H    A   B   C   D   E   F   G   H
+1    H   f   # d10  d6   H   H   H    H   f   = D10   H   H   H   H    H   H   w d10  d6   H   H   H
+2   d8   #  D2   N  D3   L   L   L   D8   =   C   =   N   L   L   L    W   #   C   N   N   L   L   #
+3    W   #   C  TW   #   L   L   L    W   =   C   C   =   L   L   L    W   #   C   C   #   L   L   L
+4    W   #   C   S   #   ~   L   L    W   =   C   C   =   L   L   L    W   #   C   C   C   ~   L   L
+5   d7   #   S   S   S   ~   L   L   D7   =   r   =   S   L   L   L    #   #   S   S   S   ~   L   w
+6   d9   #   S   S   S   ~   L   K   D9   =   S   S   S   L   L   K    #   #   S   S   S   ~   L   K
+7    E   #   S   f  D4   S   K   K    E   =   S   S   S   S   K   K    E   E   S   f   S   S   K   K
+8    E   E   S   S  D5   L   L   L    E   r   S   S   S   L   L   L    #   #   S   S   S   L   L   L
+```
+
+- **Dungeon states (vanilla proposal):** present D1 (D4), D2 (C2), D3 (E2), D4 (E7), D5 (E8) and the tower (D3); past D6 (E1), D7 (A5), D8 (A2), D9 (A6), D10 (D1). The west column is cut off from the center in the present and joined to it by past roads (`=` on B2–B7 and C1).
+- **How routes differ by era:** present column B and parts of the north and east are barriers (`#`); in the past those barriers are open roads, and the lake is lower. The future keeps many present barriers, and its warp points become the way across.
+- **Travel:** past return points at C5 and B8; future warp points at C1 and H5. Because the past is a transit layer, OW12 return coverage matters most here.
+- **Rough checks:** present about 34, past about 38, future about 26 (about 98 total).
+- **Needs from Story Bot:** what the prosperous past built (bridges, roads, waterworks) and what ruined it; whether the future's breaks follow the antagonist's corruption.
+
+### Concept comparison
+
+| | A: Era split | B: Interleaved | C: Past as transit |
+| --- | --- | --- | --- |
+| State switching | Few switches; one long past visit | More switches | Many switches; past used to cross |
+| Past dungeons | 5 | 4 | 5 |
+| Main risk | The past can feel like a separate late game | Harder to read which era holds what | One-way past travel plus transit raises soft-lock risk (OW12, OW16) |
+| Closest reference | Oracle of Ages era split | ALTTP two-world heart pieces | ALBW Lorule canyons |
 
 ## Implementation notes (for later, not part of this design task)
 
@@ -362,11 +571,40 @@ The overworld items are not tied to a dungeon, so in a shuffled run they can arr
 > **Placeholder:** the names and design of specific items in this section are not final, pending Bryce's item decisions. Items already implemented in code remain implemented, but their design is also a placeholder.
 
 1. **Dungeon 2 entrance.** The default is C2, North Woods. Should Hanging Canopy go there, or somewhere else?
-2. **Dungeon entrances and items.** Which dungeon entrances, if any, should require items? The entrance requirements are not decided yet.
+2. **Dungeon entrances and items.** Which dungeon entrances, if any, should require items? The entrance requirements are not decided yet. **Update (Dec 30, 2026):** Bryce decided dungeon entrances can require items, as logic decides; draft rule OW4 asks for each vanilla requirement to be stated.
 3. **Seed-zero homes of the six overworld items.** Are the defaults in the table above right?
 4. **Currency in shop logic.** Once shop slots are randomized, does currency count in logic?
 5. **Heart pieces.** How many heart pieces make a Heart Container?
-6. **Waystones.** Are four waystones enough, and should they need activation?
+6. **Waystones.** Are four waystones enough, and should they need activation? **Superseded (Dec 30, 2026):** see decision 9 under [Decisions for Bryce](#decisions-for-bryce) and draft rule OW13.
 7. **Overworld defeat.** Should the hero restart on the screen where they fell, or at the last spring or waystone?
 8. **Castle sprite.** The current overworld shows a castle over the Dungeon 1 entrance. Should the Ember Crypt keep that look or get its own entrance art?
 9. **Under-explored minimum.** How many come-back-later spots should each region have? The default is two.
+
+## Needs from Story Bot
+
+Nothing in the draft rules or concepts is final until these arrive:
+
+1. What each era looks like at shared landmarks, and which landmarks stay recognizable across all three states (STORY.md suggests visual versions of shared landmarks for each period).
+2. Which places, and which dungeons, belong to the prosperous past, and whether any place exists in only one era.
+3. What the prosperous past built, and what ruined it, so era route changes (OW2) have a story reason.
+4. What the ruined future looks like, and whether its breaks follow the antagonist's corruption.
+5. The final tower's place in the story and where it stands in the present.
+6. What the travel item and the past-only final-access item are, and how the hero reaches the future.
+7. Whether actions in the past change the present, as in Oracle of Ages.
+8. Which NPCs or hint sources exist in each era, for guidance (OW10).
+9. Region and place names, once Story Bot provides them. Until then the existing region names stay as placeholders.
+
+## Decisions for Bryce
+
+1. **Draft rules.** Accept, change or reject OW1–OW18, and confirm the Default numbers: N = 3 screens for return and warp coverage (OW12), at most 10% unlabeled empty screens (OW6), currency at most 20% of a state's checks (OW7), 0.4–0.7 checks per screen (OW8), about a fifth per gating item (OW9), 2–3 fast-travel points per state (OW13), and the quick-dip and go-mode limits (OW17).
+2. **Concept.** Pick Concept A, B or C, a mix, or none, as the starting macro-layout.
+3. **Dungeon states.** Which dungeons are in the present and which are in the past (CORRUPTION_MECHANICS.md question 19), and whether any dungeon entrance is in the future.
+4. **Era differences.** Should each era change routes, or mostly looks? The draft rules assume routes (OW2).
+5. **Grid size.** Should the 8x8 grid stay per state, given three states make up to 192 screens?
+6. **Tower position.** Where the final tower stands in the present. The concepts propose D3.
+7. **Future travel.** How the hero reaches the future, and whether future warp points return the hero to the present, the past, or both.
+8. **Travel item position.** Whether using the travel item keeps the hero on the same grid position, and whether it works anywhere or only at set places (deferred).
+9. **Fast travel across states.** Whether waystones work in the past and future, or each state gets its own.
+10. **Continue spawns.** Which predetermined Continue spawn points exist, and in which map states.
+11. **Upgrade collectible.** Whether to add an upgrade collectible set (OW7), and what it rewards.
+12. **Heart pieces.** How many heart pieces make a Heart Container (existing open question 5).
