@@ -147,8 +147,3 @@ Leave these open until Bryce answers.
 - A few non-player characters in the present and the past, in addition to the recurring ally.
 - Optional flavor text for items, plus inscriptions and memorials in the world.
 - Visual versions of shared landmarks for each period, and small environmental changes for different levels of corruption.
-
-## Flagged for Bryce and Coding Bot (not story decisions)
-
-- Saves don't track progress across runs yet.
-- Boss shuffle is a new concept for Coding Bot's mechanics doc.
