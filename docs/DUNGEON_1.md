@@ -1,6 +1,6 @@
 # Dungeon 1: Ember Crypt
 
-**Build status:** built on `main` (13 rooms) to this Dec 30, 2026 redesign; see [README Build status](../README.md#build-status).
+**Build status:** built on `main` (13 rooms) to this Dec 30, 2026 redesign; see [README Build status](../README.md#build-status). Overworld entrance: clock hour 1, `Door1` on D4, labeled `Dungeon 1`. Leaving returns to `FromCave`.
 
 Purpose: authoritative mechanical layout spec for Dungeon 1 under `DR1`–`DR16`, `C1`/`C2` ([LEVEL_DESIGN.md](LEVEL_DESIGN.md)), and `I1`–`I11` ([ITEM_DESIGN.md](ITEM_DESIGN.md)).
 

@@ -157,7 +157,7 @@ position = Vector2(160, 172)
 rotation = 3.141593
 target_scene_path = "res://overworld.tscn"
 arrival_marker = "FromCanopy"
-arrival_facing = Vector2(0, 1)
+arrival_facing = Vector2(-0.866, 0.5)
 show_sprite = false
 
 [node name="FromNorth" type="Marker2D" parent="."]

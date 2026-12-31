@@ -244,15 +244,16 @@ Each check records its viewing spot and its taking requirement separately. Logic
 
 ## The current overworld
 
-Checked against `main` at `413fd87`.
+Checked against `main` at `274876a`.
 
-- `overworld.tscn` is one 320x180 screen (the project viewport size). It uses `room.gd`, so its `dungeon_id` falls back to `dungeon_1`.
+- `overworld.tscn` is one 320x180 screen (the project viewport size). It uses `overworld.gd`, which extends `room.gd`, so its `dungeon_id` falls back to `dungeon_1`.
 - The floor is tiled grass. All four edges are solid brick walls, so the player cannot leave the screen.
-- A castle sprite sits at the top center, at (160, 56). An invisible door, `DoorCave`, at (160, 68) leads to `rooms/d1_entrance.tscn` and arrives at `FromSouth`.
-- `FromCave` at (160, 100) is where the hero lands when leaving Dungeon 1. The hero starts at (160, 120).
-- A canopy sprite sits at (72, 56). A second invisible door, `DoorCanopy`, at (72, 68) is a test entrance to Dungeon 2: it leads to `rooms/d2_entrance.tscn` and arrives at `FromSouth`. `FromCanopy` at (72, 100) is where the hero lands when leaving Dungeon 2.
-- A shrine sprite sits at (248, 56). A third invisible door, `DoorShrine`, at (248, 68) is a test entrance to Dungeon 3: it leads to `rooms/d3_entrance.tscn` and arrives at `FromSouth`. `FromShrine` at (248, 100) is where the hero lands when leaving Dungeon 3.
-- There are no enemies, chests, shops or NPCs.
+- Twelve invisible walk-in doors sit on a clock face around the center. Each door has a pixel-font label: hours 1–10 read `Dungeon 1` through `Dungeon 10`, hour 11 reads `Overworld`, and hour 12 reads `Tower`. Destination data lives in `overworld_entrances.gd`.
+- Hour 1, `Door1` at (189, 40), leads to `rooms/d1_entrance.tscn` and arrives at `FromSouth`. `FromCave` at (176, 63) is where the hero lands when leaving Dungeon 1.
+- Hour 2, `Door2` at (210, 61), leads to `rooms/d2_entrance.tscn` and arrives at `FromSouth`. `FromCanopy` at (187, 74) is where the hero lands when leaving Dungeon 2.
+- Hour 3, `Door3` at (218, 90), leads to `rooms/d3_entrance.tscn` and arrives at `FromSouth`. `FromShrine` at (192, 90) is where the hero lands when leaving Dungeon 3.
+- Hours 4–12 are closed. Walking into one shows `Not built yet` and stays on the overworld. Wiring one later is a one-line `target_scene_path` change in `overworld_entrances.gd`.
+- The hero starts at (160, 90). There are no enemies, chests, shops or NPCs.
 - `game.gd` plays `music_overworld_dark.ogg` when the scene path ends in `overworld.tscn`, and `player.gd` plays grass footsteps on that same scene. Both checks match one exact file name, so new overworld screens will need a different way to be recognized (see Implementation notes).
 - After a defeat outside a dungeon room, the current scene reloads at its default start point. On a multi-screen overworld that means the screen where the hero fell.
 
@@ -352,7 +353,7 @@ Legend: `D1`–`D10` dungeon entrance. `^` high ground with a glider launch or l
 | A4 | Burrow Fields | West | Fields with soft soil. |
 | B4 | Hamlet | West | Village. Shop and healing spot. |
 | C4 | West Orchard | Center | Orchard. Optional check `ow_orchard_ledge` (Vine Whip post). |
-| D4 | Ember Clearing | Center | **The current overworld screen.** New-game start. **Dungeon 1, Ember Crypt**, entrance through the castle door. Waystone. |
+| D4 | Ember Clearing | Center | **The current overworld screen.** New-game start. Twelve clock-face doors: Dungeon 1 at hour 1, Dungeon 2 at hour 2, Dungeon 3 at hour 3; hours 4–12 closed. Waystone. |
 | E4 | River Bank | Lake | Dock on the lake's west bank. |
 | F4 | Lake | Lake | Open water, crossed by raft. |
 | G4 | Mid Isle | Lake | Island. Optional check `ow_mid_isle`. |
@@ -396,7 +397,7 @@ Legend: `D1`–`D10` dungeon entrance. `^` high ground with a glider launch or l
 
 > **Placeholder:** the names and design of specific items in this section are not final, pending Bryce's item decisions. Items already implemented in code remain implemented, but their design is also a placeholder.
 
-**Default** placements. Dungeon 1's entrance and a test Dungeon 2 entrance both exist on the current overworld today. Dungeon 1 is **Ember Crypt** and Dungeon 2 is **Hanging Canopy** (accepted by Bryce, Dec 27, 2026). Names for Dungeons 3 to 10 are deferred by Bryce (Dec 27), so they are listed by number and own item.
+**Default** placements. Dungeon 1, Dungeon 2, and Dungeon 3 entrances exist on the current overworld today, at clock hours 1, 2, and 3. Dungeon 1 is **Ember Crypt** and Dungeon 2 is **Hanging Canopy** (accepted by Bryce, Dec 27, 2026). Names for Dungeons 3 to 10 are deferred by Bryce (Dec 27), so they are listed by number and own item.
 
 **Superseded (Dec 30, 2026):** this table places every dungeon on one map state and leaves every entrance requirement "Decided by logic / TBD". Draft rule OW4 asks for a map state and a stated vanilla entrance requirement for each dungeon, including the final tower in the present. Dungeon entrances can require items, as logic decides (Bryce, Dec 30, 2026).
 
@@ -413,7 +414,7 @@ Legend: `D1`–`D10` dungeon entrance. `^` high ground with a glider launch or l
 | 9 | Beastcall Whistle | A6 | Southwest | Decided by logic / TBD |
 | 10 | Mosslight Spores | D1 | North highlands | Decided by logic / TBD |
 
-**Dungeon 2.** LEVEL_DESIGN.md describes its second layout concept, L-B, as a flooded vault, but that concept belongs to an older item set (Grapple Hook). ITEM_DESIGN.md makes Vine Whip the Dungeon 2 item: it swings from branches and posts. The Dungeon 2 spec ([DUNGEON_2.md](DUNGEON_2.md)) names it Hanging Canopy, a ruined walkway strung between giant trees, and does not place its overworld entrance. **Default:** Hanging Canopy sits at **C2, North Woods**, a forest screen two screens north and one west of the start, which suits a vine and branch theme and puts the second seed-zero dungeon close to the first. Its entrance location is an open question. For now the game has a test Dungeon 2 entrance on the current overworld screen (D4), at (72, 68), not at C2.
+**Dungeon 2.** LEVEL_DESIGN.md describes its second layout concept, L-B, as a flooded vault, but that concept belongs to an older item set (Grapple Hook). ITEM_DESIGN.md makes Vine Whip the Dungeon 2 item: it swings from branches and posts. The Dungeon 2 spec ([DUNGEON_2.md](DUNGEON_2.md)) names it Hanging Canopy, a ruined walkway strung between giant trees, and does not place its overworld entrance. **Default:** Hanging Canopy sits at **C2, North Woods**, a forest screen two screens north and one west of the start, which suits a vine and branch theme and puts the second seed-zero dungeon close to the first. Its entrance location is an open question. For now the game has the Dungeon 2 entrance on the current overworld screen (D4), at clock hour 2, not at C2.
 
 The seed-zero order runs outward from the center: D1 in the center, D2 and D3 to the north, D4 and D5 to the south, D6 in the northeast, D7 to D9 in the west and southwest, and D10 at the northern summit. This order is only a suggestion for seed zero.
 
@@ -710,7 +711,7 @@ The present is split into pockets by cliffs and water. The prosperous past has t
 5. **Heart pieces.** How many heart pieces make a Heart Container?
 6. **Waystones.** Are four waystones enough, and should they need activation? **Superseded (Dec 30, 2026):** see decision 9 under [Decisions for Bryce](#decisions-for-bryce) and draft rule OW13.
 7. **Overworld defeat.** Should the hero restart on the screen where they fell, or at the last spring or waystone?
-8. **Castle sprite.** The current overworld shows a castle over the Dungeon 1 entrance. Should the Ember Crypt keep that look or get its own entrance art?
+8. **Castle sprite.** The current overworld shows a castle over the Dungeon 1 entrance. Should the Ember Crypt keep that look or get its own entrance art? **Built as:** the clock-face hub uses pixel-font labels (`Dungeon 1` through `Dungeon 10`, `Overworld`, `Tower`) and no castle, canopy, or shrine landmark sprites.
 9. **Under-explored minimum.** How many come-back-later spots should each region have? The default is two. **Superseded (Dec 30, 2026):** draft rule OW20 proposes at least 3 visible-but-gated checks per region and state.
 
 ## Needs from Story Bot

@@ -1,6 +1,6 @@
 # Dungeon 4
 
-**Build status:** not built; layout spec only (0 rooms on `main`); see [README Build status](../README.md#build-status). Designed Dec 30, 2026 under [DUNGEON_RULES.md](DUNGEON_RULES.md).
+**Build status:** not built; layout spec only (0 rooms on `main`); see [README Build status](../README.md#build-status). Designed Dec 30, 2026 under [DUNGEON_RULES.md](DUNGEON_RULES.md). Overworld entrance: clock hour 4, `Door4` on D4, labeled `Dungeon 4`, closed (`Not built yet`).
 
 Purpose: authoritative mechanical layout spec for Dungeon 4 under `DR1`–`DR16`, `C1`/`C2` ([LEVEL_DESIGN.md](LEVEL_DESIGN.md)), and `I1`–`I11` ([ITEM_DESIGN.md](ITEM_DESIGN.md)). Working label only; name, theme, and visual style are deferred (Story Bot).
 

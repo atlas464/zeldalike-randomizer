@@ -1,6 +1,6 @@
 # Dungeon 3
 
-**Build status:** built on `main` (18 rooms) to this Dec 30, 2026 redesign; see [README Build status](../README.md#build-status).
+**Build status:** built on `main` (18 rooms) to this Dec 30, 2026 redesign; see [README Build status](../README.md#build-status). Overworld entrance: clock hour 3, `Door3` on D4, labeled `Dungeon 3`. Leaving returns to `FromShrine`.
 
 Purpose: authoritative mechanical layout spec for Dungeon 3 under `DR1`–`DR16`, `C1`/`C2` ([LEVEL_DESIGN.md](LEVEL_DESIGN.md)), and `I1`–`I11` ([ITEM_DESIGN.md](ITEM_DESIGN.md)). Dungeon 3 has no final name yet (deferred by Bryce, Dec 27, 2026).
 

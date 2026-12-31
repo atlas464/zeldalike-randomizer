@@ -91,8 +91,14 @@ static func default_spawn(spawns: PackedStringArray) -> String:
 
 static func facing_for_marker(marker: String) -> Vector2:
 	match marker:
-		"FromSouth", "FromCave", "FromCanopy":
+		"FromSouth":
 			return Vector2.UP
+		"FromCave":
+			return OverworldEntrances.arrival_facing(1)
+		"FromCanopy":
+			return OverworldEntrances.arrival_facing(2)
+		"FromShrine":
+			return OverworldEntrances.arrival_facing(3)
 		"FromNorth":
 			return Vector2.DOWN
 		"FromEast":

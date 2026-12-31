@@ -4,7 +4,7 @@ See [AGENTS.md](AGENTS.md) for project rules and [DESIGN.md](DESIGN.md) for the 
 
 > **Placeholder:** the names and design of specific items mentioned in this introduction are not final, pending Bryce's item decisions. Items already implemented in code remain implemented, but their design is also a placeholder.
 
-A Godot 4 top-down, 2D action-adventure game. Play starts on an overworld. A castle door leads into Dungeon 1, Ember Crypt (13 rooms), whose own item is the Emberseed, a canopy door on the same screen leads into Dungeon 2, Hanging Canopy (16 rooms), whose own item is the Vine Whip, and a shrine door leads into Dungeon 3 (18 rooms), whose own item is the Galeleaf Fan. `main.tscn` is still the old combat sandbox. The art is generated placeholder pixel art (see `tools/gen_sprites.py`).
+A Godot 4 top-down, 2D action-adventure game. Play starts on an overworld. Twelve labeled doors sit on a clock face: hour 1 leads into Dungeon 1, Ember Crypt (13 rooms), whose own item is the Emberseed; hour 2 leads into Dungeon 2, Hanging Canopy (16 rooms), whose own item is the Vine Whip; hour 3 leads into Dungeon 3 (18 rooms), whose own item is the Galeleaf Fan; hours 4–12 are closed. `main.tscn` is still the old combat sandbox. The art is generated placeholder pixel art (see `tools/gen_sprites.py`).
 
 ## Build status
 
@@ -12,12 +12,12 @@ This is the single source of truth for what is built on `main`. "Rooms built" co
 
 | Dungeon | Rooms built | Enemies and bosses built | Art applied | Overworld entrance |
 | --- | --- | --- | --- | --- |
-| [Dungeon 1: Ember Crypt](docs/DUNGEON_1.md) | 13 | 4 cave bats, 10 beetles; mini-boss: Bramble Stalker; boss: Briarheart | Yes: room and enemy art | Castle door `DoorCave` on D4 |
-| [Dungeon 2: Hanging Canopy](docs/DUNGEON_2.md) | 16 | 6 Barkguards, 5 Lashvines, 4 beetles, 6 cave bats; mini-boss: Canopy Snapper; boss: Boughmother | Yes: room and enemy art | Test entrance `DoorCanopy` on D4 |
-| [Dungeon 3](docs/DUNGEON_3.md) | 18 | 9 Gustwings, 4 Rootbound Husks, 4 Barkguards, 4 Lashvines, 3 beetles, 2 cave bats; mini-boss: Vane Sentinel; boss: Stormcrown Roc | Yes: room and enemy art | Test entrance `DoorShrine` on D4 |
-| [Dungeon 4](docs/DUNGEON_4.md) | 0 | None on `main` | No: layout spec only | None on `main` |
-| [Dungeon 5](docs/DUNGEON_5.md) | 0 | None on `main` | No: layout spec only | None on `main` |
-| [Dungeon 6](docs/DUNGEON_6.md) | 0 | None on `main` | No: layout spec only | None on `main` |
+| [Dungeon 1: Ember Crypt](docs/DUNGEON_1.md) | 13 | 4 cave bats, 10 beetles; mini-boss: Bramble Stalker; boss: Briarheart | Yes: room and enemy art | Clock hour 1, `Door1` on D4 |
+| [Dungeon 2: Hanging Canopy](docs/DUNGEON_2.md) | 16 | 6 Barkguards, 5 Lashvines, 4 beetles, 6 cave bats; mini-boss: Canopy Snapper; boss: Boughmother | Yes: room and enemy art | Clock hour 2, `Door2` on D4 |
+| [Dungeon 3](docs/DUNGEON_3.md) | 18 | 9 Gustwings, 4 Rootbound Husks, 4 Barkguards, 4 Lashvines, 3 beetles, 2 cave bats; mini-boss: Vane Sentinel; boss: Stormcrown Roc | Yes: room and enemy art | Clock hour 3, `Door3` on D4 |
+| [Dungeon 4](docs/DUNGEON_4.md) | 0 | None on `main` | No: layout spec only | Clock hour 4, `Door4` on D4, closed |
+| [Dungeon 5](docs/DUNGEON_5.md) | 0 | None on `main` | No: layout spec only | Clock hour 5, `Door5` on D4, closed |
+| [Dungeon 6](docs/DUNGEON_6.md) | 0 | None on `main` | No: layout spec only | Clock hour 6, `Door6` on D4, closed |
 
 Dungeons 1–6 were redesigned on Dec 30, 2026 under [docs/DUNGEON_RULES.md](docs/DUNGEON_RULES.md) (see [docs/DUNGEON_SCOPE_COMPARISON.md](docs/DUNGEON_SCOPE_COMPARISON.md)). Dungeons 1, 2, and 3 on `main` match that redesign.
 
@@ -27,7 +27,7 @@ Other docs should link to this table rather than repeat build status.
 
 1. Install [Godot 4.6+](https://godotengine.org/download) (standard build, not .NET).
 2. Open Godot, click **Import**, and select `project.godot` in this folder.
-3. Press **F5** (Play). `title_screen.tscn` is the main scene. **Currently built:** Continue, New Game, and Load Game pick one of three save slots. A new run starts on the overworld. Walk up into the castle to enter the dungeon.
+3. Press **F5** (Play). `title_screen.tscn` is the main scene. **Currently built:** Continue, New Game, and Load Game pick one of three save slots. A new run starts on the overworld. Walk into the hour-1 door labeled Dungeon 1 to enter the dungeon.
 
 **Decided by Bryce, Dec 30, 2026.** **Planned (design):** one local save file holds four profiles, switchable from the main menu. Each profile holds its unlocks plus one active or suspended run. Starting a new run ends that profile's current run and keeps the profile's unlocks. The player can delete all progress on a profile or delete the profile. Continue never loads the run where the player quit; it loads at a predetermined spawn point, such as the hero's house or the starting area, plus possibly a few others added during development. Spawn points, including their map states and how one is picked, will be decided as the map is developed. The old per-run save slots are retired. See [docs/CORRUPTION_MECHANICS.md](docs/CORRUPTION_MECHANICS.md).
 
@@ -86,7 +86,7 @@ Keyboard bindings use physical keycodes, so they follow key position on non-QWER
 - `project.godot`: project settings, display and stretch setup, Input Map.
 - `player.gd`: player controller (`CharacterBody2D`).
 - `player.tscn`: player scene.
-- `overworld.tscn`: the overworld, where a new run starts. `main.tscn` is the old combat sandbox.
+- `overworld.tscn`: the overworld, where a new run starts. Twelve clock-face doors are driven by `overworld_entrances.gd`. `main.tscn` is the old combat sandbox.
 - `rooms/`: the 47 dungeon rooms, 13 in Dungeon 1 (`d1_*.tscn`), 16 in Dungeon 2 (`d2_*.tscn`), and 18 in Dungeon 3 (`d3_*.tscn`).
 - `item_data.gd` / `items/`: the item data table. `items/` holds 20 entries: `items/hammer.tres`, `items/bow.tres`, `items/boss_key.tres`, `items/emberseed.tres`, `items/vine_whip.tres`, `items/galeleaf_fan.tres`, `items/small_key.tres`, `items/dungeon_map.tres`, `items/wayfinder.tres`, `items/d2_small_key.tres`, `items/d2_dungeon_map.tres`, `items/d2_wayfinder.tres`, `items/d2_boss_key.tres`, `items/d3_small_key.tres`, `items/d3_dungeon_map.tres`, `items/d3_wayfinder.tres`, `items/d3_boss_key.tres`, `items/heart_container.tres`, `items/heart_drop.tres`, `items/currency_shard.tres`.
 - `chest.gd` / `chest.tscn`: a chest that gives its item to the player's item slot.

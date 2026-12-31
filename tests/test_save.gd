@@ -211,7 +211,7 @@ func test_continue_starts_at_overworld_center() -> void:
 	assert_not_null(hero, "overworld has a Player")
 	if hero != null:
 		assert_true(is_equal_approx(hero.global_position.x, 160.0), "continue uses the default spawn x")
-		assert_true(is_equal_approx(hero.global_position.y, 120.0), "continue uses the default spawn y")
+		assert_true(is_equal_approx(hero.global_position.y, 90.0), "continue uses the default spawn y")
 	_cleanup()
 
 

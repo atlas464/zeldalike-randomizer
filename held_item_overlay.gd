@@ -41,7 +41,14 @@ func show_received(item: ItemData) -> void:
 	var received := item.item_name.strip_edges()
 	if received == "":
 		received = "ITEM"
-	_message = "YOU GOT %s" % received.to_upper()
+	show_notice("YOU GOT %s" % received.to_upper())
+
+
+## Shows a short text box, such as a closed overworld door notice.
+func show_notice(text: String) -> void:
+	if text.strip_edges() == "":
+		return
+	_message = text
 	_showing = true
 	_canvas.visible = true
 	if not get_tree().paused:

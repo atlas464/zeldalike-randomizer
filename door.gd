@@ -26,6 +26,8 @@ const UNLOCK_DELAY := 0.25
 ## Dungeon whose small keys or boss key this door checks.
 ## Empty uses Game.current_dungeon_id.
 @export var dungeon_id: String = ""
+## Shown when the hero walks into a door that has no destination yet.
+@export var closed_message: String = ""
 
 var _open: bool = true
 var _busy: bool = false
@@ -89,7 +91,10 @@ func _on_sense_body_entered(body: Node) -> void:
 	if is_key_locked():
 		_try_unlock(body as Player)
 		return
-	if target_scene_path == "" or not Game.meets_requirement(required_item, dungeon_id):
+	if target_scene_path == "":
+		_show_closed_message()
+		return
+	if not Game.meets_requirement(required_item, dungeon_id):
 		return
 	_go_through(body as Player)
 
@@ -114,6 +119,14 @@ func _try_unlock(player: Player) -> void:
 		_go_through(player)
 	else:
 		_busy = false
+
+
+func _show_closed_message() -> void:
+	if closed_message == "":
+		return
+	var overlay := get_node_or_null("/root/HeldItemOverlay")
+	if overlay != null and overlay.has_method("show_notice"):
+		overlay.show_notice(closed_message)
 
 
 func _go_through(player: Player) -> void:

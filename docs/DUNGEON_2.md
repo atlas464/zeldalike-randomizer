@@ -1,6 +1,6 @@
 # Dungeon 2: Hanging Canopy
 
-**Build status:** built on `main` (16 rooms) to this Dec 30, 2026 redesign; see [README Build status](../README.md#build-status).
+**Build status:** built on `main` (16 rooms) to this Dec 30, 2026 redesign; see [README Build status](../README.md#build-status). Overworld entrance: clock hour 2, `Door2` on D4, labeled `Dungeon 2`. Leaving returns to `FromCanopy`.
 
 Purpose: authoritative mechanical layout spec for Dungeon 2 under `DR1`–`DR16`, `C1`/`C2` ([LEVEL_DESIGN.md](LEVEL_DESIGN.md)), and `I1`–`I11` ([ITEM_DESIGN.md](ITEM_DESIGN.md)).
 
