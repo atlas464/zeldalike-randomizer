@@ -95,6 +95,7 @@ Git keeps every committed version of a file forever, even after it is replaced o
 - **Decided (Dec 30, 2026):** Continue after save-and-quit never returns the hero to where they quit. **Planned (design):** Continue loads at a predetermined spawn point, such as the hero's house or the starting area, plus possibly a few others added during development. Spawn points, including their map states and how one is picked, will be decided as the map is developed (see [docs/CORRUPTION_MECHANICS.md](docs/CORRUPTION_MECHANICS.md)). **Currently built:** Continue starts the player at the default spawn in the center of the overworld grid; predetermined continue points are not built yet. The earlier Dec 27 decision noted that predetermined continue points would let players save-warp, for example save and quit inside a dungeon and continue outside it. **Placeholder:** Continue spawn points are not final.
 - **Decided (Dec 27, 2026):** Dungeon 1 is **Ember Crypt** and Dungeon 2 is **Hanging Canopy**. Emberseed is the Dungeon 1 item, not the dungeon name.
 - **Decided (Dec 27, 2026):** the Dungeon 1 progression reward is the Heart Container, a max-life increase. That reward is final unless Bryce changes it.
+- **Decided (Dec 30, 2026):** the art standard is native 1920x1080 pixel art with 96x96 tiles and a hero about 120 px tall. It replaces the old 320x180 viewport with 16x16 tiles. See docs/art/README.md.
 
 ## Agent Behavior
 

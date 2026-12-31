@@ -20,8 +20,8 @@ Start here for any visual work. This file says what each art file is for and how
 
 ## Shared specs
 
-- Tiles are 16x16 and the viewport is 320x180.
-- Hero frames are 32x32 (body about 12x20, feet at y=28). The current placeholder `art/player.png` uses 24x24 frames, so `player_frames.tres` and any sprite offsets must be updated when the hero is swapped in.
+- **Art standard: native 1920x1080 detailed pixel art. Decided by Bryce, Dec 30, 2026.** Tiles are 96x96 and a screen shows about 20 x 11.25 tiles. The hero is about 120 px tall, seen from a classic top-down angle. All new art is drawn at this size. The reference scene is in the 1080p comparison drafts.
+- Hero frame size is set when the hero is redrawn from the concept. The current 32x32 placeholder sheet and existing 16x16 tiles are legacy and will be replaced.
 - Import pixel art with filtering off (Nearest) and no mipmaps.
 - Keep the palette files as the source of truth for colors. New art should use only those colors unless the art direction doc allows an exception.
 - Filenames describe function or mood, never franchise names (see Naming Conventions in AGENTS.md).
