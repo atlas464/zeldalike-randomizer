@@ -125,6 +125,7 @@ func test_closed_door_shows_not_built_yet_and_stays_on_the_overworld() -> void:
 	var door := scene.get_node("Door4") as Door
 	await Helpers.stand_in_doorway(tree, player, door)
 	await Helpers.wait_frames(tree, 4)
+	Helpers.release_door_push()
 	assert_eq(tree.current_scene.scene_file_path, "res://overworld.tscn")
 	var overlay := tree.root.get_node("HeldItemOverlay")
 	assert_eq(str(overlay.get("_message")), "Not built yet")
@@ -137,13 +138,13 @@ func _walk_in_and_out(door_name: String, entrance_path: String, return_marker: S
 	var player := scene.get_node("Player") as Player
 	var door := scene.get_node(door_name) as Door
 	await Helpers.stand_in_doorway(tree, player, door)
-	await Helpers.wait_frames(tree, 6)
+	await Helpers.wait_for_scene_change(tree, "res://overworld.tscn")
 	assert_eq(tree.current_scene.scene_file_path, entrance_path, "%s enters %s" % [door_name, entrance_path])
 	var entrance := tree.current_scene
 	var exit_door := entrance.get_node("DoorSouth") as Door
 	var hero := entrance.get_node("Player") as Player
 	await Helpers.stand_in_doorway(tree, hero, exit_door)
-	await Helpers.wait_frames(tree, 6)
+	await Helpers.wait_for_scene_change(tree, entrance_path)
 	assert_eq(tree.current_scene.scene_file_path, "res://overworld.tscn", "%s returns to the overworld" % door_name)
 	var marker := tree.current_scene.get_node(return_marker) as Node2D
 	var returned := tree.current_scene.get_node("Player") as Player

@@ -4,6 +4,11 @@ extends StaticBody2D
 ## until that item-table entry has been collected. If requires_small_key is set,
 ## touching it spends one small key and unlocks it for the rest of the run.
 ## The door never checks names.
+##
+## The Sense area sits on the door itself, so it covers exactly the doorway
+## opening (192x96, two tiles wide by the one-tile wall). It used to sit 60 px
+## into the room, so walking along the wall could trigger it. A door only
+## reacts when the hero is moving into it in its outward direction.
 
 const UNLOCK_SFX := preload("res://assets/audio/sfx/sfx_key_unlock.wav")
 const DENIED_SFX := preload("res://assets/audio/sfx/sfx_ui_cancel.ogg")
@@ -44,6 +49,29 @@ func _ready() -> void:
 	if _sprite != null:
 		_sprite.visible = show_sprite
 	_apply_lock(_is_open_now())
+
+
+func _physics_process(_delta: float) -> void:
+	if _busy:
+		return
+	for body in _sense.get_overlapping_bodies():
+		var player := body as Player
+		if player != null and is_moving_into(player):
+			_on_sense_body_entered(player)
+			return
+
+
+## Outward direction of this doorway: through the wall, away from the room.
+func outward() -> Vector2:
+	return -global_transform.y.normalized()
+
+
+## True when the hero is pushing into this doorway along its outward direction.
+func is_moving_into(player: Player) -> bool:
+	var out := outward()
+	if player.move_input.dot(out) <= 0.5:
+		return false
+	return player.facing_4.dot(out) > 0.3
 
 
 func _process(delta: float) -> void:
@@ -110,11 +138,14 @@ func _try_unlock(player: Player) -> void:
 	Game.unlock_door(paired_door_id)
 	Game.play_sfx(UNLOCK_SFX)
 	_apply_lock(_is_open_now())
+	# Direct calls (tests) keep the old behaviour; a hero who walked in must
+	# still be pushing into the doorway after the pause.
+	var walked_in := player.move_input != Vector2.ZERO
 	if not _open or target_scene_path == "":
 		return
 	_busy = true
 	await get_tree().create_timer(UNLOCK_DELAY).timeout
-	if is_instance_valid(player) and _sense.overlaps_body(player):
+	if is_instance_valid(player) and _sense.overlaps_body(player) and (not walked_in or is_moving_into(player)):
 		_busy = false
 		_go_through(player)
 	else:

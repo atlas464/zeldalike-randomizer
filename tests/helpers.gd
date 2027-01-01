@@ -140,8 +140,40 @@ static func stand_in_doorway(tree: SceneTree, player: Player, door: Door) -> voi
 	player.global_position = sense.global_position if sense != null else door.global_position
 	await tree.physics_frame
 	await tree.physics_frame
+	# Doors only react when the hero pushes into them, so hold that direction.
+	push_into_door(door)
+
+
+## Holds the movement input that walks the hero into this doorway.
+static func push_into_door(door: Door) -> void:
+	release_door_push()
+	var out := -door.global_transform.y.normalized()
+	if out.x > 0.3:
+		Input.action_press("move_right")
+	elif out.x < -0.3:
+		Input.action_press("move_left")
+	if out.y > 0.3:
+		Input.action_press("move_down")
+	elif out.y < -0.3:
+		Input.action_press("move_up")
+
+
+static func release_door_push() -> void:
+	for a in ["move_right", "move_left", "move_down", "move_up"]:
+		Input.action_release(a)
 
 
 static func free_node(node: Node) -> void:
 	if node != null and is_instance_valid(node):
 		node.queue_free()
+
+
+## Waits up to max_frames, releasing the door push as soon as the scene changes
+## so the arriving hero does not keep walking.
+static func wait_for_scene_change(tree: SceneTree, from_path: String, max_frames: int = 12) -> void:
+	for i in max_frames:
+		await tree.process_frame
+		if tree.current_scene != null and tree.current_scene.scene_file_path != from_path:
+			break
+	release_door_push()
+	await tree.physics_frame

@@ -2,7 +2,8 @@ extends "res://room.gd"
 ## Ember Clearing: twelve clock-face entrances driven by OverworldEntrances.
 
 const LABEL_COLOR := Color(0.96, 0.94, 0.88)
-const SENSE_SIZE := Vector2(108, 72)
+## Same as the door block: the 192x96 entrance footprint (two tiles wide).
+const SENSE_SIZE := Vector2(192, 96)
 
 
 func _ready() -> void:
