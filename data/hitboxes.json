@@ -20,7 +20,11 @@
     "3_enemy": "enemy bodies",
     "4_player_hitbox": "sword, hammer, arrow, emberseed",
     "5_enemy_hurtbox": "enemy and prop hurtboxes; also pickup drops",
-    "6_player_hurtbox": "player hurtbox: enemy contact damage and shape-based hazards test it"
+    "6_player_hurtbox": "player hurtbox: enemy contact damage and shape-based hazards test it",
+    "7": {
+      "bit": 64,
+      "name": "pickup"
+    }
   },
   "owners": {
     "hero": {
@@ -440,11 +444,11 @@
                 "attack": {
                   "shape": "rect",
                   "size": [
-                    108,
+                    132,
                     108
                   ],
                   "offset": [
-                    66,
+                    78,
                     -48
                   ]
                 }
@@ -455,11 +459,11 @@
                 "attack": {
                   "shape": "rect",
                   "size": [
-                    108,
+                    132,
                     108
                   ],
                   "offset": [
-                    66,
+                    78,
                     -48
                   ]
                 }
@@ -470,11 +474,11 @@
                 "attack": {
                   "shape": "rect",
                   "size": [
-                    108,
+                    132,
                     108
                   ],
                   "offset": [
-                    66,
+                    78,
                     -48
                   ]
                 }
@@ -485,11 +489,11 @@
                 "attack": {
                   "shape": "rect",
                   "size": [
-                    108,
+                    132,
                     108
                   ],
                   "offset": [
-                    66,
+                    78,
                     -48
                   ]
                 }
@@ -504,7 +508,8 @@
                 "phase": "recovery",
                 "attack": null
               }
-            ]
+            ],
+            "note": "Extended x from 108 @(66,-48) to 132 @(78,-48) (x 12..144) so side reach matches up/down (hits at 118 px beetle gap, misses at 124); no box behind the hero."
           }
         },
         "slash_left": {
@@ -722,7 +727,7 @@
       },
       "melee_items": {
         "hammer": {
-          "current": {
+          "previous": {
             "attack": {
               "shape": "rect",
               "size": [
@@ -737,6 +742,52 @@
             },
             "active": "whole swing, swing_duration 0.28 s",
             "animation": "plays attack_<dir> because no hammer_<dir> exists"
+          },
+          "implemented": {
+            "swing_duration_ms": 280,
+            "hframes": 3,
+            "active_frames": [
+              1
+            ],
+            "note": "Per-direction boxes in feet-anchor coords, active only on impact frame 1 (of 0..2). Left mirrors right.",
+            "directions": {
+              "down": {
+                "shape": "rect",
+                "size": [
+                  108,
+                  108
+                ],
+                "offset": [
+                  0,
+                  42
+                ]
+              },
+              "up": {
+                "shape": "rect",
+                "size": [
+                  108,
+                  96
+                ],
+                "offset": [
+                  0,
+                  -96
+                ]
+              },
+              "right": {
+                "shape": "rect",
+                "size": [
+                  108,
+                  96
+                ],
+                "offset": [
+                  66,
+                  -42
+                ]
+              },
+              "left": {
+                "mirror_of": "right"
+              }
+            }
           }
         }
       },

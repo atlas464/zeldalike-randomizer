@@ -262,6 +262,11 @@ func _start_swing() -> void:
 	if use_hero_v2 and _swing_is_sword:
 		_swing_root.rotation = 0.0
 		_apply_v2_sword_hitbox()
+	elif not _swing_is_sword:
+		# Keep the hammer hitbox in unrotated feet-anchor coords; orient only the sprite.
+		_swing_root.rotation = 0.0
+		_hammer_sprite.rotation = facing_4.angle()
+		_hammer_sprite.position = facing_4 * 84.0
 	else:
 		_swing_root.rotation = facing_4.angle()
 	# Draw the swing behind the hero when facing up, in front otherwise.
@@ -273,8 +278,10 @@ func _start_swing() -> void:
 	_play_animation(_swing_animation)
 	_play_swing_sfx()
 	if use_hero_v2 and _swing_is_sword:
-		# Strike frames own the hitbox. Do not leave it on for the whole 400 ms.
+		# Strike frames own the hitbox. Do not leave it on for the whole swing.
 		_sync_v2_sword_hitbox()
+	elif not _swing_is_sword:
+		_sync_hammer_hitbox()
 	else:
 		_swing_shape.set_deferred("disabled", false)
 
@@ -312,6 +319,8 @@ func _process_attack(delta: float) -> void:
 	_swing_sprite.frame = mini(int(progress * _swing_sprite.hframes), _swing_sprite.hframes - 1)
 	if use_hero_v2 and _swing_is_sword:
 		_sync_v2_sword_hitbox()
+	elif not _swing_is_sword:
+		_sync_hammer_hitbox()
 	if _swing_shape == null or not _swing_shape.disabled:
 		_apply_swing_hits()
 	var slash_done := _attack_time_left <= 0.0
@@ -642,6 +651,18 @@ func _sync_v2_sword_hitbox() -> void:
 		_apply_v2_sword_hitbox()
 	_hitbox_shape.disabled = not bool(box.active)
 
+
+
+func _sync_hammer_hitbox() -> void:
+	if _hammer_shape == null:
+		return
+	var frame := _swing_sprite.frame if _swing_sprite != null else 0
+	var box := HeroV2.hammer_box(facing_4, frame)
+	var rect := RectangleShape2D.new()
+	rect.size = box.size
+	_hammer_shape.shape = rect
+	_hammer_shape.position = box.offset
+	_hammer_shape.disabled = not bool(box.active)
 
 func _update_sprite_flip() -> void:
 	if _sprite == null:

@@ -32,8 +32,8 @@ const PREVIOUS_HITBOX_DOWN := {"size": Vector2(240, 132), "offset": Vector2(0, -
 ## one tile below the feet (Bryce's decision).
 const HITBOX_DOWN := {"size": Vector2(168, 132), "offset": Vector2(0, 30)}
 const HITBOX_UP := {"size": Vector2(156, 96), "offset": Vector2(0, -108)}
-const HITBOX_RIGHT := {"size": Vector2(108, 108), "offset": Vector2(66, -48)}
-const HITBOX_LEFT := {"size": Vector2(108, 108), "offset": Vector2(-66, -48)}
+const HITBOX_RIGHT := {"size": Vector2(132, 108), "offset": Vector2(78, -48)}
+const HITBOX_LEFT := {"size": Vector2(132, 108), "offset": Vector2(-78, -48)}
 
 static var _data: Dictionary = {}
 static var _data_loaded: bool = false
@@ -113,6 +113,51 @@ static func sword_box(facing_4: Vector2, frame: int) -> Dictionary:
 	if mirror and dir == "left":
 		var off: Vector2 = result["offset"]
 		result["offset"] = Vector2(-off.x, off.y)
+	return result
+
+
+## Fallback per-direction hammer boxes (feet-anchor coords, active on impact frame 1).
+const HAMMER_DOWN := {"size": Vector2(108, 108), "offset": Vector2(0, 42)}
+const HAMMER_UP := {"size": Vector2(108, 96), "offset": Vector2(0, -96)}
+const HAMMER_RIGHT := {"size": Vector2(108, 96), "offset": Vector2(66, -42)}
+const HAMMER_LEFT := {"size": Vector2(108, 96), "offset": Vector2(-66, -42)}
+
+
+## Hammer box for a facing and swing frame (0-based, 0..2). Active only on impact.
+static func hammer_box(facing_4: Vector2, frame: int) -> Dictionary:
+	var dir := "down"
+	if facing_4 == Vector2.UP:
+		dir = "up"
+	elif facing_4 == Vector2.LEFT:
+		dir = "left"
+	elif facing_4 == Vector2.RIGHT:
+		dir = "right"
+	var items: Dictionary = _hero_data().get("melee_items", {})
+	var impl: Dictionary = (items.get("hammer", {}) as Dictionary).get("implemented", {})
+	var active_frames: Array = impl.get("active_frames", [1])
+	var is_active := false
+	for af in active_frames:
+		if int(af) == frame:
+			is_active = true
+			break
+	var dirs: Dictionary = impl.get("directions", {})
+	var entry: Variant = dirs.get(dir)
+	var mirror := false
+	if typeof(entry) == TYPE_DICTIONARY and (entry as Dictionary).has("mirror_of"):
+		mirror = true
+		entry = dirs.get(String((entry as Dictionary)["mirror_of"]))
+	var fallback := HAMMER_DOWN
+	if dir == "up":
+		fallback = HAMMER_UP
+	elif dir == "right":
+		fallback = HAMMER_RIGHT
+	elif dir == "left":
+		fallback = HAMMER_LEFT
+	var result := _box_from(entry, fallback["size"], fallback["offset"])
+	if mirror:
+		var off: Vector2 = result["offset"]
+		result["offset"] = Vector2(-off.x, off.y)
+	result["active"] = is_active
 	return result
 
 

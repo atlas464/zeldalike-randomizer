@@ -72,7 +72,7 @@ func _build_contact_area() -> void:
 	var src := _hurtbox_shape.shape as RectangleShape2D
 	if src != null:
 		var rect := RectangleShape2D.new()
-		rect.size = src.size + Vector2(24.0, 24.0)
+		rect.size = src.size
 		shape.shape = rect
 	else:
 		shape.shape = _hurtbox_shape.shape

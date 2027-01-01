@@ -22,7 +22,7 @@ import os
 from PIL import Image, ImageDraw
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PAD_X = 48
+PAD_X = 60
 PAD_TOP = 24
 PAD_BOTTOM = 96
 

@@ -2,6 +2,7 @@ class_name ThornGap
 extends Area2D
 ## A thorn-bed gap. Falling in deals 1 damage and returns the hero to the
 ## ledge they fell from, so a gap never strands the player (I8).
+## Tests the hero hurtbox (layer 6) so damage is consistent with other hazards.
 
 @export var size: Vector2 = Vector2(288, 288)
 
@@ -13,13 +14,13 @@ var _busy: bool = false
 
 func _ready() -> void:
 	collision_layer = 0
-	collision_mask = 2
+	collision_mask = PlayerHurtbox.LAYER
 	monitoring = true
 	monitorable = false
 	var rect := RectangleShape2D.new()
 	rect.size = size
 	_shape.shape = rect
-	body_entered.connect(_on_body_entered)
+	area_entered.connect(_on_area_entered)
 
 
 func _physics_process(_delta: float) -> void:
@@ -28,12 +29,13 @@ func _physics_process(_delta: float) -> void:
 	var player := _player()
 	if player == null:
 		return
-	if not overlaps_body(player):
+	var hurt := player.get_node_or_null("Hurtbox") as Area2D
+	if hurt == null or not overlaps_area(hurt):
 		_safe = player.global_position
 
 
-func _on_body_entered(body: Node) -> void:
-	var player := body as Player
+func _on_area_entered(area: Area2D) -> void:
+	var player := PlayerHurtbox.player_of(area)
 	if player == null or _busy:
 		return
 	_busy = true
@@ -46,11 +48,11 @@ func _on_body_entered(body: Node) -> void:
 
 
 func _player() -> Player:
-	for body in get_overlapping_bodies():
-		var player := body as Player
+	for area in get_overlapping_areas():
+		var player := PlayerHurtbox.player_of(area)
 		if player != null:
 			return player
-	var scene := get_tree().current_scene if get_tree() != null else null
+	var scene := get_tree().current_scene
 	if scene == null:
 		return null
 	return scene.get_node_or_null("Player") as Player

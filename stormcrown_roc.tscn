@@ -9,7 +9,7 @@
 size = Vector2(168, 96)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hurt"]
-size = Vector2(240, 168)
+size = Vector2(264, 300)
 
 [node name="StormcrownRoc" type="CharacterBody2D" groups=["enemies"]]
 collision_layer = 4
@@ -36,6 +36,7 @@ collision_mask = 0
 monitoring = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+position = Vector2(0, -66)
 shape = SubResource("RectangleShape2D_hurt")
 
 [node name="HealthPips" type="Node2D" parent="."]

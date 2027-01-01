@@ -257,4 +257,11 @@ Draft landed on main as ed53d83: the data file, template generator and templates
 - C4: slash timings 33, 33, 34, 67, 50, 50 ms (267 ms).
 - C6: done for the hero body, hurtbox and sword.
 
-Reach check against a beetle (contact starts at a body gap of about 36 px vertically and 15 px sideways): down and up hit at a 118 px gap and miss at 124; left and right hit at 96 and miss at 110. All four hit from outside contact range. Left and right are shorter than down and up; unchanged pending Bryce.
+Reach check against a beetle: all four directions now hit at a 118 px body gap and miss at 124 px (right extended to 132x108 at (78, -48), x 12..144; left mirrored). No sword box extends behind the hero.
+
+**General pass batch 1 implemented:**
+- G1/G2: enemy contact boxes match their hurtboxes (no +24 overhang); Bramble Stalker contact is 132x96 at (0, 12).
+- G12/G13: `BriarSweep` uses an `AttackHitbox` `Area2D` on layer 6 (`player_hurtbox`), active only during the strike window; `ThornGap` tests `player_hurtbox`.
+- G15 (C5): hammer uses per-direction boxes from `data/hitboxes.json` (down 108x108 @(0,42), up 108x96 @(0,-96), right 108x96 @(66,-42), left mirrored), active only on impact frame 1 of 0..2.
+- G25 (C9): boss hurtboxes extended into their upper art (Boughmother 240x300 @(0,-66), Stormcrown Roc 264x300 @(0,-66), Briarheart 216x228 @(0,-12), D1 Boss 156x132 @(0,0)).
+- G20 (C10): `PickupDrop` moved from layer 16 (`enemy_hurtbox`) to new layer 7 (`pickup`, bit 64).

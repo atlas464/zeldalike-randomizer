@@ -68,7 +68,7 @@ func _process(_delta: float) -> void:
 
 func _colour_for(shape_node: CollisionShape2D, owner: CollisionObject2D) -> Color:
 	var parent_name := String(shape_node.get_parent().name)
-	if parent_name in ["ContactDamage", "ThornRing"]:
+	if parent_name in ["ContactDamage", "ThornRing", "AttackHitbox"]:
 		return Color(1.0, 0.15, 0.15)
 	if parent_name == "Hurtbox":
 		return Color(1.0, 0.85, 0.1)
