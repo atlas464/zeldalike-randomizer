@@ -72,8 +72,8 @@ Color balance: about 80% cold blue-grey stone, 10-15% dry brown bramble, and sma
 ## 3. Tile size and grid
 
 - **Tile size: 16x16 px.** Every existing tile in the repo is 16x16 (art/dungeon_floor.png, art/wall_brick.png, art/ledge.png, art/vine_curtain.png), tools/gen_sprites.py uses T = 16, and doors, curtains and gates are sized in multiples of 16.
-- **Viewport: 320x180 px**, shown at 4x (1280x720) with integer scaling and nearest-neighbor filtering (project.godot). Draw everything at native size; never scale by a non-integer factor.
-- A room is one screen: 320x180, which is **20 tiles wide**. 180 is not a multiple of 16 (11.25 tiles), so the vertical layout follows the existing rooms instead of a strict 16 px row count: the north wall fills y 0-16, the south wall fills y 164-180, and both are 16 px thick, as in rooms/d1_entrance.tscn. Floor rows between them do not need to start on a 16 px boundary.
+- **Viewport: 1920x1080 px**, native, with 96x96 tiles (project.godot: canvas_items stretch, keep aspect, nearest-neighbor filtering). The 16x16 source tiles are shown at 6x; see docs/art/README.md.
+- A room is one screen: 1920x1080, which is **20 tiles wide**. 1080 is not a multiple of 96 (11.25 tiles), so the vertical layout follows the existing rooms instead of a strict 96 px row count: the north wall fills y 0-96, the south wall fills y 984-1080, and both are 96 px thick, as in rooms/d1_entrance.tscn. Floor rows between them do not need to start on a 96 px boundary.
 - Doors sit in the middle of each wall, 16 px thick, matching the existing door positions.
 - The hero sprite is 24x24 per frame (art/player.png). Use it as the scale reference: small enemies fit in 16x16, the mini-boss is 32x32, the boss is 48x48.
 - Tilesets and props sheets have no spacing and no margin, so atlas cell (col, row) starts at pixel (col x 16, row x 16).

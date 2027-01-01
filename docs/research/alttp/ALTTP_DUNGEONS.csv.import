@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://bs5s4eu3wstsj"
+
+[deps]
+
+files=["res://docs/research/alttp/ALTTP_DUNGEONS.order.translation", "res://docs/research/alttp/ALTTP_DUNGEONS.supertile.translation", "res://docs/research/alttp/ALTTP_DUNGEONS.wiki.translation", "res://docs/research/alttp/ALTTP_DUNGEONS.floors.translation", "res://docs/research/alttp/ALTTP_DUNGEONS.small.translation", "res://docs/research/alttp/ALTTP_DUNGEONS.small.translation", "res://docs/research/alttp/ALTTP_DUNGEONS.big.translation", "res://docs/research/alttp/ALTTP_DUNGEONS.small.translation", "res://docs/research/alttp/ALTTP_DUNGEONS.big.translation", "res://docs/research/alttp/ALTTP_DUNGEONS.checks.translation", "res://docs/research/alttp/ALTTP_DUNGEONS.keys.translation", "res://docs/research/alttp/ALTTP_DUNGEONS.checks.translation", "res://docs/research/alttp/ALTTP_DUNGEONS.subareas.translation"]
+
+source_file="res://docs/research/alttp/ALTTP_DUNGEONS.csv"
+dest_files=["res://docs/research/alttp/ALTTP_DUNGEONS.order.translation", "res://docs/research/alttp/ALTTP_DUNGEONS.supertile.translation", "res://docs/research/alttp/ALTTP_DUNGEONS.wiki.translation", "res://docs/research/alttp/ALTTP_DUNGEONS.floors.translation", "res://docs/research/alttp/ALTTP_DUNGEONS.small.translation", "res://docs/research/alttp/ALTTP_DUNGEONS.small.translation", "res://docs/research/alttp/ALTTP_DUNGEONS.big.translation", "res://docs/research/alttp/ALTTP_DUNGEONS.small.translation", "res://docs/research/alttp/ALTTP_DUNGEONS.big.translation", "res://docs/research/alttp/ALTTP_DUNGEONS.checks.translation", "res://docs/research/alttp/ALTTP_DUNGEONS.keys.translation", "res://docs/research/alttp/ALTTP_DUNGEONS.checks.translation", "res://docs/research/alttp/ALTTP_DUNGEONS.subareas.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

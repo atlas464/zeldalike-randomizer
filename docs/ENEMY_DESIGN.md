@@ -12,7 +12,7 @@ Audited against `main` at `daa2fdd`. This is design only: no game code, scenes o
 - **Sword:** 1 damage per swing (`player.gd`, `sword_damage = 1`).
 - **Emberseed:** a straight-line fire shot. Speed 170 px/s, range 96 px, burst radius 12 px, 1 fire damage, 0.35 s cooldown (`items/emberseed.tres`). The shot passes its item entry as the damage source, so enemies can tell a fire hit from a sword hit (`emberseed_projectile.gd`).
 - **Enemy damage:** for now every regular enemy deals 1 damage per hit, everywhere: Dungeon 1, the overworld, Dungeon 2 and later dungeons. Bryce will fine-tune damage later (decided Dec 27).
-- **Hero walking speed:** 90 px/s. After a hit the hero is invulnerable for 0.8 s.
+- **Hero walking speed:** 540 px/s (5.625 tiles/s at 96 px tiles). After a hit the hero is invulnerable for 0.8 s.
 - **Enemy memory:** a defeated enemy is saved by `room scene#node name` (`Game.mark_defeated`), so it stays gone when the room reloads. Mini-boss and boss doors seal during their fights (`fight_room.gd`).
 
 ## 1. Current enemy audit

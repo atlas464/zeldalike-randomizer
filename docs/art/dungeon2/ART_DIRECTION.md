@@ -76,7 +76,8 @@ Color balance: warm browns (planks, bark) about 55%, greens (moss, leaves, vines
 ## 3. Tile size and grid
 
 - **Tile size: 16x16 px**, the same as Dungeon 1 and every existing tile in the repo (art/dungeon_floor.png, art/wall_brick.png, art/ledge.png), so both dungeons share one grid and one TileSet setup.
-- **Viewport: 320x180 px**, shown at 4x (1280x720) with integer scaling and nearest-neighbor filtering. A room is one screen, 20 tiles wide. 180 is not a multiple of 16, so vertical placement follows the existing rooms: boundary walls are 16 px thick at the top (y 0-16) and bottom (y 164-180).
+- **Viewport: 1920x1080 px**, native, with 96x96 tiles (project.godot: canvas_items stretch, keep aspect, nearest-neighbor filtering). The 16x16 source tiles are shown at 6x; see docs/art/README.md.
+- A room is one screen, 1920x1080, 20 tiles wide. 1080 is not a multiple of 96, so vertical placement follows the existing rooms: boundary walls are 96 px thick at the top (y 0-96) and bottom (y 984-1080).
 - Gaps, bridges and ladders are built from 16x16 tiles. A gap should be at least 2 tiles wide so the depth reads.
 - The hero is 24x24 per frame. Barkguard is 24x24, Lashvine 16x32, Canopy Snapper 48x32, Boughmother 64x64.
 - Tilesets and props sheets have no spacing and no margin; atlas cell (col, row) starts at pixel (col x 16, row x 16).

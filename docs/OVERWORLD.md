@@ -269,7 +269,7 @@ Checked against `main` at `274876a`.
 
 > **Placeholder:** the names and design of specific items in this section and its subsections are not final, pending Bryce's item decisions. Items already implemented in code remain implemented, but their design is also a placeholder.
 
-**Decided by Bryce (Dec 27):** an 8 by 8 grid, 64 screens, kept for now. Bryce expects it will be too small later, and the overworld will be finalized later. Each one is a 320x180 screen like the current overworld. Columns are A to H from west to east. Rows are 1 to 8 from north to south. The current overworld becomes screen **D4, Ember Clearing**, kept as it is except that its walls open where a neighboring screen exists.
+**Decided by Bryce (Dec 27):** an 8 by 8 grid, 64 screens, kept for now. Bryce expects it will be too small later, and the overworld will be finalized later. Each one is a 1920x1080 screen (20 by 11.25 tiles of 96 px) like the current overworld. (Originally decided as 320x180; the game moved to native 1920x1080 on Dec 31, 2026.) Columns are A to H from west to east. Rows are 1 to 8 from north to south. The current overworld becomes screen **D4, Ember Clearing**, kept as it is except that its walls open where a neighboring screen exists.
 
 **Superseded (Dec 30, 2026):** this grid, its ASCII map and its screen list describe a single map state. The overworld is three states of the same grid (present, past and future; CORRUPTION_MECHANICS.md, Map states), and draft rule OW1 asks for all three to be laid out together. The grid below is kept as the present-state starting point.
 

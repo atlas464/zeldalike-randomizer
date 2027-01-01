@@ -71,7 +71,8 @@ Color balance: pale limestone (floors, walls, columns) about 70%, sky blue and p
 ## 3. Tile size and grid
 
 - **Tile size: 16x16 px**, the same as Dungeons 1 and 2, so all dungeons share one grid and one TileSet setup.
-- **Viewport: 320x180 px**, shown at 4x (1280x720) with integer scaling and nearest-neighbor filtering. A room is one screen, 20 tiles wide. Boundary walls are 16 px thick at the top (y 0-16) and bottom (y 164-180), as in the existing rooms.
+- **Viewport: 1920x1080 px**, native, with 96x96 tiles (project.godot: canvas_items stretch, keep aspect, nearest-neighbor filtering). The 16x16 source tiles are shown at 6x; see docs/art/README.md.
+- A room is one screen, 1920x1080, 20 tiles wide. Boundary walls are 96 px thick at the top (y 0-96) and bottom (y 984-1080), as in the existing rooms.
 - Upper-terrace rooms (High Terrace, Cloud Loft, Spire Loft) use the same tiles, with `floor_dark` or drop tiles to show the terrace edge and the floor below.
 - The hero sheet uses 32x32 frames. Gustwing and Rootbound Husk are 32x32, Vane Sentinel 32x48, Stormcrown Roc 64x64.
 - Tilesets and props sheets have no spacing and no margin; atlas cell (col, row) starts at pixel (col x 16, row x 16).
