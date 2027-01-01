@@ -223,7 +223,8 @@ The recommendation keeps the same six drawings and the same fast-smear, held-fol
 **Templates:** `python3 tools/gen_hitbox_templates.py` writes `docs/art/hitboxes/`:
 - `<anim>_boxes.png` and `_4x.png`: each frame with its boxes.
 - `<anim>_template.png` and `_4x.png`: blank frames with the same guides, for drawing new frames to the boxes.
-- Each frame is padded around its 192x192 cell (thin grey rectangle) so boxes that reach past the cell are fully shown. The downward sword reaches y +96, 72 px below the cell.
+- The thin grey rectangle marks the sprite cell. Walk templates use 192x192 cells with feet at (96, 168), padded so every box is visible. Slash templates use 336x336 cells with feet at (168, 204), and the left slash uses its own unmirrored art. The downward sword reaches y +96.
+- The PNGs saved here still show the earlier hero art. Generate fresh templates with the command above to see the v4 hero.
 - Colours: blue = implemented body, yellow = implemented hurtbox, magenta = implemented sword box (active frames only), grey dashed = previous boxes, white cross = feet anchor.
 
 Story Bot and the artist get the template PNGs plus the json. When a box changes, regenerate the templates so art and game never disagree.
