@@ -6,7 +6,8 @@ extends Enemy
 const HP := 6
 const SPEED := 180.0
 const TELL := 0.45
-const SLAM_RADIUS := 168.0
+const SLAM_RADIUS := 156.0
+const SLAM_ACTIVE := 0.15
 const ROOT := 1.0
 const STAGGER := 0.8
 
@@ -15,6 +16,7 @@ enum Phase { WALK, TELLING, SLAM, ROOT, STAGGER }
 var _phase: Phase = Phase.WALK
 var _time: float = 0.0
 var _hit: bool = false
+var _attack_box: EnemyAttackBox
 
 @onready var _sprite_node: AnimatedSprite2D = $AnimatedSprite2D
 
@@ -28,6 +30,9 @@ func _ready() -> void:
 	_pips.max_value = HP
 	_pips.value = health
 	contact_damage = 1
+	_attack_box = EnemyAttackBox.new()
+	_attack_box.set_circle(SLAM_RADIUS)
+	add_child(_attack_box)
 
 
 func receive_gust(dir: Vector2, _item: ItemData) -> void:
@@ -37,14 +42,18 @@ func receive_gust(dir: Vector2, _item: ItemData) -> void:
 	_phase = Phase.STAGGER
 	_time = STAGGER
 	velocity = Vector2.ZERO
+	if _attack_box != null:
+		_attack_box.set_active(false)
 
 
 func _physics_process(_delta: float) -> void:
 	if is_dead:
 		return
+	var dt := get_physics_process_delta_time()
 	var player := _player()
 	match _phase:
 		Phase.WALK:
+			_attack_box.set_active(false)
 			_sprite_node.play(&"idle")
 			if player == null:
 				velocity = Vector2.ZERO
@@ -59,25 +68,33 @@ func _physics_process(_delta: float) -> void:
 				velocity = to_player.normalized() * SPEED
 				move_and_slide()
 		Phase.TELLING:
-			_time -= get_physics_process_delta_time()
+			_attack_box.set_active(false)
+			_time -= dt
 			if _time <= 0.0:
 				_phase = Phase.SLAM
+				_time = SLAM_ACTIVE
 				_hit = false
 		Phase.SLAM:
-			if not _hit and player != null and global_position.distance_to(player.global_position) <= SLAM_RADIUS:
+			_attack_box.set_active(true)
+			if not _hit and _attack_box.hits_player(player):
 				_hit = true
 				player.take_damage(1, global_position)
-			_phase = Phase.ROOT
-			_time = ROOT
+			_time -= dt
+			if _time <= 0.0:
+				_attack_box.set_active(false)
+				_phase = Phase.ROOT
+				_time = ROOT
 		Phase.ROOT:
+			_attack_box.set_active(false)
 			velocity = Vector2.ZERO
-			_time -= get_physics_process_delta_time()
+			_time -= dt
 			if _time <= 0.0:
 				_phase = Phase.WALK
 				_sprite_node.play(&"idle")
 		Phase.STAGGER:
+			_attack_box.set_active(false)
 			_sprite_node.modulate = Color(0.8, 0.9, 1.0)
-			_time -= get_physics_process_delta_time()
+			_time -= dt
 			if _time <= 0.0:
 				_sprite_node.modulate = Color.WHITE
 				_phase = Phase.WALK

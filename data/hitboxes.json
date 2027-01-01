@@ -15,16 +15,16 @@
     "proposed": "#00ffff"
   },
   "layers": {
+    "7": {
+      "bit": 64,
+      "name": "pickup"
+    },
     "1_world": "walls, doors, props, blocks",
     "2_player": "player body (walls, doors, pickups, triggers)",
     "3_enemy": "enemy bodies",
     "4_player_hitbox": "sword, hammer, arrow, emberseed",
     "5_enemy_hurtbox": "enemy and prop hurtboxes; also pickup drops",
-    "6_player_hurtbox": "player hurtbox: enemy contact damage and shape-based hazards test it",
-    "7": {
-      "bit": 64,
-      "name": "pickup"
-    }
+    "6_player_hurtbox": "player hurtbox: enemy contact damage and shape-based hazards test it"
   },
   "owners": {
     "hero": {
@@ -839,6 +839,183 @@
             -36
           ],
           "note": "torso and legs, y -72..0; skips the hood top"
+        }
+      }
+    },
+    "enemies": {
+      "_note": "Enemy and boss attack shapes (EnemyAttackBox, layer 6 player_hurtbox). All deal 1 damage.",
+      "barkguard": {
+        "bash": {
+          "shape": "rect",
+          "size": [
+            96,
+            108
+          ],
+          "offset": [
+            48,
+            0
+          ],
+          "rotated_to_facing": true,
+          "previous": "distance <= 108"
+        }
+      },
+      "canopy_snapper": {
+        "lunge": {
+          "shape": "rect",
+          "size": [
+            168,
+            108
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "previous": "distance <= 96"
+        },
+        "sweep": {
+          "shape": "circle",
+          "radius": 156,
+          "offset": [
+            0,
+            0
+          ],
+          "previous": "distance <= 168"
+        },
+        "grab": {
+          "shape": "rect",
+          "size": [
+            120,
+            96
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "previous": "distance <= 84"
+        }
+      },
+      "gustwing": {
+        "dive": {
+          "shape": "rect",
+          "size": [
+            132,
+            84
+          ],
+          "offset": [
+            0,
+            6
+          ],
+          "previous": "distance <= 84"
+        }
+      },
+      "rootbound_husk": {
+        "slam": {
+          "shape": "circle",
+          "radius": 156,
+          "offset": [
+            0,
+            0
+          ],
+          "previous": "distance <= 168"
+        }
+      },
+      "lashvine": {
+        "lash": {
+          "shape": "rect",
+          "size": [
+            336,
+            60
+          ],
+          "offset": [
+            168,
+            0
+          ],
+          "rotated_to_facing": true,
+          "previous": "range 384, cone dot > 0.7"
+        }
+      },
+      "vane_sentinel": {
+        "clap": {
+          "shape": "rect",
+          "size": [
+            360,
+            96
+          ],
+          "offset": [
+            180,
+            0
+          ],
+          "rotated_to_facing": true,
+          "previous": "range 432, cone dot > 0.7"
+        },
+        "sweep": {
+          "shape": "circle",
+          "radius": 168,
+          "offset": [
+            0,
+            0
+          ],
+          "previous": "distance <= 168"
+        },
+        "charge": {
+          "shape": "rect",
+          "size": [
+            144,
+            120
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "previous": "distance <= 96"
+        }
+      },
+      "boughmother": {
+        "phase1_slam": {
+          "shape": "circle",
+          "radius": 216,
+          "offset": [
+            0,
+            0
+          ],
+          "previous": "distance <= 216"
+        },
+        "phase2_wave": {
+          "shape": "rect",
+          "size": [
+            336,
+            120
+          ],
+          "offset": [
+            168,
+            0
+          ],
+          "rotated_to_facing": true,
+          "previous": "distance <= 540"
+        }
+      },
+      "stormcrown_roc": {
+        "grounded_buffet": {
+          "shape": "circle",
+          "radius": 216,
+          "offset": [
+            0,
+            0
+          ],
+          "previous": "distance <= 216"
+        },
+        "airborne_gale": {
+          "shape": "rect",
+          "size": [
+            360,
+            144
+          ],
+          "offset": [
+            180,
+            0
+          ],
+          "rotated_to_facing": true,
+          "previous": "distance <= 480"
         }
       }
     }

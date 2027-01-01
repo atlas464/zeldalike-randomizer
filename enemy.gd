@@ -126,6 +126,9 @@ func _die() -> void:
 	_hurtbox_shape.set_deferred("disabled", true)
 	if _contact != null:
 		_contact.set_deferred("monitoring", false)
+	var atk := get_node_or_null("AttackHitbox") as EnemyAttackBox
+	if atk != null:
+		atk.set_active(false)
 	_pips.hide()
 	died.emit()
 	if _flash_tween != null:

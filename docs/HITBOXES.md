@@ -265,3 +265,14 @@ Reach check against a beetle: all four directions now hit at a 118 px body gap a
 - G15 (C5): hammer uses per-direction boxes from `data/hitboxes.json` (down 108x108 @(0,42), up 108x96 @(0,-96), right 108x96 @(66,-42), left mirrored), active only on impact frame 1 of 0..2.
 - G25 (C9): boss hurtboxes extended into their upper art (Boughmother 240x300 @(0,-66), Stormcrown Roc 264x300 @(0,-66), Briarheart 216x228 @(0,-12), D1 Boss 156x132 @(0,0)).
 - G20 (C10): `PickupDrop` moved from layer 16 (`enemy_hurtbox`) to new layer 7 (`pickup`, bit 64).
+
+**General pass batch 2 implemented (G3, G4-G11 / C8):**
+- Added shared `EnemyAttackBox` (`enemy_attack_box.gd`, `Area2D` on layer 6 `player_hurtbox`, drawn in F4 overlay). Replaced all origin-to-feet distance and cone checks on all 8 attacking enemies/bosses with exact shapes (SAT rect/circle vs hero hurtbox), all dealing 1 damage:
+  - Barkguard bash: 96x108 @(48,0) rotated to facing (was distance <= 108).
+  - Canopy Snapper: lunge 168x108, sweep r156, grab 120x96 (were radii 96 / 168 / 84).
+  - Gustwing dive: 132x84 @(0,6) (was radius 84).
+  - Rootbound Husk slam: r156 active 0.15 s (was instant radius 168).
+  - Lashvine lash: 336x60 @(168,0) rotated to facing (was range 384 cone dot > 0.7).
+  - Vane Sentinel: clap 360x96 @(180,0), sweep r168, charge 144x120 (were 432 cone / 168 / 96).
+  - Boughmother: phase 1 slam r216; phase 2+ directional wave 336x120 @(168,0) (was 540 room-wide circle).
+  - Stormcrown Roc: grounded buffet r216; airborne directional gale 360x144 @(180,0) (was 480 room-wide circle).

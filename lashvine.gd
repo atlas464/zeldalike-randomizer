@@ -1,9 +1,11 @@
 class_name Lashvine
 extends Enemy
-## Dungeon 2 rooted reach attacker. Winds up for 0.5 s, lashes up to 384 px
-## for 1 damage, then recovers on the floor. Emberseed deals 2 and interrupts.
+## Dungeon 2 rooted reach attacker. Winds up for 0.5 s, lashes a 336x60
+## rectangle along its facing for 1 damage, then recovers. Emberseed deals 2
+## and interrupts.
 
-const RANGE := 384.0
+const RANGE := 336.0
+const LASH_THICKNESS := 60.0
 const TELL := 0.5
 const LASH := 0.25
 const RECOVER := 0.8
@@ -14,6 +16,7 @@ var _phase: Phase = Phase.IDLE
 var _time: float = 0.0
 var _dir: Vector2 = Vector2.DOWN
 var _hit: bool = false
+var _attack_box: EnemyAttackBox
 
 @onready var _sprite_node: AnimatedSprite2D = $AnimatedSprite2D
 
@@ -28,6 +31,9 @@ func _ready() -> void:
 	_pips.value = health
 	contact_damage = 1
 	knockback_speed = 0.0
+	_attack_box = EnemyAttackBox.new()
+	_attack_box.set_rect(Vector2(RANGE, LASH_THICKNESS), Vector2(RANGE * 0.5, 0.0), _dir.angle())
+	add_child(_attack_box)
 
 
 func _physics_process(delta: float) -> void:
@@ -37,28 +43,34 @@ func _physics_process(delta: float) -> void:
 	var player := _player()
 	match _phase:
 		Phase.IDLE:
+			_attack_box.set_active(false)
 			_sprite_node.play(&"idle")
 			if player != null and global_position.distance_to(player.global_position) <= RANGE:
 				_dir = _snap(player.global_position - global_position)
+				_attack_box.set_rect(Vector2(RANGE, LASH_THICKNESS), Vector2(RANGE * 0.5, 0.0), _dir.angle())
 				_phase = Phase.TELLING
 				_time = TELL
 				_sprite_node.play(&"windup")
 		Phase.TELLING:
+			_attack_box.set_active(false)
 			_time -= delta
 			if _time <= 0.0:
 				_phase = Phase.LASHING
 				_time = LASH
 				_hit = false
 		Phase.LASHING:
+			_attack_box.set_active(true)
 			_time -= delta
-			if not _hit and player != null and _in_lane(player):
+			if not _hit and _attack_box.hits_player(player):
 				_hit = true
 				player.take_damage(1, global_position)
 			if _time <= 0.0:
+				_attack_box.set_active(false)
 				_phase = Phase.RECOVERING
 				_time = RECOVER
 				_sprite_node.play(&"idle")
 		Phase.RECOVERING:
+			_attack_box.set_active(false)
 			_time -= delta
 			if _time <= 0.0:
 				_phase = Phase.IDLE
@@ -69,14 +81,9 @@ func take_damage(amount: int, from_dir: Vector2 = Vector2.ZERO, source: ItemData
 		amount = maxi(amount, 2)
 		_phase = Phase.RECOVERING
 		_time = RECOVER
+		if _attack_box != null:
+			_attack_box.set_active(false)
 	super.take_damage(amount, from_dir, source)
-
-
-func _in_lane(player: Player) -> bool:
-	var offset := player.global_position - global_position
-	if offset.length() > RANGE or offset.length() < 24.0:
-		return false
-	return offset.normalized().dot(_dir) > 0.7
 
 
 func _snap(dir: Vector2) -> Vector2:

@@ -3,13 +3,21 @@ extends Enemy
 ## Dungeon 2 boss. The bark body ignores hits until a pulled seed pod opens
 ## the petals. Sword or Vine Whip hits on the open core deal 1. Needs the
 ## Vine Whip, so the room must stay unreachable without it.
+## Attacks use an EnemyAttackBox shape: Phase 1 slam circle r216; Phase 2+
+## directional root wave 336x120 (replacing the old 540 px room-wide circle).
 
 const HP := 18
 const OPEN_TIME := 5.0
+const SLAM_RADIUS := 216.0
+const WAVE_SIZE := Vector2(336, 120)
+const ATTACK_ACTIVE := 0.2
 
 var _open_left: float = 0.0
 var _attack_wait: float = 1.6
 var _pull_left: float = 0.0
+var _attack_active: float = 0.0
+var _attack_hit: bool = false
+var _attack_box: EnemyAttackBox
 
 @onready var _sprite_node: AnimatedSprite2D = $AnimatedSprite2D
 
@@ -24,6 +32,9 @@ func _ready() -> void:
 	_pips.value = health
 	contact_damage = 1
 	knockback_speed = 0.0
+	_attack_box = EnemyAttackBox.new()
+	_attack_box.set_circle(SLAM_RADIUS)
+	add_child(_attack_box)
 	_paint()
 
 
@@ -35,6 +46,14 @@ func _physics_process(delta: float) -> void:
 		_open_left -= delta
 		if _open_left <= 0.0:
 			_paint()
+	if _attack_active > 0.0:
+		_attack_active -= delta
+		var p := _player()
+		if not _attack_hit and _attack_box.hits_player(p):
+			_attack_hit = true
+			p.take_damage(1, global_position)
+		if _attack_active <= 0.0:
+			_attack_box.set_active(false)
 	_attack_wait -= delta
 	if _attack_wait <= 0.0:
 		_attack()
@@ -75,9 +94,18 @@ func _attack() -> void:
 	_attack_wait = 1.1 if phase == 3 else (1.4 if phase == 2 else 1.8)
 	if player == null:
 		return
-	if global_position.distance_to(player.global_position) <= 216.0:
-		player.take_damage(1, global_position)
-	if phase >= 2 and global_position.distance_to(player.global_position) <= 540.0:
+	if phase >= 2:
+		var dir := (player.global_position - global_position).normalized()
+		if dir.length() < 0.01:
+			dir = Vector2.DOWN
+		_attack_box.set_rect(WAVE_SIZE, Vector2(WAVE_SIZE.x * 0.5, 0.0), dir.angle())
+	else:
+		_attack_box.set_circle(SLAM_RADIUS)
+	_attack_box.set_active(true)
+	_attack_active = ATTACK_ACTIVE
+	_attack_hit = false
+	if _attack_box.hits_player(player):
+		_attack_hit = true
 		player.take_damage(1, global_position)
 	if phase >= 2:
 		_retract_branch(phase)

@@ -2,10 +2,12 @@ class_name Barkguard
 extends Enemy
 ## Dungeon 2 shield blocker. Walks toward the hero with the shield facing them.
 ## Frontal sword hits bounce. A side or rear hit, a bash recovery, or a Vine
-## Whip pull exposes it. Shield bash deals 1.
+## Whip pull exposes it. Shield bash deals 1 through a frontal rectangle shape.
 
 const SPEED := 216.0
 const BASH_RANGE := 144.0
+const BASH_BOX_SIZE := Vector2(96, 108)
+const BASH_BOX_OFFSET := Vector2(48, 0)
 const TELL := 0.5
 const BASH_TIME := 0.18
 const RECOVER := 0.6
@@ -17,6 +19,7 @@ var _bash: float = 0.0
 var _recover: float = 0.0
 var _exposed: float = 0.0
 var _bash_hit: bool = false
+var _attack_box: EnemyAttackBox
 
 @onready var _sprite_node: AnimatedSprite2D = $AnimatedSprite2D
 
@@ -31,6 +34,9 @@ func _ready() -> void:
 	_pips.max_value = 4
 	_pips.value = health
 	contact_damage = 1
+	_attack_box = EnemyAttackBox.new()
+	_attack_box.set_rect(BASH_BOX_SIZE, BASH_BOX_OFFSET, _facing.angle())
+	add_child(_attack_box)
 
 
 func _physics_process(delta: float) -> void:
@@ -38,7 +44,7 @@ func _physics_process(delta: float) -> void:
 		return
 	_exposed = maxf(_exposed - delta, 0.0)
 	var player := _player()
-	if player != null:
+	if player != null and _bash <= 0.0:
 		var to_player := player.global_position - global_position
 		if to_player.length() > 1.0:
 			_facing = to_player.normalized()
@@ -47,13 +53,17 @@ func _physics_process(delta: float) -> void:
 		_bash -= delta
 		velocity = _facing * 420.0
 		move_and_slide()
-		if not _bash_hit and player != null and global_position.distance_to(player.global_position) <= 108.0:
+		_attack_box.set_rect(BASH_BOX_SIZE, BASH_BOX_OFFSET, _facing.angle())
+		_attack_box.set_active(true)
+		if not _bash_hit and _attack_box.hits_player(player):
 			_bash_hit = true
 			player.take_damage(1, global_position)
 		if _bash <= 0.0:
+			_attack_box.set_active(false)
 			_recover = RECOVER
 			velocity = Vector2.ZERO
 		return
+	_attack_box.set_active(false)
 	if _recover > 0.0:
 		_recover -= delta
 		velocity = Vector2.ZERO
@@ -62,6 +72,7 @@ func _physics_process(delta: float) -> void:
 		_tell -= delta
 		velocity = Vector2.ZERO
 		_sprite_node.modulate = Color(1.2, 1.05, 0.7)
+		_attack_box.set_rect(BASH_BOX_SIZE, BASH_BOX_OFFSET, _facing.angle())
 		if _tell <= 0.0:
 			_sprite_node.modulate = Color.WHITE
 			_bash = BASH_TIME
