@@ -253,7 +253,7 @@ Draft landed on main as ed53d83: the data file, template generator and templates
 **Fixes 1-4 implemented:**
 - C1: hero body 60x36 at (0, -18), bottom edge on the feet (was 84x48 at (0, 24)).
 - C2: hero hurtbox 54x72 at (0, -36) on new layer 6 `player_hurtbox`. Enemy contact areas, the Bramble Stalker thorn ring and briar hazards test it.
-- C3: sword boxes per direction and frame from `data/hitboxes.json`, active on frames 1-4, off on 5-6. Down 168x132 at (0, 30); up 156x96 at (0, -108); right 108x108 at (66, -48); left mirrored.
+- C3: sword boxes per direction and frame from `data/hitboxes.json`, active on frames 1-4, off on 5-6. Down 168x132 at (0, 30); up 156x96 at (0, -108); right 108x108 at (66, -48); left mirrored. (Later extended in the general pass to right 132x108 at (78, -48), x 12..144, so side reach matches up/down; see the reach check below.)
 - C4: slash timings 33, 33, 34, 67, 50, 50 ms (267 ms).
 - C6: done for the hero body, hurtbox and sword.
 
@@ -270,7 +270,7 @@ Reach check against a beetle: all four directions now hit at a 118 px body gap a
 - Added shared `EnemyAttackBox` (`enemy_attack_box.gd`, `Area2D` on layer 6 `player_hurtbox`, drawn in F4 overlay). Replaced all origin-to-feet distance and cone checks on all 8 attacking enemies/bosses with exact shapes (SAT rect/circle vs hero hurtbox), all dealing 1 damage:
   - Barkguard bash: 96x108 @(48,0) rotated to facing (was distance <= 108).
   - Canopy Snapper: lunge 168x108, sweep r156, grab 120x96 (were radii 96 / 168 / 84).
-  - Gustwing dive: 132x84 @(0,6) (was radius 84).
+  - Gustwing dive: 132x84 @(0,-42) after feet anchoring (was radius 84; recorded as @(0,6) before the feet shift).
   - Rootbound Husk slam: r156 active 0.15 s (was instant radius 168).
   - Lashvine lash: 336x60 @(168,0) rotated to facing (was range 384 cone dot > 0.7).
   - Vane Sentinel: clap 360x96 @(180,0), sweep r168, charge 144x120 (were 432 cone / 168 / 96).
@@ -281,3 +281,12 @@ Reach check against a beetle: all four directions now hit at a 118 px body gap a
 - G16: `VineWhip` lash uses a directed 288x96 rectangle (`VineWhip.lash_rect`) tested against enemy hurtboxes (was range 288 cone dot >= 0.35 to enemy origins).
 - G17: `GaleleafFan` uses a directed 360x192 gust rectangle (`GaleleafFan.gust_rect`, 24..384 px in front) tested against target hurtboxes/bodies (was origin-to-origin).
 - G22/G26 (C11): all 14 enemy/boss scenes and `breakable_pod.tscn` are now anchored at the feet (solid body bottom edge at local y = 0, matching the hero, HB3).
+
+**Hero v4 sprites (mixed cell sizes):**
+- Walk/idle use the v3 walks: 192x192 cells, feet anchor (96, 168), sprite offset (0, -72). Idle is the first walk frame. Left walk/idle reuse the right-facing art and are mirrored with `flip_h`.
+- Slashes use the v4 slash sheet: 336x336 cells, feet anchor (168, 204), sprite offset (0, -36). `slash_left` is drawn separately and is never flipped. Rows: slash_down, slash_up, slash_right, slash_left; 6 frames at 33, 33, 34, 67, 50, 50 ms (267 ms).
+- Both feet anchors land on the player origin, so switching between walk/idle and slash does not move the hero.
+- Lunge art vs collision: on the active frames the drawn body steps 12-60 px off the feet origin (slash_down feet move down to +60 px, slash_up up to -20 px, slash_right/slash_left torso forward 28-40 px; see the v4 notes). Only the art moves. The player origin, body (60x36 at (0, -18)) and hurtbox (54x72 at (0, -36)) stay at the feet anchor on every frame.
+- slash_down art falls about 36 px short of the box bottom: the drawn blade/smear bottoms out near y +60, while the down box reaches y +96 (168x132 at (0, 30)). The box is unchanged; this is an open decision for Bryce.
+- Assets: `art/hero_v4/hero_v4_walks_192_sheet.png`, `art/hero_v4/hero_v4_slashes_336_sheet.png`, `art/hero_v4/hero_v4_frames.json`, baked `art/hero_v4/hero_v4_frames.tres`.
+- Data cleanup: slash implemented entries are listed per frame (F0-F5, `frame` index) for HB9, with the same box values; slash_left now lists its mirrored per-frame boxes explicitly. Gustwing dive offset in `data/hitboxes.json` corrected to (0, -42) to match `gustwing.gd`.

@@ -1,7 +1,7 @@
 [gd_scene load_steps=9 format=3]
 
 [ext_resource type="Script" path="res://player.gd" id="1_player"]
-[ext_resource type="SpriteFrames" path="res://art/hero_v2/hero_v2_frames.tres" id="2_frames"]
+[ext_resource type="SpriteFrames" path="res://art/hero_v4/hero_v4_frames.tres" id="2_frames"]
 [ext_resource type="Texture2D" path="res://art/sword_slash.png" id="3_slash"]
 [ext_resource type="AudioStream" path="res://assets/audio/sfx/sfx_swing_light.ogg" id="4_swing"]
 [ext_resource type="Texture2D" path="res://art/hammer_swing.png" id="5_hammer"]

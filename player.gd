@@ -231,7 +231,7 @@ func attack() -> void:
 
 func _bind_sword() -> void:
 	_swing_damage = sword_damage
-	# v2 slash is 400 ms from the json; the old sprite keeps swing_duration (0.2 s).
+	# The hero slash is 267 ms from the json; the old sprite keeps swing_duration (0.2 s).
 	_swing_duration_now = HeroV2.slash_duration_seconds() if use_hero_v2 else swing_duration
 	_swing_animation = "attack"
 	_swing_is_sword = true
@@ -515,10 +515,13 @@ func _play_animation(base: String) -> void:
 	var anim_name: StringName = StringName("%s_%s" % [base, dir])
 	if use_hero_v2 and not _sprite.sprite_frames.has_animation(anim_name):
 		anim_name = StringName("attack_%s" % dir)
-	_update_sprite_flip()
+	_update_sprite_flip(anim_name)
 	if _sprite.sprite_frames.has_animation(anim_name):
 		if _sprite.animation != anim_name or not _sprite.is_playing():
 			_sprite.play(anim_name)
+		if use_hero_v2:
+			# Mixed cell sizes: 192 walk/idle cells and 336 slash cells share the feet anchor.
+			_sprite.offset = HeroV2.sprite_offset_for(anim_name)
 
 
 # --- Action stubs ----------------------------------------------------------
@@ -565,7 +568,7 @@ func _capture_legacy_art() -> void:
 func _apply_hero_art() -> void:
 	if use_hero_v2:
 		if _sprite != null:
-			var baked := load("res://art/hero_v2/hero_v2_frames.tres") as SpriteFrames
+			var baked := load(HeroV2.FRAMES_PATH) as SpriteFrames
 			_sprite.sprite_frames = baked if baked != null else HeroV2.build_sprite_frames()
 			_sprite.scale = Vector2(HeroV2.SCALE, HeroV2.SCALE)
 			_sprite.offset = HeroV2.SPRITE_OFFSET
@@ -664,10 +667,12 @@ func _sync_hammer_hitbox() -> void:
 	_hammer_shape.position = box.offset
 	_hammer_shape.disabled = not bool(box.active)
 
-func _update_sprite_flip() -> void:
+func _update_sprite_flip(anim_name: StringName = &"") -> void:
 	if _sprite == null:
 		return
-	_sprite.flip_h = use_hero_v2 and facing_4 == Vector2.LEFT
+	if anim_name == &"":
+		anim_name = _sprite.animation
+	_sprite.flip_h = use_hero_v2 and HeroV2.sprite_flip_for(anim_name, facing_4)
 
 
 ## Places the hero on a doorway arrival and faces them into the room.

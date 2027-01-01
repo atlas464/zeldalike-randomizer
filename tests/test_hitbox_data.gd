@@ -3,7 +3,7 @@ extends "res://tests/assertions.gd"
 ## with the hero frames json. The game loads the implemented hero boxes from it.
 
 const DATA_PATH := "res://data/hitboxes.json"
-const FRAMES_PATH := "res://art/hero_v2/hero_v2_frames.json"
+const FRAMES_PATH := "res://art/hero_v4/hero_v4_frames.json"
 
 
 func _ints(values: Array) -> Array:

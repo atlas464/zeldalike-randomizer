@@ -1,15 +1,21 @@
 class_name HeroV2
 extends RefCounted
-## Builds SpriteFrames for the v2 hero pass and holds the 1:1 collision
-## and slash-hitbox numbers that match that art in 1920x1080 rooms.
+## Builds SpriteFrames for the v4 hero pass (v3 walks in 192x192 cells, v4
+## slashes in 336x336 cells) and holds the 1:1 collision and slash-hitbox
+## numbers that match that art in 1920x1080 rooms.
 
-const SHEET_PATH := "res://art/hero_v2/hero_v2_sheet.png"
-const JSON_PATH := "res://art/hero_v2/hero_v2_frames.json"
-## Native 192 px cells. The v2 sheet is drawn at 1080p size, so it stays 1:1.
+const WALK_SHEET_PATH := "res://art/hero_v4/hero_v4_walks_192_sheet.png"
+const SLASH_SHEET_PATH := "res://art/hero_v4/hero_v4_slashes_336_sheet.png"
+const JSON_PATH := "res://art/hero_v4/hero_v4_frames.json"
+const FRAMES_PATH := "res://art/hero_v4/hero_v4_frames.tres"
+## Native cells. The sheets are drawn at 1080p size, so they stay 1:1.
 const SCALE := 1.0
-## Feet sit at cell (96, 168). Centered sprite origin is (96, 96), so offset
-## y = 96 - 168 puts the feet on the player origin.
+## Walk/idle: 192x192 cells, feet at cell (96, 168). Centered sprite origin is
+## (96, 96), so offset y = 96 - 168 puts the feet on the player origin.
 const SPRITE_OFFSET := Vector2(0, -72)
+## Slash: 336x336 cells, feet at cell (168, 204). Centered origin is (168, 168),
+## so offset y = 168 - 204 puts the same feet anchor on the player origin.
+const SLASH_SPRITE_OFFSET := Vector2(0, -36)
 ## Solid body and hurtbox before the hitbox fixes (kept for the legacy flag and comparison).
 const LEGACY_BODY_SIZE := Vector2(84, 48)
 const LEGACY_BODY_OFFSET := Vector2(0, 24)
@@ -161,25 +167,41 @@ static func hammer_box(facing_4: Vector2, frame: int) -> Dictionary:
 	return result
 
 
+## Sprite offset that puts the feet anchor of the current animation's cell on
+## the player origin: 336 px slash cells use (0, -36), 192 px walk/idle cells (0, -72).
+static func sprite_offset_for(anim_name: StringName) -> Vector2:
+	return SLASH_SPRITE_OFFSET if String(anim_name).begins_with("attack_") else SPRITE_OFFSET
+
+
+## Left-facing walk/idle reuse the right-facing art and are mirrored. The left
+## slash is drawn separately (right-handed), so attack_left is never flipped.
+static func sprite_flip_for(anim_name: StringName, facing_4: Vector2) -> bool:
+	return facing_4 == Vector2.LEFT and not String(anim_name).begins_with("attack_")
+
+
 static func build_sprite_frames() -> SpriteFrames:
-	var sheet := load(SHEET_PATH) as Texture2D
+	var walk_sheet := load(WALK_SHEET_PATH) as Texture2D
+	var slash_sheet := load(SLASH_SHEET_PATH) as Texture2D
 	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(JSON_PATH))
 	var frames := SpriteFrames.new()
 	if frames.has_animation("default"):
 		frames.remove_animation("default")
-	if sheet == null or typeof(parsed) != TYPE_DICTIONARY:
+	if walk_sheet == null or slash_sheet == null or typeof(parsed) != TYPE_DICTIONARY:
 		push_error("HeroV2: missing sheet or frames json")
 		return frames
 	var data: Dictionary = parsed
 	var animations: Dictionary = data.get("animations", {})
-	_add_walk_and_idle(frames, sheet, animations, "walk_down", "down")
-	_add_walk_and_idle(frames, sheet, animations, "walk_right", "right")
-	_add_walk_and_idle(frames, sheet, animations, "walk_up", "up")
-	_add_slash(frames, sheet, animations, "slash_down", "down")
-	_add_slash(frames, sheet, animations, "slash_right", "right")
-	_add_slash(frames, sheet, animations, "slash_up", "up")
-	# No left-facing art yet: reuse the right-facing strips. player.gd mirrors them.
-	_copy_direction(frames, "right", "left")
+	_add_walk_and_idle(frames, walk_sheet, animations, "walk_down", "down")
+	_add_walk_and_idle(frames, walk_sheet, animations, "walk_right", "right")
+	_add_walk_and_idle(frames, walk_sheet, animations, "walk_up", "up")
+	_add_slash(frames, slash_sheet, animations, "slash_down", "down")
+	_add_slash(frames, slash_sheet, animations, "slash_right", "right")
+	_add_slash(frames, slash_sheet, animations, "slash_up", "up")
+	# Left walk/idle reuse the right-facing strips; player.gd mirrors them.
+	for base in ["idle", "walk"]:
+		_copy_animation(frames, "%s_right" % base, "%s_left" % base)
+	# Left slash is its own drawn row, not a mirror of the right slash.
+	_add_slash(frames, slash_sheet, animations, "slash_left", "left")
 	return frames
 
 
@@ -197,7 +219,7 @@ static func is_strike_frame(frame: int) -> bool:
 	return frame >= 0 and frame <= STRIKE_FRAME_LAST
 
 
-## Full slash length from the json totals (400 ms). Used so ATTACK is not cut off.
+## Full slash length from the json totals (267 ms). Used so ATTACK is not cut off.
 static func slash_duration_seconds() -> float:
 	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(JSON_PATH))
 	if typeof(parsed) != TYPE_DICTIONARY:
@@ -263,14 +285,11 @@ static func _add_json_animation(frames: SpriteFrames, sheet: Texture2D, anim_dat
 		frames.add_frame(anim_name, atlas, float(frame.get("duration_ms", 100)))
 
 
-static func _copy_direction(frames: SpriteFrames, from_dir: String, to_dir: String) -> void:
-	for base in ["idle", "walk", "attack"]:
-		var src := "%s_%s" % [base, from_dir]
-		var dst := "%s_%s" % [base, to_dir]
-		if not frames.has_animation(src):
-			continue
-		frames.add_animation(dst)
-		frames.set_animation_loop(dst, frames.get_animation_loop(src))
-		frames.set_animation_speed(dst, frames.get_animation_speed(src))
-		for i in frames.get_frame_count(src):
-			frames.add_frame(dst, frames.get_frame_texture(src, i), frames.get_frame_duration(src, i))
+static func _copy_animation(frames: SpriteFrames, src: String, dst: String) -> void:
+	if not frames.has_animation(src):
+		return
+	frames.add_animation(dst)
+	frames.set_animation_loop(dst, frames.get_animation_loop(src))
+	frames.set_animation_speed(dst, frames.get_animation_speed(src))
+	for i in frames.get_frame_count(src):
+		frames.add_frame(dst, frames.get_frame_texture(src, i), frames.get_frame_duration(src, i))

@@ -4,7 +4,7 @@ extends "res://tests/assertions.gd"
 
 const Helpers := preload("res://tests/helpers.gd")
 const DATA_PATH := "res://data/hitboxes.json"
-const FRAMES_PATH := "res://art/hero_v2/hero_v2_frames.json"
+const FRAMES_PATH := "res://art/hero_v4/hero_v4_frames.json"
 const HUB := "res://rooms/d1_central_hub.tscn"
 
 
@@ -150,7 +150,7 @@ func test_slash_lasts_267_ms() -> void:
 		for f in frames["animations"]["slash_%s" % dir]["frames"]:
 			timing.append(int(f["duration_ms"]))
 		assert_eq(timing, [33, 33, 34, 67, 50, 50], "slash_%s timings" % dir)
-	var baked := load("res://art/hero_v2/hero_v2_frames.tres") as SpriteFrames
+	var baked := load(HeroV2.FRAMES_PATH) as SpriteFrames
 	for dir in ["down", "left", "right", "up"]:
 		var total := 0.0
 		for i in baked.get_frame_count("attack_%s" % dir):
