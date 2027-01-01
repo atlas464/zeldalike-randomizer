@@ -52,8 +52,8 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	if is_dead or contact_damage <= 0 or _contact == null:
 		return
-	for body in _contact.get_overlapping_bodies():
-		var player := body as Player
+	for area in _contact.get_overlapping_areas():
+		var player := PlayerHurtbox.player_of(area)
 		if player != null and not player.is_invulnerable():
 			player.take_damage(contact_damage, global_position)
 
@@ -64,7 +64,8 @@ func _build_contact_area() -> void:
 	_contact = Area2D.new()
 	_contact.name = "ContactDamage"
 	_contact.collision_layer = 0
-	_contact.collision_mask = 2
+	# Tests the hero's hurtbox (layer 6), not the solid body.
+	_contact.collision_mask = PlayerHurtbox.LAYER
 	_contact.monitorable = false
 	var shape := CollisionShape2D.new()
 	shape.position = (_hurtbox_shape.get_parent() as Node2D).position + _hurtbox_shape.position

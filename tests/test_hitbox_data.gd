@@ -1,6 +1,6 @@
 extends "res://tests/assertions.gd"
 ## Draft hitbox data (data/hitboxes.json) and the debug viewer stay consistent
-## with the hero frames json. Gameplay does not read the data yet.
+## with the hero frames json. The game loads the implemented hero boxes from it.
 
 const DATA_PATH := "res://data/hitboxes.json"
 const FRAMES_PATH := "res://art/hero_v2/hero_v2_frames.json"
@@ -33,22 +33,22 @@ func test_hitbox_data_matches_hero_frame_counts_and_timings() -> void:
 	for dir in ["down", "right", "up"]:
 		var slash: Dictionary = hero["animations"]["slash_%s" % dir]
 		var src: Array = frames["slash_%s" % dir]["frames"]
-		assert_eq(slash["proposed"]["frames"].size(), src.size(), "slash_%s has one proposed entry per drawn frame" % dir)
+		assert_eq(slash["implemented"]["frames"].size(), src.size(), "slash_%s has one implemented entry per drawn frame" % dir)
 		var timing: Array = []
 		for f in src:
 			timing.append(int(f["duration_ms"]))
-		assert_eq(_ints(slash["timing_ms"]), timing, "slash_%s current timing matches the frames json" % dir)
+		assert_eq(_ints(slash["timing_ms"]), timing, "slash_%s implemented timing matches the frames json" % dir)
 		var total := 0
-		for ms in slash["proposed"]["timing_ms"]:
+		for ms in slash["implemented"]["timing_ms"]:
 			total += int(ms)
-		assert_eq(slash["proposed"]["timing_ms"].size(), src.size())
+		assert_eq(slash["implemented"]["timing_ms"].size(), src.size())
 		assert_true(total > 0)
 
 
-func test_proposed_sword_boxes_are_off_during_recovery() -> void:
+func test_implemented_sword_boxes_are_off_during_recovery() -> void:
 	var hero: Dictionary = _json(DATA_PATH)["owners"]["hero"]
 	for dir in ["down", "right", "up"]:
-		for f in hero["animations"]["slash_%s" % dir]["proposed"]["frames"]:
+		for f in hero["animations"]["slash_%s" % dir]["implemented"]["frames"]:
 			if f["phase"] == "recovery":
 				assert_true(f["attack"] == null, "recovery frames carry no attack box")
 			else:

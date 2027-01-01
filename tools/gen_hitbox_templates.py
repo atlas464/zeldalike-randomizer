@@ -1,13 +1,18 @@
 #!/usr/bin/env python3
 """Draw hitbox templates for the art handoff (docs/HITBOXES.md, art handoff).
 
-Reads data/hitboxes.json (the draft source of truth) and the hero frames json,
-and writes, for each hero animation:
-  - <anim>_boxes.png        every frame's 192x192 cell with its boxes outlined
+Reads data/hitboxes.json (the source of truth) and the hero frames json, and
+writes, for each hero animation:
+  - <anim>_boxes.png        every frame with its boxes outlined
   - <anim>_boxes_4x.png     the same, scaled 4x nearest-neighbour for viewing
   - <anim>_template.png     blank cells with the same boxes and a feet cross,
                             for drawing new frames to the boxes
-Colours come from the json. Solid outline = current build, cyan = proposed.
+Each frame gets padding around its 192x192 cell so boxes that reach past the
+cell (the downward sword reaches y +96, 72 px below the cell) are fully shown.
+The thin grey rectangle is the 192x192 cell.
+Colours: blue = implemented body, yellow = implemented hurtbox, magenta =
+implemented sword box (active frames only), grey dashed = previous boxes
+(before the hitbox fixes), white cross = feet anchor.
 Usage: python3 tools/gen_hitbox_templates.py [--out docs/art/hitboxes]
 """
 import argparse
@@ -17,6 +22,9 @@ import os
 from PIL import Image, ImageDraw
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PAD_X = 48
+PAD_TOP = 24
+PAD_BOTTOM = 96
 
 
 def hexcol(s, a=255):
@@ -53,24 +61,25 @@ def draw_box(d, fx, fy, box, colour, width=2, dash=False):
         y += step
 
 
-def frame_boxes(owner, anim_name, anim, i):
-    """Return list of (box, colour_key, dashed) for frame i."""
+PREV = (170, 170, 180, 255)
+
+
+def frame_boxes(owner, anim, i):
+    """Return list of (box, colour, dashed) for frame i."""
     out = []
-    cur = owner.get("current", {})
-    prop = owner.get("proposed", {})
-    if cur.get("body"):
-        out.append((cur["body"], "body", False))
-    if prop.get("body"):
-        out.append((prop["body"], "proposed", True))
-    if prop.get("hurtbox"):
-        out.append((prop["hurtbox"], "hurtbox", True))
-    if "current" in anim:
-        if i in anim["current"].get("active_frames", []):
-            out.append((anim["current"]["attack"], "attack", False))
-    pframes = anim.get("proposed", {}).get("frames", [])
-    for f in pframes:
+    prev = owner.get("previous", {})
+    impl = owner.get("implemented", {})
+    if prev.get("body"):
+        out.append((prev["body"], PREV, True))
+    if "previous" in anim and i in anim["previous"].get("active_frames", []):
+        out.append((anim["previous"]["attack"], PREV, True))
+    if impl.get("body"):
+        out.append((impl["body"], "body", False))
+    if impl.get("hurtbox"):
+        out.append((impl["hurtbox"], "hurtbox", False))
+    for f in anim.get("implemented", {}).get("frames", []):
         if f["i"] == i and f.get("attack"):
-            out.append((f["attack"], "proposed", True))
+            out.append((f["attack"], "attack", False))
     return out
 
 
@@ -88,6 +97,7 @@ def main():
     ax, ay = owner["feet_anchor_cell"]
     colours = {k: hexcol(v) for k, v in data["colors"].items()}
     os.makedirs(args.out, exist_ok=True)
+    fw, fh = cw + 2 * PAD_X, ch + PAD_TOP + PAD_BOTTOM
 
     anims = owner["animations"]
     for name, anim in anims.items():
@@ -96,27 +106,31 @@ def main():
             continue
         cells = frames["animations"][src]["frames"]
         mirror = "mirror_of" in anim
-        strip = Image.new("RGBA", (cw * len(cells), ch), (24, 22, 32, 255))
-        template = Image.new("RGBA", (cw * len(cells), ch), (0, 0, 0, 0))
+        strip = Image.new("RGBA", (fw * len(cells), fh), (24, 22, 32, 255))
+        template = Image.new("RGBA", (fw * len(cells), fh), (0, 0, 0, 0))
         ref = anims[src] if mirror else anim
+        timing = ref.get("implemented", {}).get("timing_ms")
         for n, cell in enumerate(cells):
             img = sheet.crop((cell["x"], cell["y"], cell["x"] + cw, cell["y"] + ch))
             if mirror:
                 img = img.transpose(Image.FLIP_LEFT_RIGHT)
-            strip.paste(img, (n * cw, 0), img)
+            strip.paste(img, (n * fw + PAD_X, PAD_TOP), img)
             for target in (strip, template):
                 d = ImageDraw.Draw(target)
-                ox = n * cw
-                d.rectangle([ox, 0, ox + cw - 1, ch - 1], outline=(90, 90, 110, 255))
-                for box, key, dashed in frame_boxes(owner, name, ref, cell["index"]):
+                ox = n * fw + PAD_X
+                oy = PAD_TOP
+                d.rectangle([ox, oy, ox + cw - 1, oy + ch - 1], outline=(90, 90, 110, 255))
+                for box, key, dashed in frame_boxes(owner, ref, cell["index"]):
                     b = dict(box)
                     if mirror:
                         b["offset"] = [-box["offset"][0], box["offset"][1]]
-                    draw_box(d, ox + ax, ay, b, colours[key], 2, dashed)
-                fx, fy = ox + ax, ay
+                    colour = key if isinstance(key, tuple) else colours[key]
+                    draw_box(d, ox + ax, oy + ay, b, colour, 2, dashed)
+                fx, fy = ox + ax, oy + ay
                 d.line([fx - 6, fy, fx + 6, fy], fill=colours["anchor"], width=1)
                 d.line([fx, fy - 6, fx, fy + 6], fill=colours["anchor"], width=1)
-                d.text((ox + 4, 4), f"{name} f{cell['index'] + 1} {cell['duration_ms']}ms", fill=(255, 255, 255, 255))
+                ms = timing[cell["index"]] if timing else cell["duration_ms"]
+                d.text((n * fw + 4, 4), f"{name} f{cell['index'] + 1} {ms}ms", fill=(255, 255, 255, 255))
         strip.save(os.path.join(args.out, f"{name}_boxes.png"))
         strip.resize((strip.width * 4, strip.height * 4), Image.NEAREST).save(os.path.join(args.out, f"{name}_boxes_4x.png"))
         template.save(os.path.join(args.out, f"{name}_template.png"))
@@ -124,9 +138,11 @@ def main():
         print("wrote", name)
     legend = (
         "Hitbox templates generated by tools/gen_hitbox_templates.py from data/hitboxes.json.\n"
-        "blue solid = current body, magenta solid = current sword box (drawn only on active frames),\n"
-        "cyan dashed = proposed body / sword box, yellow dashed = proposed hurtbox, white cross = feet anchor.\n"
+        "Each frame has padding around its 192x192 cell (thin grey rectangle) so boxes past the cell are fully shown.\n"
+        "blue = implemented body, yellow = implemented hurtbox, magenta = implemented sword box (active frames only),\n"
+        "grey dashed = previous boxes before the hitbox fixes, white cross = feet anchor.\n"
         "Frames are numbered from 1. *_template*.png are blank cells with the same guides.\n"
+        "The downward sword reaches one tile below the feet, past the cell, so its art needs a separate slash effect.\n"
     )
     open(os.path.join(args.out, "README.txt"), "w").write(legend)
 

@@ -11,6 +11,10 @@ var _spent: bool = false
 
 
 func _ready() -> void:
+	# Hurts the hero through the hurtbox (layer 6), not the solid body.
+	collision_mask = PlayerHurtbox.LAYER
+	if not area_entered.is_connected(_on_area_entered):
+		area_entered.connect(_on_area_entered)
 	if direction.length() > 0.1:
 		rotation = direction.angle()
 
@@ -29,6 +33,12 @@ func _physics_process(delta: float) -> void:
 
 func _on_body_entered(body: Node) -> void:
 	var player := body as Player
+	if player != null and not player.is_invulnerable():
+		player.take_damage(1, global_position)
+
+
+func _on_area_entered(area: Area2D) -> void:
+	var player := PlayerHurtbox.player_of(area)
 	if player != null and not player.is_invulnerable():
 		player.take_damage(1, global_position)
 

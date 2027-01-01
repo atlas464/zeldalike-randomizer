@@ -1,7 +1,7 @@
 {
-  "_comment": "DRAFT hitbox source of truth (docs/HITBOXES.md). Coordinates are 1080p pixels in the owner's local space, relative to the anchor. For the hero the anchor is the feet, cell (96,168). 'current' blocks record what the build does on main e90971d and are not loaded by gameplay yet. 'proposed' blocks are starting points for tuning, not decisions.",
+  "_comment": "Hitbox source of truth (docs/HITBOXES.md). Coordinates are 1080p pixels in the owner's local space, relative to the anchor. For the hero the anchor is the feet, cell (96,168). The game loads the hero body, hurtbox and per-frame sword boxes from 'implemented'. 'previous' records the values before the hitbox fixes (main e90971d) and 'proposed' the first draft proposal, both kept for comparison.",
   "version": 1,
-  "status": "draft",
+  "status": "implemented on feat/hitbox-fixes; pending Bryce's review",
   "units": "px at 1920x1080",
   "tile_px": 96,
   "colors": {
@@ -16,11 +16,11 @@
   },
   "layers": {
     "1_world": "walls, doors, props, blocks",
-    "2_player": "player body (also used today as the player's damage receiver)",
+    "2_player": "player body (walls, doors, pickups, triggers)",
     "3_enemy": "enemy bodies",
     "4_player_hitbox": "sword, hammer, arrow, emberseed",
     "5_enemy_hurtbox": "enemy and prop hurtboxes; also pickup drops",
-    "6_player_hurtbox": "PROPOSED: separate player hurtbox"
+    "6_player_hurtbox": "player hurtbox: enemy contact damage and shape-based hazards test it"
   },
   "owners": {
     "hero": {
@@ -39,22 +39,6 @@
         "width": 66,
         "height": 120,
         "note": "walk_down opaque bounds, measured"
-      },
-      "current": {
-        "body": {
-          "shape": "rect",
-          "size": [
-            84,
-            48
-          ],
-          "offset": [
-            0,
-            24
-          ],
-          "note": "spans y 0..+48, entirely below the feet"
-        },
-        "hurtbox": null,
-        "hurtbox_note": "none; enemy contact areas test the body on layer 2"
       },
       "proposed": {
         "body": {
@@ -109,33 +93,13 @@
         },
         "slash_down": {
           "timing_ms": [
+            33,
+            33,
+            34,
+            67,
             50,
-            50,
-            50,
-            100,
-            83,
-            67
+            50
           ],
-          "current": {
-            "attack": {
-              "shape": "rect",
-              "size": [
-                240,
-                132
-              ],
-              "offset": [
-                0,
-                -36
-              ]
-            },
-            "active_frames": [
-              0,
-              1,
-              2,
-              3
-            ],
-            "timing_source": "timer _attack_time_left vs json total; hitbox gated by AnimatedSprite2D.frame"
-          },
           "proposed": {
             "timing_ms": [
               33,
@@ -217,18 +181,217 @@
                 "attack": null
               }
             ]
+          },
+          "previous": {
+            "attack": {
+              "shape": "rect",
+              "size": [
+                240,
+                132
+              ],
+              "offset": [
+                0,
+                -36
+              ]
+            },
+            "active_frames": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "timing_source": "timer _attack_time_left vs json total; hitbox gated by AnimatedSprite2D.frame",
+            "timing_ms": [
+              50,
+              50,
+              50,
+              100,
+              83,
+              67
+            ]
+          },
+          "implemented": {
+            "timing_ms": [
+              33,
+              33,
+              34,
+              67,
+              50,
+              50
+            ],
+            "active_frames": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "frames": [
+              {
+                "i": 0,
+                "phase": "active",
+                "attack": {
+                  "shape": "rect",
+                  "size": [
+                    168,
+                    132
+                  ],
+                  "offset": [
+                    0,
+                    30
+                  ]
+                }
+              },
+              {
+                "i": 1,
+                "phase": "active",
+                "attack": {
+                  "shape": "rect",
+                  "size": [
+                    168,
+                    132
+                  ],
+                  "offset": [
+                    0,
+                    30
+                  ]
+                }
+              },
+              {
+                "i": 2,
+                "phase": "active",
+                "attack": {
+                  "shape": "rect",
+                  "size": [
+                    168,
+                    132
+                  ],
+                  "offset": [
+                    0,
+                    30
+                  ]
+                }
+              },
+              {
+                "i": 3,
+                "phase": "active",
+                "attack": {
+                  "shape": "rect",
+                  "size": [
+                    168,
+                    132
+                  ],
+                  "offset": [
+                    0,
+                    30
+                  ]
+                }
+              },
+              {
+                "i": 4,
+                "phase": "recovery",
+                "attack": null
+              },
+              {
+                "i": 5,
+                "phase": "recovery",
+                "attack": null
+              }
+            ],
+            "note": "Bryce's decision: the downward sword reaches one tile below the feet (y -36..96). Needs a separate slash effect for art, because the 192 cell only has 24 px below the feet."
           }
         },
         "slash_right": {
           "timing_ms": [
+            33,
+            33,
+            34,
+            67,
             50,
-            50,
-            50,
-            100,
-            83,
-            67
+            50
           ],
-          "current": {
+          "proposed": {
+            "timing_ms": [
+              33,
+              33,
+              34,
+              67,
+              50,
+              50
+            ],
+            "frames": [
+              {
+                "i": 0,
+                "phase": "active",
+                "attack": {
+                  "shape": "rect",
+                  "size": [
+                    108,
+                    108
+                  ],
+                  "offset": [
+                    66,
+                    -48
+                  ]
+                }
+              },
+              {
+                "i": 1,
+                "phase": "active",
+                "attack": {
+                  "shape": "rect",
+                  "size": [
+                    108,
+                    108
+                  ],
+                  "offset": [
+                    66,
+                    -48
+                  ]
+                }
+              },
+              {
+                "i": 2,
+                "phase": "active",
+                "attack": {
+                  "shape": "rect",
+                  "size": [
+                    108,
+                    108
+                  ],
+                  "offset": [
+                    66,
+                    -48
+                  ]
+                }
+              },
+              {
+                "i": 3,
+                "phase": "active",
+                "attack": {
+                  "shape": "rect",
+                  "size": [
+                    108,
+                    108
+                  ],
+                  "offset": [
+                    66,
+                    -48
+                  ]
+                }
+              },
+              {
+                "i": 4,
+                "phase": "recovery",
+                "attack": null
+              },
+              {
+                "i": 5,
+                "phase": "recovery",
+                "attack": null
+              }
+            ]
+          },
+          "previous": {
             "attack": {
               "shape": "rect",
               "size": [
@@ -245,9 +408,17 @@
               1,
               2,
               3
+            ],
+            "timing_ms": [
+              50,
+              50,
+              50,
+              100,
+              83,
+              67
             ]
           },
-          "proposed": {
+          "implemented": {
             "timing_ms": [
               33,
               33,
@@ -255,6 +426,12 @@
               67,
               50,
               50
+            ],
+            "active_frames": [
+              0,
+              1,
+              2,
+              3
             ],
             "frames": [
               {
@@ -332,18 +509,101 @@
         },
         "slash_left": {
           "mirror_of": "slash_right",
-          "note": "no left art yet; the game mirrors slash_right"
+          "note": "no left art yet; the game mirrors slash_right",
+          "implemented_note": "mirror of slash_right"
         },
         "slash_up": {
           "timing_ms": [
+            33,
+            33,
+            34,
+            67,
             50,
-            50,
-            50,
-            100,
-            83,
-            67
+            50
           ],
-          "current": {
+          "proposed": {
+            "timing_ms": [
+              33,
+              33,
+              34,
+              67,
+              50,
+              50
+            ],
+            "frames": [
+              {
+                "i": 0,
+                "phase": "active",
+                "attack": {
+                  "shape": "rect",
+                  "size": [
+                    156,
+                    96
+                  ],
+                  "offset": [
+                    0,
+                    -108
+                  ]
+                }
+              },
+              {
+                "i": 1,
+                "phase": "active",
+                "attack": {
+                  "shape": "rect",
+                  "size": [
+                    156,
+                    96
+                  ],
+                  "offset": [
+                    0,
+                    -108
+                  ]
+                }
+              },
+              {
+                "i": 2,
+                "phase": "active",
+                "attack": {
+                  "shape": "rect",
+                  "size": [
+                    156,
+                    96
+                  ],
+                  "offset": [
+                    0,
+                    -108
+                  ]
+                }
+              },
+              {
+                "i": 3,
+                "phase": "active",
+                "attack": {
+                  "shape": "rect",
+                  "size": [
+                    156,
+                    96
+                  ],
+                  "offset": [
+                    0,
+                    -108
+                  ]
+                }
+              },
+              {
+                "i": 4,
+                "phase": "recovery",
+                "attack": null
+              },
+              {
+                "i": 5,
+                "phase": "recovery",
+                "attack": null
+              }
+            ]
+          },
+          "previous": {
             "attack": {
               "shape": "rect",
               "size": [
@@ -360,9 +620,17 @@
               1,
               2,
               3
+            ],
+            "timing_ms": [
+              50,
+              50,
+              50,
+              100,
+              83,
+              67
             ]
           },
-          "proposed": {
+          "implemented": {
             "timing_ms": [
               33,
               33,
@@ -370,6 +638,12 @@
               67,
               50,
               50
+            ],
+            "active_frames": [
+              0,
+              1,
+              2,
+              3
             ],
             "frames": [
               {
@@ -464,6 +738,56 @@
             "active": "whole swing, swing_duration 0.28 s",
             "animation": "plays attack_<dir> because no hammer_<dir> exists"
           }
+        }
+      },
+      "previous": {
+        "body": {
+          "shape": "rect",
+          "size": [
+            84,
+            48
+          ],
+          "offset": [
+            0,
+            24
+          ],
+          "note": "spans y 0..+48, entirely below the feet"
+        },
+        "hurtbox": null,
+        "hurtbox_note": "none; enemy contact areas test the body on layer 2",
+        "slash_timing_ms": [
+          50,
+          50,
+          50,
+          100,
+          83,
+          67
+        ]
+      },
+      "implemented": {
+        "body": {
+          "shape": "rect",
+          "size": [
+            60,
+            36
+          ],
+          "offset": [
+            0,
+            -18
+          ],
+          "note": "footprint, bottom edge on the feet, y -36..0"
+        },
+        "hurtbox": {
+          "shape": "rect",
+          "size": [
+            54,
+            72
+          ],
+          "offset": [
+            0,
+            -36
+          ],
+          "note": "torso and legs, y -72..0; skips the hood top"
         }
       }
     }

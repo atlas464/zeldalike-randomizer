@@ -1,4 +1,4 @@
-# Hitbox Rules (draft, Dec 31, 2026)
+# Hitbox Rules (draft, Dec 31, 2026; fixes 1-4 implemented Jan 1, 2027)
 
 > **Draft for Bryce's review. Nothing here is decided, and gameplay has not been retuned.** Rule IDs `HB1`–`HB22` are stable once approved; cite them in specs and reviews. Bryce's direction (Dec 31, 2026): get the hitboxes right first, independent of the art, then match the art to the hitboxes. Swing frames and timing should also be tuned so the sword feels good.
 >
@@ -155,8 +155,8 @@ Replace origin-to-origin radius and cone checks with shapes (rectangle, circle o
 #### **HB9. Give each swing direction its own attack box, and let it change per frame**
 Down, up, right, and left (mirrored right) each get boxes per frame, as ALTTP stores per direction and step.
 
-#### **HB10. Make the player's attack box cover the drawn arc plus a small margin, and never extend behind the hero or below the feet**
-Favour the player a little, but a hit far from the blade reads as wrong.
+#### **HB10. Choose the player's attack reach from gameplay, then draw the art to match; never extend behind the hero**
+Revised Jan 1, 2027 after Bryce's decision on the downward swing. Reach is a gameplay choice, not something the current drawing limits. Each direction must let the hero hit a directly aligned enemy from outside that enemy's contact range, so the player can strike without taking contact damage. Boxes never extend behind the hero. The downward sword reaches one tile (96 px) below the feet: 168x132 at (0, 30), covering x -84..84 and y -36..96. Because that box reaches past the bottom of the 192x192 cell, the down swing needs a separate slash effect drawn over it; the hero cell alone cannot show it. Favour the player a little, but a hit far from the blade reads as wrong.
 
 #### **HB11. Turn attack boxes on only during active frames**
 Startup off, active on, recovery off. Drive the window from the animation frame, not a separate timer.
@@ -206,10 +206,10 @@ Once Bryce approves boxes, art is drawn on the templates generated from the data
 
 | Version | Frame timings (ms) | Startup | Active | Recovery | Total |
 | --- | --- | --- | --- | --- | --- |
-| Current v2 | 50, 50, 50, 100, 83, 67 | 0 | frames 1-4: 250 ms (15 f) | frames 5-6: 150 ms (9 f) | 400 ms (24 f) |
+| Previous v2 (before fixes 1-4) | 50, 50, 50, 100, 83, 67 | 0 | frames 1-4: 250 ms (15 f) | frames 5-6: 150 ms (9 f) | 400 ms (24 f) |
 | Old sprite | one pose, code-moved sword | 0 | whole swing | | 200 ms (12 f) |
 | ALTTP | 9 steps, holds about 2,1,1,1,1,4,1,1,2 frames | short | hit check on the longest-held step | | about 233 ms (14 f) |
-| **Recommended start (derived)** | **33, 33, 34, 67, 50, 50** | **0** | **frames 1-4: 167 ms (10 f)** | **frames 5-6: 100 ms (6 f)** | **267 ms (16 f)** |
+| **Implemented (fixes 1-4)** | **33, 33, 34, 67, 50, 50** | **0** | **frames 1-4: 167 ms (10 f)** | **frames 5-6: 100 ms (6 f)** | **267 ms (16 f)** |
 | Faster option (derived) | 33, 33, 33, 50, 42, 42 | 0 | 149 ms (9 f) | 84 ms (5 f) | 233 ms (14 f) |
 
 The recommendation keeps the same six drawings and the same fast-smear, held-follow-through, recovery shape, scaled to about two thirds. If hits feel hard to land, lengthen the active window before growing the box (Makko). Bryce decides after playing.
@@ -218,16 +218,17 @@ The recommendation keeps the same six drawings and the same fast-smear, held-fol
 
 ## 5. Art handoff
 
-**Source of truth:** `data/hitboxes.json`. Per owner (hero first), it stores the anchor, cell and feet anchor, the body and hurtbox, and per animation and per frame the phase and attack box. Each entry has a `current` block (what the build does) and a `proposed` block (starting points). Gameplay does not read it yet; wiring the game to load it is change C6.
+**Source of truth:** `data/hitboxes.json`. Per owner (hero first), it stores the anchor, cell and feet anchor, the body and hurtbox, and per animation and per frame the phase and attack box. Each entry has a `previous` block (the build before fixes 1-4), a `proposed` block (the first draft) and an `implemented` block. The game loads `owners.hero.implemented` for the body, hurtbox and per-frame sword boxes.
 
 **Templates:** `python3 tools/gen_hitbox_templates.py` writes `docs/art/hitboxes/`:
-- `<anim>_boxes.png` and `_4x.png`: each 192x192 cell with its boxes.
-- `<anim>_template.png` and `_4x.png`: blank cells with the same guides, for drawing new frames to the boxes.
-- Colours: blue = current body, magenta = current sword box (active frames only), cyan dashed = proposed body or sword box, yellow dashed = proposed hurtbox, white cross = feet anchor.
+- `<anim>_boxes.png` and `_4x.png`: each frame with its boxes.
+- `<anim>_template.png` and `_4x.png`: blank frames with the same guides, for drawing new frames to the boxes.
+- Each frame is padded around its 192x192 cell (thin grey rectangle) so boxes that reach past the cell are fully shown. The downward sword reaches y +96, 72 px below the cell.
+- Colours: blue = implemented body, yellow = implemented hurtbox, magenta = implemented sword box (active frames only), grey dashed = previous boxes, white cross = feet anchor.
 
 Story Bot and the artist get the template PNGs plus the json. When a box changes, regenerate the templates so art and game never disagree.
 
-**In-game viewer:** F4 (debug builds only) cycles off, live shapes, and live shapes plus the proposed hero boxes from the json. Disabled shapes are drawn faint. Colours match the templates, plus red for contact damage and green for triggers.
+**In-game viewer:** F4 (debug builds only) cycles off, live shapes, and live shapes plus the previous hero boxes (before fixes 1-4), dashed, from the json. Disabled shapes are drawn faint. Colours match the templates, plus red for contact damage and green for triggers.
 
 ---
 
@@ -247,4 +248,13 @@ Story Bot and the artist get the template PNGs plus the json. When a box changes
 | C10 | `pickup_drop.tscn` | Move drops off layer 16. | P9. | S |
 | C11 | enemies | Anchor enemies at the feet. | P12. | M |
 
-Done on `feat/hitbox-rules` (not pushed): the draft data file, template generator and templates, F4 viewer, and tests for the data. No gameplay values changed.
+Draft landed on main as ed53d83: the data file, template generator and templates, F4 viewer, and tests for the data.
+
+**Fixes 1-4 implemented:**
+- C1: hero body 60x36 at (0, -18), bottom edge on the feet (was 84x48 at (0, 24)).
+- C2: hero hurtbox 54x72 at (0, -36) on new layer 6 `player_hurtbox`. Enemy contact areas, the Bramble Stalker thorn ring and briar hazards test it.
+- C3: sword boxes per direction and frame from `data/hitboxes.json`, active on frames 1-4, off on 5-6. Down 168x132 at (0, 30); up 156x96 at (0, -108); right 108x108 at (66, -48); left mirrored.
+- C4: slash timings 33, 33, 34, 67, 50, 50 ms (267 ms).
+- C6: done for the hero body, hurtbox and sword.
+
+Reach check against a beetle (contact starts at a body gap of about 36 px vertically and 15 px sideways): down and up hit at a 118 px gap and miss at 124; left and right hit at 96 and miss at 110. All four hit from outside contact range. Left and right are shorter than down and up; unchanged pending Bryce.

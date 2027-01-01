@@ -101,6 +101,8 @@ var _hitbox_scale: float = 1.0
 
 @onready var _sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var _body_shape: CollisionShape2D = $CollisionShape2D
+## Damage receiver, separate from the solid body (docs/HITBOXES.md HB1).
+@onready var _hurtbox_shape: CollisionShape2D = $Hurtbox/CollisionShape2D
 @onready var _sword: Node2D = $Sword
 @onready var _slash: Sprite2D = $Sword/Slash
 @onready var _hitbox: Area2D = $Sword/Hitbox
@@ -559,7 +561,10 @@ func _apply_hero_art() -> void:
 			_sprite.scale = Vector2(HeroV2.SCALE, HeroV2.SCALE)
 			_sprite.offset = HeroV2.SPRITE_OFFSET
 			_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		_set_body_shape(HeroV2.BODY_SIZE, HeroV2.BODY_OFFSET)
+		var body: Dictionary = HeroV2.body_box()
+		_set_body_shape(body.size, body.offset)
+		var hurt: Dictionary = HeroV2.hurtbox()
+		_set_hurtbox_shape(hurt.size, hurt.offset)
 		_set_sword_shape(HeroV2.HITBOX_DOWN.size, HeroV2.HITBOX_DOWN.offset)
 	else:
 		if _sprite != null:
@@ -587,6 +592,20 @@ func _set_body_shape(size: Vector2, offset: Vector2) -> void:
 	_body_shape.position = offset
 
 
+func _set_hurtbox_shape(size: Vector2, offset: Vector2) -> void:
+	if _hurtbox_shape == null:
+		return
+	var rect := _hurtbox_shape.shape as RectangleShape2D
+	if rect == null:
+		return
+	if not rect.resource_local_to_scene:
+		rect = rect.duplicate() as RectangleShape2D
+		rect.resource_local_to_scene = true
+		_hurtbox_shape.shape = rect
+	rect.size = size
+	_hurtbox_shape.position = offset
+
+
 func _set_sword_shape(size: Vector2, offset: Vector2) -> void:
 	if _hitbox_shape == null:
 		return
@@ -604,7 +623,8 @@ func _set_sword_shape(size: Vector2, offset: Vector2) -> void:
 
 
 func _apply_v2_sword_hitbox() -> void:
-	var box: Dictionary = HeroV2.hitbox_for(facing_4)
+	var frame := _sprite.frame if _sprite != null else 0
+	var box: Dictionary = HeroV2.sword_box(facing_4, frame)
 	_set_sword_shape(box.size, box.offset)
 	if not is_equal_approx(_hitbox_scale, 1.0):
 		var saved := _hitbox_scale
@@ -615,8 +635,12 @@ func _apply_v2_sword_hitbox() -> void:
 func _sync_v2_sword_hitbox() -> void:
 	if _sprite == null or _hitbox_shape == null:
 		return
-	var striking := HeroV2.is_strike_frame(_sprite.frame)
-	_hitbox_shape.disabled = not striking
+	# Per-frame box from data/hitboxes.json; active on frames 1-4, off on recovery.
+	var box: Dictionary = HeroV2.sword_box(facing_4, _sprite.frame)
+	var rect := _hitbox_shape.shape as RectangleShape2D
+	if rect != null and (rect.size != (box.size as Vector2) * _hitbox_scale or _hitbox_shape.position != (box.offset as Vector2) * _hitbox_scale):
+		_apply_v2_sword_hitbox()
+	_hitbox_shape.disabled = not bool(box.active)
 
 
 func _update_sprite_flip() -> void:

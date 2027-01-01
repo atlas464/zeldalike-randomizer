@@ -55,8 +55,8 @@ func _process(delta: float) -> void:
 	super._process(delta)
 	if is_dead or _phase != Phase.SPIN or _ring == null:
 		return
-	for body in _ring.get_overlapping_bodies():
-		var player := body as Player
+	for area in _ring.get_overlapping_areas():
+		var player := PlayerHurtbox.player_of(area)
 		if player != null and not player.is_invulnerable():
 			player.take_damage(contact_damage, global_position)
 
@@ -196,7 +196,7 @@ func _build_thorn_ring() -> void:
 	_ring = Area2D.new()
 	_ring.name = "ThornRing"
 	_ring.collision_layer = 0
-	_ring.collision_mask = 2
+	_ring.collision_mask = PlayerHurtbox.LAYER
 	_ring.monitorable = false
 	_ring.monitoring = false
 	_ring_shape = CollisionShape2D.new()

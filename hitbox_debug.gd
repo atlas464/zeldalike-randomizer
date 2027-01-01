@@ -1,6 +1,6 @@
 extends Node
 ## Debug-only hitbox viewer (docs/HITBOXES.md, art handoff). F4 cycles:
-## off -> live collision shapes -> live shapes + proposed boxes from
+## off -> live collision shapes -> live shapes + previous boxes (before the fixes) from
 ## data/hitboxes.json. Draws nothing and ignores F4 unless debug tools are
 ## enabled (DebugFlags). It never changes gameplay.
 
@@ -63,7 +63,7 @@ func _process(_delta: float) -> void:
 		_layer.visible = false
 		return
 	_canvas.queue_redraw()
-	_label.text = "HITBOX VIEW (F4): %s" % ("live shapes" if mode == Mode.LIVE else "live shapes + proposed (cyan/yellow dashed)")
+	_label.text = "HITBOX VIEW (F4): %s" % ("live shapes" if mode == Mode.LIVE else "live shapes + previous boxes, dashed (before the fixes)")
 
 
 func _colour_for(shape_node: CollisionShape2D, owner: CollisionObject2D) -> Color:
@@ -127,7 +127,7 @@ func _draw_boxes() -> void:
 			var cap := s.shape as CapsuleShape2D
 			_canvas.draw_arc(xf.origin, cap.radius * xf.get_scale().x, 0.0, TAU, 32, col, 3.0)
 	if mode == Mode.LIVE_AND_PROPOSED:
-		_draw_proposed(scene, to_canvas)
+		_draw_previous(scene, to_canvas)
 
 
 func draw_poly_fill(pts: PackedVector2Array, fill: Color) -> void:
@@ -136,15 +136,17 @@ func draw_poly_fill(pts: PackedVector2Array, fill: Color) -> void:
 	_canvas.draw_colored_polygon(p, fill)
 
 
-func _draw_proposed(scene: Node, to_canvas: Transform2D) -> void:
+func _draw_previous(scene: Node, to_canvas: Transform2D) -> void:
 	var player := scene.get_node_or_null("Player") as Player
 	if player == null or _data.is_empty():
 		return
 	var hero: Dictionary = (_data.get("owners", {}) as Dictionary).get("hero", {})
-	var proposed: Dictionary = hero.get("proposed", {})
+	var proposed: Dictionary = hero.get("previous", {})
 	var origin := to_canvas * player.global_position
 	_dashed_box(origin, proposed.get("body", {}), Color(0.0, 1.0, 1.0))
-	_dashed_box(origin, proposed.get("hurtbox", {}), Color(1.0, 0.85, 0.1))
+	var prev_hurt: Variant = proposed.get("hurtbox")
+	if typeof(prev_hurt) == TYPE_DICTIONARY:
+		_dashed_box(origin, prev_hurt, Color(1.0, 0.85, 0.1))
 	if player.state == Player.State.ATTACK and bool(player.get("use_hero_v2")):
 		var dir := "down"
 		if player.facing_4 == Vector2.UP:
@@ -159,13 +161,13 @@ func _draw_proposed(scene: Node, to_canvas: Transform2D) -> void:
 			anim = anims.get(anim["mirror_of"], {})
 		var sprite := player.get_node_or_null("AnimatedSprite2D") as AnimatedSprite2D
 		var frame := sprite.frame if sprite != null else 0
-		for f: Dictionary in (anim.get("proposed", {}) as Dictionary).get("frames", []):
-			if int(f.get("i", -1)) == frame and typeof(f.get("attack")) == TYPE_DICTIONARY:
-				var box: Dictionary = (f["attack"] as Dictionary).duplicate()
-				if dir == "left":
-					var off: Array = box["offset"]
-					box["offset"] = [-float(off[0]), float(off[1])]
-				_dashed_box(origin, box, Color(0.0, 1.0, 1.0))
+		var prev: Dictionary = anim.get("previous", {})
+		if sprite != null and frame in prev.get("active_frames", []) and typeof(prev.get("attack")) == TYPE_DICTIONARY:
+			var box: Dictionary = (prev["attack"] as Dictionary).duplicate()
+			if dir == "left":
+				var off: Array = box["offset"]
+				box["offset"] = [-float(off[0]), float(off[1])]
+			_dashed_box(origin, box, Color(0.0, 1.0, 1.0))
 
 
 func _dashed_box(origin: Vector2, box: Dictionary, col: Color) -> void:
