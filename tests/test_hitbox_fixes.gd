@@ -102,9 +102,9 @@ func _slash_hits_beetle_at_gap(dir: Vector2, gap: float) -> bool:
 	elif dir == Vector2.UP:
 		p.global_position = Vector2(beetle.global_position.x, eb.end.y + gap + pb.size.y)
 	elif dir == Vector2.RIGHT:
-		p.global_position = Vector2(eb.position.x - gap - pb.size.x * 0.5, beetle.global_position.y + 24.0)
+		p.global_position = Vector2(eb.position.x - gap - pb.size.x * 0.5, beetle.global_position.y)
 	else:
-		p.global_position = Vector2(eb.end.x + gap + pb.size.x * 0.5, beetle.global_position.y + 24.0)
+		p.global_position = Vector2(eb.end.x + gap + pb.size.x * 0.5, beetle.global_position.y)
 	p.facing = dir
 	p.facing_4 = dir
 	await Helpers.wait_frames(tree, 2)

@@ -276,3 +276,8 @@ Reach check against a beetle: all four directions now hit at a 118 px body gap a
   - Vane Sentinel: clap 360x96 @(180,0), sweep r168, charge 144x120 (were 432 cone / 168 / 96).
   - Boughmother: phase 1 slam r216; phase 2+ directional wave 336x120 @(168,0) (was 540 room-wide circle).
   - Stormcrown Roc: grounded buffet r216; airborne directional gale 360x144 @(180,0) (was 480 room-wide circle).
+
+**General pass batch 3 implemented (G16, G17, G22, G26 / C11):**
+- G16: `VineWhip` lash uses a directed 288x96 rectangle (`VineWhip.lash_rect`) tested against enemy hurtboxes (was range 288 cone dot >= 0.35 to enemy origins).
+- G17: `GaleleafFan` uses a directed 360x192 gust rectangle (`GaleleafFan.gust_rect`, 24..384 px in front) tested against target hurtboxes/bodies (was origin-to-origin).
+- G22/G26 (C11): all 14 enemy/boss scenes and `breakable_pod.tscn` are now anchored at the feet (solid body bottom edge at local y = 0, matching the hero, HB3).

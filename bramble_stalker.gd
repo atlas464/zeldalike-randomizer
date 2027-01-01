@@ -17,7 +17,7 @@ const WINDUP_TIME := 1.5
 const SPIN_WINDUP := 1.2
 const THORN_RADIUS := 84.0
 const CONTACT_SIZE := Vector2(132, 96)
-const CONTACT_OFFSET := Vector2(0, 12)
+const CONTACT_OFFSET := Vector2(0, -48)
 const SPRITE_SCALE := Vector2(6, 6)
 
 var windup_time: float = WINDUP_TIME
@@ -200,6 +200,7 @@ func _build_thorn_ring() -> void:
 	_ring.monitorable = false
 	_ring.monitoring = false
 	_ring_shape = CollisionShape2D.new()
+	_ring_shape.position = CONTACT_OFFSET
 	var circle := CircleShape2D.new()
 	circle.radius = thorn_radius
 	_ring_shape.shape = circle

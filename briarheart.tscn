@@ -21,13 +21,14 @@ knockback_speed = 144.0
 contact_damage = 1
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -78)
 sprite_frames = ExtResource("2_frames")
 animation = &"idle"
 
 scale = Vector2(6, 6)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(0, 36)
+position = Vector2(0, -42)
 shape = SubResource("RectangleShape2D_body")
 
 [node name="Hurtbox" type="Area2D" parent="."]
@@ -36,11 +37,11 @@ collision_mask = 0
 monitoring = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
-position = Vector2(0, -12)
+position = Vector2(0, -90)
 shape = SubResource("RectangleShape2D_hurt")
 
 [node name="HealthPips" type="Node2D" parent="."]
-position = Vector2(0, -120)
+position = Vector2(0, -198)
 script = ExtResource("3_pips")
 
 [node name="HitSfx" type="AudioStreamPlayer" parent="."]

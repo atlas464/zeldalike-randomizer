@@ -840,6 +840,38 @@
           ],
           "note": "torso and legs, y -72..0; skips the hood top"
         }
+      },
+      "items": {
+        "vine_whip": {
+          "previous": "range 288, cone dot >= 0.35, origin-to-origin",
+          "implemented": {
+            "shape": "rect",
+            "size": [
+              288,
+              96
+            ],
+            "offset_along_facing": 144,
+            "origin_offset": [
+              0,
+              -36
+            ],
+            "tests": "enemy hurtbox rect"
+          }
+        },
+        "galeleaf_fan": {
+          "previous": "reach 384, half_width 96, origin-to-origin",
+          "implemented": {
+            "shape": "rect",
+            "size": [
+              360,
+              192
+            ],
+            "min_along": 24,
+            "reach": 384,
+            "half_width": 96,
+            "tests": "target hurtbox/body rect"
+          }
+        }
       }
     },
     "enemies": {
@@ -1017,7 +1049,8 @@
           "rotated_to_facing": true,
           "previous": "distance <= 480"
         }
-      }
+      },
+      "anchor": "feet (solid body bottom edge at y = 0, matching hero and breakable_pod)"
     }
   }
 }

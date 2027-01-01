@@ -35,7 +35,7 @@ func _ready() -> void:
 	contact_damage = 1
 	_origin = position
 	_attack_box = EnemyAttackBox.new()
-	_attack_box.set_rect(DIVE_SIZE, Vector2(0, 6))
+	_attack_box.set_rect(DIVE_SIZE, Vector2(0, -42))
 	add_child(_attack_box)
 
 
